@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-U§.§_-1§;
    import §_-U§.§_-90§;
@@ -7,12 +7,12 @@ package §_-5z§
    use namespace alternativa3d;
    use namespace collada;
    
-   public class §_-MX§ extends §_-Jq§
+   public class DaeVertices extends DaeElement
    {
       
-      private var §_-5h§:§_-Dj§;
+      private var §_-5h§:DaeSource;
       
-      public function §_-MX§(param1:XML, param2:§_-5Y§)
+      public function DaeVertices(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
@@ -23,7 +23,7 @@ package §_-5z§
          inputXML = data.input.(@semantic == "POSITION")[0];
          if(inputXML != null)
          {
-            this.§_-5h§ = new §_-4y§(inputXML,§_-6v§).prepareSource(3);
+            this.§_-5h§ = new DaeInput(inputXML,§_-6v§).prepareSource(3);
             if(this.§_-5h§ != null)
             {
                return true;

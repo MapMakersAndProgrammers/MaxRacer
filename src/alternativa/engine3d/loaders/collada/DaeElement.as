@@ -1,10 +1,10 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import flash.utils.ByteArray;
    
    use namespace collada;
    
-   public class §_-Jq§
+   public class DaeElement
    {
       
       private static var §_-8s§:ByteArray = new ByteArray();
@@ -13,9 +13,9 @@ package §_-5z§
       
       private var §_-MV§:int = -1;
       
-      public var §_-6v§:§_-5Y§;
+      public var §_-6v§:DaeDocument;
       
-      public function §_-Jq§(param1:XML, param2:§_-5Y§)
+      public function DaeElement(param1:XML, param2:DaeDocument)
       {
          super();
          this.§_-6v§ = param2;

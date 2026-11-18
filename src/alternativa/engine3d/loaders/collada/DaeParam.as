@@ -1,11 +1,11 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-3g§ extends §_-Jq§
+   public class DaeParam extends DaeElement
    {
       
-      public function §_-3g§(param1:XML, param2:§_-5Y§)
+      public function DaeParam(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
@@ -52,9 +52,9 @@ package §_-5z§
          return NaN;
       }
       
-      public function get image() : §_-ON§
+      public function get image() : DaeImage
       {
-         var _loc2_:§_-ON§ = null;
+         var _loc2_:DaeImage = null;
          var _loc3_:XML = null;
          var _loc4_:XML = null;
          var _loc1_:XML = data.surface[0];

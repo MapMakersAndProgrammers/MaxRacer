@@ -1,11 +1,11 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-8J§ extends §_-Jq§
+   public class DaeInstanceMaterial extends DaeElement
    {
       
-      public function §_-8J§(param1:XML, param2:§_-5Y§)
+      public function DaeInstanceMaterial(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
@@ -35,9 +35,9 @@ package §_-5z§
          return setNumXML == null ? 0 : int(parseInt(setNumXML.toString(),10));
       }
       
-      public function get material() : §_-7l§
+      public function get material() : DaeMaterial
       {
-         var _loc1_:§_-7l§ = §_-6v§.findMaterial(this.target);
+         var _loc1_:DaeMaterial = §_-6v§.findMaterial(this.target);
          if(_loc1_ == null)
          {
             §_-6v§.logger.logNotFoundError(this.target);

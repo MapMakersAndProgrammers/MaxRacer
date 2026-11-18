@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-9S§.§_-Ip§;
    import §_-U§.§_-1§;
@@ -12,22 +12,22 @@ package §_-5z§
    use namespace alternativa3d;
    use namespace collada;
    
-   public class §_-Lw§ extends §_-Jq§
+   public class DaePrimitive extends DaeElement
    {
       
-      private var §_-5N§:§_-4y§;
+      private var §_-5N§:DaeInput;
       
-      private var §_-§:Vector.<§_-4y§>;
+      private var §_-§:Vector.<DaeInput>;
       
       private var §_-I0§:int;
       
-      private var §_-Gy§:Vector.<§_-4y§>;
+      private var §_-Gy§:Vector.<DaeInput>;
       
-      private var §_-CZ§:Vector.<§_-4y§>;
+      private var §_-CZ§:Vector.<DaeInput>;
       
-      private var §_-1S§:§_-4y§;
+      private var §_-1S§:DaeInput;
       
-      public function §_-Lw§(param1:XML, param2:§_-5Y§)
+      public function DaePrimitive(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
@@ -39,19 +39,19 @@ package §_-5z§
       
       private function §_-Ab§() : void
       {
-         var _loc5_:§_-4y§ = null;
+         var _loc5_:DaeInput = null;
          var _loc6_:String = null;
          var _loc7_:int = 0;
-         this.§_-Gy§ = new Vector.<§_-4y§>();
-         this.§_-§ = new Vector.<§_-4y§>();
-         this.§_-CZ§ = new Vector.<§_-4y§>();
+         this.§_-Gy§ = new Vector.<DaeInput>();
+         this.§_-§ = new Vector.<DaeInput>();
+         this.§_-CZ§ = new Vector.<DaeInput>();
          var _loc1_:XMLList = data.input;
          var _loc2_:int = 0;
          var _loc3_:int = 0;
          var _loc4_:int = _loc1_.length();
          for(; _loc3_ < _loc4_; _loc7_ = _loc5_.offset,_loc2_ = _loc7_ > _loc2_ ? _loc7_ : _loc2_,_loc3_++)
          {
-            _loc5_ = new §_-4y§(_loc1_[_loc3_],§_-6v§);
+            _loc5_ = new DaeInput(_loc1_[_loc3_],§_-6v§);
             _loc6_ = _loc5_.semantic;
             if(_loc6_ == null)
             {
@@ -90,7 +90,7 @@ package §_-5z§
          return true;
       }
       
-      private function §_-Hv§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<§_-BN§>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function §_-Hv§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc13_:int = 0;
          var _loc14_:int = 0;
@@ -167,7 +167,7 @@ package §_-5z§
          }
       }
       
-      private function §_-OD§(param1:§_-BN§, param2:Vector.<VertexChannelData>, param3:VertexChannelData, param4:VertexChannelData, param5:VertexChannelData) : Boolean
+      private function §_-OD§(param1:DaeVertex, param2:Vector.<VertexChannelData>, param3:VertexChannelData, param4:VertexChannelData, param5:VertexChannelData) : Boolean
       {
          var _loc6_:int = 0;
          var _loc7_:Vector.<int> = null;
@@ -209,7 +209,7 @@ package §_-5z§
          return true;
       }
       
-      private function §_-07§(param1:§_-90§, param2:Vector.<§_-BN§>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
+      private function §_-07§(param1:§_-90§, param2:Vector.<DaeVertex>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
       {
          var _loc9_:int = 0;
          var _loc10_:Vector.<Number> = null;
@@ -219,7 +219,7 @@ package §_-5z§
          var _loc14_:VertexChannelData = null;
          var _loc15_:Number = NaN;
          var _loc16_:Number = NaN;
-         var _loc8_:§_-BN§ = new §_-BN§();
+         var _loc8_:DaeVertex = new DaeVertex();
          param2[param3.index] = _loc8_;
          if(param4 != null)
          {
@@ -266,26 +266,26 @@ package §_-5z§
          }
       }
       
-      public function §_-KC§(param1:§_-90§, param2:Vector.<§_-1§>, param3:Vector.<§_-BN§>, param4:§_-8J§ = null) : void
+      public function §_-KC§(param1:§_-90§, param2:Vector.<§_-1§>, param3:Vector.<DaeVertex>, param4:DaeInstanceMaterial = null) : void
       {
          var _loc7_:Vector.<VertexChannelData> = null;
          var _loc8_:§_-Ip§ = null;
          var _loc10_:int = 0;
          var _loc14_:XML = null;
          var _loc15_:Array = null;
-         var _loc16_:§_-7l§ = null;
+         var _loc16_:DaeMaterial = null;
          var _loc17_:int = 0;
          var _loc18_:VertexChannelData = null;
          var _loc19_:Vector.<Point> = null;
-         var _loc20_:§_-Dj§ = null;
+         var _loc20_:DaeSource = null;
          var _loc21_:int = 0;
-         var _loc22_:§_-4y§ = null;
-         var _loc23_:§_-4y§ = null;
-         var _loc24_:§_-Dj§ = null;
-         var _loc25_:§_-Dj§ = null;
+         var _loc22_:DaeInput = null;
+         var _loc23_:DaeInput = null;
+         var _loc24_:DaeSource = null;
+         var _loc25_:DaeSource = null;
          var _loc26_:int = 0;
          var _loc27_:§_-1§ = null;
-         var _loc28_:§_-BN§ = null;
+         var _loc28_:DaeVertex = null;
          var _loc29_:XMLList = null;
          var _loc30_:int = 0;
          var _loc31_:XML = null;
@@ -448,9 +448,9 @@ package §_-5z§
          }
       }
       
-      public function §_-Mk§(param1:§_-MX§) : Boolean
+      public function §_-Mk§(param1:DaeVertices) : Boolean
       {
-         var _loc2_:§_-MX§ = §_-6v§.findVertices(this.§_-5N§.source);
+         var _loc2_:DaeVertices = §_-6v§.findVertices(this.§_-5N§.source);
          if(_loc2_ == null)
          {
             §_-6v§.logger.logNotFoundError(this.§_-5N§.source);
@@ -458,7 +458,7 @@ package §_-5z§
          return _loc2_ == param1;
       }
       
-      private function §_-BW§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<§_-BN§>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
+      private function §_-BW§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
       {
          var _loc15_:int = 0;
          var _loc16_:Vector.<§_-1§> = null;
@@ -514,10 +514,10 @@ package §_-5z§
       private function §_-Es§(param1:int) : Vector.<VertexChannelData>
       {
          var _loc3_:int = 0;
-         var _loc6_:§_-4y§ = null;
-         var _loc7_:§_-Dj§ = null;
+         var _loc6_:DaeInput = null;
+         var _loc7_:DaeSource = null;
          var _loc8_:VertexChannelData = null;
-         var _loc2_:§_-4y§ = this.§_-11§(this.§_-Gy§,param1);
+         var _loc2_:DaeInput = this.§_-11§(this.§_-Gy§,param1);
          var _loc4_:int = int(this.§_-Gy§.length);
          var _loc5_:Vector.<VertexChannelData> = new Vector.<VertexChannelData>();
          _loc3_ = 0;
@@ -542,13 +542,13 @@ package §_-5z§
          return _loc5_.length > 0 ? _loc5_ : null;
       }
       
-      private function §_-O§(param1:§_-90§, param2:Vector.<§_-BN§>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : §_-1§
+      private function §_-O§(param1:§_-90§, param2:Vector.<DaeVertex>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : §_-1§
       {
          if(param4 == null && param5 == null)
          {
             return param3;
          }
-         var _loc8_:§_-BN§ = param2[param3.index];
+         var _loc8_:DaeVertex = param2[param3.index];
          if(_loc8_ == null)
          {
             this.§_-07§(param1,param2,param3,param4,param5,param6,param7);
@@ -580,7 +580,7 @@ package §_-5z§
          return _loc1_ == null ? null : _loc1_.toString();
       }
       
-      private function §_-4H§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<§_-BN§>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function §_-4H§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc14_:int = 0;
          var _loc15_:§_-1§ = null;
@@ -671,9 +671,9 @@ package §_-5z§
          param2.w = _loc9_ < 0 ? -1 : 1;
       }
       
-      private function §_-11§(param1:Vector.<§_-4y§>, param2:int) : §_-4y§
+      private function §_-11§(param1:Vector.<DaeInput>, param2:int) : DaeInput
       {
-         var _loc5_:§_-4y§ = null;
+         var _loc5_:DaeInput = null;
          var _loc3_:int = 0;
          var _loc4_:int = int(param1.length);
          while(_loc3_ < _loc4_)

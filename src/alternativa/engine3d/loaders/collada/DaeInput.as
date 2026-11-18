@@ -1,18 +1,18 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-4y§ extends §_-Jq§
+   public class DaeInput extends DaeElement
    {
       
-      public function §_-4y§(param1:XML, param2:§_-5Y§)
+      public function DaeInput(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
       
-      public function prepareSource(param1:int) : §_-Dj§
+      public function prepareSource(param1:int) : DaeSource
       {
-         var _loc2_:§_-Dj§ = §_-6v§.findSource(this.source);
+         var _loc2_:DaeSource = §_-6v§.findSource(this.source);
          if(_loc2_ != null)
          {
             _loc2_.§_-JN§();

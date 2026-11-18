@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-KU§.§_-OW§;
    import §_-LB§.§_-1i§;
@@ -13,22 +13,22 @@ package §_-5z§
    use namespace alternativa3d;
    use namespace collada;
    
-   public class §_-8a§ extends §_-Jq§
+   public class DaeController extends DaeElement
    {
       
       private var §_-CQ§:Vector.<Vector.<Number>>;
       
       private var §_-6f§:Array;
       
-      private var §_-NE§:§_-4y§;
+      private var §_-NE§:DaeInput;
       
-      private var §_-EB§:§_-4y§;
+      private var §_-EB§:DaeInput;
       
       private var §_-I0§:int;
       
       private var indices:Array;
       
-      public function §_-8a§(param1:XML, param2:§_-5Y§)
+      public function DaeController(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
@@ -57,7 +57,7 @@ package §_-5z§
          return true;
       }
       
-      private function §_-8Y§(param1:Vector.<§_-AV§>, param2:int) : Vector.<§else§>
+      private function §_-8Y§(param1:Vector.<DaeObject>, param2:int) : Vector.<§else§>
       {
          var _loc3_:Vector.<§else§> = new Vector.<§else§>();
          var _loc4_:int = 0;
@@ -69,9 +69,9 @@ package §_-5z§
          return _loc3_;
       }
       
-      private function §_-Kb§(param1:Vector.<§_-AV§>) : void
+      private function §_-Kb§(param1:Vector.<DaeObject>) : void
       {
-         var _loc4_:§_-AV§ = null;
+         var _loc4_:DaeObject = null;
          var _loc5_:Vector.<Number> = null;
          var _loc2_:int = 0;
          var _loc3_:int = int(this.§_-CQ§.length);
@@ -84,13 +84,13 @@ package §_-5z§
          }
       }
       
-      public function §_-Eq§(param1:Object, param2:Vector.<§_-8e§>, param3:Vector.<§_-8e§>) : §_-AV§
+      public function §_-Eq§(param1:Object, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : DaeObject
       {
          var _loc5_:§_-1i§ = null;
-         var _loc6_:§_-Dg§ = null;
+         var _loc6_:DaeGeometry = null;
          var _loc7_:§_-90§ = null;
          var _loc8_:Vector.<§_-1§> = null;
-         var _loc9_:Vector.<§_-AV§> = null;
+         var _loc9_:Vector.<DaeObject> = null;
          var _loc4_:XML = data.skin[0];
          if(_loc4_ != null)
          {
@@ -110,10 +110,10 @@ package §_-5z§
                _loc5_.§_-3u§ = this.§_-8Y§(_loc9_,this.§_-CQ§.length);
                _loc5_.material = _loc6_.§catch§(param1);
                _loc5_.calculateBounds();
-               return new §_-AV§(_loc5_,this.§_-94§(_loc5_,_loc9_));
+               return new DaeObject(_loc5_,this.§_-94§(_loc5_,_loc9_));
             }
             _loc5_.calculateBounds();
-            return new §_-AV§(_loc5_);
+            return new DaeObject(_loc5_);
          }
          return null;
       }
@@ -121,7 +121,7 @@ package §_-5z§
       private function §try §() : void
       {
          var jointsXML:XML = null;
-         var jointsSource:§_-Dj§ = null;
+         var jointsSource:DaeSource = null;
          var stride:int = 0;
          var count:int = 0;
          var i:int = 0;
@@ -162,12 +162,12 @@ package §_-5z§
          }
       }
       
-      private function §_-AO§(param1:§else§, param2:Vector.<§_-AV§>, param3:§_-8e§, param4:Dictionary) : void
+      private function §_-AO§(param1:§else§, param2:Vector.<DaeObject>, param3:DaeNode, param4:Dictionary) : void
       {
-         var _loc5_:§_-AV§ = null;
-         var _loc9_:§_-8e§ = null;
+         var _loc5_:DaeObject = null;
+         var _loc9_:DaeNode = null;
          var _loc10_:§else§ = null;
-         var _loc6_:Vector.<§_-8e§> = param3.nodes;
+         var _loc6_:Vector.<DaeNode> = param3.nodes;
          var _loc7_:int = 0;
          var _loc8_:int = int(_loc6_.length);
          while(_loc7_ < _loc8_)
@@ -197,10 +197,10 @@ package §_-5z§
          }
       }
       
-      private function §_-GB§(param1:§_-8e§, param2:Dictionary) : Boolean
+      private function §_-GB§(param1:DaeNode, param2:Dictionary) : Boolean
       {
-         var _loc6_:§_-8e§ = null;
-         var _loc3_:Vector.<§_-8e§> = param1.nodes;
+         var _loc6_:DaeNode = null;
+         var _loc3_:Vector.<DaeNode> = param1.nodes;
          var _loc4_:int = 0;
          var _loc5_:int = int(_loc3_.length);
          while(_loc4_ < _loc5_)
@@ -215,12 +215,12 @@ package §_-5z§
          return false;
       }
       
-      public function §_-5b§(param1:Vector.<§_-8e§>) : Vector.<§_-8e§>
+      public function §_-5b§(param1:Vector.<DaeNode>) : Vector.<DaeNode>
       {
          var _loc5_:Dictionary = null;
-         var _loc6_:Vector.<§_-8e§> = null;
-         var _loc7_:§_-8e§ = null;
-         var _loc2_:Vector.<§_-8e§> = this.§ true§(param1);
+         var _loc6_:Vector.<DaeNode> = null;
+         var _loc7_:DaeNode = null;
+         var _loc2_:Vector.<DaeNode> = this.§ true§(param1);
          var _loc3_:int = 0;
          var _loc4_:int = int(_loc2_.length);
          if(_loc4_ > 0)
@@ -232,7 +232,7 @@ package §_-5z§
                _loc5_[_loc2_[_loc3_]] = _loc3_;
                _loc3_++;
             }
-            _loc6_ = new Vector.<§_-8e§>();
+            _loc6_ = new Vector.<DaeNode>();
             _loc3_ = 0;
             while(_loc3_ < _loc4_)
             {
@@ -248,12 +248,12 @@ package §_-5z§
          return null;
       }
       
-      private function §_-HH§(param1:§_-1i§, param2:§_-8e§, param3:Vector.<§_-AV§>, param4:Dictionary) : §_-AV§
+      private function §_-HH§(param1:§_-1i§, param2:DaeNode, param3:Vector.<DaeObject>, param4:Dictionary) : DaeObject
       {
          var _loc5_:§else§ = new §else§();
          _loc5_.name = param2.name;
          param1.§_-A3§(_loc5_);
-         var _loc6_:§_-AV§ = param2.§_-Gj§(param2.§_-DA§(_loc5_));
+         var _loc6_:DaeObject = param2.§_-Gj§(param2.§_-DA§(_loc5_));
          _loc6_.§_-5r§ = param2;
          if(param2 in param4)
          {
@@ -266,9 +266,9 @@ package §_-5z§
          return _loc6_;
       }
       
-      private function §_-FH§(param1:§_-8e§, param2:Dictionary) : Boolean
+      private function §_-FH§(param1:DaeNode, param2:Dictionary) : Boolean
       {
-         var _loc3_:§_-8e§ = param1.parent;
+         var _loc3_:DaeNode = param1.parent;
          while(_loc3_ != null)
          {
             if(_loc3_ in param2)
@@ -280,9 +280,9 @@ package §_-5z§
          return true;
       }
       
-      private function §_-Gw§(param1:Vector.<§_-AV§>) : Boolean
+      private function §_-Gw§(param1:Vector.<DaeObject>) : Boolean
       {
-         var _loc4_:§_-AV§ = null;
+         var _loc4_:DaeObject = null;
          var _loc2_:int = 0;
          var _loc3_:int = int(param1.length);
          while(_loc2_ < _loc3_)
@@ -297,9 +297,9 @@ package §_-5z§
          return false;
       }
       
-      private function §_-94§(param1:§_-1i§, param2:Vector.<§_-AV§>) : §_-OW§
+      private function §_-94§(param1:§_-1i§, param2:Vector.<DaeObject>) : §_-OW§
       {
-         var _loc7_:§_-AV§ = null;
+         var _loc7_:DaeObject = null;
          var _loc8_:§_-OW§ = null;
          var _loc9_:Object3D = null;
          var _loc10_:int = 0;
@@ -337,9 +337,9 @@ package §_-5z§
          return _loc3_;
       }
       
-      private function findNode(param1:String, param2:Vector.<§_-8e§>) : §_-8e§
+      private function findNode(param1:String, param2:Vector.<DaeNode>) : DaeNode
       {
-         var _loc5_:§_-8e§ = null;
+         var _loc5_:DaeNode = null;
          var _loc3_:int = int(param2.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
@@ -380,9 +380,9 @@ package §_-5z§
          }
       }
       
-      private function get geometry() : §_-Dg§
+      private function get geometry() : DaeGeometry
       {
-         var _loc1_:§_-Dg§ = §_-6v§.findGeometry(data.skin.@source[0]);
+         var _loc1_:DaeGeometry = §_-6v§.findGeometry(data.skin.@source[0]);
          if(_loc1_ == null)
          {
             §_-6v§.logger.logNotFoundError(data.@source[0]);
@@ -390,7 +390,7 @@ package §_-5z§
          return _loc1_;
       }
       
-      private function §_-0I§(param1:Vector.<§_-AV§>, param2:Vector.<§_-1§>) : void
+      private function §_-0I§(param1:Vector.<DaeObject>, param2:Vector.<§_-1§>) : void
       {
          var _loc11_:§_-1§ = null;
          var _loc12_:int = 0;
@@ -401,7 +401,7 @@ package §_-5z§
          var _loc17_:Number = NaN;
          var _loc3_:int = this.§_-EB§.offset;
          var _loc4_:int = this.§_-NE§.offset;
-         var _loc5_:§_-Dj§ = this.§_-NE§.prepareSource(1);
+         var _loc5_:DaeSource = this.§_-NE§.prepareSource(1);
          var _loc6_:Vector.<Number> = _loc5_.§_-2y§;
          var _loc7_:int = _loc5_.stride;
          var _loc8_:int = 0;
@@ -429,16 +429,16 @@ package §_-5z§
          }
       }
       
-      private function § true§(param1:Vector.<§_-8e§>) : Vector.<§_-8e§>
+      private function § true§(param1:Vector.<DaeNode>) : Vector.<DaeNode>
       {
          var jointsXML:XML = null;
-         var jointsSource:§_-Dj§ = null;
+         var jointsSource:DaeSource = null;
          var stride:int = 0;
          var count:int = 0;
-         var nodes:Vector.<§_-8e§> = null;
+         var nodes:Vector.<DaeNode> = null;
          var i:int = 0;
-         var node:§_-8e§ = null;
-         var skeletons:Vector.<§_-8e§> = param1;
+         var node:DaeNode = null;
+         var skeletons:Vector.<DaeNode> = param1;
          jointsXML = data.skin.joints.input.(@semantic == "JOINT")[0];
          if(jointsXML != null)
          {
@@ -449,7 +449,7 @@ package §_-5z§
                {
                   stride = jointsSource.stride;
                   count = jointsSource.§_-7g§.length / stride;
-                  nodes = new Vector.<§_-8e§>(count);
+                  nodes = new Vector.<DaeNode>(count);
                   i = 0;
                   while(i < count)
                   {
@@ -471,11 +471,11 @@ package §_-5z§
          return null;
       }
       
-      private function §_-OO§(param1:§_-1i§, param2:Vector.<§_-8e§>, param3:Vector.<§_-8e§>) : Vector.<§_-AV§>
+      private function §_-OO§(param1:§_-1i§, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : Vector.<DaeObject>
       {
          var _loc6_:int = 0;
-         var _loc9_:§_-8e§ = null;
-         var _loc10_:§_-AV§ = null;
+         var _loc9_:DaeNode = null;
+         var _loc10_:DaeObject = null;
          var _loc4_:Dictionary = new Dictionary();
          var _loc5_:int = int(param3.length);
          _loc6_ = 0;
@@ -484,7 +484,7 @@ package §_-5z§
             _loc4_[param3[_loc6_]] = _loc6_;
             _loc6_++;
          }
-         var _loc7_:Vector.<§_-AV§> = new Vector.<§_-AV§>(_loc5_);
+         var _loc7_:Vector.<DaeObject> = new Vector.<DaeObject>(_loc5_);
          var _loc8_:int = int(param2.length);
          _loc6_ = 0;
          while(_loc6_ < _loc8_)
@@ -499,7 +499,7 @@ package §_-5z§
       
       private function §_-Ab§() : void
       {
-         var _loc5_:§_-4y§ = null;
+         var _loc5_:DaeInput = null;
          var _loc6_:String = null;
          var _loc7_:int = 0;
          var _loc1_:XMLList = data.skin.vertex_weights.input;
@@ -508,7 +508,7 @@ package §_-5z§
          var _loc4_:int = _loc1_.length();
          for(; _loc3_ < _loc4_; _loc7_ = _loc5_.offset,_loc2_ = _loc7_ > _loc2_ ? _loc7_ : _loc2_,_loc3_++)
          {
-            _loc5_ = new §_-4y§(_loc1_[_loc3_],§_-6v§);
+            _loc5_ = new DaeInput(_loc1_[_loc3_],§_-6v§);
             _loc6_ = _loc5_.semantic;
             if(_loc6_ == null)
             {

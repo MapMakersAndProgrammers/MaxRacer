@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-5k§.§_-9f§;
    import §_-KU§.§_-OW§;
@@ -15,28 +15,28 @@ package §_-5z§
    use namespace collada;
    use namespace alternativa3d;
    
-   public class §_-8e§ extends §_-Jq§
+   public class DaeNode extends DaeElement
    {
       
-      private var §_-GE§:Vector.<§_-Ot§>;
+      private var §_-GE§:Vector.<DaeInstanceController>;
       
-      public var §_-MJ§:§_-8e§;
+      public var §_-MJ§:DaeNode;
       
-      public var scene:§_-BK§;
+      public var scene:DaeVisualScene;
       
-      public var §_-0l§:Vector.<§_-AV§>;
+      public var §_-0l§:Vector.<DaeObject>;
       
-      private var §in §:Vector.<§_-Y§>;
+      private var §in §:Vector.<DaeChannel>;
       
-      public var §_-7u§:Vector.<§_-AV§>;
+      public var §_-7u§:Vector.<DaeObject>;
       
-      public var parent:§_-8e§;
+      public var parent:DaeNode;
       
-      public var nodes:Vector.<§_-8e§>;
+      public var nodes:Vector.<DaeNode>;
       
       public var skinOrTopmostJoint:Boolean = false;
       
-      public function §_-8e§(param1:XML, param2:§_-5Y§, param3:§_-BK§ = null, param4:§_-8e§ = null)
+      public function DaeNode(param1:XML, param2:DaeDocument, param3:DaeVisualScene = null, param4:DaeNode = null)
       {
          super(param1,param2);
          this.scene = param3;
@@ -84,9 +84,9 @@ package §_-5z§
          }
       }
       
-      private function §_-Dn§(param1:String) : §_-Y§
+      private function §_-Dn§(param1:String) : DaeChannel
       {
-         var _loc4_:§_-Y§ = null;
+         var _loc4_:DaeChannel = null;
          var _loc2_:int = 0;
          var _loc3_:int = int(this.§in §.length);
          while(_loc2_ < _loc3_)
@@ -108,21 +108,21 @@ package §_-5z§
          {
             return null;
          }
-         var _loc2_:§_-Y§ = this.§_-Dn§(§_-Y§.§_-Fw§);
+         var _loc2_:DaeChannel = this.§_-Dn§(DaeChannel.§_-Fw§);
          if(_loc2_ != null)
          {
             return this.§_-Dd§(_loc2_.§_-Ao§);
          }
          var _loc3_:§_-OW§ = new §_-OW§();
          var _loc4_:Vector.<Vector3D> = param1 != null ? null : this.§_-AP§().decompose();
-         _loc2_ = this.§_-Dn§(§_-Y§.§_-Os§);
+         _loc2_ = this.§_-Dn§(DaeChannel.§_-Os§);
          if(_loc2_ != null)
          {
             this.§true§(_loc3_,_loc2_.§_-Ao§);
          }
          else
          {
-            _loc2_ = this.§_-Dn§(§_-Y§.§super§);
+            _loc2_ = this.§_-Dn§(DaeChannel.§super§);
             if(_loc2_ != null)
             {
                this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -131,7 +131,7 @@ package §_-5z§
             {
                _loc3_.§_-3s§(this.§_-7§("x",param1 == null ? _loc4_[0].x : param1.x));
             }
-            _loc2_ = this.§_-Dn§(§_-Y§.§_-1R§);
+            _loc2_ = this.§_-Dn§(DaeChannel.§_-1R§);
             if(_loc2_ != null)
             {
                this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -140,7 +140,7 @@ package §_-5z§
             {
                _loc3_.§_-3s§(this.§_-7§("y",param1 == null ? _loc4_[0].y : param1.y));
             }
-            _loc2_ = this.§_-Dn§(§_-Y§.§_-3i§);
+            _loc2_ = this.§_-Dn§(DaeChannel.§_-3i§);
             if(_loc2_ != null)
             {
                this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -150,7 +150,7 @@ package §_-5z§
                _loc3_.§_-3s§(this.§_-7§("z",param1 == null ? _loc4_[0].z : param1.z));
             }
          }
-         _loc2_ = this.§_-Dn§(§_-Y§.§_-37§);
+         _loc2_ = this.§_-Dn§(DaeChannel.§_-37§);
          if(_loc2_ != null)
          {
             this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -159,7 +159,7 @@ package §_-5z§
          {
             _loc3_.§_-3s§(this.§_-7§("rotationX",param1 == null ? _loc4_[1].x : param1.rotationX));
          }
-         _loc2_ = this.§_-Dn§(§_-Y§.§_-9V§);
+         _loc2_ = this.§_-Dn§(DaeChannel.§_-9V§);
          if(_loc2_ != null)
          {
             this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -168,7 +168,7 @@ package §_-5z§
          {
             _loc3_.§_-3s§(this.§_-7§("rotationY",param1 == null ? _loc4_[1].y : param1.rotationY));
          }
-         _loc2_ = this.§_-Dn§(§_-Y§.§_-Oj§);
+         _loc2_ = this.§_-Dn§(DaeChannel.§_-Oj§);
          if(_loc2_ != null)
          {
             this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -177,14 +177,14 @@ package §_-5z§
          {
             _loc3_.§_-3s§(this.§_-7§("rotationZ",param1 == null ? _loc4_[1].z : param1.rotationZ));
          }
-         _loc2_ = this.§_-Dn§(§_-Y§.§_-HS§);
+         _loc2_ = this.§_-Dn§(DaeChannel.§_-HS§);
          if(_loc2_ != null)
          {
             this.§true§(_loc3_,_loc2_.§_-Ao§);
          }
          else
          {
-            _loc2_ = this.§_-Dn§(§_-Y§.§_-D9§);
+            _loc2_ = this.§_-Dn§(DaeChannel.§_-D9§);
             if(_loc2_ != null)
             {
                this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -193,7 +193,7 @@ package §_-5z§
             {
                _loc3_.§_-3s§(this.§_-7§("scaleX",param1 == null ? _loc4_[2].x : param1.scaleX));
             }
-            _loc2_ = this.§_-Dn§(§_-Y§.§_-4-§);
+            _loc2_ = this.§_-Dn§(DaeChannel.§_-4-§);
             if(_loc2_ != null)
             {
                this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -202,7 +202,7 @@ package §_-5z§
             {
                _loc3_.§_-3s§(this.§_-7§("scaleY",param1 == null ? _loc4_[2].y : param1.scaleY));
             }
-            _loc2_ = this.§_-Dn§(§_-Y§.§_-8n§);
+            _loc2_ = this.§_-Dn§(DaeChannel.§_-8n§);
             if(_loc2_ != null)
             {
                this.§true§(_loc3_,_loc2_.§_-Ao§);
@@ -219,18 +219,18 @@ package §_-5z§
          return null;
       }
       
-      public function §_-2e§(param1:§_-Ot§) : void
+      public function §_-2e§(param1:DaeInstanceController) : void
       {
          if(this.§_-GE§ == null)
          {
-            this.§_-GE§ = new Vector.<§_-Ot§>();
+            this.§_-GE§ = new Vector.<DaeInstanceController>();
          }
          this.§_-GE§.push(param1);
       }
       
       private function §_-HI§() : Boolean
       {
-         var _loc3_:§_-Y§ = null;
+         var _loc3_:DaeChannel = null;
          var _loc4_:Boolean = false;
          var _loc1_:int = 0;
          var _loc2_:int = int(this.§in §.length);
@@ -238,18 +238,18 @@ package §_-5z§
          {
             _loc3_ = this.§in §[_loc1_];
             _loc3_.§_-JN§();
-            _loc4_ = _loc3_.§_-Nc§ == §_-Y§.§_-Fw§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-Os§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§super§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-1R§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-3i§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-37§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-9V§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-Oj§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-HS§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-D9§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-4-§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == §_-Y§.§_-8n§;
+            _loc4_ = _loc3_.§_-Nc§ == DaeChannel.§_-Fw§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-Os§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§super§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-1R§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-3i§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-37§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-9V§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-Oj§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-HS§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-D9§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-4-§;
+            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-8n§;
             if(_loc4_)
             {
                return true;
@@ -261,14 +261,14 @@ package §_-5z§
       
       private function §_-4f§() : void
       {
-         var _loc4_:§_-8e§ = null;
+         var _loc4_:DaeNode = null;
          var _loc1_:XMLList = data.node;
          var _loc2_:int = _loc1_.length();
-         this.nodes = new Vector.<§_-8e§>(_loc2_);
+         this.nodes = new Vector.<DaeNode>(_loc2_);
          var _loc3_:int = 0;
          while(_loc3_ < _loc2_)
          {
-            _loc4_ = new §_-8e§(_loc1_[_loc3_],§_-6v§,this.scene,this);
+            _loc4_ = new DaeNode(_loc1_[_loc3_],§_-6v§,this.scene,this);
             if(_loc4_.id != null)
             {
                §_-6v§.nodes[_loc4_.id] = _loc4_;
@@ -282,10 +282,10 @@ package §_-5z§
       {
          var _loc2_:int = 0;
          var _loc4_:XML = null;
-         var _loc5_:§_-Ot§ = null;
-         var _loc6_:Vector.<§_-8e§> = null;
+         var _loc5_:DaeInstanceController = null;
+         var _loc6_:Vector.<DaeNode> = null;
          var _loc7_:int = 0;
-         var _loc8_:§_-8e§ = null;
+         var _loc8_:DaeNode = null;
          var _loc9_:int = 0;
          var _loc1_:XMLList = data.instance_controller;
          var _loc3_:int = _loc1_.length();
@@ -294,7 +294,7 @@ package §_-5z§
          {
             this.skinOrTopmostJoint = true;
             _loc4_ = _loc1_[_loc2_];
-            _loc5_ = new §_-Ot§(_loc4_,§_-6v§,this);
+            _loc5_ = new DaeInstanceController(_loc4_,§_-6v§,this);
             if(_loc5_.§_-JN§())
             {
                _loc6_ = _loc5_.§_-3B§;
@@ -326,17 +326,17 @@ package §_-5z§
          }
       }
       
-      public function §_-IQ§() : Vector.<§_-AV§>
+      public function §_-IQ§() : Vector.<DaeObject>
       {
          var _loc5_:XML = null;
-         var _loc6_:§_-0Z§ = null;
-         var _loc7_:§_-Dg§ = null;
+         var _loc6_:DaeLight = null;
+         var _loc7_:DaeGeometry = null;
          var _loc8_:§_-9f§ = null;
          var _loc9_:Matrix3D = null;
          var _loc10_:Vector.<§_-1v§> = null;
          var _loc11_:int = 0;
          var _loc12_:§_-1v§ = null;
-         var _loc1_:Vector.<§_-AV§> = new Vector.<§_-AV§>();
+         var _loc1_:Vector.<DaeObject> = new Vector.<DaeObject>();
          var _loc2_:XMLList = data.children();
          var _loc3_:int = 0;
          var _loc4_:int = _loc2_.length();
@@ -357,7 +357,7 @@ package §_-5z§
                         {
                            _loc9_ = new Matrix3D();
                            _loc9_.appendRotation(180,Vector3D.X_AXIS);
-                           _loc1_.push(new §_-AV§(this.§_-DA§(_loc8_,_loc9_)));
+                           _loc1_.push(new DaeObject(this.§_-DA§(_loc8_,_loc9_)));
                         }
                         else
                         {
@@ -398,25 +398,25 @@ package §_-5z§
          return _loc1_.length > 0 ? _loc1_ : null;
       }
       
-      public function §_-0v§(param1:§_-Y§) : void
+      public function §_-0v§(param1:DaeChannel) : void
       {
          if(this.§in § == null)
          {
-            this.§in § = new Vector.<§_-Y§>();
+            this.§in § = new Vector.<DaeChannel>();
          }
          this.§in §.push(param1);
       }
       
-      public function §_-Ld§() : Vector.<§_-AV§>
+      public function §_-Ld§() : Vector.<DaeObject>
       {
-         var _loc4_:§_-Ot§ = null;
-         var _loc5_:§_-AV§ = null;
+         var _loc4_:DaeInstanceController = null;
+         var _loc5_:DaeObject = null;
          var _loc6_:§_-1i§ = null;
          if(this.§_-GE§ == null)
          {
             return null;
          }
-         var _loc1_:Vector.<§_-AV§> = new Vector.<§_-AV§>();
+         var _loc1_:Vector.<DaeObject> = new Vector.<DaeObject>();
          var _loc2_:int = 0;
          var _loc3_:int = int(this.§_-GE§.length);
          while(_loc2_ < _loc3_)
@@ -435,20 +435,20 @@ package §_-5z§
          return _loc1_.length > 0 ? _loc1_ : null;
       }
       
-      public function getNodeBySid(param1:String) : §_-8e§
+      public function getNodeBySid(param1:String) : DaeNode
       {
          var _loc5_:int = 0;
-         var _loc6_:Vector.<Vector.<§_-8e§>> = null;
-         var _loc7_:Vector.<§_-8e§> = null;
+         var _loc6_:Vector.<Vector.<DaeNode>> = null;
+         var _loc7_:Vector.<DaeNode> = null;
          var _loc8_:int = 0;
          var _loc9_:int = 0;
-         var _loc10_:§_-8e§ = null;
+         var _loc10_:DaeNode = null;
          if(param1 == this.sid)
          {
             return this;
          }
-         var _loc2_:Vector.<Vector.<§_-8e§>> = new Vector.<Vector.<§_-8e§>>();
-         var _loc3_:Vector.<Vector.<§_-8e§>> = new Vector.<Vector.<§_-8e§>>();
+         var _loc2_:Vector.<Vector.<DaeNode>> = new Vector.<Vector.<DaeNode>>();
+         var _loc3_:Vector.<Vector.<DaeNode>> = new Vector.<Vector.<DaeNode>>();
          _loc2_.push(this.nodes);
          var _loc4_:int = int(_loc2_.length);
          loop0:
@@ -492,14 +492,14 @@ package §_-5z§
       
       private function §_-9x§(param1:XML) : Object
       {
-         var _loc6_:§_-8J§ = null;
+         var _loc6_:DaeInstanceMaterial = null;
          var _loc2_:Object = new Object();
          var _loc3_:XMLList = param1.bind_material.technique_common.instance_material;
          var _loc4_:int = 0;
          var _loc5_:int = _loc3_.length();
          while(_loc4_ < _loc5_)
          {
-            _loc6_ = new §_-8J§(_loc3_[_loc4_],§_-6v§);
+            _loc6_ = new DaeInstanceMaterial(_loc3_[_loc4_],§_-6v§);
             _loc2_[_loc6_.symbol] = _loc6_;
             _loc4_++;
          }
@@ -520,16 +520,16 @@ package §_-5z§
          return _loc1_;
       }
       
-      public function §_-Gj§(param1:Object3D) : §_-AV§
+      public function §_-Gj§(param1:Object3D) : DaeObject
       {
          var _loc2_:§_-OW§ = this.§_-Gz§(param1);
          if(_loc2_ == null)
          {
-            return new §_-AV§(param1);
+            return new DaeObject(param1);
          }
          param1.name = this.§_-D7§;
          _loc2_.§_-3O§(param1);
-         return new §_-AV§(param1,_loc2_);
+         return new DaeObject(param1,_loc2_);
       }
       
       private function §_-AP§(param1:Matrix3D = null) : Matrix3D

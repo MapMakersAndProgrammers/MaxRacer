@@ -1,8 +1,8 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-Dj§ extends §_-Jq§
+   public class DaeSource extends DaeElement
    {
       
       public var §_-G2§:Vector.<int>;
@@ -19,7 +19,7 @@ package §_-5z§
       
       public var stride:int;
       
-      public function §_-Dj§(param1:XML, param2:§_-5Y§)
+      public function DaeSource(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
          this.§_-Hx§();
@@ -96,7 +96,7 @@ package §_-5z§
       private function §_-Hx§() : void
       {
          var _loc4_:XML = null;
-         var _loc5_:§_-9T§ = null;
+         var _loc5_:DaeArray = null;
          var _loc1_:XMLList = data.children();
          var _loc2_:int = 0;
          var _loc3_:int = _loc1_.length();
@@ -108,7 +108,7 @@ package §_-5z§
                case this.§_-79§:
                case this.§_-E§:
                case this.§_-6t§:
-                  _loc5_ = new §_-9T§(_loc4_,§_-6v§);
+                  _loc5_ = new DaeArray(_loc4_,§_-6v§);
                   if(_loc5_.id != null)
                   {
                      §_-6v§.arrays[_loc5_.id] = _loc5_;
@@ -137,7 +137,7 @@ package §_-5z§
       override protected function parseImplementation() : Boolean
       {
          var _loc2_:XML = null;
-         var _loc3_:§_-9T§ = null;
+         var _loc3_:DaeArray = null;
          var _loc4_:String = null;
          var _loc5_:int = 0;
          var _loc6_:XML = null;

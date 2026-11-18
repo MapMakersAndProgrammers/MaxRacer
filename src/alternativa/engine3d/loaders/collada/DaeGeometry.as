@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-9S§.§_-Ip§;
    import §_-LB§.§_-1v§;
@@ -9,14 +9,14 @@ package §_-5z§
    use namespace collada;
    use namespace alternativa3d;
    
-   public class §_-Dg§ extends §_-Jq§
+   public class DaeGeometry extends DaeElement
    {
       
-      private var §_-F4§:Vector.<§_-Lw§>;
+      private var §_-F4§:Vector.<DaePrimitive>;
       
-      private var vertices:§_-MX§;
+      private var vertices:DaeVertices;
       
-      public function §_-Dg§(param1:XML, param2:§_-5Y§)
+      public function DaeGeometry(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
          this.§_-I1§();
@@ -65,17 +65,17 @@ package §_-5z§
          var _loc1_:XML = data.mesh.vertices[0];
          if(_loc1_ != null)
          {
-            this.vertices = new §_-MX§(_loc1_,§_-6v§);
+            this.vertices = new DaeVertices(_loc1_,§_-6v§);
             §_-6v§.vertices[this.vertices.id] = this.vertices;
          }
       }
       
       public function §_-KC§(param1:§_-90§, param2:Object) : Vector.<§_-1§>
       {
-         var _loc7_:§_-Lw§ = null;
+         var _loc7_:DaePrimitive = null;
          this.vertices.§_-JN§();
          var _loc3_:Vector.<§_-1§> = this.vertices.§_-KC§(param1);
-         var _loc4_:Vector.<§_-BN§> = new Vector.<§_-BN§>(_loc3_.length);
+         var _loc4_:Vector.<DaeVertex> = new Vector.<DaeVertex>(_loc3_.length);
          var _loc5_:int = 0;
          var _loc6_:int = int(this.§_-F4§.length);
          while(_loc5_ < _loc6_)
@@ -98,9 +98,9 @@ package §_-5z§
          var _loc4_:int = 0;
          var _loc5_:§_-90§ = null;
          var _loc6_:Vector.<§_-1§> = null;
-         var _loc7_:Vector.<§_-BN§> = null;
-         var _loc8_:§_-Lw§ = null;
-         var _loc9_:§_-8J§ = null;
+         var _loc7_:Vector.<DaeVertex> = null;
+         var _loc8_:DaePrimitive = null;
+         var _loc9_:DaeInstanceMaterial = null;
          var _loc10_:§_-1v§ = null;
          if(data.mesh.length() > 0)
          {
@@ -112,7 +112,7 @@ package §_-5z§
             {
                _loc5_ = new §_-90§();
                _loc6_ = this.vertices.§_-KC§(_loc5_);
-               _loc7_ = new Vector.<§_-BN§>(_loc6_.length);
+               _loc7_ = new Vector.<DaeVertex>(_loc6_.length);
                _loc8_ = this.§_-F4§[_loc3_];
                _loc8_.§_-JN§();
                _loc9_ = null;
@@ -136,8 +136,8 @@ package §_-5z§
       
       public function §catch§(param1:Object) : §_-Ip§
       {
-         var _loc2_:§_-8J§ = null;
-         var _loc3_:§_-7l§ = null;
+         var _loc2_:DaeInstanceMaterial = null;
+         var _loc3_:DaeMaterial = null;
          if(this.§_-F4§.length > 0)
          {
             _loc2_ = param1[this.§_-F4§[0].materialSymbol];
@@ -154,7 +154,7 @@ package §_-5z§
       private function §_-7E§() : Boolean
       {
          var _loc4_:XML = null;
-         this.§_-F4§ = new Vector.<§_-Lw§>();
+         this.§_-F4§ = new Vector.<DaePrimitive>();
          var _loc1_:XMLList = data.mesh.children();
          var _loc2_:int = 0;
          var _loc3_:int = _loc1_.length();
@@ -168,7 +168,7 @@ package §_-5z§
                case "triangles":
                case "trifans":
                case "tristrips":
-                  this.§_-F4§.push(new §_-Lw§(_loc4_,§_-6v§));
+                  this.§_-F4§.push(new DaePrimitive(_loc4_,§_-6v§));
             }
             _loc2_++;
          }

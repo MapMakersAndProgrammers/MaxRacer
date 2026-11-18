@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-OH§.§_-7z§;
    import §_-OH§.§_-8M§;
@@ -7,7 +7,7 @@ package §_-5z§
    
    use namespace alternativa3d;
    
-   public class §_-Y§ extends §_-Jq§
+   public class DaeChannel extends DaeElement
    {
       
       public static const §_-BX§:String = "undefined";
@@ -42,15 +42,15 @@ package §_-5z§
       
       public var §_-D7§:String;
       
-      public function §_-Y§(param1:XML, param2:§_-5Y§)
+      public function DaeChannel(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
       
-      public function get node() : §_-8e§
+      public function get node() : DaeNode
       {
          var _loc2_:Array = null;
-         var _loc3_:§_-8e§ = null;
+         var _loc3_:DaeNode = null;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
          var _loc6_:String = null;
@@ -103,7 +103,7 @@ package §_-5z§
          var _loc3_:String = _loc2_.pop();
          var _loc4_:Array = _loc3_.split(".");
          var _loc5_:int = int(_loc4_.length);
-         var _loc7_:§_-8e§ = this.node;
+         var _loc7_:DaeNode = this.node;
          if(_loc7_ == null)
          {
             return;
@@ -191,7 +191,7 @@ package §_-5z§
          var _loc2_:§_-Cs§ = null;
          var _loc3_:Number = NaN;
          var _loc4_:§_-8M§ = null;
-         var _loc1_:§_-Mr§ = §_-6v§.findSampler(data.@source[0]);
+         var _loc1_:DaeSampler = §_-6v§.findSampler(data.@source[0]);
          if(_loc1_ != null)
          {
             _loc1_.§_-JN§();

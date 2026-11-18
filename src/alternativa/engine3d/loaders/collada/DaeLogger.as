@@ -1,9 +1,9 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
-   public class §_-Fs§
+   public class DaeLogger
    {
       
-      public function §_-Fs§()
+      public function DaeLogger()
       {
          super();
       }

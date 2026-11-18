@@ -1,11 +1,11 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-ON§ extends §_-Jq§
+   public class DaeImage extends DaeElement
    {
       
-      public function §_-ON§(param1:XML, param2:§_-5Y§)
+      public function DaeImage(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }

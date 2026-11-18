@@ -1,25 +1,25 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import flash.utils.Dictionary;
    
    use namespace collada;
    
-   public class §_-Ot§ extends §_-Jq§
+   public class DaeInstanceController extends DaeElement
    {
       
-      public var §_-3B§:Vector.<§_-8e§>;
+      public var §_-3B§:Vector.<DaeNode>;
       
-      public var node:§_-8e§;
+      public var node:DaeNode;
       
-      public function §_-Ot§(param1:XML, param2:§_-5Y§, param3:§_-8e§)
+      public function DaeInstanceController(param1:XML, param2:DaeDocument, param3:DaeNode)
       {
          super(param1,param2);
          this.node = param3;
       }
       
-      public function §_-Eq§(param1:Object) : §_-AV§
+      public function §_-Eq§(param1:Object) : DaeObject
       {
-         var _loc2_:§_-8a§ = this.controller;
+         var _loc2_:DaeController = this.controller;
          if(_loc2_ != null)
          {
             _loc2_.§_-JN§();
@@ -30,7 +30,7 @@ package §_-5z§
       
       override protected function parseImplementation() : Boolean
       {
-         var _loc1_:§_-8a§ = this.controller;
+         var _loc1_:DaeController = this.controller;
          if(_loc1_ != null)
          {
             this.§_-3B§ = _loc1_.§_-5b§(this.skeletons);
@@ -42,17 +42,17 @@ package §_-5z§
          return this.§_-3B§ != null;
       }
       
-      private function get skeletons() : Vector.<§_-8e§>
+      private function get skeletons() : Vector.<DaeNode>
       {
-         var _loc2_:Vector.<§_-8e§> = null;
+         var _loc2_:Vector.<DaeNode> = null;
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          var _loc5_:XML = null;
-         var _loc6_:§_-8e§ = null;
+         var _loc6_:DaeNode = null;
          var _loc1_:XMLList = data.skeleton;
          if(_loc1_.length() > 0)
          {
-            _loc2_ = new Vector.<§_-8e§>();
+            _loc2_ = new Vector.<DaeNode>();
             _loc3_ = 0;
             _loc4_ = _loc1_.length();
             while(_loc3_ < _loc4_)
@@ -74,11 +74,11 @@ package §_-5z§
          return null;
       }
       
-      private function §_-l§(param1:Vector.<§_-8e§>) : void
+      private function §_-l§(param1:Vector.<DaeNode>) : void
       {
          var _loc2_:int = 0;
-         var _loc3_:§_-8e§ = null;
-         var _loc4_:§_-8e§ = null;
+         var _loc3_:DaeNode = null;
+         var _loc4_:DaeNode = null;
          var _loc5_:int = int(param1.length);
          var _loc6_:Dictionary = new Dictionary();
          _loc2_ = 0;
@@ -118,9 +118,9 @@ package §_-5z§
          }
       }
       
-      private function get controller() : §_-8a§
+      private function get controller() : DaeController
       {
-         var _loc1_:§_-8a§ = §_-6v§.findController(data.@url[0]);
+         var _loc1_:DaeController = §_-6v§.findController(data.@url[0]);
          if(_loc1_ == null)
          {
             §_-6v§.logger.logNotFoundError(data.@url[0]);

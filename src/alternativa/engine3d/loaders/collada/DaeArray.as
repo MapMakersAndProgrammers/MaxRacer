@@ -1,13 +1,13 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-9T§ extends §_-Jq§
+   public class DaeArray extends DaeElement
    {
       
       public var §_-BJ§:Array;
       
-      public function §_-9T§(param1:XML, param2:§_-5Y§)
+      public function DaeArray(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }

@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-OH§.§_-7z§;
    import §_-OH§.§_-Cs§;
@@ -7,7 +7,7 @@ package §_-5z§
    
    use namespace collada;
    
-   public class §_-Mr§ extends §_-Jq§
+   public class DaeSampler extends DaeElement
    {
       
       private var values:Vector.<Number>;
@@ -18,23 +18,23 @@ package §_-5z§
       
       private var §_-6B§:int;
       
-      public function §_-Mr§(param1:XML, param2:§_-5Y§)
+      public function DaeSampler(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }
       
       override protected function parseImplementation() : Boolean
       {
-         var _loc2_:§_-Dj§ = null;
-         var _loc3_:§_-Dj§ = null;
-         var _loc6_:§_-4y§ = null;
+         var _loc2_:DaeSource = null;
+         var _loc3_:DaeSource = null;
+         var _loc6_:DaeInput = null;
          var _loc7_:String = null;
          var _loc1_:XMLList = data.input;
          var _loc4_:int = 0;
          var _loc5_:int = _loc1_.length();
          for(; _loc4_ < _loc5_; _loc4_++)
          {
-            _loc6_ = new §_-4y§(_loc1_[_loc4_],§_-6v§);
+            _loc6_ = new DaeInput(_loc1_[_loc4_],§_-6v§);
             _loc7_ = _loc6_.semantic;
             if(_loc7_ == null)
             {

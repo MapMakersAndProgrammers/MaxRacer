@@ -1,10 +1,10 @@
 package §_-He§
 {
    import §_-5k§.§_-9f§;
-   import §_-5z§.§_-5Y§;
-   import §_-5z§.§_-7l§;
-   import §_-5z§.§_-8e§;
-   import §_-5z§.§_-AV§;
+   import alternativa.engine3d.loaders.collada.DaeDocument;
+   import alternativa.engine3d.loaders.collada.DaeMaterial;
+   import alternativa.engine3d.loaders.collada.DaeNode;
+   import alternativa.engine3d.loaders.collada.DaeObject;
    import §_-9S§.§_-Ck§;
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
@@ -43,15 +43,15 @@ package §_-He§
       
       public static function §_-Gz§(param1:XML) : §_-OW§
       {
-         var _loc2_:§_-5Y§ = new §_-5Y§(param1);
+         var _loc2_:DaeDocument = new DaeDocument(param1);
          var _loc3_:§_-OW§ = new §_-OW§();
          §_-KH§(_loc3_,_loc2_.scene.nodes);
          return _loc3_.§_-No§ > 0 ? _loc3_ : null;
       }
       
-      private static function §_-KH§(param1:§_-OW§, param2:Vector.<§_-8e§>) : void
+      private static function §_-KH§(param1:§_-OW§, param2:Vector.<DaeNode>) : void
       {
-         var _loc5_:§_-8e§ = null;
+         var _loc5_:DaeNode = null;
          var _loc6_:§_-OW§ = null;
          var _loc7_:int = 0;
          var _loc8_:int = 0;
@@ -82,7 +82,7 @@ package §_-He§
          }
       }
       
-      private function addObject(param1:§_-AV§, param2:Object3D, param3:String) : Object3D
+      private function addObject(param1:DaeObject, param2:Object3D, param3:String) : Object3D
       {
          var _loc4_:Object3D = param1.object as Object3D;
          this.§_-7u§.push(_loc4_);
@@ -111,7 +111,7 @@ package §_-He§
          return _loc4_;
       }
       
-      private function §_-Ie§(param1:Vector.<§_-AV§>, param2:Object3D, param3:String) : Object3D
+      private function §_-Ie§(param1:Vector.<DaeObject>, param2:Object3D, param3:String) : Object3D
       {
          var _loc4_:Object3D = this.addObject(param1[0],param2,param3);
          var _loc5_:int = 1;
@@ -136,10 +136,10 @@ package §_-He§
          this.§_-1s§ = null;
       }
       
-      private function §_-Ic§(param1:§_-8e§, param2:Boolean) : Boolean
+      private function §_-Ic§(param1:DaeNode, param2:Boolean) : Boolean
       {
-         var _loc6_:§_-8e§ = null;
-         var _loc3_:Vector.<§_-8e§> = param1.nodes;
+         var _loc6_:DaeNode = null;
+         var _loc3_:Vector.<DaeNode> = param1.nodes;
          var _loc4_:int = 0;
          var _loc5_:int = int(_loc3_.length);
          while(_loc4_ < _loc5_)
@@ -166,7 +166,7 @@ package §_-He§
          return false;
       }
       
-      private function §_-3Y§(param1:XML) : §_-5Y§
+      private function §_-3Y§(param1:XML) : DaeDocument
       {
          this.§_-0b§();
          this.§_-7u§ = new Vector.<Object3D>();
@@ -177,7 +177,7 @@ package §_-He§
          this.§_-JH§ = new Vector.<§_-Ip§>();
          this.§_-Gf§ = new Vector.<§_-Ck§>();
          this.§_-1s§ = new Dictionary();
-         return new §_-5Y§(param1);
+         return new DaeDocument(param1);
       }
       
       private function §_-7T§(param1:String) : String
@@ -318,7 +318,7 @@ package §_-He§
       
       public function §_-JN§(param1:XML, param2:String = null, param3:Boolean = false) : void
       {
-         var _loc4_:§_-5Y§ = this.§_-3Y§(param1);
+         var _loc4_:DaeDocument = this.§_-3Y§(param1);
          if(_loc4_.scene != null)
          {
             this.§_-30§(_loc4_.scene.nodes,null,false);
@@ -331,7 +331,7 @@ package §_-He§
          var _loc4_:§_-Ck§ = null;
          var _loc5_:§_-E-§ = null;
          var _loc6_:§_-Ip§ = null;
-         var _loc7_:§_-7l§ = null;
+         var _loc7_:DaeMaterial = null;
          var _loc8_:String = null;
          var _loc9_:int = 0;
          for each(_loc7_ in param1)
@@ -514,9 +514,9 @@ package §_-He§
          return _loc4_.join("/");
       }
       
-      private function §_-30§(param1:Vector.<§_-8e§>, param2:Object3DContainer, param3:Boolean = false) : void
+      private function §_-30§(param1:Vector.<DaeNode>, param2:Object3DContainer, param3:Boolean = false) : void
       {
-         var _loc6_:§_-8e§ = null;
+         var _loc6_:DaeNode = null;
          var _loc7_:Object3DContainer = null;
          var _loc8_:Boolean = false;
          var _loc9_:Object3D = null;

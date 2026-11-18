@@ -1,23 +1,23 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    use namespace collada;
    
-   public class §_-Bg§ extends §_-Jq§
+   public class DaeEffectParam extends DaeElement
    {
       
-      private var effect:§_-Bb§;
+      private var effect:DaeEffect;
       
-      public function §_-Bg§(param1:XML, param2:§_-Bb§)
+      public function DaeEffectParam(param1:XML, param2:DaeEffect)
       {
          super(param1,param2.§_-6v§);
          this.effect = param2;
       }
       
-      public function §_-4m§(param1:Object) : §_-ON§
+      public function §_-4m§(param1:Object) : DaeImage
       {
          var _loc3_:String = null;
-         var _loc4_:§_-3g§ = null;
-         var _loc2_:§_-3g§ = this.§_-g§(param1);
+         var _loc4_:DaeParam = null;
+         var _loc2_:DaeParam = this.§_-g§(param1);
          if(_loc2_ != null)
          {
             _loc3_ = _loc2_.§_-Kf§;
@@ -37,7 +37,7 @@ package §_-5z§
       
       public function §_-HW§(param1:Object) : Number
       {
-         var _loc4_:§_-3g§ = null;
+         var _loc4_:DaeParam = null;
          var _loc2_:XML = data.float[0];
          if(_loc2_ != null)
          {
@@ -55,7 +55,7 @@ package §_-5z§
          return NaN;
       }
       
-      public function §_-g§(param1:Object) : §_-3g§
+      public function §_-g§(param1:Object) : DaeParam
       {
          var _loc2_:String = this.texture;
          if(_loc2_ != null)
@@ -73,7 +73,7 @@ package §_-5z§
       
       public function §_-Kh§(param1:Object) : Array
       {
-         var _loc4_:§_-3g§ = null;
+         var _loc4_:DaeParam = null;
          var _loc2_:XML = data.color[0];
          if(_loc2_ != null)
          {

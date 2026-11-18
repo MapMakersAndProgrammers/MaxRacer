@@ -1,14 +1,14 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-5k§.§_-9f§;
    import §_-5k§.§_-I2§;
    
    use namespace collada;
    
-   public class §_-0Z§ extends §_-Jq§
+   public class DaeLight extends DaeElement
    {
       
-      public function §_-0Z§(param1:XML, param2:§_-5Y§)
+      public function DaeLight(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
       }

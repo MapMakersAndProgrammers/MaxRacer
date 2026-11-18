@@ -1,4 +1,4 @@
-package §_-5z§
+package alternativa.engine3d.loaders.collada
 {
    import §_-9S§.§_-Ck§;
    import §_-9S§.§_-E-§;
@@ -7,30 +7,30 @@ package §_-5z§
    
    use namespace collada;
    
-   public class §_-Bb§ extends §_-Jq§
+   public class DaeEffect extends DaeElement
    {
       
       public static var §_-H-§:Boolean = false;
       
-      private var specular:§_-Bg§;
+      private var specular:DaeEffectParam;
       
-      private var emission:§_-Bg§;
+      private var emission:DaeEffectParam;
       
       private var §_-Ey§:Object;
       
-      private var transparent:§_-Bg§;
+      private var transparent:DaeEffectParam;
       
-      private var transparency:§_-Bg§;
+      private var transparency:DaeEffectParam;
       
-      private var diffuse:§_-Bg§;
+      private var diffuse:DaeEffectParam;
       
       private var §_-DC§:Object;
       
       private var §use §:Object;
       
-      private var bump:§_-Bg§;
+      private var bump:DaeEffectParam;
       
-      public function §_-Bb§(param1:XML, param2:§_-5Y§)
+      public function DaeEffect(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
          this.§_-NI§();
@@ -40,7 +40,7 @@ package §_-5z§
       {
          var shader:XML;
          var element:XML = null;
-         var param:§_-3g§ = null;
+         var param:DaeParam = null;
          var technique:XML = null;
          var bumpXML:XML = null;
          var diffuseXML:XML = null;
@@ -51,13 +51,13 @@ package §_-5z§
          this.§use § = new Object();
          for each(element in data.newparam)
          {
-            param = new §_-3g§(element,§_-6v§);
+            param = new DaeParam(element,§_-6v§);
             this.§use §[param.sid] = param;
          }
          this.§_-Ey§ = new Object();
          for each(element in data.profile_COMMON.newparam)
          {
-            param = new §_-3g§(element,§_-6v§);
+            param = new DaeParam(element,§_-6v§);
             this.§_-Ey§[param.sid] = param;
          }
          this.§_-DC§ = new Object();
@@ -66,7 +66,7 @@ package §_-5z§
          {
             for each(element in technique.newparam)
             {
-               param = new §_-3g§(element,§_-6v§);
+               param = new DaeParam(element,§_-6v§);
                this.§_-DC§[param.sid] = param;
             }
          }
@@ -84,43 +84,43 @@ package §_-5z§
                emissionXML = shader.emission[0];
                if(emissionXML != null)
                {
-                  this.emission = new §_-Bg§(emissionXML,this);
+                  this.emission = new DaeEffectParam(emissionXML,this);
                }
             }
             if(diffuseXML != null)
             {
-               this.diffuse = new §_-Bg§(diffuseXML,this);
+               this.diffuse = new DaeEffectParam(diffuseXML,this);
             }
             if(shader.localName() == "phong" || shader.localName() == "blinn")
             {
                specularXML = shader.specular[0];
                if(specularXML != null)
                {
-                  this.specular = new §_-Bg§(specularXML,this);
+                  this.specular = new DaeEffectParam(specularXML,this);
                }
             }
             transparentXML = shader.transparent[0];
             if(transparentXML != null)
             {
-               this.transparent = new §_-Bg§(transparentXML,this);
+               this.transparent = new DaeEffectParam(transparentXML,this);
             }
             transparencyXML = shader.transparency[0];
             if(transparencyXML != null)
             {
-               this.transparency = new §_-Bg§(transparencyXML,this);
+               this.transparency = new DaeEffectParam(transparencyXML,this);
             }
          }
          bumpXML = data.profile_COMMON.technique.extra.technique.(hasOwnProperty("@profile") && @profile == "OpenCOLLADA3dsMax").bump[0];
          if(bumpXML != null)
          {
-            this.bump = new §_-Bg§(bumpXML,this);
+            this.bump = new DaeEffectParam(bumpXML,this);
          }
          return true;
       }
       
-      internal function §_-Mw§(param1:String, param2:Object) : §_-3g§
+      internal function §_-Mw§(param1:String, param2:Object) : DaeParam
       {
-         var _loc3_:§_-3g§ = param2[param1];
+         var _loc3_:DaeParam = param2[param1];
          if(_loc3_ != null)
          {
             return _loc3_;
@@ -140,19 +140,19 @@ package §_-5z§
       
       public function §_-GM§(param1:Object) : §_-Ip§
       {
-         var _loc3_:§_-ON§ = null;
-         var _loc4_:§_-ON§ = null;
+         var _loc3_:DaeImage = null;
+         var _loc4_:DaeImage = null;
          var _loc5_:String = null;
          var _loc6_:String = null;
          var _loc7_:§_-E-§ = null;
-         var _loc8_:§_-ON§ = null;
-         var _loc9_:§_-ON§ = null;
-         var _loc10_:§_-ON§ = null;
+         var _loc8_:DaeImage = null;
+         var _loc9_:DaeImage = null;
+         var _loc10_:DaeImage = null;
          var _loc11_:Array = null;
          var _loc12_:§each § = null;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-ON§ = null;
-         var _loc15_:§_-3g§ = null;
+         var _loc14_:DaeImage = null;
+         var _loc15_:DaeParam = null;
          var _loc16_:§_-Ck§ = null;
          var _loc2_:String = null;
          if(this.bump != null || §_-H-§)
@@ -247,11 +247,11 @@ package §_-5z§
       private function §_-NI§() : void
       {
          var _loc2_:XML = null;
-         var _loc3_:§_-ON§ = null;
+         var _loc3_:DaeImage = null;
          var _loc1_:XMLList = data..image;
          for each(_loc2_ in _loc1_)
          {
-            _loc3_ = new §_-ON§(_loc2_,§_-6v§);
+            _loc3_ = new DaeImage(_loc2_,§_-6v§);
             if(_loc3_.id != null)
             {
                §_-6v§.images[_loc3_.id] = _loc3_;
