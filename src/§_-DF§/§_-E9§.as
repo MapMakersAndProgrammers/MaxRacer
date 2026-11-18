@@ -1,7 +1,7 @@
 package §_-DF§
 {
-   import §_-2I§.§_-1Z§;
-   import §_-2I§.§_-7A§;
+   import alternativa.physics.collision.primitives.CollisionBox;
+   import alternativa.physics.collision.primitives.CollisionSphere;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
    import §_-8r§.§_-H9§;
@@ -26,16 +26,16 @@ package §_-DF§
       
       public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
       {
-         var _loc5_:§_-1Z§ = null;
-         var _loc4_:§_-7A§ = param1 as §_-7A§;
+         var _loc5_:CollisionBox = null;
+         var _loc4_:CollisionSphere = param1 as CollisionSphere;
          if(_loc4_ == null)
          {
-            _loc4_ = param2 as §_-7A§;
-            _loc5_ = param1 as §_-1Z§;
+            _loc4_ = param2 as CollisionSphere;
+            _loc5_ = param1 as CollisionBox;
          }
          else
          {
-            _loc5_ = param2 as §_-1Z§;
+            _loc5_ = param2 as CollisionBox;
          }
          _loc4_.transform.getAxis(3,this.§_-2r§);
          _loc5_.transform.getAxis(3,this.§_-JT§);
@@ -103,16 +103,16 @@ package §_-DF§
       
       public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
       {
-         var _loc4_:§_-1Z§ = null;
-         var _loc3_:§_-7A§ = param1 as §_-7A§;
+         var _loc4_:CollisionBox = null;
+         var _loc3_:CollisionSphere = param1 as CollisionSphere;
          if(_loc3_ == null)
          {
-            _loc3_ = param2 as §_-7A§;
-            _loc4_ = param1 as §_-1Z§;
+            _loc3_ = param2 as CollisionSphere;
+            _loc4_ = param1 as CollisionBox;
          }
          else
          {
-            _loc4_ = param2 as §_-1Z§;
+            _loc4_ = param2 as CollisionBox;
          }
          _loc3_.transform.getAxis(3,this.§_-2r§);
          _loc4_.transform.getAxis(3,this.§_-JT§);

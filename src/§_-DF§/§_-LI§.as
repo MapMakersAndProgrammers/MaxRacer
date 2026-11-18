@@ -1,6 +1,6 @@
 package §_-DF§
 {
-   import §_-2I§.§_-7A§;
+   import alternativa.physics.collision.primitives.CollisionSphere;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
    import §_-8r§.§_-H9§;
@@ -21,18 +21,18 @@ package §_-DF§
       
       public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
       {
-         var _loc4_:§_-7A§ = null;
-         var _loc5_:§_-7A§ = null;
+         var _loc4_:CollisionSphere = null;
+         var _loc5_:CollisionSphere = null;
          var _loc8_:Number = NaN;
          if(param1.body != null)
          {
-            _loc4_ = param1 as §_-7A§;
-            _loc5_ = param2 as §_-7A§;
+            _loc4_ = param1 as CollisionSphere;
+            _loc5_ = param2 as CollisionSphere;
          }
          else
          {
-            _loc4_ = param2 as §_-7A§;
-            _loc5_ = param1 as §_-7A§;
+            _loc4_ = param2 as CollisionSphere;
+            _loc5_ = param1 as CollisionSphere;
          }
          _loc4_.transform.getAxis(3,this.p1);
          _loc5_.transform.getAxis(3,this.p2);

@@ -1,7 +1,7 @@
 package §_-DF§
 {
-   import §_-2I§.§_-1Z§;
-   import §_-2I§.§_-8A§;
+   import alternativa.physics.collision.primitives.CollisionBox;
+   import alternativa.physics.collision.primitives.CollisionTriangle;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
    import §_-8r§.Matrix4;
@@ -59,20 +59,20 @@ package §_-DF§
       
       override public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
       {
-         var _loc5_:§_-1Z§ = null;
+         var _loc5_:CollisionBox = null;
          if(!this.haveCollision(param1,param2))
          {
             return false;
          }
-         var _loc4_:§_-8A§ = param1 as §_-8A§;
+         var _loc4_:CollisionTriangle = param1 as CollisionTriangle;
          if(_loc4_ == null)
          {
-            _loc5_ = §_-1Z§(param1);
-            _loc4_ = §_-8A§(param2);
+            _loc5_ = CollisionBox(param1);
+            _loc4_ = CollisionTriangle(param2);
          }
          else
          {
-            _loc5_ = §_-1Z§(param2);
+            _loc5_ = CollisionBox(param2);
          }
          if(this.§_-HA§ < 4)
          {
@@ -102,19 +102,19 @@ package §_-DF§
       
       override public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
       {
-         var _loc3_:§_-8A§ = null;
-         var _loc4_:§_-1Z§ = null;
+         var _loc3_:CollisionTriangle = null;
+         var _loc4_:CollisionBox = null;
          var _loc6_:Matrix4 = null;
          var _loc7_:§_-H9§ = null;
-         _loc3_ = param1 as §_-8A§;
+         _loc3_ = param1 as CollisionTriangle;
          if(_loc3_ == null)
          {
-            _loc4_ = §_-1Z§(param1);
-            _loc3_ = §_-8A§(param2);
+            _loc4_ = CollisionBox(param1);
+            _loc3_ = CollisionTriangle(param2);
          }
          else
          {
-            _loc4_ = §_-1Z§(param2);
+            _loc4_ = CollisionBox(param2);
          }
          var _loc5_:Matrix4 = _loc4_.transform;
          _loc6_ = _loc3_.transform;
@@ -201,7 +201,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-7j§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:int, param5:§_-H9§) : Boolean
+      private function §_-7j§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:§_-H9§) : Boolean
       {
          var _loc6_:Number = this.§_-NR§(param1,param2,param3,param5);
          if(_loc6_ < -this.§_-CV§)
@@ -216,7 +216,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-4M§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:§_-H9§, param5:int, param6:§_-H9§) : Boolean
+      private function §_-4M§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:§_-H9§, param5:int, param6:§_-H9§) : Boolean
       {
          this.§finally§.x = param3.y * param4.z - param3.z * param4.y;
          this.§finally§.y = param3.z * param4.x - param3.x * param4.z;
@@ -243,7 +243,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-NR§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:§_-H9§) : Number
+      private function §_-NR§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:§_-H9§) : Number
       {
          var _loc5_:Matrix4 = param1.transform;
          var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.§_-3D§.x;
@@ -302,7 +302,7 @@ package §_-DF§
          return _loc6_ + _loc12_ - _loc8_;
       }
       
-      private function §_-4k§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
+      private function §_-4k§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
       {
          if(param4 == 0)
          {
@@ -311,7 +311,7 @@ package §_-DF§
          return this.§_-Ny§(param1,param2,param3,param4,param5);
       }
       
-      private function §_-8§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:§_-HX§) : Boolean
+      private function §_-8§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:§_-HX§) : Boolean
       {
          var _loc15_:§_-I4§ = null;
          var _loc17_:Number = NaN;
@@ -392,7 +392,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-Ny§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
+      private function §_-Ny§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
       {
          var _loc12_:Number = NaN;
          var _loc14_:§_-I4§ = null;
@@ -558,7 +558,7 @@ package §_-DF§
          }
       }
       
-      private function §_-L4§(param1:§_-8A§) : int
+      private function §_-L4§(param1:CollisionTriangle) : int
       {
          var _loc2_:int = 4;
          _loc2_ = this.§_-C-§(param1.v0,param1.e0,this.points1,_loc2_,this.points2);
@@ -627,7 +627,7 @@ package §_-DF§
          return _loc13_;
       }
       
-      private function §_-NB§(param1:§_-1Z§, param2:§_-8A§, param3:§_-H9§, param4:int, param5:int, param6:§_-HX§) : Boolean
+      private function §_-NB§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:int, param6:§_-HX§) : Boolean
       {
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;

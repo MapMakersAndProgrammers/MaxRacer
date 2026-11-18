@@ -1,15 +1,15 @@
-package §_-2I§
+package alternativa.physics.collision.primitives
 {
    import §_-8r§.§_-H9§;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
    
-   public class §_-7A§ extends §_-3N§
+   public class CollisionSphere extends §_-3N§
    {
       
       public var r:Number = 0;
       
-      public function §_-7A§(param1:Number, param2:int)
+      public function CollisionSphere(param1:Number, param2:int)
       {
          super(§_-J4§,param2);
          this.r = param1;
@@ -47,7 +47,7 @@ package §_-2I§
       
       override public function copyFrom(param1:§_-3N§) : §_-3N§
       {
-         var _loc2_:§_-7A§ = param1 as §_-7A§;
+         var _loc2_:CollisionSphere = param1 as CollisionSphere;
          if(_loc2_ == null)
          {
             return this;
@@ -59,7 +59,7 @@ package §_-2I§
       
       override protected function createPrimitive() : §_-3N§
       {
-         return new §_-7A§(this.r,§_-5J§);
+         return new CollisionSphere(this.r,§_-5J§);
       }
    }
 }

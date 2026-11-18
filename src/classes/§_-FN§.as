@@ -1,7 +1,7 @@
 package classes
 {
-   import §_-2I§.§_-1Z§;
-   import §_-2I§.§_-Ia§;
+   import alternativa.physics.collision.primitives.CollisionBox;
+   import alternativa.physics.collision.primitives.CollisionRect;
    import §_-4r§.§_-5d§;
    import §_-8r§.Matrix4;
    import §_-8r§.§_-H9§;
@@ -174,7 +174,7 @@ package classes
          var _loc8_:§_-H9§ = null;
          var _loc9_:§_-H9§ = null;
          var _loc10_:§_-H9§ = null;
-         var _loc11_:§_-Ia§ = null;
+         var _loc11_:CollisionRect = null;
          var _loc12_:Matrix4 = null;
          var _loc13_:Matrix4 = null;
          var _loc14_:§_-1v§ = null;
@@ -196,7 +196,7 @@ package classes
                _loc8_ = new §_-H9§(_loc6_.x - _loc4_.x,_loc6_.y - _loc4_.y,_loc6_.z - _loc4_.z);
                _loc9_ = new §_-H9§().cross2(_loc7_,_loc8_);
                _loc10_ = new §_-H9§(_loc7_.length() / 2,_loc8_.length() / 2,0);
-               _loc11_ = new §_-Ia§(_loc10_,1);
+               _loc11_ = new CollisionRect(_loc10_,1);
                _loc7_.normalize();
                _loc8_.normalize();
                _loc9_.normalize();
@@ -228,11 +228,11 @@ package classes
          }
       }
       
-      private function §_-Gg§(param1:§_-1v§) : §_-1Z§
+      private function §_-Gg§(param1:§_-1v§) : CollisionBox
       {
          param1.calculateBounds();
          var _loc2_:§_-H9§ = new §_-H9§((param1.boundMaxX - param1.boundMinX) / 2,(param1.boundMaxY - param1.boundMinY) / 2,(param1.boundMaxZ - param1.boundMinZ) / 2);
-         var _loc3_:§_-1Z§ = new §_-1Z§(_loc2_,1);
+         var _loc3_:CollisionBox = new CollisionBox(_loc2_,1);
          var _loc4_:Matrix3D = new Matrix3D();
          _loc4_.appendTranslation(param1.boundMinX + _loc2_.x,param1.boundMinY + _loc2_.y,param1.boundMinZ + _loc2_.z);
          _loc4_.appendRotation(param1.rotationX * 180 / Math.PI,Vector3D.X_AXIS);

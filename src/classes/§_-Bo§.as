@@ -1,6 +1,6 @@
 package classes
 {
-   import §_-2I§.§_-1Z§;
+   import alternativa.physics.collision.primitives.CollisionBox;
    import §_-64§.Body;
    import §_-64§.§_-OA§;
    import §_-8r§.Matrix3;
@@ -202,8 +202,8 @@ package classes
          this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
          this.§_-2E§.z = -4;
          §_-OA§.§_-Lk§(param4,§_-Eg§,§_-NO§);
-         §_-Kc§(new §_-1Z§(§_-Eg§,1));
-         §_-Kc§(new §_-1Z§(new §_-H9§(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
+         §_-Kc§(new CollisionBox(§_-Eg§,1));
+         §_-Kc§(new CollisionBox(new §_-H9§(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
          this.§_-0K§ = new §_-Lv§(this,new §_-H9§(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),§_-H9§.DOWN,param5);
          this.§_-1J§ = new §_-Lv§(this,new §_-H9§(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),§_-H9§.DOWN,param5);
          var _loc14_:Number = param5;

@@ -1,10 +1,10 @@
-package §_-2I§
+package alternativa.physics.collision.primitives
 {
    import §_-8r§.§_-H9§;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
    
-   public class §_-8A§ extends §_-3N§
+   public class CollisionTriangle extends §_-3N§
    {
       
       public var v0:§_-H9§ = new §_-H9§();
@@ -19,7 +19,7 @@ package §_-2I§
       
       public var e2:§_-H9§ = new §_-H9§();
       
-      public function §_-8A§(param1:§_-H9§, param2:§_-H9§, param3:§_-H9§, param4:int)
+      public function CollisionTriangle(param1:§_-H9§, param2:§_-H9§, param3:§_-H9§, param4:int)
       {
          super(§_-Cj§,param4);
          this.§_-01§(param1,param2,param3);
@@ -229,7 +229,7 @@ package §_-2I§
       override public function copyFrom(param1:§_-3N§) : §_-3N§
       {
          super.copyFrom(param1);
-         var _loc2_:§_-8A§ = param1 as §_-8A§;
+         var _loc2_:CollisionTriangle = param1 as CollisionTriangle;
          if(_loc2_ != null)
          {
             this.v0.copy(_loc2_.v0);
@@ -249,7 +249,7 @@ package §_-2I§
       
       override protected function createPrimitive() : §_-3N§
       {
-         return new §_-8A§(this.v0,this.v1,this.v2,§_-5J§);
+         return new CollisionTriangle(this.v0,this.v1,this.v2,§_-5J§);
       }
       
       private function §_-01§(param1:§_-H9§, param2:§_-H9§, param3:§_-H9§) : void

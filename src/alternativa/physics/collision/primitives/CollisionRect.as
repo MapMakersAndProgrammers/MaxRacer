@@ -1,11 +1,11 @@
-package §_-2I§
+package alternativa.physics.collision.primitives
 {
    import §_-8r§.Matrix4;
    import §_-8r§.§_-H9§;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
    
-   public class §_-Ia§ extends §_-3N§
+   public class CollisionRect extends §_-3N§
    {
       
       private static const §_-KT§:Number = 0.005;
@@ -14,7 +14,7 @@ package §_-2I§
       
       public var §_-0D§:Boolean = true;
       
-      public function §_-Ia§(param1:§_-H9§, param2:int)
+      public function CollisionRect(param1:§_-H9§, param2:int)
       {
          super(§_-4v§,param2);
          this.§_-3D§.copy(param1);
@@ -50,7 +50,7 @@ package §_-2I§
       
       override public function copyFrom(param1:§_-3N§) : §_-3N§
       {
-         var _loc2_:§_-Ia§ = param1 as §_-Ia§;
+         var _loc2_:CollisionRect = param1 as CollisionRect;
          if(_loc2_ == null)
          {
             return this;
@@ -67,7 +67,7 @@ package §_-2I§
       
       override protected function createPrimitive() : §_-3N§
       {
-         return new §_-Ia§(this.§_-3D§,§_-5J§);
+         return new CollisionRect(this.§_-3D§,§_-5J§);
       }
       
       override public function raycast(param1:§_-H9§, param2:§_-H9§, param3:Number, param4:§_-H9§) : Number

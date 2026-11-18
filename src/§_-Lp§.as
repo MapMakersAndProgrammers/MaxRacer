@@ -1,6 +1,6 @@
 package
 {
-   import §_-2I§.§_-Ia§;
+   import alternativa.physics.collision.primitives.CollisionRect;
    import §_-64§.§_-Ad§;
    import §_-8r§.§_-H9§;
    import §_-D4§.§_-4e§;
@@ -441,7 +441,7 @@ package
          this.§_-Em§.§_-M0§ = 2;
          var _loc3_:§_-8N§ = new §_-8N§();
          _loc3_.§_-t§(-10000,-10000,-10000,10000,10000,10000);
-         this.§_-3z§.§_-2o§.push(new §_-Ia§(new §_-H9§(3000,3000,0),1));
+         this.§_-3z§.§_-2o§.push(new CollisionRect(new §_-H9§(3000,3000,0),1));
          this.collisionDetector.§extends§(this.§_-3z§.§_-2o§,_loc3_);
          if(this.§_-EG§)
          {
