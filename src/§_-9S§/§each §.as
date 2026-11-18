@@ -1,0 +1,200 @@
+package §_-9S§
+{
+   import §_-5k§.§_-9F§;
+   import §_-LB§.§_-1i§;
+   import §_-LB§.§_-1v§;
+   import §_-LB§.§else§;
+   import §_-U§.§_-8l§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.display3D.Context3D;
+   import flash.display3D.Context3DBlendFactor;
+   import flash.display3D.Context3DCompareMode;
+   import flash.display3D.Context3DProgramType;
+   import flash.display3D.Context3DTriangleFace;
+   import flash.display3D.IndexBuffer3D;
+   import flash.display3D.Program3D;
+   import flash.display3D.VertexBuffer3D;
+   import flash.utils.ByteArray;
+   
+   use namespace alternativa3d;
+   
+   public class §each § extends §_-Ip§
+   {
+      
+      private var §_-Hh§:int;
+      
+      private var §_-6Y§:Vector.<Number> = new Vector.<Number>(4);
+      
+      public function §each §(param1:int = 8355711, param2:Number = 1, param3:Number = -1, param4:int = 16777215)
+      {
+         super();
+         this.§_-Hh§ = param1;
+         this.§_-6Y§[0] = (param1 >> 16 & 0xFF) / 255;
+         this.§_-6Y§[1] = (param1 >> 8 & 0xFF) / 255;
+         this.§_-6Y§[2] = (param1 & 0xFF) / 255;
+         this.§_-6Y§[3] = param2;
+      }
+      
+      override alternativa3d function drawSkin(param1:§_-1i§, param2:§_-8l§, param3:Vector.<§else§>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      {
+         if(param4 < 1)
+         {
+            return;
+         }
+         var _loc9_:Context3D = param2.view.§_-OJ§;
+         _loc9_.setProgram(this.§_-JP§(param2,_loc9_,param4));
+         if(this.§_-6Y§[3] < 1)
+         {
+            _loc9_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
+            _loc9_.setDepthTest(false,Context3DCompareMode.LESS);
+         }
+         else
+         {
+            _loc9_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
+         }
+         §_-CJ§(_loc9_,param3,param4,param6);
+         _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,this.§_-6Y§,1);
+         _loc9_.setCulling(Context3DTriangleFace.FRONT);
+         _loc9_.drawTriangles(param7,0,param8);
+         §_-Im§(_loc9_,param4);
+         if(this.§_-6Y§[3] < 1)
+         {
+            _loc9_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
+            _loc9_.setDepthTest(true,Context3DCompareMode.LESS);
+         }
+      }
+      
+      public function get color() : int
+      {
+         return this.§_-Hh§;
+      }
+      
+      public function set color(param1:int) : void
+      {
+         this.§_-Hh§ = param1;
+         this.§_-6Y§[0] = (this.color >> 16 & 0xFF) / 255;
+         this.§_-6Y§[1] = (this.color >> 8 & 0xFF) / 255;
+         this.§_-6Y§[2] = (this.color & 0xFF) / 255;
+      }
+      
+      override alternativa3d function get isTransparent() : Boolean
+      {
+         return this.§_-6Y§[3] < 1;
+      }
+      
+      private function §_-8k§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      {
+         var _loc4_:String = null;
+         if(param3)
+         {
+            _loc4_ = "Fmesh" + param1.shadowCaster.§_-Bs§();
+         }
+         else
+         {
+            _loc4_ = "Fmesh";
+         }
+         var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
+         if(_loc5_ == null)
+         {
+            _loc5_ = this.§_-4S§(param1,param2,param3);
+            param1.context3dCachedPrograms[_loc4_] = _loc5_;
+         }
+         return _loc5_;
+      }
+      
+      private function §_-JP§(param1:§_-8l§, param2:Context3D, param3:uint) : Program3D
+      {
+         var _loc4_:String = "Fskin" + param3.toString() + ":" + param1.numDirectionalLights.toString();
+         var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
+         if(_loc5_ == null)
+         {
+            _loc5_ = this.§_-Cp§(param1,param2,param3);
+            param1.context3dCachedPrograms[_loc4_] = _loc5_;
+         }
+         return _loc5_;
+      }
+      
+      private function §_-4S§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      {
+         var _loc5_:String = null;
+         var _loc9_:§_-9F§ = null;
+         var _loc4_:String = §_-GN§("op");
+         if(param3)
+         {
+            _loc9_ = param1.shadowCaster;
+            _loc4_ += _loc9_.§_-Ms§("v0",4);
+            _loc5_ = _loc9_.§_-Jt§("ft0","v0",0,1);
+            _loc5_ = _loc5_ + "mul ft0, ft0, fc0 \nmov oc, ft0";
+         }
+         else
+         {
+            _loc5_ = "mov oc, fc0";
+         }
+         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc4_,false);
+         var _loc7_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
+         var _loc8_:Program3D = param2.createProgram();
+         _loc8_.upload(_loc6_,_loc7_);
+         return _loc8_;
+      }
+      
+      private function §_-Cp§(param1:§_-8l§, param2:Context3D, param3:uint) : Program3D
+      {
+         var _loc5_:String = null;
+         var _loc4_:String = §_-Eb§(param3,"op","vt0","vt1");
+         _loc5_ = "mov oc, fc0";
+         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc4_,false);
+         var _loc7_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
+         var _loc8_:Program3D = param2.createProgram();
+         _loc8_.upload(_loc6_,_loc7_);
+         return _loc8_;
+      }
+      
+      override alternativa3d function drawMesh(param1:§_-1v§, param2:§_-8l§) : void
+      {
+         var _loc5_:§_-9F§ = null;
+         var _loc3_:Context3D = param2.view.§_-OJ§;
+         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§;
+         _loc3_.setProgram(this.§_-8k§(param2,_loc3_,_loc4_));
+         if(this.§_-6Y§[3] < 1)
+         {
+            _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
+            _loc3_.setDepthTest(false,Context3DCompareMode.LESS);
+         }
+         else
+         {
+            _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
+         }
+         §_-4U§(_loc3_,param1);
+         if(_loc4_)
+         {
+            _loc5_ = param2.shadowCaster;
+            _loc5_.§_-Jn§(_loc3_,param1,4,0,1);
+         }
+         _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,this.§_-6Y§,1);
+         _loc3_.setCulling(Context3DTriangleFace.FRONT);
+         _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
+         if(_loc4_)
+         {
+            _loc5_.§_-FY§(_loc3_,0);
+         }
+         if(this.§_-6Y§[3] < 1)
+         {
+            _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
+            _loc3_.setDepthTest(true,Context3DCompareMode.LESS);
+         }
+      }
+      
+      public function set alpha(param1:Number) : void
+      {
+         this.§_-6Y§[3] = param1;
+      }
+      
+      public function get alpha() : Number
+      {
+         return this.§_-6Y§[3];
+      }
+   }
+}
+
+§else§;
+

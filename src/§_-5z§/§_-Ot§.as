@@ -1,0 +1,132 @@
+package §_-5z§
+{
+   import flash.utils.Dictionary;
+   
+   use namespace collada;
+   
+   public class §_-Ot§ extends §_-Jq§
+   {
+      
+      public var §_-3B§:Vector.<§_-8e§>;
+      
+      public var node:§_-8e§;
+      
+      public function §_-Ot§(param1:XML, param2:§_-5Y§, param3:§_-8e§)
+      {
+         super(param1,param2);
+         this.node = param3;
+      }
+      
+      public function §_-Eq§(param1:Object) : §_-AV§
+      {
+         var _loc2_:§_-8a§ = this.controller;
+         if(_loc2_ != null)
+         {
+            _loc2_.§_-JN§();
+            return _loc2_.§_-Eq§(param1,this.§_-3B§,this.skeletons);
+         }
+         return null;
+      }
+      
+      override protected function parseImplementation() : Boolean
+      {
+         var _loc1_:§_-8a§ = this.controller;
+         if(_loc1_ != null)
+         {
+            this.§_-3B§ = _loc1_.§_-5b§(this.skeletons);
+            if(this.§_-3B§ != null && this.§_-3B§.length > 1)
+            {
+               this.§_-l§(this.§_-3B§);
+            }
+         }
+         return this.§_-3B§ != null;
+      }
+      
+      private function get skeletons() : Vector.<§_-8e§>
+      {
+         var _loc2_:Vector.<§_-8e§> = null;
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         var _loc5_:XML = null;
+         var _loc6_:§_-8e§ = null;
+         var _loc1_:XMLList = data.skeleton;
+         if(_loc1_.length() > 0)
+         {
+            _loc2_ = new Vector.<§_-8e§>();
+            _loc3_ = 0;
+            _loc4_ = _loc1_.length();
+            while(_loc3_ < _loc4_)
+            {
+               _loc5_ = _loc1_[_loc3_];
+               _loc6_ = §_-6v§.findNode(_loc5_.text()[0]);
+               if(_loc6_ != null)
+               {
+                  _loc2_.push(_loc6_);
+               }
+               else
+               {
+                  §_-6v§.logger.logNotFoundError(_loc5_);
+               }
+               _loc3_++;
+            }
+            return _loc2_;
+         }
+         return null;
+      }
+      
+      private function §_-l§(param1:Vector.<§_-8e§>) : void
+      {
+         var _loc2_:int = 0;
+         var _loc3_:§_-8e§ = null;
+         var _loc4_:§_-8e§ = null;
+         var _loc5_:int = int(param1.length);
+         var _loc6_:Dictionary = new Dictionary();
+         _loc2_ = 0;
+         while(_loc2_ < _loc5_)
+         {
+            _loc3_ = param1[_loc2_];
+            _loc4_ = _loc3_.parent;
+            while(_loc4_ != null)
+            {
+               if(_loc6_[_loc4_])
+               {
+                  ++_loc6_[_loc4_];
+               }
+               else
+               {
+                  _loc6_[_loc4_] = 1;
+               }
+               _loc4_ = _loc4_.parent;
+            }
+            _loc2_++;
+         }
+         _loc2_ = 0;
+         while(_loc2_ < _loc5_)
+         {
+            _loc3_ = param1[_loc2_];
+            while(true)
+            {
+               _loc4_ = _loc3_.parent;
+               if(!(_loc4_ != null && _loc6_[_loc4_] != _loc5_))
+               {
+                  break;
+               }
+               _loc3_ = _loc3_.parent;
+            }
+            param1[_loc2_] = _loc3_;
+            _loc2_++;
+         }
+      }
+      
+      private function get controller() : §_-8a§
+      {
+         var _loc1_:§_-8a§ = §_-6v§.findController(data.@url[0]);
+         if(_loc1_ == null)
+         {
+            §_-6v§.logger.logNotFoundError(data.@url[0]);
+         }
+         return _loc1_;
+      }
+   }
+}
+

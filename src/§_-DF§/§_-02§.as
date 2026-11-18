@@ -1,0 +1,467 @@
+package §_-DF§
+{
+   import §_-64§.§_-HX§;
+   import §_-8r§.§_-H9§;
+   import §_-C4§.§_-3N§;
+   import §_-C4§.§_-5H§;
+   
+   public class §_-02§ implements §_-5H§
+   {
+      
+      public function §_-02§()
+      {
+         super();
+      }
+      
+      public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      {
+         return false;
+      }
+      
+      public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
+      {
+         return false;
+      }
+      
+      protected function §_-L6§(param1:§_-H9§, param2:int, param3:Boolean, param4:Vector.<§_-H9§>) : void
+      {
+         var _loc5_:§_-H9§ = null;
+         switch(param2)
+         {
+            case 0:
+               if(param3)
+               {
+                  _loc5_ = param4[0];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[1];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[2];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = param1.z;
+                  _loc5_ = param4[3];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = param1.y;
+                  _loc5_.z = param1.z;
+                  break;
+               }
+               _loc5_ = param4[0];
+               _loc5_.x = param1.x;
+               _loc5_.y = -param1.y;
+               _loc5_.z = -param1.z;
+               _loc5_ = param4[1];
+               _loc5_.x = param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = -param1.z;
+               _loc5_ = param4[2];
+               _loc5_.x = param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = param1.z;
+               _loc5_ = param4[3];
+               _loc5_.x = param1.x;
+               _loc5_.y = -param1.y;
+               _loc5_.z = param1.z;
+               break;
+            case 1:
+               if(param3)
+               {
+                  _loc5_ = param4[0];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[1];
+                  _loc5_.x = param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[2];
+                  _loc5_.x = param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = param1.z;
+                  _loc5_ = param4[3];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = param1.z;
+                  break;
+               }
+               _loc5_ = param4[0];
+               _loc5_.x = param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = -param1.z;
+               _loc5_ = param4[1];
+               _loc5_.x = -param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = -param1.z;
+               _loc5_ = param4[2];
+               _loc5_.x = -param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = param1.z;
+               _loc5_ = param4[3];
+               _loc5_.x = param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = param1.z;
+               break;
+            case 2:
+               if(param3)
+               {
+                  _loc5_ = param4[0];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[1];
+                  _loc5_.x = param1.x;
+                  _loc5_.y = param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[2];
+                  _loc5_.x = param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = -param1.z;
+                  _loc5_ = param4[3];
+                  _loc5_.x = -param1.x;
+                  _loc5_.y = -param1.y;
+                  _loc5_.z = -param1.z;
+                  break;
+               }
+               _loc5_ = param4[0];
+               _loc5_.x = -param1.x;
+               _loc5_.y = -param1.y;
+               _loc5_.z = param1.z;
+               _loc5_ = param4[1];
+               _loc5_.x = param1.x;
+               _loc5_.y = -param1.y;
+               _loc5_.z = param1.z;
+               _loc5_ = param4[2];
+               _loc5_.x = param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = param1.z;
+               _loc5_ = param4[3];
+               _loc5_.x = -param1.x;
+               _loc5_.y = param1.y;
+               _loc5_.z = param1.z;
+         }
+      }
+      
+      protected function §_-CN§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      {
+         var _loc6_:Number = NaN;
+         var _loc9_:§_-H9§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:§_-H9§ = null;
+         _loc6_ = param1 - param5;
+         var _loc7_:int = 0;
+         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc15_:int = 0;
+         while(_loc15_ < param2)
+         {
+            _loc9_ = param3[_loc15_];
+            if(_loc8_.x > _loc6_)
+            {
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x;
+               _loc14_.y = _loc8_.y;
+               _loc14_.z = _loc8_.z;
+               if(_loc9_.x < _loc6_)
+               {
+                  _loc10_ = _loc9_.x - _loc8_.x;
+                  _loc11_ = _loc9_.y - _loc8_.y;
+                  _loc12_ = _loc9_.z - _loc8_.z;
+                  _loc13_ = (param1 - _loc8_.x) / _loc10_;
+                  _loc14_ = param4[_loc7_];
+                  _loc7_++;
+                  _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+                  _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+                  _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+               }
+            }
+            else if(_loc9_.x > _loc6_)
+            {
+               _loc10_ = _loc9_.x - _loc8_.x;
+               _loc11_ = _loc9_.y - _loc8_.y;
+               _loc12_ = _loc9_.z - _loc8_.z;
+               _loc13_ = (param1 - _loc8_.x) / _loc10_;
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+               _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+               _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+            }
+            _loc8_ = _loc9_;
+            _loc15_++;
+         }
+         return _loc7_;
+      }
+      
+      protected function §_-D6§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      {
+         var _loc9_:§_-H9§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:§_-H9§ = null;
+         var _loc6_:Number = param1 + param5;
+         var _loc7_:int = 0;
+         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc15_:int = 0;
+         while(_loc15_ < param2)
+         {
+            _loc9_ = param3[_loc15_];
+            if(_loc8_.x < _loc6_)
+            {
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x;
+               _loc14_.y = _loc8_.y;
+               _loc14_.z = _loc8_.z;
+               if(_loc9_.x > _loc6_)
+               {
+                  _loc10_ = _loc9_.x - _loc8_.x;
+                  _loc11_ = _loc9_.y - _loc8_.y;
+                  _loc12_ = _loc9_.z - _loc8_.z;
+                  _loc13_ = (param1 - _loc8_.x) / _loc10_;
+                  _loc14_ = param4[_loc7_];
+                  _loc7_++;
+                  _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+                  _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+                  _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+               }
+            }
+            else if(_loc9_.x < _loc6_)
+            {
+               _loc10_ = _loc9_.x - _loc8_.x;
+               _loc11_ = _loc9_.y - _loc8_.y;
+               _loc12_ = _loc9_.z - _loc8_.z;
+               _loc13_ = (param1 - _loc8_.x) / _loc10_;
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+               _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+               _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+            }
+            _loc8_ = _loc9_;
+            _loc15_++;
+         }
+         return _loc7_;
+      }
+      
+      protected function §_-Fn§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      {
+         var _loc9_:§_-H9§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:§_-H9§ = null;
+         var _loc6_:Number = param1 - param5;
+         var _loc7_:int = 0;
+         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc15_:int = 0;
+         while(_loc15_ < param2)
+         {
+            _loc9_ = param3[_loc15_];
+            if(_loc8_.y > _loc6_)
+            {
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x;
+               _loc14_.y = _loc8_.y;
+               _loc14_.z = _loc8_.z;
+               if(_loc9_.y < _loc6_)
+               {
+                  _loc10_ = _loc9_.x - _loc8_.x;
+                  _loc11_ = _loc9_.y - _loc8_.y;
+                  _loc12_ = _loc9_.z - _loc8_.z;
+                  _loc13_ = (param1 - _loc8_.y) / _loc11_;
+                  _loc14_ = param4[_loc7_];
+                  _loc7_++;
+                  _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+                  _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+                  _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+               }
+            }
+            else if(_loc9_.y > _loc6_)
+            {
+               _loc10_ = _loc9_.x - _loc8_.x;
+               _loc11_ = _loc9_.y - _loc8_.y;
+               _loc12_ = _loc9_.z - _loc8_.z;
+               _loc13_ = (param1 - _loc8_.y) / _loc11_;
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+               _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+               _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+            }
+            _loc8_ = _loc9_;
+            _loc15_++;
+         }
+         return _loc7_;
+      }
+      
+      protected function §_-Nw§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      {
+         var _loc9_:§_-H9§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:§_-H9§ = null;
+         var _loc6_:Number = param1 + param5;
+         var _loc7_:int = 0;
+         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc15_:int = 0;
+         while(_loc15_ < param2)
+         {
+            _loc9_ = param3[_loc15_];
+            if(_loc8_.y < _loc6_)
+            {
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x;
+               _loc14_.y = _loc8_.y;
+               _loc14_.z = _loc8_.z;
+               if(_loc9_.y > _loc6_)
+               {
+                  _loc10_ = _loc9_.x - _loc8_.x;
+                  _loc11_ = _loc9_.y - _loc8_.y;
+                  _loc12_ = _loc9_.z - _loc8_.z;
+                  _loc13_ = (param1 - _loc8_.y) / _loc11_;
+                  _loc14_ = param4[_loc7_];
+                  _loc7_++;
+                  _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+                  _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+                  _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+               }
+            }
+            else if(_loc9_.y < _loc6_)
+            {
+               _loc10_ = _loc9_.x - _loc8_.x;
+               _loc11_ = _loc9_.y - _loc8_.y;
+               _loc12_ = _loc9_.z - _loc8_.z;
+               _loc13_ = (param1 - _loc8_.y) / _loc11_;
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+               _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+               _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+            }
+            _loc8_ = _loc9_;
+            _loc15_++;
+         }
+         return _loc7_;
+      }
+      
+      protected function §_-89§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      {
+         var _loc9_:§_-H9§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:§_-H9§ = null;
+         var _loc6_:Number = param1 - param5;
+         var _loc7_:int = 0;
+         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc15_:int = 0;
+         while(_loc15_ < param2)
+         {
+            _loc9_ = param3[_loc15_];
+            if(_loc8_.z > _loc6_)
+            {
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x;
+               _loc14_.y = _loc8_.y;
+               _loc14_.z = _loc8_.z;
+               if(_loc9_.z < _loc6_)
+               {
+                  _loc10_ = _loc9_.x - _loc8_.x;
+                  _loc11_ = _loc9_.y - _loc8_.y;
+                  _loc12_ = _loc9_.z - _loc8_.z;
+                  _loc13_ = (param1 - _loc8_.z) / _loc12_;
+                  _loc14_ = param4[_loc7_];
+                  _loc7_++;
+                  _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+                  _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+                  _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+               }
+            }
+            else if(_loc9_.z > _loc6_)
+            {
+               _loc10_ = _loc9_.x - _loc8_.x;
+               _loc11_ = _loc9_.y - _loc8_.y;
+               _loc12_ = _loc9_.z - _loc8_.z;
+               _loc13_ = (param1 - _loc8_.z) / _loc12_;
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+               _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+               _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+            }
+            _loc8_ = _loc9_;
+            _loc15_++;
+         }
+         return _loc7_;
+      }
+      
+      protected function §_-IF§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      {
+         var _loc9_:§_-H9§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:§_-H9§ = null;
+         var _loc6_:Number = param1 + param5;
+         var _loc7_:int = 0;
+         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc15_:int = 0;
+         while(_loc15_ < param2)
+         {
+            _loc9_ = param3[_loc15_];
+            if(_loc8_.z < _loc6_)
+            {
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x;
+               _loc14_.y = _loc8_.y;
+               _loc14_.z = _loc8_.z;
+               if(_loc9_.z > _loc6_)
+               {
+                  _loc10_ = _loc9_.x - _loc8_.x;
+                  _loc11_ = _loc9_.y - _loc8_.y;
+                  _loc12_ = _loc9_.z - _loc8_.z;
+                  _loc13_ = (param1 - _loc8_.z) / _loc12_;
+                  _loc14_ = param4[_loc7_];
+                  _loc7_++;
+                  _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+                  _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+                  _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+               }
+            }
+            else if(_loc9_.z < _loc6_)
+            {
+               _loc10_ = _loc9_.x - _loc8_.x;
+               _loc11_ = _loc9_.y - _loc8_.y;
+               _loc12_ = _loc9_.z - _loc8_.z;
+               _loc13_ = (param1 - _loc8_.z) / _loc12_;
+               _loc14_ = param4[_loc7_];
+               _loc7_++;
+               _loc14_.x = _loc8_.x + _loc13_ * _loc10_;
+               _loc14_.y = _loc8_.y + _loc13_ * _loc11_;
+               _loc14_.z = _loc8_.z + _loc13_ * _loc12_;
+            }
+            _loc8_ = _loc9_;
+            _loc15_++;
+         }
+         return _loc7_;
+      }
+   }
+}
+

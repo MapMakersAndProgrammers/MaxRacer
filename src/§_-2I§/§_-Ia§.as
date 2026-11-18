@@ -1,0 +1,108 @@
+package §_-2I§
+{
+   import §_-8r§.Matrix4;
+   import §_-8r§.§_-H9§;
+   import §_-C4§.§_-3N§;
+   import §_-F7§.§_-8N§;
+   
+   public class §_-Ia§ extends §_-3N§
+   {
+      
+      private static const §_-KT§:Number = 0.005;
+      
+      public var §_-3D§:§_-H9§ = new §_-H9§();
+      
+      public var §_-0D§:Boolean = true;
+      
+      public function §_-Ia§(param1:§_-H9§, param2:int)
+      {
+         super(§_-4v§,param2);
+         this.§_-3D§.copy(param1);
+      }
+      
+      override public function calculateAABB() : §_-8N§
+      {
+         var _loc1_:Matrix4 = null;
+         _loc1_ = transform;
+         var _loc2_:Number = _loc1_.a < 0 ? -_loc1_.a : _loc1_.a;
+         var _loc3_:Number = _loc1_.b < 0 ? -_loc1_.b : _loc1_.b;
+         var _loc4_:Number = _loc1_.c < 0 ? -_loc1_.c : _loc1_.c;
+         §_-H7§.maxX = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         §_-H7§.minX = -§_-H7§.maxX;
+         _loc2_ = _loc1_.e < 0 ? -_loc1_.e : _loc1_.e;
+         _loc3_ = _loc1_.f < 0 ? -_loc1_.f : _loc1_.f;
+         _loc4_ = _loc1_.g < 0 ? -_loc1_.g : _loc1_.g;
+         §_-H7§.maxY = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         §_-H7§.minY = -§_-H7§.maxY;
+         _loc2_ = _loc1_.i < 0 ? -_loc1_.i : _loc1_.i;
+         _loc3_ = _loc1_.j < 0 ? -_loc1_.j : _loc1_.j;
+         _loc4_ = _loc1_.k < 0 ? -_loc1_.k : _loc1_.k;
+         §_-H7§.maxZ = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         §_-H7§.minZ = -§_-H7§.maxZ;
+         §_-H7§.minX += _loc1_.d;
+         §_-H7§.maxX += _loc1_.d;
+         §_-H7§.minY += _loc1_.h;
+         §_-H7§.maxY += _loc1_.h;
+         §_-H7§.minZ += _loc1_.l;
+         §_-H7§.maxZ += _loc1_.l;
+         return §_-H7§;
+      }
+      
+      override public function copyFrom(param1:§_-3N§) : §_-3N§
+      {
+         var _loc2_:§_-Ia§ = param1 as §_-Ia§;
+         if(_loc2_ == null)
+         {
+            return this;
+         }
+         super.copyFrom(_loc2_);
+         this.§_-3D§.copy(_loc2_.§_-3D§);
+         return this;
+      }
+      
+      override public function toString() : String
+      {
+         return "[CollisionRect hs=" + this.§_-3D§ + "]";
+      }
+      
+      override protected function createPrimitive() : §_-3N§
+      {
+         return new §_-Ia§(this.§_-3D§,§_-5J§);
+      }
+      
+      override public function raycast(param1:§_-H9§, param2:§_-H9§, param3:Number, param4:§_-H9§) : Number
+      {
+         var _loc11_:Number = NaN;
+         var _loc5_:Number = param1.x - transform.d;
+         var _loc6_:Number = param1.y - transform.h;
+         var _loc7_:Number = param1.z - transform.l;
+         var _loc8_:Number = transform.a * _loc5_ + transform.e * _loc6_ + transform.i * _loc7_;
+         var _loc9_:Number = transform.b * _loc5_ + transform.f * _loc6_ + transform.j * _loc7_;
+         var _loc10_:Number = transform.c * _loc5_ + transform.g * _loc6_ + transform.k * _loc7_;
+         _loc5_ = transform.a * param2.x + transform.e * param2.y + transform.i * param2.z;
+         _loc6_ = transform.b * param2.x + transform.f * param2.y + transform.j * param2.z;
+         _loc7_ = transform.c * param2.x + transform.g * param2.y + transform.k * param2.z;
+         if(_loc7_ > -param3 && _loc7_ < param3)
+         {
+            return -1;
+         }
+         _loc11_ = -_loc10_ / _loc7_;
+         if(_loc11_ < 0)
+         {
+            return -1;
+         }
+         _loc8_ += _loc5_ * _loc11_;
+         _loc9_ += _loc6_ * _loc11_;
+         _loc10_ = 0;
+         if(_loc8_ < -this.§_-3D§.x - param3 || _loc8_ > this.§_-3D§.x + param3 || _loc9_ < -this.§_-3D§.y - param3 || _loc9_ > this.§_-3D§.y + param3)
+         {
+            return -1;
+         }
+         param4.x = transform.c;
+         param4.y = transform.g;
+         param4.z = transform.k;
+         return _loc11_;
+      }
+   }
+}
+

@@ -1,0 +1,55 @@
+package §_-5z§
+{
+   use namespace collada;
+   
+   public class §_-4y§ extends §_-Jq§
+   {
+      
+      public function §_-4y§(param1:XML, param2:§_-5Y§)
+      {
+         super(param1,param2);
+      }
+      
+      public function prepareSource(param1:int) : §_-Dj§
+      {
+         var _loc2_:§_-Dj§ = §_-6v§.findSource(this.source);
+         if(_loc2_ != null)
+         {
+            _loc2_.§_-JN§();
+            if(_loc2_.§_-2y§ != null && _loc2_.stride >= param1)
+            {
+               return _loc2_;
+            }
+         }
+         else
+         {
+            §_-6v§.logger.logNotFoundError(data.@source[0]);
+         }
+         return null;
+      }
+      
+      public function get source() : XML
+      {
+         return data.@source[0];
+      }
+      
+      public function get §_-57§() : int
+      {
+         var _loc1_:XML = data.@set[0];
+         return _loc1_ == null ? 0 : int(parseInt(_loc1_.toString(),10));
+      }
+      
+      public function get offset() : int
+      {
+         var _loc1_:XML = data.@offset[0];
+         return _loc1_ == null ? 0 : int(parseInt(_loc1_.toString(),10));
+      }
+      
+      public function get semantic() : String
+      {
+         var _loc1_:XML = data.@semantic[0];
+         return _loc1_ == null ? null : _loc1_.toString();
+      }
+   }
+}
+

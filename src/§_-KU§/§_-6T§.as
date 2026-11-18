@@ -1,0 +1,271 @@
+package §_-KU§
+{
+   import §_-OH§.§_-0h§;
+   import §_-U§.Object3D;
+   import alternativa.engine3d.alternativa3d;
+   import flash.geom.Vector3D;
+   
+   use namespace alternativa3d;
+   
+   public class §_-6T§
+   {
+      
+      public var §_-5V§:Number = 0;
+      
+      public var §_-Cg§:int = 0;
+      
+      public var §_-0j§:Object = new Object();
+      
+      public var §_-2y§:Object = new Object();
+      
+      public var transform:§_-0h§ = new §_-0h§();
+      
+      public function §_-6T§()
+      {
+         super();
+      }
+      
+      public function §_-H2§(param1:String, param2:Number, param3:Number) : void
+      {
+         var _loc5_:Number = NaN;
+         var _loc4_:Number = Number(this.§_-0j§[param1]);
+         if(_loc4_ == _loc4_)
+         {
+            _loc4_ += param3;
+            param3 /= _loc4_;
+            _loc5_ = Number(this.§_-2y§[param1]);
+            this.§_-2y§[param1] = (1 - param3) * _loc5_ + param3 * param2;
+            this.§_-0j§[param1] = _loc4_;
+         }
+         else
+         {
+            this.§_-2y§[param1] = param2;
+            this.§_-0j§[param1] = param3;
+         }
+      }
+      
+      private function §_-OP§(param1:Vector3D, param2:Object) : void
+      {
+         var _loc3_:Number = 2 * param1.x * param1.x;
+         var _loc4_:Number = 2 * param1.y * param1.y;
+         var _loc5_:Number = 2 * param1.z * param1.z;
+         var _loc6_:Number = 2 * param1.x * param1.y;
+         var _loc7_:Number = 2 * param1.y * param1.z;
+         var _loc8_:Number = 2 * param1.z * param1.x;
+         var _loc9_:Number = 2 * param1.w * param1.x;
+         var _loc10_:Number = 2 * param1.w * param1.y;
+         var _loc11_:Number = 2 * param1.w * param1.z;
+         var _loc12_:Number = 1 - _loc4_ - _loc5_;
+         var _loc13_:Number = _loc6_ - _loc11_;
+         var _loc14_:Number = _loc6_ + _loc11_;
+         var _loc15_:Number = 1 - _loc3_ - _loc5_;
+         var _loc16_:Number = _loc8_ - _loc10_;
+         var _loc17_:Number = _loc7_ + _loc9_;
+         var _loc18_:Number = 1 - _loc3_ - _loc4_;
+         if(-1 < _loc16_ && _loc16_ < 1)
+         {
+            param2.rotationX = Math.atan2(_loc17_,_loc18_);
+            param2.rotationY = -Math.asin(_loc16_);
+            param2.rotationZ = Math.atan2(_loc14_,_loc12_);
+         }
+         else
+         {
+            param2.rotationX = 0;
+            param2.rotationY = _loc16_ <= -1 ? Math.PI : -Math.PI;
+            param2.rotationY *= 0.5;
+            param2.rotationZ = Math.atan2(-_loc13_,_loc15_);
+         }
+      }
+      
+      public function §_-JB§(param1:Object) : void
+      {
+         var _loc2_:Number = NaN;
+         var _loc3_:Number = NaN;
+         var _loc4_:String = null;
+         if(this.§_-5V§ > 0)
+         {
+            param1.x = this.transform.x;
+            param1.y = this.transform.y;
+            param1.z = this.transform.z;
+            this.§_-OP§(this.transform.rotation,param1);
+            param1.scaleX = this.transform.scaleX;
+            param1.scaleY = this.transform.scaleY;
+            param1.scaleZ = this.transform.scaleZ;
+         }
+         for(_loc4_ in this.§_-2y§)
+         {
+            switch(_loc4_)
+            {
+               case "x":
+                  _loc2_ = Number(this.§_-0j§["x"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.x = (1 - _loc3_) * param1.x + _loc3_ * this.§_-2y§["x"];
+                  break;
+               case "y":
+                  _loc2_ = Number(this.§_-0j§["y"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.y = (1 - _loc3_) * param1.y + _loc3_ * this.§_-2y§["y"];
+                  break;
+               case "z":
+                  _loc2_ = Number(this.§_-0j§["z"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.z = (1 - _loc3_) * param1.z + _loc3_ * this.§_-2y§["z"];
+                  break;
+               case "rotationX":
+                  _loc2_ = Number(this.§_-0j§["rotationX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.rotationX = (1 - _loc3_) * param1.rotationX + _loc3_ * this.§_-2y§["rotationX"];
+                  break;
+               case "rotationY":
+                  _loc2_ = Number(this.§_-0j§["rotationY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.rotationY = (1 - _loc3_) * param1.rotationY + _loc3_ * this.§_-2y§["rotationY"];
+                  break;
+               case "rotationZ":
+                  _loc2_ = Number(this.§_-0j§["rotationZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.rotationZ = (1 - _loc3_) * param1.rotationZ + _loc3_ * this.§_-2y§["rotationZ"];
+                  break;
+               case "scaleX":
+                  _loc2_ = Number(this.§_-0j§["scaleX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.scaleX = (1 - _loc3_) * param1.scaleX + _loc3_ * this.§_-2y§["scaleX"];
+                  break;
+               case "scaleY":
+                  _loc2_ = Number(this.§_-0j§["scaleY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.scaleY = (1 - _loc3_) * param1.scaleY + _loc3_ * this.§_-2y§["scaleY"];
+                  break;
+               case "scaleZ":
+                  _loc2_ = Number(this.§_-0j§["scaleZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.scaleZ = (1 - _loc3_) * param1.scaleZ + _loc3_ * this.§_-2y§["scaleZ"];
+                  break;
+               default:
+                  param1[_loc4_] = this.§_-2y§[_loc4_];
+            }
+         }
+      }
+      
+      public function reset() : void
+      {
+         var _loc1_:String = null;
+         this.§_-5V§ = 0;
+         for(_loc1_ in this.§_-2y§)
+         {
+            delete this.§_-2y§[_loc1_];
+            delete this.§_-0j§[_loc1_];
+         }
+      }
+      
+      public function §_-NQ§(param1:Object3D) : void
+      {
+         var _loc2_:Number = NaN;
+         var _loc3_:Number = NaN;
+         var _loc4_:String = null;
+         if(this.§_-5V§ > 0)
+         {
+            param1.x = this.transform.x;
+            param1.y = this.transform.y;
+            param1.z = this.transform.z;
+            this.§_-1f§(this.transform.rotation,param1);
+            param1.scaleX = this.transform.scaleX;
+            param1.scaleY = this.transform.scaleY;
+            param1.scaleZ = this.transform.scaleZ;
+         }
+         for(_loc4_ in this.§_-2y§)
+         {
+            switch(_loc4_)
+            {
+               case "x":
+                  _loc2_ = Number(this.§_-0j§["x"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.x = (1 - _loc3_) * param1.x + _loc3_ * this.§_-2y§["x"];
+                  break;
+               case "y":
+                  _loc2_ = Number(this.§_-0j§["y"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.y = (1 - _loc3_) * param1.y + _loc3_ * this.§_-2y§["y"];
+                  break;
+               case "z":
+                  _loc2_ = Number(this.§_-0j§["z"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.z = (1 - _loc3_) * param1.z + _loc3_ * this.§_-2y§["z"];
+                  break;
+               case "rotationX":
+                  _loc2_ = Number(this.§_-0j§["rotationX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.rotationX = (1 - _loc3_) * param1.rotationX + _loc3_ * this.§_-2y§["rotationX"];
+                  break;
+               case "rotationY":
+                  _loc2_ = Number(this.§_-0j§["rotationY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.rotationY = (1 - _loc3_) * param1.rotationY + _loc3_ * this.§_-2y§["rotationY"];
+                  break;
+               case "rotationZ":
+                  _loc2_ = Number(this.§_-0j§["rotationZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.rotationZ = (1 - _loc3_) * param1.rotationZ + _loc3_ * this.§_-2y§["rotationZ"];
+                  break;
+               case "scaleX":
+                  _loc2_ = Number(this.§_-0j§["scaleX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.scaleX = (1 - _loc3_) * param1.scaleX + _loc3_ * this.§_-2y§["scaleX"];
+                  break;
+               case "scaleY":
+                  _loc2_ = Number(this.§_-0j§["scaleY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.scaleY = (1 - _loc3_) * param1.scaleY + _loc3_ * this.§_-2y§["scaleY"];
+                  break;
+               case "scaleZ":
+                  _loc2_ = Number(this.§_-0j§["scaleZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
+                  param1.scaleZ = (1 - _loc3_) * param1.scaleZ + _loc3_ * this.§_-2y§["scaleZ"];
+                  break;
+               default:
+                  param1[_loc4_] = this.§_-2y§[_loc4_];
+            }
+         }
+      }
+      
+      private function §_-1f§(param1:Vector3D, param2:Object3D) : void
+      {
+         var _loc3_:Number = 2 * param1.x * param1.x;
+         var _loc4_:Number = 2 * param1.y * param1.y;
+         var _loc5_:Number = 2 * param1.z * param1.z;
+         var _loc6_:Number = 2 * param1.x * param1.y;
+         var _loc7_:Number = 2 * param1.y * param1.z;
+         var _loc8_:Number = 2 * param1.z * param1.x;
+         var _loc9_:Number = 2 * param1.w * param1.x;
+         var _loc10_:Number = 2 * param1.w * param1.y;
+         var _loc11_:Number = 2 * param1.w * param1.z;
+         var _loc12_:Number = 1 - _loc4_ - _loc5_;
+         var _loc13_:Number = _loc6_ - _loc11_;
+         var _loc14_:Number = _loc6_ + _loc11_;
+         var _loc15_:Number = 1 - _loc3_ - _loc5_;
+         var _loc16_:Number = _loc8_ - _loc10_;
+         var _loc17_:Number = _loc7_ + _loc9_;
+         var _loc18_:Number = 1 - _loc3_ - _loc4_;
+         if(-1 < _loc16_ && _loc16_ < 1)
+         {
+            param2.rotationX = Math.atan2(_loc17_,_loc18_);
+            param2.rotationY = -Math.asin(_loc16_);
+            param2.rotationZ = Math.atan2(_loc14_,_loc12_);
+         }
+         else
+         {
+            param2.rotationX = 0;
+            param2.rotationY = _loc16_ <= -1 ? Math.PI : -Math.PI;
+            param2.rotationY *= 0.5;
+            param2.rotationZ = Math.atan2(-_loc13_,_loc15_);
+         }
+      }
+      
+      public function §_-6z§(param1:§_-0h§, param2:Number) : void
+      {
+         this.§_-5V§ += param2;
+         this.transform.final(this.transform,param1,param2 / this.§_-5V§);
+      }
+   }
+}
+

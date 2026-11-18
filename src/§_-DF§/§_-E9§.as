@@ -1,0 +1,169 @@
+package §_-DF§
+{
+   import §_-2I§.§_-1Z§;
+   import §_-2I§.§_-7A§;
+   import §_-64§.§_-HX§;
+   import §_-64§.§_-I4§;
+   import §_-8r§.§_-H9§;
+   import §_-C4§.§_-3N§;
+   import §_-C4§.§_-5H§;
+   
+   public class §_-E9§ implements §_-5H§
+   {
+      
+      private var §_-70§:§_-H9§ = new §_-H9§();
+      
+      private var §_-Cn§:§_-H9§ = new §_-H9§();
+      
+      private var §_-JT§:§_-H9§ = new §_-H9§();
+      
+      private var §_-2r§:§_-H9§ = new §_-H9§();
+      
+      public function §_-E9§()
+      {
+         super();
+      }
+      
+      public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      {
+         var _loc5_:§_-1Z§ = null;
+         var _loc4_:§_-7A§ = param1 as §_-7A§;
+         if(_loc4_ == null)
+         {
+            _loc4_ = param2 as §_-7A§;
+            _loc5_ = param1 as §_-1Z§;
+         }
+         else
+         {
+            _loc5_ = param2 as §_-1Z§;
+         }
+         _loc4_.transform.getAxis(3,this.§_-2r§);
+         _loc5_.transform.getAxis(3,this.§_-JT§);
+         _loc5_.transform.transformPointTransposed(this.§_-2r§,this.§_-70§);
+         var _loc6_:§_-H9§ = _loc5_.§_-3D§;
+         var _loc7_:Number = _loc6_.x + _loc4_.r;
+         var _loc8_:Number = _loc6_.y + _loc4_.r;
+         var _loc9_:Number = _loc6_.z + _loc4_.r;
+         if(this.§_-70§.x > _loc7_ || this.§_-70§.x < -_loc7_ || this.§_-70§.y > _loc8_ || this.§_-70§.y < -_loc8_ || this.§_-70§.z > _loc9_ || this.§_-70§.z < -_loc9_)
+         {
+            return false;
+         }
+         if(this.§_-70§.x > _loc6_.x)
+         {
+            this.§_-Cn§.x = _loc6_.x;
+         }
+         else if(this.§_-70§.x < -_loc6_.x)
+         {
+            this.§_-Cn§.x = -_loc6_.x;
+         }
+         else
+         {
+            this.§_-Cn§.x = this.§_-70§.x;
+         }
+         if(this.§_-70§.y > _loc6_.y)
+         {
+            this.§_-Cn§.y = _loc6_.y;
+         }
+         else if(this.§_-70§.y < -_loc6_.y)
+         {
+            this.§_-Cn§.y = -_loc6_.y;
+         }
+         else
+         {
+            this.§_-Cn§.y = this.§_-70§.y;
+         }
+         if(this.§_-70§.z > _loc6_.z)
+         {
+            this.§_-Cn§.z = _loc6_.z;
+         }
+         else if(this.§_-70§.z < -_loc6_.z)
+         {
+            this.§_-Cn§.z = -_loc6_.z;
+         }
+         else
+         {
+            this.§_-Cn§.z = this.§_-70§.z;
+         }
+         var _loc10_:Number = this.§_-70§.subtract(this.§_-Cn§).§in§();
+         if(_loc10_ > _loc4_.r * _loc4_.r)
+         {
+            return false;
+         }
+         param3.body1 = _loc4_.body;
+         param3.body2 = _loc5_.body;
+         param3.§_-4c§.copy(this.§_-Cn§).transform4(_loc5_.transform).subtract(this.§_-2r§).normalize().§_-Bp§();
+         param3.§_-0Q§ = 1;
+         var _loc11_:§_-I4§ = param3.§_-BR§[0];
+         _loc11_.penetration = _loc4_.r - Math.sqrt(_loc10_);
+         _loc11_.pos.copy(param3.§_-4c§).scale(-_loc4_.r).add(this.§_-2r§);
+         _loc11_.r1.diff(_loc11_.pos,this.§_-2r§);
+         _loc11_.r2.diff(_loc11_.pos,this.§_-JT§);
+         return true;
+      }
+      
+      public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
+      {
+         var _loc4_:§_-1Z§ = null;
+         var _loc3_:§_-7A§ = param1 as §_-7A§;
+         if(_loc3_ == null)
+         {
+            _loc3_ = param2 as §_-7A§;
+            _loc4_ = param1 as §_-1Z§;
+         }
+         else
+         {
+            _loc4_ = param2 as §_-1Z§;
+         }
+         _loc3_.transform.getAxis(3,this.§_-2r§);
+         _loc4_.transform.getAxis(3,this.§_-JT§);
+         _loc4_.transform.transformPointTransposed(this.§_-2r§,this.§_-70§);
+         var _loc5_:§_-H9§ = _loc4_.§_-3D§;
+         var _loc6_:Number = _loc5_.x + _loc3_.r;
+         var _loc7_:Number = _loc5_.y + _loc3_.r;
+         var _loc8_:Number = _loc5_.z + _loc3_.r;
+         if(this.§_-70§.x > _loc6_ || this.§_-70§.x < -_loc6_ || this.§_-70§.y > _loc7_ || this.§_-70§.y < -_loc7_ || this.§_-70§.z > _loc8_ || this.§_-70§.z < -_loc8_)
+         {
+            return false;
+         }
+         if(this.§_-70§.x > _loc5_.x)
+         {
+            this.§_-Cn§.x = _loc5_.x;
+         }
+         else if(this.§_-70§.x < -_loc5_.x)
+         {
+            this.§_-Cn§.x = -_loc5_.x;
+         }
+         else
+         {
+            this.§_-Cn§.x = this.§_-70§.x;
+         }
+         if(this.§_-70§.y > _loc5_.y)
+         {
+            this.§_-Cn§.y = _loc5_.y;
+         }
+         else if(this.§_-70§.y < -_loc5_.y)
+         {
+            this.§_-Cn§.y = -_loc5_.y;
+         }
+         else
+         {
+            this.§_-Cn§.y = this.§_-70§.y;
+         }
+         if(this.§_-70§.z > _loc5_.z)
+         {
+            this.§_-Cn§.z = _loc5_.z;
+         }
+         else if(this.§_-70§.z < -_loc5_.z)
+         {
+            this.§_-Cn§.z = -_loc5_.z;
+         }
+         else
+         {
+            this.§_-Cn§.z = this.§_-70§.z;
+         }
+         var _loc9_:Number = this.§_-70§.subtract(this.§_-Cn§).§in§();
+         return _loc9_ <= _loc3_.r * _loc3_.r;
+      }
+   }
+}
+

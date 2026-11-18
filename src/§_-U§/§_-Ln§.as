@@ -1,0 +1,28 @@
+package §_-U§
+{
+   public class §_-Ln§
+   {
+      
+      public var §_-7m§:int;
+      
+      public var numTriangles:int;
+      
+      public var numJointsInGeometry:int;
+      
+      public var §_-81§:int;
+      
+      public var §_-HF§:Vector.<Number>;
+      
+      public var §_-AC§:Vector.<uint>;
+      
+      public var vertices:Vector.<Number>;
+      
+      public var §_-2j§:int;
+      
+      public function §_-Ln§()
+      {
+         super();
+      }
+   }
+}
+

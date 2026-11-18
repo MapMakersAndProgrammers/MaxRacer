@@ -1,0 +1,728 @@
+package §_-LB§
+{
+   import §_-U§.Object3D;
+   import §_-U§.§_-1§;
+   import §_-U§.§_-3o§;
+   import §_-U§.§_-6j§;
+   import §_-U§.§_-8l§;
+   import §_-U§.§_-KI§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.display3D.Context3D;
+   import flash.display3D.IndexBuffer3D;
+   import flash.display3D.VertexBuffer3D;
+   import flash.geom.Matrix3D;
+   import flash.geom.Vector3D;
+   import flash.utils.Dictionary;
+   
+   use namespace alternativa3d;
+   
+   public class §_-1i§ extends §_-1v§
+   {
+      
+      alternativa3d var §_-3X§:Vector.<IndexBuffer3D>;
+      
+      alternativa3d var §_-Nj§:Vector.<int>;
+      
+      alternativa3d var §_-MJ§:§else§ = new §else§();
+      
+      alternativa3d var §_-JI§:Vector.<int>;
+      
+      alternativa3d var §_-Nf§:Vector.<Vector.<§else§>>;
+      
+      alternativa3d var §_-Df§:Vector.<VertexBuffer3D>;
+      
+      public var §_-LZ§:int = 27;
+      
+      public var §_-3u§:Vector.<§else§>;
+      
+      public function §_-1i§()
+      {
+         super();
+      }
+      
+      override alternativa3d function draw(param1:§_-8l§) : void
+      {
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         if(geometry == null || material == null || this.§_-3u§ == null)
+         {
+            return;
+         }
+         §_-1-§(param1);
+         projectionMatrix.identity();
+         projectionMatrix.append(cameraMatrix);
+         projectionMatrix.append(param1.projectionMatrix);
+         material.update(param1.view.§_-OJ§);
+         this.§_-MJ§.projectionMatrix.identity();
+         this.§_-MJ§.projectionMatrix.append(projectionMatrix);
+         this.§_-MJ§.§_-DQ§.identity();
+         this.§_-MJ§.§_-LD§();
+         var _loc2_:uint = this.§_-3u§.length;
+         if(this.§_-3X§ == null)
+         {
+            this.§_-NL§(param1.view.§_-OJ§,this.§_-LZ§);
+         }
+         if(this.§_-3X§ != null)
+         {
+            _loc3_ = int(this.§_-3X§.length);
+            _loc4_ = 0;
+            while(_loc4_ < _loc3_)
+            {
+               material.drawSkin(this,param1,this.§_-Nf§[_loc4_],this.§_-Nf§[_loc4_].length,this.§_-JI§[_loc4_],this.§_-Df§[_loc4_],this.§_-3X§[_loc4_],this.§_-Nj§[_loc4_]);
+               ++param1.numDraws;
+               param1.numTriangles += this.§_-Nj§[_loc4_];
+               _loc4_++;
+            }
+         }
+         else
+         {
+            geometry.update(param1.view.§_-OJ§);
+            _loc2_ = _loc2_ <= geometry.numJointsInGeometry ? _loc2_ : geometry.numJointsInGeometry;
+            material.drawSkin(this,param1,this.§_-3u§,_loc2_,0,geometry.vertexBuffer,geometry.indexBuffer,geometry.numTriangles);
+            ++param1.numDraws;
+            param1.numTriangles += geometry.numTriangles;
+         }
+      }
+      
+      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:§_-8l§ = null) : §_-KI§
+      {
+         var _loc5_:int = 0;
+         var _loc6_:§_-1§ = null;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc14_:Number = NaN;
+         var _loc15_:Number = NaN;
+         var _loc16_:Vector3D = null;
+         var _loc17_:§_-6j§ = null;
+         var _loc18_:Number = NaN;
+         var _loc19_:§_-6j§ = null;
+         var _loc20_:Vector3D = null;
+         var _loc21_:int = 0;
+         var _loc22_:Number = NaN;
+         var _loc23_:int = 0;
+         var _loc24_:§else§ = null;
+         var _loc25_:Number = NaN;
+         var _loc26_:§_-3o§ = null;
+         var _loc27_:Vector3D = null;
+         var _loc28_:Vector3D = null;
+         var _loc29_:Vector3D = null;
+         var _loc30_:Number = NaN;
+         var _loc31_:Number = NaN;
+         var _loc32_:Number = NaN;
+         var _loc33_:Number = NaN;
+         var _loc34_:Number = NaN;
+         var _loc35_:Number = NaN;
+         var _loc36_:Number = NaN;
+         var _loc37_:Number = NaN;
+         var _loc38_:Number = NaN;
+         var _loc39_:Number = NaN;
+         var _loc40_:Number = NaN;
+         var _loc41_:Number = NaN;
+         var _loc42_:Number = NaN;
+         var _loc43_:Number = NaN;
+         var _loc44_:Number = NaN;
+         var _loc45_:Number = NaN;
+         var _loc46_:§_-3o§ = null;
+         var _loc47_:§_-KI§ = null;
+         if(param3 != null && Boolean(param3[this]))
+         {
+            return null;
+         }
+         this.§_-MJ§.composeMatrix();
+         this.§_-MJ§.§_-LD§();
+         var _loc7_:Dictionary = new Dictionary();
+         var _loc8_:Vector.<Number> = new Vector.<Number>(3);
+         var _loc9_:Vector.<Number> = new Vector.<Number>(3);
+         for each(_loc6_ in geometry._vertices)
+         {
+            _loc20_ = new Vector3D();
+            _loc7_[_loc6_] = _loc20_;
+            _loc8_[0] = _loc6_.x;
+            _loc8_[1] = _loc6_.y;
+            _loc8_[2] = _loc6_.z;
+            _loc21_ = int(_loc6_.§_-1u§.length);
+            _loc22_ = 0;
+            _loc5_ = 0;
+            while(_loc5_ < _loc21_)
+            {
+               _loc22_ += _loc6_.§_-5F§[_loc5_];
+               _loc5_++;
+            }
+            _loc5_ = 0;
+            while(_loc5_ < _loc21_)
+            {
+               _loc23_ = int(_loc6_.§_-1u§[_loc5_]);
+               _loc24_ = this.§_-3u§[_loc23_];
+               _loc24_.cameraMatrix.transformVectors(_loc8_,_loc9_);
+               _loc25_ = _loc6_.§_-5F§[_loc5_] / _loc22_;
+               _loc20_.x += _loc9_[0] * _loc25_;
+               _loc20_.y += _loc9_[1] * _loc25_;
+               _loc20_.z += _loc9_[2] * _loc25_;
+               _loc5_++;
+            }
+         }
+         _loc10_ = param1.x;
+         _loc11_ = param1.y;
+         _loc12_ = param1.z;
+         _loc13_ = param2.x;
+         _loc14_ = param2.y;
+         _loc15_ = param2.z;
+         _loc18_ = 1e+22;
+         for each(_loc19_ in geometry._faces)
+         {
+            _loc26_ = _loc19_.§_-NT§;
+            _loc27_ = _loc7_[_loc26_.§_-CC§];
+            _loc26_ = _loc26_.next;
+            _loc28_ = _loc7_[_loc26_.§_-CC§];
+            _loc26_ = _loc26_.next;
+            _loc29_ = _loc7_[_loc26_.§_-CC§];
+            _loc30_ = _loc28_.x - _loc27_.x;
+            _loc31_ = _loc28_.y - _loc27_.y;
+            _loc32_ = _loc28_.z - _loc27_.z;
+            _loc33_ = _loc29_.x - _loc27_.x;
+            _loc34_ = _loc29_.y - _loc27_.y;
+            _loc35_ = _loc29_.z - _loc27_.z;
+            _loc36_ = _loc35_ * _loc31_ - _loc34_ * _loc32_;
+            _loc37_ = _loc33_ * _loc32_ - _loc35_ * _loc30_;
+            _loc38_ = _loc34_ * _loc30_ - _loc33_ * _loc31_;
+            _loc39_ = _loc36_ * _loc36_ + _loc37_ * _loc37_ + _loc38_ * _loc38_;
+            if(_loc39_ > 0.001)
+            {
+               _loc39_ = 1 / Math.sqrt(_loc39_);
+               _loc36_ *= _loc39_;
+               _loc37_ *= _loc39_;
+               _loc38_ *= _loc39_;
+            }
+            _loc40_ = _loc13_ * _loc36_ + _loc14_ * _loc37_ + _loc15_ * _loc38_;
+            if(_loc40_ < 0)
+            {
+               _loc41_ = _loc10_ * _loc36_ + _loc11_ * _loc37_ + _loc12_ * _loc38_ - (_loc27_.x * _loc36_ + _loc27_.y * _loc37_ + _loc27_.z * _loc38_);
+               if(_loc41_ > 0)
+               {
+                  _loc42_ = -_loc41_ / _loc40_;
+                  if(_loc16_ == null || _loc42_ < _loc18_)
+                  {
+                     _loc43_ = _loc10_ + _loc13_ * _loc42_;
+                     _loc44_ = _loc11_ + _loc14_ * _loc42_;
+                     _loc45_ = _loc12_ + _loc15_ * _loc42_;
+                     _loc46_ = _loc19_.§_-NT§;
+                     while(_loc46_ != null)
+                     {
+                        _loc27_ = _loc7_[_loc46_.§_-CC§];
+                        _loc28_ = _loc46_.next != null ? _loc7_[_loc46_.next.§_-CC§] : _loc7_[_loc19_.§_-NT§.§_-CC§];
+                        _loc30_ = _loc28_.x - _loc27_.x;
+                        _loc31_ = _loc28_.y - _loc27_.y;
+                        _loc32_ = _loc28_.z - _loc27_.z;
+                        _loc33_ = _loc43_ - _loc27_.x;
+                        _loc34_ = _loc44_ - _loc27_.y;
+                        _loc35_ = _loc45_ - _loc27_.z;
+                        if((_loc35_ * _loc31_ - _loc34_ * _loc32_) * _loc36_ + (_loc33_ * _loc32_ - _loc35_ * _loc30_) * _loc37_ + (_loc34_ * _loc30_ - _loc33_ * _loc31_) * _loc38_ < 0)
+                        {
+                           break;
+                        }
+                        _loc46_ = _loc46_.next;
+                     }
+                     if(_loc46_ == null)
+                     {
+                        if(_loc42_ < _loc18_)
+                        {
+                           _loc18_ = _loc42_;
+                           if(_loc16_ == null)
+                           {
+                              _loc16_ = new Vector3D();
+                           }
+                           _loc16_.x = _loc43_;
+                           _loc16_.y = _loc44_;
+                           _loc16_.z = _loc45_;
+                           _loc17_ = _loc19_;
+                        }
+                     }
+                  }
+               }
+            }
+         }
+         if(_loc16_ != null)
+         {
+            _loc47_ = new §_-KI§();
+            _loc47_.object = this;
+            _loc47_.§_-0U§ = _loc17_;
+            _loc47_.point = _loc16_;
+            _loc47_.time = _loc18_;
+            return _loc47_;
+         }
+         return null;
+      }
+      
+      public function get §_-Mv§() : int
+      {
+         return this.§_-MJ§.§_-Mv§;
+      }
+      
+      override public function clone() : Object3D
+      {
+         var _loc1_:§_-1i§ = new §_-1i§();
+         _loc1_.cloneBaseProperties(this);
+         return _loc1_;
+      }
+      
+      override alternativa3d function updateBounds(param1:Object3D, param2:Matrix3D = null) : void
+      {
+         var _loc3_:int = 0;
+         var _loc4_:Vector.<Number> = null;
+         var _loc5_:Vector.<Number> = null;
+         var _loc6_:§_-1§ = null;
+         var _loc7_:Number = NaN;
+         var _loc8_:Number = NaN;
+         var _loc9_:Number = NaN;
+         var _loc10_:int = 0;
+         var _loc11_:Number = NaN;
+         var _loc12_:int = 0;
+         var _loc13_:§else§ = null;
+         var _loc14_:Number = NaN;
+         if(geometry != null)
+         {
+            this.§_-MJ§.composeMatrix();
+            if(param2 != null)
+            {
+               this.§_-MJ§.cameraMatrix.append(param2);
+            }
+            this.§_-MJ§.§_-LD§();
+            _loc4_ = new Vector.<Number>(3);
+            _loc5_ = new Vector.<Number>(3);
+            for each(_loc6_ in geometry._vertices)
+            {
+               _loc7_ = 0;
+               _loc8_ = 0;
+               _loc9_ = 0;
+               _loc4_[0] = _loc6_.x;
+               _loc4_[1] = _loc6_.y;
+               _loc4_[2] = _loc6_.z;
+               _loc10_ = int(_loc6_.§_-1u§.length);
+               _loc11_ = 0;
+               _loc3_ = 0;
+               while(_loc3_ < _loc10_)
+               {
+                  _loc11_ += _loc6_.§_-5F§[_loc3_];
+                  _loc3_++;
+               }
+               _loc3_ = 0;
+               while(_loc3_ < _loc10_)
+               {
+                  _loc12_ = int(_loc6_.§_-1u§[_loc3_]);
+                  _loc13_ = this.§_-3u§[_loc12_];
+                  _loc13_.cameraMatrix.transformVectors(_loc4_,_loc5_);
+                  _loc14_ = _loc6_.§_-5F§[_loc3_] / _loc11_;
+                  _loc7_ += _loc5_[0] * _loc14_;
+                  _loc8_ += _loc5_[1] * _loc14_;
+                  _loc9_ += _loc5_[2] * _loc14_;
+                  _loc3_++;
+               }
+               if(_loc7_ < param1.boundMinX)
+               {
+                  param1.boundMinX = _loc7_;
+               }
+               if(_loc7_ > param1.boundMaxX)
+               {
+                  param1.boundMaxX = _loc7_;
+               }
+               if(_loc8_ < param1.boundMinY)
+               {
+                  param1.boundMinY = _loc8_;
+               }
+               if(_loc8_ > param1.boundMaxY)
+               {
+                  param1.boundMaxY = _loc8_;
+               }
+               if(_loc9_ < param1.boundMinZ)
+               {
+                  param1.boundMinZ = _loc9_;
+               }
+               if(_loc9_ > param1.boundMaxZ)
+               {
+                  param1.boundMaxZ = _loc9_;
+               }
+            }
+         }
+      }
+      
+      override protected function cloneBaseProperties(param1:Object3D) : void
+      {
+         super.cloneBaseProperties(param1);
+         var _loc2_:§_-1i§ = §_-1i§(param1);
+         this.§_-MJ§ = §else§(_loc2_.§_-MJ§.clone());
+         this.§_-LZ§ = _loc2_.§_-LZ§;
+         if(_loc2_.§_-3u§ != null)
+         {
+            this.§_-3u§ = new Vector.<§else§>().concat(_loc2_.§_-3u§);
+            this.§_-1D§(this.§_-MJ§,_loc2_.§_-MJ§);
+         }
+      }
+      
+      public function §return§(param1:§else§) : §else§
+      {
+         return this.§_-MJ§.§return§(param1);
+      }
+      
+      public function §_-6x§(param1:int) : §else§
+      {
+         return this.§_-MJ§.§_-6x§(param1);
+      }
+      
+      public function §_-A3§(param1:§else§) : §else§
+      {
+         return this.§_-MJ§.§_-A3§(param1);
+      }
+      
+      private function §_-1D§(param1:§else§, param2:§else§) : void
+      {
+         var _loc5_:§else§ = null;
+         var _loc6_:§else§ = null;
+         var _loc7_:int = 0;
+         var _loc3_:int = 0;
+         var _loc4_:int = param1.§_-Mv§;
+         while(_loc3_ < _loc4_)
+         {
+            _loc5_ = param1.§_-6x§(_loc3_);
+            _loc6_ = param2.§_-6x§(_loc3_);
+            _loc7_ = this.§_-3u§.indexOf(_loc6_);
+            if(_loc7_ >= 0)
+            {
+               this.§_-3u§[_loc7_] = _loc5_;
+            }
+            this.§_-1D§(_loc5_,_loc6_);
+            _loc3_++;
+         }
+      }
+      
+      alternativa3d function §_-NL§(param1:Context3D, param2:int) : void
+      {
+         var _loc3_:int = 0;
+         var _loc4_:int = 0;
+         var _loc5_:* = undefined;
+         var _loc6_:* = undefined;
+         var _loc7_:§else§ = null;
+         var _loc8_:int = 0;
+         var _loc9_:* = 0;
+         var _loc10_:§_-6j§ = null;
+         var _loc11_:§_-3o§ = null;
+         var _loc19_:Dictionary = null;
+         var _loc20_:§_-3o§ = null;
+         var _loc21_:uint = 0;
+         var _loc22_:int = 0;
+         var _loc23_:Dictionary = null;
+         var _loc24_:Dictionary = null;
+         var _loc25_:Boolean = false;
+         var _loc26_:§else§ = null;
+         var _loc27_:Dictionary = null;
+         var _loc28_:Dictionary = null;
+         var _loc29_:Vector.<§else§> = null;
+         var _loc30_:§_-1§ = null;
+         var _loc31_:int = 0;
+         var _loc32_:int = 0;
+         var _loc33_:Dictionary = null;
+         var _loc34_:int = 0;
+         var _loc35_:int = 0;
+         var _loc36_:Vector.<Number> = null;
+         var _loc37_:int = 0;
+         var _loc38_:Vector.<uint> = null;
+         var _loc39_:int = 0;
+         var _loc40_:int = 0;
+         var _loc41_:Number = NaN;
+         var _loc42_:int = 0;
+         var _loc43_:§_-3o§ = null;
+         var _loc44_:§_-3o§ = null;
+         var _loc45_:§_-3o§ = null;
+         var _loc12_:Dictionary = new Dictionary();
+         var _loc13_:Dictionary = new Dictionary();
+         var _loc14_:Dictionary = new Dictionary();
+         var _loc15_:Vector.<Dictionary> = new Vector.<Dictionary>();
+         var _loc16_:Vector.<Dictionary> = new Vector.<Dictionary>();
+         geometry.calculateTBNs(true,false);
+         var _loc17_:int = int(this.§_-3u§.length);
+         _loc3_ = 0;
+         while(_loc3_ < _loc17_)
+         {
+            _loc7_ = this.§_-3u§[_loc3_];
+            _loc12_[_loc7_] = new Dictionary();
+            _loc13_[_loc7_] = new Dictionary();
+            _loc14_[_loc7_] = true;
+            _loc3_++;
+         }
+         for each(_loc10_ in geometry._faces)
+         {
+            _loc11_ = _loc10_.§_-NT§;
+            while(_loc11_ != null)
+            {
+               for each(_loc9_ in _loc11_.§_-CC§.§_-1u§)
+               {
+                  _loc7_ = this.§_-3u§[_loc9_];
+                  _loc13_[_loc7_][_loc10_] = true;
+                  _loc19_ = _loc12_[_loc7_];
+                  _loc20_ = _loc10_.§_-NT§;
+                  while(_loc20_ != null)
+                  {
+                     for each(_loc21_ in _loc20_.§_-CC§.§_-1u§)
+                     {
+                        _loc19_[this.§_-3u§[_loc21_]] = true;
+                     }
+                     _loc20_ = _loc20_.next;
+                  }
+               }
+               _loc11_ = _loc11_.next;
+            }
+         }
+         for(_loc6_ in _loc12_)
+         {
+            _loc7_ = _loc6_;
+            delete _loc12_[_loc7_][_loc7_];
+            _loc8_ = 1;
+            for(_loc5_ in _loc12_[_loc7_])
+            {
+               _loc8_++;
+            }
+            if(_loc8_ > param2)
+            {
+               throw new Error("Cannot devide skin.");
+            }
+         }
+         while(true)
+         {
+            _loc6_ = null;
+            var _loc46_:int = 0;
+            var _loc47_:* = _loc14_;
+            for(_loc6_ in _loc47_)
+            {
+            }
+            if(_loc6_ == null)
+            {
+               break;
+            }
+            _loc7_ = _loc6_;
+            delete _loc14_[_loc6_];
+            _loc22_ = 1;
+            _loc23_ = new Dictionary();
+            _loc15_.push(_loc23_);
+            _loc23_[_loc7_] = true;
+            _loc24_ = new Dictionary();
+            _loc16_.push(_loc24_);
+            for(_loc6_ in _loc12_[_loc7_])
+            {
+               _loc24_[_loc6_] = true;
+               _loc22_++;
+            }
+            loop11:
+            do
+            {
+               _loc25_ = false;
+               _loc46_ = 0;
+               _loc47_ = _loc24_;
+               do
+               {
+                  for(_loc6_ in _loc47_)
+                  {
+                     _loc26_ = _loc6_;
+                     _loc8_ = 0;
+                     for(_loc5_ in _loc12_[_loc26_])
+                     {
+                        if(!_loc23_[_loc5_] && !_loc24_[_loc5_])
+                        {
+                           _loc8_++;
+                        }
+                        if(_loc22_ + _loc8_ > param2)
+                        {
+                           break;
+                        }
+                     }
+                  }
+                  continue loop11;
+               }
+               while(_loc22_ + _loc8_ > param2);
+               _loc23_[_loc26_] = true;
+               delete _loc14_[_loc26_];
+               delete _loc24_[_loc26_];
+               for(_loc5_ in _loc12_[_loc26_])
+               {
+                  if(!_loc23_[_loc5_] && !_loc24_[_loc5_])
+                  {
+                     _loc24_[_loc5_] = true;
+                     _loc22_++;
+                  }
+               }
+               _loc25_ = true;
+            }
+            while(_loc25_);
+         }
+         var _loc18_:int = 0;
+         this.§_-Nf§ = new Vector.<Vector.<§else§>>();
+         this.§_-Df§ = new Vector.<VertexBuffer3D>();
+         this.§_-3X§ = new Vector.<IndexBuffer3D>();
+         this.§_-Nj§ = new Vector.<int>();
+         this.§_-JI§ = new Vector.<int>();
+         _loc3_ = 0;
+         while(_loc3_ < _loc15_.length)
+         {
+            _loc27_ = new Dictionary();
+            _loc28_ = new Dictionary();
+            _loc29_ = new Vector.<§else§>();
+            for(_loc6_ in _loc15_[_loc3_])
+            {
+               _loc7_ = _loc6_;
+               for(_loc5_ in _loc13_[_loc7_])
+               {
+                  _loc28_[_loc5_] = true;
+                  delete _loc13_[_loc7_][_loc5_];
+               }
+            }
+            for(_loc6_ in _loc16_[_loc3_])
+            {
+               _loc7_ = _loc6_;
+               for(_loc5_ in _loc28_)
+               {
+                  delete _loc13_[_loc7_][_loc5_];
+               }
+            }
+            for(_loc5_ in _loc28_)
+            {
+               _loc10_ = _loc5_;
+               _loc11_ = _loc10_.§_-NT§;
+               while(_loc11_ != null)
+               {
+                  _loc27_[_loc11_.§_-CC§] = true;
+                  _loc11_ = _loc11_.next;
+               }
+            }
+            _loc31_ = 0;
+            _loc32_ = 0;
+            _loc33_ = new Dictionary();
+            _loc34_ = 0;
+            for(_loc5_ in _loc27_)
+            {
+               _loc30_ = _loc5_;
+               _loc32_++;
+               _loc40_ = int(_loc30_.§_-1u§.length);
+               if(_loc40_ > _loc34_)
+               {
+                  _loc34_ = _loc40_;
+               }
+               _loc4_ = 0;
+               while(_loc4_ < _loc40_)
+               {
+                  _loc33_[this.§_-3u§[_loc30_.§_-1u§[_loc4_]]] = true;
+                  _loc4_++;
+               }
+            }
+            if(_loc34_ % 2 > 0)
+            {
+               _loc34_++;
+            }
+            _loc35_ = 0;
+            for(_loc6_ in _loc33_)
+            {
+               _loc7_ = _loc6_;
+               _loc7_.index = _loc35_;
+               _loc29_[_loc35_] = _loc7_;
+               _loc35_++;
+            }
+            _loc31_ += _loc34_ * 2 + 5 + 7;
+            _loc36_ = new Vector.<Number>(_loc32_ * _loc31_);
+            _loc37_ = 0;
+            for(_loc5_ in _loc27_)
+            {
+               _loc30_ = _loc5_;
+               _loc9_ = int(_loc31_ * _loc37_);
+               _loc36_[int(_loc9_++)] = _loc30_.§_-JQ§;
+               _loc36_[int(_loc9_++)] = _loc30_.§with§;
+               _loc36_[int(_loc9_++)] = _loc30_.§_-Di§;
+               _loc36_[int(_loc9_++)] = _loc30_.§_-Br§;
+               _loc36_[int(_loc9_++)] = _loc30_.§_-4§;
+               if(_loc30_.§_-4c§ == null)
+               {
+                  _loc36_[int(_loc9_++)] = 0;
+                  _loc36_[int(_loc9_++)] = 0;
+                  _loc36_[int(_loc9_++)] = 1;
+               }
+               else
+               {
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-4c§.x;
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-4c§.y;
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-4c§.z;
+               }
+               if(_loc30_.§_-75§ == null)
+               {
+                  _loc36_[int(_loc9_++)] = 0;
+                  _loc36_[int(_loc9_++)] = 1;
+                  _loc36_[int(_loc9_++)] = 0;
+                  _loc36_[int(_loc9_++)] = 1;
+               }
+               else
+               {
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.x;
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.y;
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.z;
+                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.w;
+               }
+               _loc41_ = 0;
+               _loc42_ = int(_loc30_.§_-1u§.length);
+               _loc4_ = 0;
+               while(_loc4_ < _loc42_)
+               {
+                  _loc41_ += _loc30_.§_-5F§[_loc4_];
+                  _loc4_++;
+               }
+               if(_loc41_ > 0)
+               {
+                  _loc4_ = 0;
+                  while(_loc4_ < _loc42_)
+                  {
+                     _loc36_[int(_loc9_++)] = this.§_-3u§[_loc30_.§_-1u§[_loc4_]].index * 4;
+                     _loc36_[int(_loc9_++)] = _loc30_.§_-5F§[_loc4_] / _loc41_;
+                     _loc4_++;
+                  }
+               }
+               _loc4_ = _loc42_;
+               while(_loc4_ < _loc34_)
+               {
+                  _loc36_[int(_loc9_++)] = 0;
+                  _loc36_[int(_loc9_++)] = 0;
+                  _loc4_++;
+               }
+               _loc30_.index = _loc37_;
+               _loc37_++;
+            }
+            _loc38_ = new Vector.<uint>();
+            _loc39_ = 0;
+            for(_loc5_ in _loc28_)
+            {
+               _loc10_ = _loc5_;
+               _loc43_ = _loc10_.§_-NT§;
+               _loc44_ = _loc43_.next;
+               _loc45_ = _loc44_.next;
+               while(_loc45_ != null)
+               {
+                  _loc38_.push(_loc43_.§_-CC§.index);
+                  _loc38_.push(_loc44_.§_-CC§.index);
+                  _loc38_.push(_loc45_.§_-CC§.index);
+                  _loc44_ = _loc45_;
+                  _loc39_++;
+                  _loc45_ = _loc45_.next;
+               }
+            }
+            if(_loc39_ > 0)
+            {
+               this.§_-Nf§[_loc18_] = _loc29_;
+               this.§_-Nj§[_loc18_] = _loc39_;
+               this.§_-JI§[_loc18_] = _loc34_;
+               this.§_-Df§[_loc18_] = param1.createVertexBuffer(_loc32_,_loc31_);
+               this.§_-Df§[_loc18_].uploadFromVector(_loc36_,0,_loc32_);
+               this.§_-3X§[_loc18_] = param1.createIndexBuffer(_loc38_.length);
+               this.§_-3X§[_loc18_].uploadFromVector(_loc38_,0,_loc38_.length);
+               _loc18_++;
+            }
+            _loc3_++;
+         }
+      }
+   }
+}
+

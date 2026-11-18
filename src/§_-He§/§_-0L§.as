@@ -1,0 +1,573 @@
+package §_-He§
+{
+   import §_-5k§.§_-9f§;
+   import §_-5z§.§_-5Y§;
+   import §_-5z§.§_-7l§;
+   import §_-5z§.§_-8e§;
+   import §_-5z§.§_-AV§;
+   import §_-9S§.§_-Ck§;
+   import §_-9S§.§_-E-§;
+   import §_-9S§.§_-Ip§;
+   import §_-KU§.§_-OW§;
+   import §_-OH§.§_-7z§;
+   import §_-U§.Object3D;
+   import §_-U§.Object3DContainer;
+   import alternativa.engine3d.alternativa3d;
+   import flash.utils.Dictionary;
+   
+   use namespace alternativa3d;
+   
+   public class §_-0L§
+   {
+      
+      private var §_-1s§:Dictionary;
+      
+      public var §_-Gh§:Vector.<Object3D>;
+      
+      public var §_-7u§:Vector.<Object3D>;
+      
+      public var §_-Gf§:Vector.<§_-Ck§>;
+      
+      public var §_-25§:Vector.<§_-9f§>;
+      
+      public var §_-JH§:Vector.<§_-Ip§>;
+      
+      public var §_-7U§:Vector.<§_-OW§>;
+      
+      public var §_-Gu§:Vector.<Object3D>;
+      
+      public function §_-0L§()
+      {
+         super();
+      }
+      
+      public static function §_-Gz§(param1:XML) : §_-OW§
+      {
+         var _loc2_:§_-5Y§ = new §_-5Y§(param1);
+         var _loc3_:§_-OW§ = new §_-OW§();
+         §_-KH§(_loc3_,_loc2_.scene.nodes);
+         return _loc3_.§_-No§ > 0 ? _loc3_ : null;
+      }
+      
+      private static function §_-KH§(param1:§_-OW§, param2:Vector.<§_-8e§>) : void
+      {
+         var _loc5_:§_-8e§ = null;
+         var _loc6_:§_-OW§ = null;
+         var _loc7_:int = 0;
+         var _loc8_:int = 0;
+         var _loc9_:§_-7z§ = null;
+         var _loc3_:int = 0;
+         var _loc4_:int = int(param2.length);
+         while(_loc3_ < _loc4_)
+         {
+            _loc5_ = param2[_loc3_];
+            _loc6_ = _loc5_.§_-Gz§();
+            if(_loc6_ != null)
+            {
+               _loc7_ = 0;
+               _loc8_ = _loc6_.§_-No§;
+               while(_loc7_ < _loc8_)
+               {
+                  _loc9_ = _loc6_.§_-8-§(_loc7_);
+                  param1.§_-3s§(_loc9_);
+                  _loc7_++;
+               }
+            }
+            else
+            {
+               param1.§_-3s§(_loc5_.§_-24§());
+            }
+            §_-KH§(param1,_loc5_.nodes);
+            _loc3_++;
+         }
+      }
+      
+      private function addObject(param1:§_-AV§, param2:Object3D, param3:String) : Object3D
+      {
+         var _loc4_:Object3D = param1.object as Object3D;
+         this.§_-7u§.push(_loc4_);
+         this.§_-Gh§.push(param2);
+         if(param2 == null)
+         {
+            this.§_-Gu§.push(_loc4_);
+         }
+         var _loc5_:Object3DContainer = param2 as Object3DContainer;
+         if(_loc5_ != null)
+         {
+            _loc5_.addChild(_loc4_);
+         }
+         if(_loc4_ is §_-9f§)
+         {
+            this.§_-25§.push(§_-9f§(_loc4_));
+         }
+         if(param1.§_-3§ != null)
+         {
+            this.§_-7U§.push(param1.§_-3§);
+         }
+         if(param3)
+         {
+            this.§_-1s§[_loc4_] = param3;
+         }
+         return _loc4_;
+      }
+      
+      private function §_-Ie§(param1:Vector.<§_-AV§>, param2:Object3D, param3:String) : Object3D
+      {
+         var _loc4_:Object3D = this.addObject(param1[0],param2,param3);
+         var _loc5_:int = 1;
+         var _loc6_:int = int(param1.length);
+         while(_loc5_ < _loc6_)
+         {
+            this.addObject(param1[_loc5_],param2,param3);
+            _loc5_++;
+         }
+         return _loc4_;
+      }
+      
+      public function §_-0b§() : void
+      {
+         this.§_-7u§ = null;
+         this.§_-Gh§ = null;
+         this.§_-Gu§ = null;
+         this.§_-25§ = null;
+         this.§_-7U§ = null;
+         this.§_-JH§ = null;
+         this.§_-Gf§ = null;
+         this.§_-1s§ = null;
+      }
+      
+      private function §_-Ic§(param1:§_-8e§, param2:Boolean) : Boolean
+      {
+         var _loc6_:§_-8e§ = null;
+         var _loc3_:Vector.<§_-8e§> = param1.nodes;
+         var _loc4_:int = 0;
+         var _loc5_:int = int(_loc3_.length);
+         while(_loc4_ < _loc5_)
+         {
+            _loc6_ = _loc3_[_loc4_];
+            _loc6_.§_-JN§();
+            if(_loc6_.§_-0l§ != null)
+            {
+               return true;
+            }
+            if(_loc6_.skinOrTopmostJoint == false)
+            {
+               if(param2 == false)
+               {
+                  return true;
+               }
+            }
+            if(this.§_-Ic§(_loc6_,true))
+            {
+               return true;
+            }
+            _loc4_++;
+         }
+         return false;
+      }
+      
+      private function §_-3Y§(param1:XML) : §_-5Y§
+      {
+         this.§_-0b§();
+         this.§_-7u§ = new Vector.<Object3D>();
+         this.§_-Gh§ = new Vector.<Object3D>();
+         this.§_-Gu§ = new Vector.<Object3D>();
+         this.§_-25§ = new Vector.<§_-9f§>();
+         this.§_-7U§ = new Vector.<§_-OW§>();
+         this.§_-JH§ = new Vector.<§_-Ip§>();
+         this.§_-Gf§ = new Vector.<§_-Ck§>();
+         this.§_-1s§ = new Dictionary();
+         return new §_-5Y§(param1);
+      }
+      
+      private function §_-7T§(param1:String) : String
+      {
+         var _loc2_:int = param1.indexOf("://");
+         _loc2_ = _loc2_ < 0 ? 0 : int(_loc2_ + 3);
+         var _loc3_:int = param1.indexOf("?",_loc2_);
+         _loc3_ = _loc3_ < 0 ? param1.indexOf("#",_loc2_) : _loc3_;
+         var _loc4_:String = param1.substring(_loc2_,_loc3_ < 0 ? 2147483647 : _loc3_);
+         _loc4_ = _loc4_.replace(/\\/g,"/");
+         var _loc5_:int = param1.indexOf("file://");
+         if(_loc5_ >= 0)
+         {
+            if(param1.charAt(_loc2_) == "/")
+            {
+               return "file://" + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
+            }
+            return "file:///" + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
+         }
+         return param1.substring(0,_loc2_) + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
+      }
+      
+      public function §_-6G§(param1:Object3D) : String
+      {
+         return this.§_-1s§[param1];
+      }
+      
+      private function §_-My§(param1:String, param2:String) : String
+      {
+         var _loc5_:int = 0;
+         var _loc6_:String = null;
+         var _loc7_:String = null;
+         var _loc8_:String = null;
+         var _loc9_:int = 0;
+         var _loc10_:int = 0;
+         var _loc11_:int = 0;
+         var _loc12_:String = null;
+         var _loc13_:String = null;
+         if(param2 == "")
+         {
+            return param1;
+         }
+         if(param1.charAt(0) == "." && param1.charAt(1) == "/")
+         {
+            return param2 + param1.substr(1);
+         }
+         if(param1.charAt(0) == "/")
+         {
+            return param1;
+         }
+         if(param1.charAt(0) == "." && param1.charAt(1) == ".")
+         {
+            _loc5_ = param1.indexOf("?");
+            _loc5_ = _loc5_ < 0 ? param1.indexOf("#") : _loc5_;
+            if(_loc5_ < 0)
+            {
+               _loc7_ = "";
+               _loc6_ = param1;
+            }
+            else
+            {
+               _loc7_ = param1.substring(_loc5_);
+               _loc6_ = param1.substring(0,_loc5_);
+            }
+            _loc9_ = param2.indexOf("/");
+            _loc10_ = param2.indexOf(":");
+            _loc11_ = param2.indexOf("//");
+            if(_loc11_ < 0 || _loc11_ > _loc9_)
+            {
+               if(_loc10_ >= 0 && _loc10_ < _loc9_)
+               {
+                  _loc12_ = param2.substring(0,_loc10_ + 1);
+                  _loc8_ = param2.substring(_loc10_ + 1);
+                  if(_loc8_.charAt(0) == "/")
+                  {
+                     return _loc12_ + "/" + this.§_-Om§(_loc6_,_loc8_.substring(1),false) + _loc7_;
+                  }
+                  return _loc12_ + this.§_-Om§(_loc6_,_loc8_,false) + _loc7_;
+               }
+               if(param2.charAt(0) == "/")
+               {
+                  return "/" + this.§_-Om§(_loc6_,param2.substring(1),false) + _loc7_;
+               }
+               return this.§_-Om§(_loc6_,param2,true) + _loc7_;
+            }
+            _loc9_ = param2.indexOf("/",_loc11_ + 2);
+            if(_loc9_ >= 0)
+            {
+               _loc13_ = param2.substring(0,_loc9_ + 1);
+               _loc8_ = param2.substring(_loc9_ + 1);
+               return _loc13_ + this.§_-Om§(_loc6_,_loc8_,false) + _loc7_;
+            }
+            _loc13_ = param2;
+            return _loc13_ + "/" + this.§_-Om§(_loc6_,"",false);
+         }
+         var _loc3_:int = param1.indexOf(":");
+         var _loc4_:int = param1.indexOf("/");
+         if(_loc3_ >= 0 && (_loc3_ < _loc4_ || _loc4_ < 0))
+         {
+            return param1;
+         }
+         return param2 + "/" + param1;
+      }
+      
+      public function §_-DU§(param1:Object) : §_-OW§
+      {
+         var _loc2_:§_-OW§ = null;
+         var _loc3_:Array = null;
+         for each(_loc2_ in this.§_-7U§)
+         {
+            _loc3_ = _loc2_.§if §;
+            if(_loc3_.indexOf(param1) >= 0)
+            {
+               return _loc2_;
+            }
+         }
+         return null;
+      }
+      
+      public function §_-Ks§(param1:String) : Object3D
+      {
+         var _loc2_:Object3D = null;
+         for each(_loc2_ in this.§_-7u§)
+         {
+            if(_loc2_.name == param1)
+            {
+               return _loc2_;
+            }
+         }
+         return null;
+      }
+      
+      private function §_-A9§(param1:String) : String
+      {
+         var _loc2_:int = param1.lastIndexOf("/");
+         return _loc2_ < 0 ? param1 : param1.substr(_loc2_ + 1);
+      }
+      
+      public function §_-JN§(param1:XML, param2:String = null, param3:Boolean = false) : void
+      {
+         var _loc4_:§_-5Y§ = this.§_-3Y§(param1);
+         if(_loc4_.scene != null)
+         {
+            this.§_-30§(_loc4_.scene.nodes,null,false);
+            this.§_-Ev§(_loc4_.§_-JH§,param2,param3);
+         }
+      }
+      
+      private function §_-Ev§(param1:Object, param2:String, param3:Boolean) : void
+      {
+         var _loc4_:§_-Ck§ = null;
+         var _loc5_:§_-E-§ = null;
+         var _loc6_:§_-Ip§ = null;
+         var _loc7_:§_-7l§ = null;
+         var _loc8_:String = null;
+         var _loc9_:int = 0;
+         for each(_loc7_ in param1)
+         {
+            if(_loc7_.§_-FB§)
+            {
+               _loc7_.§_-JN§();
+               this.§_-JH§.push(_loc7_.material);
+               _loc4_ = _loc7_.material as §_-Ck§;
+               if(_loc4_ != null)
+               {
+                  this.§_-Gf§.push(_loc4_);
+               }
+            }
+         }
+         if(param3)
+         {
+            for each(_loc4_ in this.§_-Gf§)
+            {
+               if(_loc4_.§_-FU§ != null)
+               {
+                  _loc4_.§_-FU§ = this.§_-A9§(this.§_-7T§(_loc4_.§_-FU§));
+               }
+               if(_loc4_.§_-68§ != null)
+               {
+                  _loc4_.§_-68§ = this.§_-A9§(this.§_-7T§(_loc4_.§_-68§));
+               }
+            }
+            for each(_loc6_ in this.§_-JH§)
+            {
+               _loc5_ = _loc6_ as §_-E-§;
+               if(_loc5_ != null)
+               {
+                  if(_loc5_.§_-FU§ != null)
+                  {
+                     _loc5_.§_-FU§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-FU§));
+                  }
+                  if(_loc5_.§_-68§ != null)
+                  {
+                     _loc5_.§_-68§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-68§));
+                  }
+                  if(_loc5_.§_-A1§ != null)
+                  {
+                     _loc5_.§_-A1§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-A1§));
+                  }
+                  if(_loc5_.§_-0m§ != null)
+                  {
+                     _loc5_.§_-0m§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-0m§));
+                  }
+                  if(_loc5_.§_-9w§ != null)
+                  {
+                     _loc5_.§_-9w§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-9w§));
+                  }
+               }
+            }
+         }
+         else
+         {
+            for each(_loc4_ in this.§_-Gf§)
+            {
+               if(_loc4_.§_-FU§ != null)
+               {
+                  _loc4_.§_-FU§ = this.§_-7T§(_loc4_.§_-FU§);
+               }
+               if(_loc4_.§_-68§ != null)
+               {
+                  _loc4_.§_-68§ = this.§_-7T§(_loc4_.§_-68§);
+               }
+            }
+            for each(_loc6_ in this.§_-JH§)
+            {
+               _loc5_ = _loc6_ as §_-E-§;
+               if(_loc5_ != null)
+               {
+                  if(_loc5_.§_-FU§ != null)
+                  {
+                     _loc5_.§_-FU§ = this.§_-7T§(_loc5_.§_-FU§);
+                  }
+                  if(_loc5_.§_-68§ != null)
+                  {
+                     _loc5_.§_-68§ = this.§_-7T§(_loc5_.§_-68§);
+                  }
+                  if(_loc5_.§_-A1§ != null)
+                  {
+                     _loc5_.§_-A1§ = this.§_-7T§(_loc5_.§_-A1§);
+                  }
+                  if(_loc5_.§_-0m§ != null)
+                  {
+                     _loc5_.§_-0m§ = this.§_-7T§(_loc5_.§_-0m§);
+                  }
+                  if(_loc5_.§_-9w§ != null)
+                  {
+                     _loc5_.§_-9w§ = this.§_-7T§(_loc5_.§_-9w§);
+                  }
+               }
+            }
+         }
+         if(param2 != null)
+         {
+            param2 = this.§_-7T§(param2);
+            _loc9_ = param2.lastIndexOf("/");
+            _loc8_ = _loc9_ < 0 ? "" : param2.substr(0,_loc9_);
+            for each(_loc4_ in this.§_-Gf§)
+            {
+               if(_loc4_.§_-FU§ != null)
+               {
+                  _loc4_.§_-FU§ = this.§_-My§(_loc4_.§_-FU§,_loc8_);
+               }
+               if(_loc4_.§_-68§ != null)
+               {
+                  _loc4_.§_-68§ = this.§_-My§(_loc4_.§_-68§,_loc8_);
+               }
+            }
+            for each(_loc6_ in this.§_-JH§)
+            {
+               _loc5_ = _loc6_ as §_-E-§;
+               if(_loc5_ != null)
+               {
+                  if(_loc5_.§_-FU§ != null)
+                  {
+                     _loc5_.§_-FU§ = this.§_-My§(_loc5_.§_-FU§,_loc8_);
+                  }
+                  if(_loc5_.§_-68§ != null)
+                  {
+                     _loc5_.§_-68§ = this.§_-My§(_loc5_.§_-68§,_loc8_);
+                  }
+                  if(_loc5_.§_-A1§ != null)
+                  {
+                     _loc5_.§_-A1§ = this.§_-My§(_loc5_.§_-A1§,_loc8_);
+                  }
+                  if(_loc5_.§_-0m§ != null)
+                  {
+                     _loc5_.§_-0m§ = this.§_-My§(_loc5_.§_-0m§,_loc8_);
+                  }
+                  if(_loc5_.§_-9w§ != null)
+                  {
+                     _loc5_.§_-9w§ = this.§_-My§(_loc5_.§_-9w§,_loc8_);
+                  }
+               }
+            }
+         }
+      }
+      
+      private function §_-Om§(param1:String, param2:String, param3:Boolean = false) : String
+      {
+         var _loc8_:String = null;
+         var _loc9_:String = null;
+         var _loc4_:Array = param2.split("/");
+         var _loc5_:Array = param1.split("/");
+         var _loc6_:int = 0;
+         var _loc7_:int = int(_loc5_.length);
+         while(_loc6_ < _loc7_)
+         {
+            _loc8_ = _loc5_[_loc6_];
+            if(_loc8_ == "..")
+            {
+               _loc9_ = _loc4_.pop();
+               while(_loc9_ == "." || _loc9_ == "" && _loc9_ != null)
+               {
+                  _loc9_ = _loc4_.pop();
+               }
+               if(param3)
+               {
+                  if(_loc9_ == "..")
+                  {
+                     _loc4_.push("..","..");
+                  }
+                  else if(_loc9_ == null)
+                  {
+                     _loc4_.push("..");
+                  }
+               }
+            }
+            else
+            {
+               _loc4_.push(_loc8_);
+            }
+            _loc6_++;
+         }
+         return _loc4_.join("/");
+      }
+      
+      private function §_-30§(param1:Vector.<§_-8e§>, param2:Object3DContainer, param3:Boolean = false) : void
+      {
+         var _loc6_:§_-8e§ = null;
+         var _loc7_:Object3DContainer = null;
+         var _loc8_:Boolean = false;
+         var _loc9_:Object3D = null;
+         var _loc4_:int = 0;
+         var _loc5_:int = int(param1.length);
+         while(_loc4_ < _loc5_)
+         {
+            _loc6_ = param1[_loc4_];
+            _loc6_.§_-JN§();
+            _loc7_ = null;
+            _loc8_ = false;
+            if(_loc6_.§_-0l§ != null)
+            {
+               this.§_-Ie§(_loc6_.§_-0l§,param2,_loc6_.layer);
+            }
+            else if(param3 == false && _loc6_.skinOrTopmostJoint == false)
+            {
+               if(_loc6_.§_-7u§ != null)
+               {
+                  _loc7_ = this.§_-Ie§(_loc6_.§_-7u§,param2,_loc6_.layer) as Object3DContainer;
+               }
+               else
+               {
+                  _loc8_ = true;
+               }
+            }
+            if(_loc7_ == null)
+            {
+               if(this.§_-Ic§(_loc6_,param3 || _loc6_.skinOrTopmostJoint))
+               {
+                  _loc7_ = new Object3DContainer();
+                  _loc7_.name = _loc6_.name;
+                  this.addObject(_loc6_.§_-Gj§(_loc6_.§_-DA§(_loc7_)),param2,_loc6_.layer);
+                  this.§_-30§(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
+                  _loc7_.calculateBounds();
+               }
+               else if(_loc8_)
+               {
+                  _loc9_ = new Object3D();
+                  _loc9_.name = _loc6_.name;
+                  this.addObject(_loc6_.§_-Gj§(_loc6_.§_-DA§(_loc9_)),param2,_loc6_.layer);
+               }
+            }
+            else
+            {
+               this.§_-30§(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
+               _loc7_.calculateBounds();
+            }
+            _loc4_++;
+         }
+      }
+   }
+}
+

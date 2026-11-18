@@ -1,0 +1,608 @@
+package §_-He§
+{
+   import §_-9S§.§_-E-§;
+   import §_-9S§.§_-Ip§;
+   import §_-KU§.§_-OW§;
+   import §_-LB§.§_-1v§;
+   import §_-OH§.§_-0h§;
+   import §_-OH§.§_-7z§;
+   import §_-OH§.§_-8M§;
+   import §_-OH§.§_-Cs§;
+   import §_-OH§.§_-G4§;
+   import §_-OH§.§_-P§;
+   import §_-U§.Object3D;
+   import §_-U§.Object3DContainer;
+   import §_-U§.§_-90§;
+   import §_-U§.§_-Ln§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.display3D.Context3D;
+   import flash.utils.ByteArray;
+   
+   use namespace alternativa3d;
+   
+   public class §_-K1§
+   {
+      
+      public var §_-2m§:Context3D;
+      
+      public var §_-2u§:Vector.<Object3D>;
+      
+      public var §_-7u§:Vector.<Object3D>;
+      
+      public var §_-JH§:Vector.<§_-Ip§>;
+      
+      public var §_-7U§:Vector.<§_-OW§>;
+      
+      public function §_-K1§(param1:Context3D)
+      {
+         super();
+         this.§_-2m§ = param1;
+      }
+      
+      private function §_-LM§(param1:Node, param2:ByteArray) : void
+      {
+         param2.writeInt(param1.geometryIndex);
+         param2.writeInt(param1.parentIndex);
+         param2.writeInt(param1.materialIndex);
+         param2.writeFloat(param1.object.x);
+         param2.writeFloat(param1.object.y);
+         param2.writeFloat(param1.object.z);
+         param2.writeFloat(param1.object.rotationX);
+         param2.writeFloat(param1.object.rotationY);
+         param2.writeFloat(param1.object.rotationZ);
+         param2.writeFloat(param1.object.scaleX);
+         param2.writeFloat(param1.object.scaleY);
+         param2.writeFloat(param1.object.scaleZ);
+         param2.writeFloat(param1.object.boundMinX);
+         param2.writeFloat(param1.object.boundMaxX);
+         param2.writeFloat(param1.object.boundMinY);
+         param2.writeFloat(param1.object.boundMaxY);
+         param2.writeFloat(param1.object.boundMinZ);
+         param2.writeFloat(param1.object.boundMaxZ);
+         this.§_-m§(param1.object.name,param2);
+      }
+      
+      private function §_-NJ§(param1:§_-7z§, param2:ByteArray) : void
+      {
+         var _loc4_:§_-0h§ = null;
+         this.§_-m§(param1.object,param2);
+         var _loc3_:Vector.<§_-G4§> = param1.§_-Hp§;
+         if(_loc3_ == null)
+         {
+            param2.writeShort(0);
+         }
+         else
+         {
+            param2.writeShort(_loc3_.length);
+            for each(_loc4_ in _loc3_)
+            {
+               param2.writeFloat(_loc4_.time);
+               param2.writeFloat(_loc4_.x);
+               param2.writeFloat(_loc4_.y);
+               param2.writeFloat(_loc4_.z);
+               param2.writeFloat(_loc4_.rotation.x);
+               param2.writeFloat(_loc4_.rotation.y);
+               param2.writeFloat(_loc4_.rotation.z);
+               param2.writeFloat(_loc4_.rotation.w);
+               param2.writeFloat(_loc4_.scaleX);
+               param2.writeFloat(_loc4_.scaleY);
+               param2.writeFloat(_loc4_.scaleZ);
+            }
+         }
+      }
+      
+      private function §_-H§(param1:ByteArray, param2:§_-90§) : void
+      {
+         var _loc9_:ByteArray = null;
+         var _loc3_:int = param1.readInt();
+         if(_loc3_ <= 0)
+         {
+            return;
+         }
+         var _loc4_:int = param1.readByte();
+         var _loc5_:ByteArray = new ByteArray();
+         param1.readBytes(_loc5_,0,4 * _loc3_ * _loc4_);
+         var _loc6_:int = param1.readInt();
+         var _loc7_:ByteArray = new ByteArray();
+         param1.readBytes(_loc7_,0,6 * _loc6_);
+         var _loc8_:int = param1.readByte();
+         if(_loc8_ > 0)
+         {
+            _loc9_ = new ByteArray();
+            param1.readBytes(_loc9_,0,8 * _loc8_ * _loc3_);
+         }
+         param2.§_-5a§(this.§_-2m§,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
+      }
+      
+      private function §_-B0§(param1:ByteArray) : §_-7z§
+      {
+         var _loc7_:§_-8M§ = null;
+         var _loc9_:§_-8M§ = null;
+         var _loc2_:String = param1.readUTF();
+         var _loc3_:String = param1.readUTF();
+         var _loc4_:§_-Cs§ = new §_-Cs§(_loc2_,_loc3_);
+         var _loc5_:uint = param1.readUnsignedShort();
+         if(_loc5_ == 0)
+         {
+            return _loc4_;
+         }
+         var _loc6_:Number = 0;
+         var _loc8_:int = 0;
+         while(_loc8_ < _loc5_)
+         {
+            _loc9_ = new §_-8M§();
+            _loc9_.§_-MD§ = param1.readFloat();
+            _loc9_.§_-L7§ = param1.readFloat();
+            if(_loc7_ == null)
+            {
+               _loc4_.keyFramesList = _loc9_;
+            }
+            else
+            {
+               _loc7_.next = _loc9_;
+            }
+            _loc7_ = _loc9_;
+            _loc6_ = _loc9_.§_-MD§ > _loc6_ ? _loc9_.§_-MD§ : _loc6_;
+            _loc8_++;
+         }
+         _loc4_.§_-EU§ = _loc6_;
+         return _loc4_;
+      }
+      
+      private function §_-1b§(param1:Object3D, param2:int, param3:Vector.<§_-E-§>, param4:Vector.<Node>, param5:Vector.<§_-90§>) : void
+      {
+         var _loc8_:Object3D = null;
+         var _loc9_:§_-E-§ = null;
+         var _loc6_:Node = new Node(param2,param1);
+         var _loc7_:int = int(param4.length);
+         param4.push(_loc6_);
+         if(param1 is Object3DContainer)
+         {
+            _loc8_ = Object3DContainer(param1).§_-LW§;
+            while(_loc8_ != null)
+            {
+               this.§_-1b§(_loc8_,_loc7_,param3,param4,param5);
+               _loc8_ = _loc8_.next;
+            }
+         }
+         else if(param1 is §_-1v§)
+         {
+            _loc6_.geometryIndex = param5.length;
+            param5.push(§_-1v§(param1).geometry);
+            _loc9_ = §_-1v§(param1).material as §_-E-§;
+            if(_loc9_ != null)
+            {
+               _loc6_.materialIndex = param3.indexOf(_loc9_);
+               if(_loc6_.materialIndex == -1)
+               {
+                  _loc6_.materialIndex = param3.length;
+                  param3.push(_loc9_);
+               }
+            }
+         }
+         else
+         {
+            _loc6_.geometryIndex = -2;
+         }
+      }
+      
+      private function §_-6W§(param1:String) : String
+      {
+         return param1 == "" ? null : param1;
+      }
+      
+      private function §_-KY§(param1:§_-OW§, param2:Vector.<int>, param3:ByteArray) : void
+      {
+         var _loc5_:int = 0;
+         var _loc6_:§_-7z§ = null;
+         this.§_-m§(param1.name,param3);
+         param3.writeFloat(param1.length);
+         param3.writeShort(param1.§_-No§);
+         var _loc4_:int = 0;
+         while(_loc4_ < param1.§_-No§)
+         {
+            _loc6_ = param1.§_-8-§(_loc4_);
+            if(_loc6_ is §_-Cs§)
+            {
+               param3.writeByte(1);
+               this.§_-Hq§(§_-Cs§(_loc6_),param3);
+            }
+            if(_loc6_ is §_-P§)
+            {
+               param3.writeByte(2);
+               this.§_-NJ§(§_-P§(_loc6_),param3);
+            }
+            _loc4_++;
+         }
+         param3.writeShort(param2.length);
+         for each(_loc5_ in param2)
+         {
+            param3.writeInt(_loc5_);
+         }
+      }
+      
+      private function §_-2z§(param1:Array, param2:Vector.<Node>) : Vector.<int>
+      {
+         var _loc5_:Object3D = null;
+         var _loc3_:Vector.<int> = new Vector.<int>();
+         var _loc4_:int = 0;
+         while(_loc4_ < param1.length)
+         {
+            _loc5_ = param1[_loc4_] as Object3D;
+            if(_loc5_ != null)
+            {
+               _loc3_[_loc4_] = this.§_-3L§(_loc5_,param2);
+            }
+            _loc4_++;
+         }
+         return _loc3_;
+      }
+      
+      public function §_-Ks§(param1:String) : Object3D
+      {
+         var _loc2_:Object3D = null;
+         for each(_loc2_ in this.§_-7u§)
+         {
+            if(_loc2_.name == param1)
+            {
+               return _loc2_;
+            }
+         }
+         return null;
+      }
+      
+      private function §_-EE§(param1:ByteArray, param2:§_-E-§) : void
+      {
+         param2.§_-CB§ = true;
+         param2.§_-FU§ = this.§_-6W§(param1.readUTF());
+         param2.§_-68§ = this.§_-6W§(param1.readUTF());
+         param2.§_-A1§ = this.§_-6W§(param1.readUTF());
+         param2.§_-0m§ = this.§_-6W§(param1.readUTF());
+         param2.§_-9w§ = this.§_-6W§(param1.readUTF());
+         param2.repeat = param1.readBoolean();
+         param2.§_-N4§ = param1.readFloat();
+      }
+      
+      public function §_-7G§(param1:Vector.<Object3D>, param2:Vector.<§_-OW§>) : ByteArray
+      {
+         var _loc7_:int = 0;
+         var _loc8_:§_-OW§ = null;
+         var _loc9_:Vector.<int> = null;
+         var _loc3_:Vector.<§_-E-§> = new Vector.<§_-E-§>();
+         var _loc4_:Vector.<§_-90§> = new Vector.<§_-90§>();
+         var _loc5_:Vector.<Node> = new Vector.<Node>();
+         _loc7_ = 0;
+         while(_loc7_ < param1.length)
+         {
+            this.§_-1b§(param1[_loc7_],-1,_loc3_,_loc5_,_loc4_);
+            _loc7_++;
+         }
+         var _loc6_:ByteArray = new ByteArray();
+         _loc6_.writeShort(_loc3_.length);
+         _loc7_ = 0;
+         while(_loc7_ < _loc3_.length)
+         {
+            this.§_-Bl§(_loc3_[_loc7_],_loc6_);
+            _loc7_++;
+         }
+         _loc6_.writeShort(_loc4_.length);
+         _loc7_ = 0;
+         while(_loc7_ < _loc4_.length)
+         {
+            this.§_-5K§(_loc4_[_loc7_],_loc6_);
+            _loc7_++;
+         }
+         _loc6_.writeShort(_loc5_.length);
+         _loc7_ = 0;
+         while(_loc7_ < _loc5_.length)
+         {
+            this.§_-LM§(_loc5_[_loc7_],_loc6_);
+            _loc7_++;
+         }
+         if(param2 == null || param2.length == 0)
+         {
+            _loc6_.writeShort(0);
+         }
+         else
+         {
+            _loc6_.writeShort(param2.length);
+            for each(_loc8_ in param2)
+            {
+               _loc9_ = this.§_-2z§(_loc8_.§if §,_loc5_);
+               this.§_-KY§(_loc8_,_loc9_,_loc6_);
+            }
+         }
+         return _loc6_;
+      }
+      
+      private function §_-Hq§(param1:§_-Cs§, param2:ByteArray) : void
+      {
+         var _loc4_:§_-8M§ = null;
+         this.§_-m§(param1.object,param2);
+         this.§_-m§(param1.§_-1W§,param2);
+         var _loc3_:Vector.<§_-G4§> = param1.§_-Hp§;
+         if(_loc3_ == null)
+         {
+            param2.writeShort(0);
+         }
+         else
+         {
+            param2.writeShort(_loc3_.length);
+            for each(_loc4_ in _loc3_)
+            {
+               param2.writeFloat(_loc4_.time);
+               param2.writeFloat(_loc4_.§_-L7§);
+            }
+         }
+      }
+      
+      private function §_-BF§(param1:ByteArray, param2:Vector.<Object3D>) : void
+      {
+         var _loc5_:§_-OW§ = null;
+         var _loc6_:uint = 0;
+         var _loc7_:int = 0;
+         var _loc8_:int = 0;
+         var _loc9_:Array = null;
+         var _loc10_:int = 0;
+         var _loc11_:int = 0;
+         var _loc12_:int = 0;
+         var _loc3_:uint = param1.readUnsignedShort();
+         if(_loc3_ == 0)
+         {
+            return;
+         }
+         this.§_-7U§ = new Vector.<§_-OW§>(_loc3_);
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc3_)
+         {
+            _loc5_ = new §_-OW§(param1.readUTF());
+            _loc5_.length = param1.readFloat();
+            _loc6_ = param1.readUnsignedShort();
+            _loc7_ = 0;
+            while(_loc7_ < _loc6_)
+            {
+               _loc11_ = param1.readByte();
+               if(_loc11_ == 1)
+               {
+                  _loc5_.§_-3s§(this.§_-B0§(param1));
+               }
+               if(_loc11_ == 2)
+               {
+                  _loc5_.§_-3s§(this.§_-Cl§(param1));
+               }
+               _loc7_++;
+            }
+            _loc8_ = int(param1.readUnsignedShort());
+            _loc9_ = [];
+            _loc10_ = 0;
+            while(_loc10_ < _loc8_)
+            {
+               _loc12_ = param1.readInt();
+               if(_loc12_ > 0)
+               {
+                  _loc9_[_loc10_] = param2[_loc12_];
+               }
+               _loc10_++;
+            }
+            _loc5_.§_-7u§ = _loc9_;
+            this.§_-7U§[_loc4_] = _loc5_;
+            _loc4_++;
+         }
+      }
+      
+      private function §_-Bl§(param1:§_-E-§, param2:ByteArray) : void
+      {
+         this.§_-m§(param1.§_-FU§,param2);
+         this.§_-m§(param1.§_-68§,param2);
+         this.§_-m§(param1.§_-A1§,param2);
+         this.§_-m§(param1.§_-0m§,param2);
+         this.§_-m§(param1.§_-9w§,param2);
+         param2.writeBoolean(param1.repeat);
+         param2.writeFloat(param1.§_-N4§);
+      }
+      
+      private function §_-5K§(param1:§_-90§, param2:ByteArray) : void
+      {
+         var _loc5_:Vector.<Number> = null;
+         var _loc6_:int = 0;
+         var _loc7_:Number = NaN;
+         var _loc8_:uint = 0;
+         var _loc9_:Number = NaN;
+         var _loc3_:§_-Ln§ = param1.§_-C3§(true,true);
+         var _loc4_:int = _loc3_.§_-2j§;
+         param2.writeInt(_loc4_);
+         if(_loc4_ > 0)
+         {
+            _loc5_ = _loc3_.vertices;
+            _loc6_ = _loc3_.§_-7m§;
+            param2.writeByte(_loc6_);
+            for each(_loc7_ in _loc5_)
+            {
+               param2.writeFloat(_loc7_);
+            }
+            param2.writeInt(_loc3_.§_-AC§.length / 3);
+            for each(_loc8_ in _loc3_.§_-AC§)
+            {
+               param2.writeShort(_loc8_);
+            }
+            param2.writeByte(_loc3_.§_-81§);
+            if(_loc3_.§_-81§ > 0)
+            {
+               for each(_loc9_ in _loc3_.§_-HF§)
+               {
+                  param2.writeFloat(_loc9_);
+               }
+            }
+         }
+      }
+      
+      private function §_-Cl§(param1:ByteArray) : §_-7z§
+      {
+         var _loc5_:§_-0h§ = null;
+         var _loc7_:§_-0h§ = null;
+         var _loc2_:§_-P§ = new §_-P§(param1.readUTF());
+         var _loc3_:uint = param1.readUnsignedShort();
+         if(_loc3_ == 0)
+         {
+            return _loc2_;
+         }
+         var _loc4_:Number = 0;
+         var _loc6_:int = 0;
+         while(_loc6_ < _loc3_)
+         {
+            _loc7_ = new §_-0h§();
+            _loc7_.§_-MD§ = param1.readFloat();
+            _loc7_.x = param1.readFloat();
+            _loc7_.y = param1.readFloat();
+            _loc7_.z = param1.readFloat();
+            _loc7_.rotation.x = param1.readFloat();
+            _loc7_.rotation.y = param1.readFloat();
+            _loc7_.rotation.z = param1.readFloat();
+            _loc7_.rotation.w = param1.readFloat();
+            _loc7_.scaleX = param1.readFloat();
+            _loc7_.scaleY = param1.readFloat();
+            _loc7_.scaleZ = param1.readFloat();
+            if(_loc5_ == null)
+            {
+               _loc2_.keyFramesList = _loc7_;
+            }
+            else
+            {
+               _loc5_.next = _loc7_;
+            }
+            _loc5_ = _loc7_;
+            _loc4_ = _loc7_.§_-MD§ > _loc4_ ? _loc7_.§_-MD§ : _loc4_;
+            _loc6_++;
+         }
+         _loc2_.§_-EU§ = _loc4_;
+         return _loc2_;
+      }
+      
+      private function §_-3L§(param1:Object3D, param2:Vector.<Node>) : int
+      {
+         var _loc3_:int = 0;
+         while(_loc3_ < param2.length)
+         {
+            if(param2[_loc3_].object == param1)
+            {
+               return _loc3_;
+            }
+            _loc3_++;
+         }
+         return -1;
+      }
+      
+      private function §_-m§(param1:String, param2:ByteArray) : void
+      {
+         param2.writeUTF(param1 == null ? "" : param1);
+      }
+      
+      public function §_-0X§(param1:ByteArray) : void
+      {
+         var _loc2_:int = 0;
+         var _loc7_:§_-E-§ = null;
+         var _loc8_:§_-90§ = null;
+         var _loc9_:Object3D = null;
+         var _loc10_:int = 0;
+         var _loc11_:int = 0;
+         var _loc12_:int = 0;
+         var _loc13_:§_-1v§ = null;
+         var _loc3_:uint = param1.readUnsignedShort();
+         this.§_-JH§ = new Vector.<§_-Ip§>(_loc3_);
+         _loc2_ = 0;
+         while(_loc2_ < _loc3_)
+         {
+            _loc7_ = new §_-E-§();
+            this.§_-EE§(param1,_loc7_);
+            this.§_-JH§[_loc2_] = _loc7_;
+            _loc2_++;
+         }
+         var _loc4_:uint = param1.readUnsignedShort();
+         var _loc5_:Vector.<§_-90§> = new Vector.<§_-90§>(_loc4_);
+         _loc2_ = 0;
+         while(_loc2_ < _loc4_)
+         {
+            _loc8_ = new §_-90§();
+            this.§_-H§(param1,_loc8_);
+            _loc5_[_loc2_] = _loc8_;
+            _loc2_++;
+         }
+         var _loc6_:uint = param1.readUnsignedShort();
+         this.§_-7u§ = new Vector.<Object3D>(_loc6_);
+         this.§_-2u§ = new Vector.<Object3D>();
+         _loc2_ = 0;
+         while(_loc2_ < _loc6_)
+         {
+            _loc10_ = param1.readInt();
+            _loc11_ = param1.readInt();
+            _loc12_ = param1.readInt();
+            if(_loc10_ >= 0)
+            {
+               _loc13_ = new §_-1v§();
+               _loc13_.geometry = _loc5_[_loc10_];
+               if(_loc12_ > -1)
+               {
+                  _loc13_.material = this.§_-JH§[_loc12_];
+               }
+               _loc9_ = _loc13_;
+            }
+            else if(_loc10_ == -1)
+            {
+               _loc9_ = new Object3DContainer();
+            }
+            else if(_loc10_ == -2)
+            {
+               _loc9_ = new Object3D();
+            }
+            if(_loc11_ == -1)
+            {
+               this.§_-2u§.push(_loc9_);
+            }
+            else
+            {
+               Object3DContainer(this.§_-7u§[_loc11_]).addChild(_loc9_);
+            }
+            _loc9_.x = param1.readFloat();
+            _loc9_.y = param1.readFloat();
+            _loc9_.z = param1.readFloat();
+            _loc9_.rotationX = param1.readFloat();
+            _loc9_.rotationY = param1.readFloat();
+            _loc9_.rotationZ = param1.readFloat();
+            _loc9_.scaleX = param1.readFloat();
+            _loc9_.scaleY = param1.readFloat();
+            _loc9_.scaleZ = param1.readFloat();
+            _loc9_.boundMinX = param1.readFloat();
+            _loc9_.boundMaxX = param1.readFloat();
+            _loc9_.boundMinY = param1.readFloat();
+            _loc9_.boundMaxY = param1.readFloat();
+            _loc9_.boundMinZ = param1.readFloat();
+            _loc9_.boundMaxZ = param1.readFloat();
+            _loc9_.name = this.§_-6W§(param1.readUTF());
+            this.§_-7u§[_loc2_] = _loc9_;
+            _loc2_++;
+         }
+         this.§_-BF§(param1,this.§_-7u§);
+      }
+   }
+}
+
+import §_-U§.Object3D;
+
+class Node
+{
+   
+   public var geometryIndex:int = -1;
+   
+   public var parentIndex:int;
+   
+   public var materialIndex:int = -1;
+   
+   public var object:Object3D;
+   
+   public function Node(param1:int, param2:Object3D)
+   {
+      super();
+      this.parentIndex = param1;
+      this.object = param2;
+   }
+}

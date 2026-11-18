@@ -1,0 +1,101 @@
+package §_-5z§
+{
+   use namespace collada;
+   
+   public class §_-Bg§ extends §_-Jq§
+   {
+      
+      private var effect:§_-Bb§;
+      
+      public function §_-Bg§(param1:XML, param2:§_-Bb§)
+      {
+         super(param1,param2.§_-6v§);
+         this.effect = param2;
+      }
+      
+      public function §_-4m§(param1:Object) : §_-ON§
+      {
+         var _loc3_:String = null;
+         var _loc4_:§_-3g§ = null;
+         var _loc2_:§_-3g§ = this.§_-g§(param1);
+         if(_loc2_ != null)
+         {
+            _loc3_ = _loc2_.§_-Kf§;
+            if(_loc3_ != null)
+            {
+               _loc4_ = this.effect.§_-Mw§(_loc3_,param1);
+               if(_loc4_ != null)
+               {
+                  return _loc4_.image;
+               }
+               return null;
+            }
+            return _loc2_.image;
+         }
+         return §_-6v§.findImageByID(this.texture);
+      }
+      
+      public function §_-HW§(param1:Object) : Number
+      {
+         var _loc4_:§_-3g§ = null;
+         var _loc2_:XML = data.float[0];
+         if(_loc2_ != null)
+         {
+            return §_-L§(_loc2_);
+         }
+         var _loc3_:XML = data.param.@ref[0];
+         if(_loc3_ != null)
+         {
+            _loc4_ = this.effect.§_-Mw§(_loc3_.toString(),param1);
+            if(_loc4_ != null)
+            {
+               return _loc4_.§_-HW§();
+            }
+         }
+         return NaN;
+      }
+      
+      public function §_-g§(param1:Object) : §_-3g§
+      {
+         var _loc2_:String = this.texture;
+         if(_loc2_ != null)
+         {
+            return this.effect.§_-Mw§(_loc2_,param1);
+         }
+         return null;
+      }
+      
+      private function get texture() : String
+      {
+         var _loc1_:XML = data.texture.@texture[0];
+         return _loc1_ == null ? null : _loc1_.toString();
+      }
+      
+      public function §_-Kh§(param1:Object) : Array
+      {
+         var _loc4_:§_-3g§ = null;
+         var _loc2_:XML = data.color[0];
+         if(_loc2_ != null)
+         {
+            return §_-D-§(_loc2_);
+         }
+         var _loc3_:XML = data.param.@ref[0];
+         if(_loc3_ != null)
+         {
+            _loc4_ = this.effect.§_-Mw§(_loc3_.toString(),param1);
+            if(_loc4_ != null)
+            {
+               return _loc4_.getFloat4();
+            }
+         }
+         return null;
+      }
+      
+      public function get §_-K4§() : String
+      {
+         var _loc1_:XML = data.texture.@texcoord[0];
+         return _loc1_ == null ? null : _loc1_.toString();
+      }
+   }
+}
+

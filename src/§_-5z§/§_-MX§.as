@@ -1,0 +1,58 @@
+package §_-5z§
+{
+   import §_-U§.§_-1§;
+   import §_-U§.§_-90§;
+   import alternativa.engine3d.alternativa3d;
+   
+   use namespace alternativa3d;
+   use namespace collada;
+   
+   public class §_-MX§ extends §_-Jq§
+   {
+      
+      private var §_-5h§:§_-Dj§;
+      
+      public function §_-MX§(param1:XML, param2:§_-5Y§)
+      {
+         super(param1,param2);
+      }
+      
+      override protected function parseImplementation() : Boolean
+      {
+         var inputXML:XML = null;
+         inputXML = data.input.(@semantic == "POSITION")[0];
+         if(inputXML != null)
+         {
+            this.§_-5h§ = new §_-4y§(inputXML,§_-6v§).prepareSource(3);
+            if(this.§_-5h§ != null)
+            {
+               return true;
+            }
+         }
+         return false;
+      }
+      
+      public function §_-KC§(param1:§_-90§) : Vector.<§_-1§>
+      {
+         var _loc6_:int = 0;
+         var _loc7_:int = 0;
+         var _loc8_:§_-1§ = null;
+         var _loc2_:int = this.§_-5h§.stride;
+         var _loc3_:Vector.<Number> = this.§_-5h§.§_-2y§;
+         var _loc4_:int = this.§_-5h§.§_-2y§.length / _loc2_;
+         var _loc5_:Vector.<§_-1§> = new Vector.<§_-1§>(_loc4_);
+         _loc6_ = 0;
+         while(_loc6_ < _loc4_)
+         {
+            _loc7_ = _loc2_ * _loc6_;
+            _loc8_ = param1.§_-1a§(_loc3_[_loc7_],_loc3_[int(_loc7_ + 1)],_loc3_[int(_loc7_ + 2)],0,0,_loc6_);
+            _loc8_.index = _loc6_;
+            _loc5_[_loc6_] = _loc8_;
+            _loc6_++;
+         }
+         param1.vertexIdCounter = _loc4_ - 1;
+         return _loc5_;
+      }
+   }
+}
+

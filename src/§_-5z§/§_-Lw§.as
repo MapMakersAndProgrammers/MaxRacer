@@ -1,0 +1,718 @@
+package §_-5z§
+{
+   import §_-9S§.§_-Ip§;
+   import §_-U§.§_-1§;
+   import §_-U§.§_-3o§;
+   import §_-U§.§_-6j§;
+   import §_-U§.§_-90§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.geom.Point;
+   import flash.geom.Vector3D;
+   
+   use namespace alternativa3d;
+   use namespace collada;
+   
+   public class §_-Lw§ extends §_-Jq§
+   {
+      
+      private var §_-5N§:§_-4y§;
+      
+      private var §_-§:Vector.<§_-4y§>;
+      
+      private var §_-I0§:int;
+      
+      private var §_-Gy§:Vector.<§_-4y§>;
+      
+      private var §_-CZ§:Vector.<§_-4y§>;
+      
+      private var §_-1S§:§_-4y§;
+      
+      public function §_-Lw§(param1:XML, param2:§_-5Y§)
+      {
+         super(param1,param2);
+      }
+      
+      private function get type() : String
+      {
+         return data.localName() as String;
+      }
+      
+      private function §_-Ab§() : void
+      {
+         var _loc5_:§_-4y§ = null;
+         var _loc6_:String = null;
+         var _loc7_:int = 0;
+         this.§_-Gy§ = new Vector.<§_-4y§>();
+         this.§_-§ = new Vector.<§_-4y§>();
+         this.§_-CZ§ = new Vector.<§_-4y§>();
+         var _loc1_:XMLList = data.input;
+         var _loc2_:int = 0;
+         var _loc3_:int = 0;
+         var _loc4_:int = _loc1_.length();
+         for(; _loc3_ < _loc4_; _loc7_ = _loc5_.offset,_loc2_ = _loc7_ > _loc2_ ? _loc7_ : _loc2_,_loc3_++)
+         {
+            _loc5_ = new §_-4y§(_loc1_[_loc3_],§_-6v§);
+            _loc6_ = _loc5_.semantic;
+            if(_loc6_ == null)
+            {
+               continue;
+            }
+            switch(_loc6_)
+            {
+               case "VERTEX":
+                  if(this.§_-5N§ == null)
+                  {
+                     this.§_-5N§ = _loc5_;
+                  }
+                  break;
+               case "TEXCOORD":
+                  this.§_-Gy§.push(_loc5_);
+                  break;
+               case "NORMAL":
+                  if(this.§_-1S§ == null)
+                  {
+                     this.§_-1S§ = _loc5_;
+                  }
+                  break;
+               case "TEXTANGENT":
+                  this.§_-§.push(_loc5_);
+                  break;
+               case "TEXBINORMAL":
+                  this.§_-CZ§.push(_loc5_);
+            }
+         }
+         this.§_-I0§ = _loc2_ + 1;
+      }
+      
+      override protected function parseImplementation() : Boolean
+      {
+         this.§_-Ab§();
+         return true;
+      }
+      
+      private function §_-Hv§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<§_-BN§>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      {
+         var _loc13_:int = 0;
+         var _loc14_:int = 0;
+         var _loc15_:int = 0;
+         var _loc16_:§_-1§ = null;
+         var _loc17_:§_-1§ = null;
+         var _loc18_:§_-1§ = null;
+         var _loc19_:int = 0;
+         var _loc20_:VertexChannelData = null;
+         var _loc21_:int = 0;
+         var _loc12_:int = 0;
+         while(_loc12_ < param6)
+         {
+            _loc13_ = 3 * this.§_-I0§ * _loc12_;
+            _loc14_ = _loc13_ + this.§_-I0§;
+            _loc15_ = _loc14_ + this.§_-I0§;
+            _loc16_ = param3[param7[int(_loc13_ + param5)]];
+            _loc17_ = param3[param7[int(_loc14_ + param5)]];
+            _loc18_ = param3[param7[int(_loc15_ + param5)]];
+            _loc21_ = param8 != null ? int(param8.length) : 0;
+            _loc19_ = 0;
+            while(_loc19_ < _loc21_)
+            {
+               _loc20_ = param8[_loc19_];
+               _loc20_.index = param7[int(_loc13_ + _loc20_.offset)];
+               _loc19_++;
+            }
+            if(param9 != null)
+            {
+               param9.index = param7[int(_loc13_ + param9.offset)];
+               if(param10 != null)
+               {
+                  param10.index = param7[int(_loc13_ + param10.offset)];
+                  param11.index = param7[int(_loc13_ + param11.offset)];
+               }
+            }
+            _loc16_ = this.§_-O§(param1,param4,_loc16_,param8,param9,param10,param11);
+            _loc19_ = 0;
+            while(_loc19_ < _loc21_)
+            {
+               _loc20_ = param8[_loc19_];
+               _loc20_.index = param7[int(_loc14_ + _loc20_.offset)];
+               _loc19_++;
+            }
+            if(param9 != null)
+            {
+               param9.index = param7[int(_loc14_ + param9.offset)];
+               if(param10 != null)
+               {
+                  param10.index = param7[int(_loc14_ + param10.offset)];
+                  param11.index = param7[int(_loc14_ + param11.offset)];
+               }
+            }
+            _loc17_ = this.§_-O§(param1,param4,_loc17_,param8,param9,param10,param11);
+            _loc19_ = 0;
+            while(_loc19_ < _loc21_)
+            {
+               _loc20_ = param8[_loc19_];
+               _loc20_.index = param7[int(_loc15_ + _loc20_.offset)];
+               _loc19_++;
+            }
+            if(param9 != null)
+            {
+               param9.index = param7[int(_loc15_ + param9.offset)];
+               if(param10 != null)
+               {
+                  param10.index = param7[int(_loc15_ + param10.offset)];
+                  param11.index = param7[int(_loc15_ + param11.offset)];
+               }
+            }
+            _loc18_ = this.§_-O§(param1,param4,_loc18_,param8,param9,param10,param11);
+            this.§_-OV§(param1,_loc16_,_loc17_,_loc18_);
+            _loc12_++;
+         }
+      }
+      
+      private function §_-OD§(param1:§_-BN§, param2:Vector.<VertexChannelData>, param3:VertexChannelData, param4:VertexChannelData, param5:VertexChannelData) : Boolean
+      {
+         var _loc6_:int = 0;
+         var _loc7_:Vector.<int> = null;
+         var _loc8_:int = 0;
+         var _loc9_:VertexChannelData = null;
+         if(param2 != null)
+         {
+            _loc6_ = int(param2.length);
+            _loc7_ = param1.§_-5R§;
+            _loc8_ = 0;
+            while(_loc8_ < _loc6_)
+            {
+               _loc9_ = param2[_loc8_];
+               if(_loc7_[_loc8_] != _loc9_.index)
+               {
+                  return false;
+               }
+               _loc8_++;
+            }
+         }
+         if(param3 != null)
+         {
+            if(param1.§_-9z§ != param3.index)
+            {
+               return false;
+            }
+            if(param4 != null)
+            {
+               if(param1.§_-HN§ != param4.index)
+               {
+                  return false;
+               }
+               if(param1.§_-4p§ != param5.index)
+               {
+                  return false;
+               }
+            }
+         }
+         return true;
+      }
+      
+      private function §_-07§(param1:§_-90§, param2:Vector.<§_-BN§>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
+      {
+         var _loc9_:int = 0;
+         var _loc10_:Vector.<Number> = null;
+         var _loc11_:int = 0;
+         var _loc12_:Vector.<int> = null;
+         var _loc13_:int = 0;
+         var _loc14_:VertexChannelData = null;
+         var _loc15_:Number = NaN;
+         var _loc16_:Number = NaN;
+         var _loc8_:§_-BN§ = new §_-BN§();
+         param2[param3.index] = _loc8_;
+         if(param4 != null)
+         {
+            _loc11_ = int(param4.length);
+            _loc12_ = _loc8_.§_-5R§;
+            _loc13_ = 0;
+            while(_loc13_ < _loc11_)
+            {
+               _loc14_ = param4[_loc13_];
+               _loc12_[_loc13_] = _loc14_.index;
+               _loc9_ = _loc14_.stride * _loc14_.index;
+               _loc10_ = _loc14_.values;
+               _loc15_ = _loc10_[_loc9_];
+               _loc16_ = 1 - _loc10_[int(_loc9_ + 1)];
+               if(_loc13_ > 0)
+               {
+                  _loc14_.channel[param3.index] = new Point(_loc15_,_loc16_);
+               }
+               else
+               {
+                  param3.§_-Br§ = _loc15_;
+                  param3.§_-4§ = _loc16_;
+               }
+               _loc13_++;
+            }
+         }
+         if(param5 != null)
+         {
+            _loc8_.§_-9z§ = param5.index;
+            _loc9_ = param5.stride * param5.index;
+            _loc10_ = param5.values;
+            param3.§_-4c§ = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+            if(param6 != null)
+            {
+               _loc8_.§_-HN§ = param6.index;
+               _loc8_.§_-4p§ = param7.index;
+               _loc9_ = param6.stride * param6.index;
+               _loc10_ = param6.values;
+               param3.§_-75§ = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+               _loc9_ = param7.stride * param7.index;
+               _loc10_ = param7.values;
+               this.§_-Jw§(param3.§_-4c§,param3.§_-75§,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+            }
+         }
+      }
+      
+      public function §_-KC§(param1:§_-90§, param2:Vector.<§_-1§>, param3:Vector.<§_-BN§>, param4:§_-8J§ = null) : void
+      {
+         var _loc7_:Vector.<VertexChannelData> = null;
+         var _loc8_:§_-Ip§ = null;
+         var _loc10_:int = 0;
+         var _loc14_:XML = null;
+         var _loc15_:Array = null;
+         var _loc16_:§_-7l§ = null;
+         var _loc17_:int = 0;
+         var _loc18_:VertexChannelData = null;
+         var _loc19_:Vector.<Point> = null;
+         var _loc20_:§_-Dj§ = null;
+         var _loc21_:int = 0;
+         var _loc22_:§_-4y§ = null;
+         var _loc23_:§_-4y§ = null;
+         var _loc24_:§_-Dj§ = null;
+         var _loc25_:§_-Dj§ = null;
+         var _loc26_:int = 0;
+         var _loc27_:§_-1§ = null;
+         var _loc28_:§_-BN§ = null;
+         var _loc29_:XMLList = null;
+         var _loc30_:int = 0;
+         var _loc31_:XML = null;
+         var _loc32_:Array = null;
+         var _loc5_:XML = data.@count[0];
+         if(_loc5_ == null)
+         {
+            §_-6v§.logger.logNotEnoughDataError(data);
+            return;
+         }
+         var _loc6_:int = parseInt(_loc5_.toString(),10);
+         var _loc9_:int = -1;
+         if(param4 != null)
+         {
+            _loc16_ = param4.material;
+            _loc16_.§_-JN§();
+            if(_loc16_.§_-Ou§ != null)
+            {
+               _loc9_ = param4.§_-E8§(_loc16_.§_-Ou§);
+            }
+            _loc16_.§_-FB§ = true;
+            _loc8_ = _loc16_.material;
+         }
+         _loc7_ = this.§_-Es§(_loc9_);
+         if(_loc7_ != null)
+         {
+            _loc17_ = int(_loc7_.length);
+            if(_loc17_ > 32)
+            {
+               _loc17_ = 32;
+               _loc7_.length = 32;
+            }
+            if(_loc17_ > 1)
+            {
+               if(param1.§_-5R§ == null)
+               {
+                  param1.§_-5R§ = [];
+               }
+               _loc10_ = 1;
+               while(_loc10_ < _loc17_)
+               {
+                  _loc18_ = _loc7_[_loc10_];
+                  _loc19_ = param1.§_-5R§[int(_loc10_ - 1)];
+                  if(_loc19_ == null)
+                  {
+                     _loc19_ = new Vector.<Point>(param1.vertexIdCounter + 1);
+                     param1.§_-5R§[int(_loc10_ - 1)] = _loc19_;
+                     ++param1.§_-81§;
+                  }
+                  _loc18_.channel = _loc19_;
+                  _loc10_++;
+               }
+            }
+         }
+         var _loc11_:VertexChannelData = null;
+         if(this.§_-1S§ != null)
+         {
+            _loc20_ = this.§_-1S§.prepareSource(3);
+            if(_loc20_ != null)
+            {
+               _loc11_ = new VertexChannelData(_loc20_.§_-2y§,_loc20_.stride,this.§_-1S§.offset);
+               param1.§_-Bd§ = true;
+            }
+         }
+         var _loc12_:VertexChannelData = null;
+         var _loc13_:VertexChannelData = null;
+         if(_loc7_ != null && _loc11_ != null && this.§_-CZ§.length > 0 && this.§_-§.length > 0)
+         {
+            _loc21_ = VertexChannelData(_loc7_[0]).inputSet;
+            _loc22_ = this.§_-11§(this.§_-§,_loc21_);
+            _loc23_ = this.§_-11§(this.§_-CZ§,_loc21_);
+            if(_loc23_ == null || _loc22_ == null)
+            {
+               _loc23_ = this.§_-CZ§[0];
+               _loc22_ = this.§_-§[0];
+            }
+            _loc24_ = _loc22_.prepareSource(3);
+            _loc25_ = _loc23_.prepareSource(3);
+            if(_loc24_ != null && _loc25_ != null)
+            {
+               _loc12_ = new VertexChannelData(_loc24_.§_-2y§,_loc24_.stride,_loc22_.offset);
+               _loc13_ = new VertexChannelData(_loc25_.§_-2y§,_loc25_.stride,_loc23_.offset);
+               param1.§_-AR§ = true;
+            }
+         }
+         if(_loc7_ != null || _loc11_ != null)
+         {
+            _loc26_ = _loc7_ != null ? int(_loc7_.length) : 0;
+            for each(_loc27_ in param2)
+            {
+               _loc28_ = param3[_loc27_.index];
+               if(_loc28_ != null)
+               {
+                  while(_loc27_ != null)
+                  {
+                     _loc28_ = param3[_loc27_.index];
+                     _loc10_ = 0;
+                     while(_loc10_ < _loc26_)
+                     {
+                        _loc28_.§_-5R§[_loc10_] = -1;
+                        _loc10_++;
+                     }
+                     _loc28_.§_-9z§ = -1;
+                     _loc28_.§_-HN§ = -1;
+                     _loc28_.§_-4p§ = -1;
+                     _loc27_ = _loc27_.value;
+                  }
+               }
+            }
+         }
+         switch(this.type)
+         {
+            case "polygons":
+               if(data.ph.length() > 0)
+               {
+               }
+               _loc29_ = data.p;
+               _loc30_ = _loc29_.length();
+               _loc10_ = 0;
+               while(_loc10_ < _loc30_)
+               {
+                  _loc15_ = §_-2s§(_loc29_[_loc10_]);
+                  this.§_-4H§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc15_.length / this.§_-I0§,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
+                  _loc10_++;
+               }
+               break;
+            case "polylist":
+               _loc14_ = data.p[0];
+               if(_loc14_ == null)
+               {
+                  §_-6v§.logger.logNotEnoughDataError(data);
+                  return;
+               }
+               _loc15_ = §_-2s§(_loc14_);
+               _loc31_ = data.vcount[0];
+               if(_loc31_ != null)
+               {
+                  _loc32_ = §_-2s§(_loc31_);
+                  if(_loc32_.length < _loc6_)
+                  {
+                     return;
+                  }
+                  this.§_-BW§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc6_,_loc15_,_loc32_,_loc7_,_loc11_,_loc12_,_loc13_);
+                  break;
+               }
+               if(_loc15_.length > 3)
+               {
+                  this.§_-4H§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc6_,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
+               }
+               break;
+            case "triangles":
+               _loc14_ = data.p[0];
+               if(_loc14_ == null)
+               {
+                  §_-6v§.logger.logNotEnoughDataError(data);
+                  return;
+               }
+               _loc15_ = §_-2s§(_loc14_);
+               this.§_-Hv§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc6_,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
+         }
+      }
+      
+      public function §_-Mk§(param1:§_-MX§) : Boolean
+      {
+         var _loc2_:§_-MX§ = §_-6v§.findVertices(this.§_-5N§.source);
+         if(_loc2_ == null)
+         {
+            §_-6v§.logger.logNotFoundError(this.§_-5N§.source);
+         }
+         return _loc2_ == param1;
+      }
+      
+      private function §_-BW§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<§_-BN§>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
+      {
+         var _loc15_:int = 0;
+         var _loc16_:Vector.<§_-1§> = null;
+         var _loc17_:int = 0;
+         var _loc18_:int = 0;
+         var _loc19_:§_-1§ = null;
+         var _loc20_:int = 0;
+         var _loc21_:int = 0;
+         var _loc22_:VertexChannelData = null;
+         var _loc13_:int = 0;
+         var _loc14_:int = 0;
+         while(_loc14_ < param6)
+         {
+            _loc15_ = int(param8[_loc14_]);
+            if(_loc15_ >= 3)
+            {
+               _loc16_ = new Vector.<§_-1§>(_loc15_);
+               _loc17_ = 0;
+               while(_loc17_ < _loc15_)
+               {
+                  _loc18_ = this.§_-I0§ * (_loc13_ + _loc17_);
+                  _loc19_ = param3[param7[int(_loc18_ + param5)]];
+                  if(param9 != null)
+                  {
+                     _loc20_ = int(param9.length);
+                     _loc21_ = 0;
+                     while(_loc21_ < _loc20_)
+                     {
+                        _loc22_ = param9[_loc21_];
+                        _loc22_.index = param7[int(_loc18_ + _loc22_.offset)];
+                        _loc21_++;
+                     }
+                  }
+                  if(param10 != null)
+                  {
+                     param10.index = param7[int(_loc18_ + param10.offset)];
+                     if(param11 != null)
+                     {
+                        param11.index = param7[int(_loc18_ + param11.offset)];
+                        param12.index = param7[int(_loc18_ + param12.offset)];
+                     }
+                  }
+                  _loc16_[_loc17_] = this.§_-O§(param1,param4,_loc19_,param9,param10,param11,param12);
+                  _loc17_++;
+               }
+               this.§_-8D§(param1,_loc16_);
+               _loc13_ += _loc15_;
+            }
+            _loc14_++;
+         }
+      }
+      
+      private function §_-Es§(param1:int) : Vector.<VertexChannelData>
+      {
+         var _loc3_:int = 0;
+         var _loc6_:§_-4y§ = null;
+         var _loc7_:§_-Dj§ = null;
+         var _loc8_:VertexChannelData = null;
+         var _loc2_:§_-4y§ = this.§_-11§(this.§_-Gy§,param1);
+         var _loc4_:int = int(this.§_-Gy§.length);
+         var _loc5_:Vector.<VertexChannelData> = new Vector.<VertexChannelData>();
+         _loc3_ = 0;
+         while(_loc3_ < _loc4_)
+         {
+            _loc6_ = this.§_-Gy§[_loc3_];
+            _loc7_ = _loc6_.prepareSource(2);
+            if(_loc7_ != null)
+            {
+               _loc8_ = new VertexChannelData(_loc7_.§_-2y§,_loc7_.stride,_loc6_.offset,_loc6_.§_-57§);
+               if(_loc6_ == _loc2_)
+               {
+                  _loc5_.unshift(_loc8_);
+               }
+               else
+               {
+                  _loc5_.push(_loc8_);
+               }
+            }
+            _loc3_++;
+         }
+         return _loc5_.length > 0 ? _loc5_ : null;
+      }
+      
+      private function §_-O§(param1:§_-90§, param2:Vector.<§_-BN§>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : §_-1§
+      {
+         if(param4 == null && param5 == null)
+         {
+            return param3;
+         }
+         var _loc8_:§_-BN§ = param2[param3.index];
+         if(_loc8_ == null)
+         {
+            this.§_-07§(param1,param2,param3,param4,param5,param6,param7);
+            return param3;
+         }
+         if(this.§_-OD§(_loc8_,param4,param5,param6,param7))
+         {
+            return param3;
+         }
+         while(param3.value != null)
+         {
+            param3 = param3.value;
+            _loc8_ = param2[param3.index];
+            if(this.§_-OD§(_loc8_,param4,param5,param6,param7))
+            {
+               return param3;
+            }
+         }
+         var _loc9_:§_-1§ = param1.§_-1a§(param3.§_-JQ§,param3.§with§,param3.§_-Di§);
+         param3.value = _loc9_;
+         _loc9_.index = param1.vertexIdCounter;
+         this.§_-07§(param1,param2,_loc9_,param4,param5,param6,param7);
+         return _loc9_;
+      }
+      
+      public function get materialSymbol() : String
+      {
+         var _loc1_:XML = data.@material[0];
+         return _loc1_ == null ? null : _loc1_.toString();
+      }
+      
+      private function §_-4H§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<§_-BN§>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      {
+         var _loc14_:int = 0;
+         var _loc15_:§_-1§ = null;
+         var _loc16_:int = 0;
+         var _loc17_:int = 0;
+         var _loc18_:VertexChannelData = null;
+         var _loc12_:Vector.<§_-1§> = new Vector.<§_-1§>(param6);
+         var _loc13_:int = 0;
+         while(_loc13_ < param6)
+         {
+            _loc14_ = this.§_-I0§ * _loc13_;
+            _loc15_ = param3[param7[int(_loc14_ + param5)]];
+            if(param8 != null)
+            {
+               _loc16_ = int(param8.length);
+               _loc17_ = 0;
+               while(_loc17_ < _loc16_)
+               {
+                  _loc18_ = param8[_loc17_];
+                  _loc18_.index = param7[int(_loc14_ + _loc18_.offset)];
+                  _loc17_++;
+               }
+            }
+            if(param9 != null)
+            {
+               param9.index = param7[int(_loc14_ + param9.offset)];
+               if(param10 != null)
+               {
+                  param10.index = param7[int(_loc14_ + param10.offset)];
+                  param11.index = param7[int(_loc14_ + param11.offset)];
+               }
+            }
+            _loc12_[_loc13_] = this.§_-O§(param1,param4,_loc15_,param8,param9,param10,param11);
+            _loc13_++;
+         }
+         this.§_-8D§(param1,_loc12_);
+      }
+      
+      private function §_-8D§(param1:§_-90§, param2:Vector.<§_-1§>) : void
+      {
+         var _loc7_:§_-3o§ = null;
+         var _loc3_:§_-6j§ = new §_-6j§();
+         var _loc4_:§_-3o§ = null;
+         var _loc5_:int = 0;
+         var _loc6_:int = int(param2.length);
+         while(_loc5_ < _loc6_)
+         {
+            _loc7_ = new §_-3o§();
+            _loc7_.§_-CC§ = param2[_loc5_];
+            if(_loc4_ != null)
+            {
+               _loc4_.next = _loc7_;
+            }
+            else
+            {
+               _loc3_.§_-NT§ = _loc7_;
+            }
+            _loc4_ = _loc7_;
+            _loc5_++;
+         }
+         _loc3_.geometry = param1;
+         param1._faces[int(param1.faceIdCounter++)] = _loc3_;
+      }
+      
+      private function §_-OV§(param1:§_-90§, param2:§_-1§, param3:§_-1§, param4:§_-1§) : void
+      {
+         var _loc5_:§_-6j§ = new §_-6j§();
+         var _loc6_:§_-3o§ = new §_-3o§();
+         _loc6_.§_-CC§ = param2;
+         var _loc7_:§_-3o§ = new §_-3o§();
+         _loc7_.§_-CC§ = param3;
+         var _loc8_:§_-3o§ = new §_-3o§();
+         _loc8_.§_-CC§ = param4;
+         _loc6_.next = _loc7_;
+         _loc7_.next = _loc8_;
+         _loc8_.next = null;
+         _loc5_.§_-NT§ = _loc6_;
+         _loc5_.geometry = param1;
+         param1._faces[int(param1.faceIdCounter++)] = _loc5_;
+      }
+      
+      private function §_-Jw§(param1:Vector3D, param2:Vector3D, param3:Number, param4:Number, param5:Number) : void
+      {
+         var _loc6_:Number = param1.y * param2.z - param1.z * param2.y;
+         var _loc7_:Number = param1.z * param2.x - param1.x * param2.z;
+         var _loc8_:Number = param1.x * param2.y - param1.y * param2.x;
+         var _loc9_:Number = _loc6_ * param3 + _loc7_ * param4 + _loc8_ * param5;
+         param2.w = _loc9_ < 0 ? -1 : 1;
+      }
+      
+      private function §_-11§(param1:Vector.<§_-4y§>, param2:int) : §_-4y§
+      {
+         var _loc5_:§_-4y§ = null;
+         var _loc3_:int = 0;
+         var _loc4_:int = int(param1.length);
+         while(_loc3_ < _loc4_)
+         {
+            _loc5_ = param1[_loc3_];
+            if(_loc5_.§_-57§ == param2)
+            {
+               return _loc5_;
+            }
+            _loc3_++;
+         }
+         return null;
+      }
+   }
+}
+
+import flash.geom.Point;
+
+class VertexChannelData
+{
+   
+   public var index:int;
+   
+   public var values:Vector.<Number>;
+   
+   public var channel:Vector.<Point>;
+   
+   public var offset:int;
+   
+   public var inputSet:int;
+   
+   public var stride:int;
+   
+   public function VertexChannelData(param1:Vector.<Number>, param2:int, param3:int, param4:int = 0)
+   {
+      super();
+      this.values = param1;
+      this.stride = param2;
+      this.offset = param3;
+      this.inputSet = param4;
+   }
+}

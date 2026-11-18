@@ -1,0 +1,197 @@
+package
+{
+   import §_-Nk§.PeerStatusEvent;
+   import §break§.§_-6V§;
+   import flash.events.Event;
+   import flash.events.EventDispatcher;
+   
+   public class §_-L1§ extends EventDispatcher
+   {
+      
+      public var §_-3j§:§_-6V§;
+      
+      public var §_-Lr§:§_-Fb§;
+      
+      public var §_-NH§:Function;
+      
+      public var §_-6Z§:Function;
+      
+      public var §_-8y§:Function;
+      
+      public var §_-HK§:Function;
+      
+      public var §_-1t§:Function;
+      
+      public var §_-NM§:Boolean = false;
+      
+      public function §_-L1§()
+      {
+         super();
+      }
+      
+      public function connect(param1:String, param2:Object = null) : void
+      {
+         this.§_-3j§ = new §_-6V§();
+         this.§_-3j§.§_-D2§ = param1;
+         this.§_-3j§.§_-4l§ = param2;
+         this.§_-3j§.addEventListener(Event.CONNECT,this.onConnect);
+         this.§_-3j§.connect();
+         trace("CONNECT: " + param1);
+      }
+      
+      protected function onConnect(param1:Event) : void
+      {
+         §_-BY§.log("onConnect");
+         this.§_-3j§.§_-8m§.addEventListener(Event.CHANGE,this.onUserListChange);
+         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-2§,this.§_-4w§);
+         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-Iy§,this.§_-KA§);
+         this.§_-Lr§ = new §_-Fb§(this.§_-3j§);
+         dispatchEvent(new Event(Event.CONNECT));
+      }
+      
+      protected function onUserListChange(param1:Event) : void
+      {
+         §_-BY§.log("onUserListChange");
+         dispatchEvent(new Event(Event.CHANGE));
+      }
+      
+      protected function §_-4w§(param1:PeerStatusEvent) : void
+      {
+         if(param1.info.id != this.§_-3j§.§_-1X§.id)
+         {
+            this.§_-Lr§.§_-0G§(param1.info.id,this);
+         }
+      }
+      
+      protected function §_-KA§(param1:PeerStatusEvent) : void
+      {
+         if(param1.info.id != this.§_-3j§.§_-1X§.id)
+         {
+            this.§_-Lr§.§class§(param1.info.id);
+         }
+      }
+      
+      public function §_-KP§() : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveStartGame",this.§_-3j§.§_-1X§.id);
+      }
+      
+      public function §_-DE§() : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveGameOver",this.§_-3j§.§_-1X§.id);
+      }
+      
+      public function §_-9B§() : void
+      {
+         this.§_-Lr§.§_-KS§.send("receivePlayerReady",this.§_-3j§.§_-1X§.id);
+      }
+      
+      public function §_-6u§() : void
+      {
+         this.§_-Lr§.§_-KS§.send("receivePlayerOut",this.§_-3j§.§_-1X§.id);
+      }
+      
+      public function §_-Da§() : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveMessage","hello");
+      }
+      
+      public function native(param1:uint, param2:uint) : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveMousePositions",this.§_-3j§.§_-1X§.id,param1,param2);
+      }
+      
+      public function §_-Ex§(param1:uint, param2:Boolean) : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveMovement",this.§_-3j§.§_-1X§.id,param1,param2);
+      }
+      
+      public function §_-3e§(param1:Object) : void
+      {
+         this.§_-Lr§.§_-KS§.send("receivePosition",this.§_-3j§.§_-1X§.id,param1);
+      }
+      
+      public function §_-KG§(param1:Number) : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveRotation",this.§_-3j§.§_-1X§.id,param1);
+      }
+      
+      public function §_-MC§(param1:Number) : void
+      {
+         this.§_-Lr§.§_-KS§.send("receiveSpeed",this.§_-3j§.§_-1X§.id,param1);
+      }
+      
+      public function receiveStartGame(param1:String) : void
+      {
+         dispatchEvent(new §_-GQ§(§_-GQ§.§_-3-§,param1));
+         this.§_-NM§ = true;
+      }
+      
+      public function receiveGameOver(param1:String) : void
+      {
+         dispatchEvent(new §_-GQ§(§_-GQ§.§_-7B§,param1));
+         this.§_-NM§ = false;
+      }
+      
+      public function receivePlayerReady(param1:String) : void
+      {
+         dispatchEvent(new §_-GQ§(§_-GQ§.§do §,param1));
+      }
+      
+      public function receivePlayerOut(param1:String) : void
+      {
+         dispatchEvent(new §_-GQ§(§_-GQ§.§_-4O§,param1));
+      }
+      
+      public function receiveMovement(param1:String, param2:uint, param3:Boolean) : void
+      {
+         this.§_-NH§.call(this,param1,param2,param3);
+      }
+      
+      public function receivePosition(param1:String, param2:Object) : void
+      {
+         this.§_-6Z§.call(this,param1,param2);
+      }
+      
+      public function receiveMousePositions(param1:String, param2:uint, param3:uint) : void
+      {
+         this.§_-8y§.call(this,param1,param2,param3);
+      }
+      
+      public function receiveRotation(param1:String, param2:Number) : void
+      {
+         this.§_-HK§.call(this,param1,param2);
+      }
+      
+      public function receiveSpeed(param1:String, param2:Number) : void
+      {
+         this.§_-1t§.call(this,param1,param2);
+      }
+      
+      public function §_-MM§(param1:Function) : void
+      {
+         this.§_-NH§ = param1;
+      }
+      
+      public function §_-Iq§(param1:Function) : void
+      {
+         this.§_-6Z§ = param1;
+      }
+      
+      public function §_-Hz§(param1:Function) : void
+      {
+         this.§_-8y§ = param1;
+      }
+      
+      public function §_-9K§(param1:Function) : void
+      {
+         this.§_-HK§ = param1;
+      }
+      
+      public function §_-0W§(param1:Function) : void
+      {
+         this.§_-1t§ = param1;
+      }
+   }
+}
+

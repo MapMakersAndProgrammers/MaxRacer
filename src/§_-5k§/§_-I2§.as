@@ -1,0 +1,87 @@
+package §_-5k§
+{
+   import §_-U§.§_-8l§;
+   import §_-U§.§_-W§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.display3D.Context3D;
+   import flash.display3D.Context3DTextureFormat;
+   import flash.display3D.textures.CubeTexture;
+   
+   use namespace alternativa3d;
+   
+   public class §_-I2§ extends §_-9f§
+   {
+      
+      public var §_-23§:Number;
+      
+      public var color:int;
+      
+      alternativa3d var §_-LT§:Vector.<Number> = new Vector.<Number>(3);
+      
+      alternativa3d var §_-Au§:Vector.<Number> = new Vector.<Number>(3);
+      
+      alternativa3d var §_-De§:CubeTexture;
+      
+      alternativa3d var §_-Md§:Vector.<§_-8l§> = new Vector.<§_-8l§>();
+      
+      public var §_-JX§:Number;
+      
+      alternativa3d var §_-Gb§:int;
+      
+      public function §_-I2§(param1:int, param2:Number, param3:Number = 1)
+      {
+         super();
+         this.color = param1;
+         this.§_-JX§ = param2;
+         this.§_-23§ = param3;
+      }
+      
+      public function §_-Mq§(param1:Context3D, param2:int) : void
+      {
+         var _loc4_:§_-8l§ = null;
+         this.§_-Gb§ = param2;
+         this.§_-De§ = param1.createCubeTexture(param2,Context3DTextureFormat.BGRA,true);
+         var _loc3_:int = 0;
+         while(_loc3_ < 6)
+         {
+            _loc4_ = new §_-8l§(1,this.§_-JX§);
+            _loc4_.fov = 1.910633237;
+            _loc4_.view = new §_-W§(param1,param2,param2);
+            this.§_-Md§[_loc3_] = _loc4_;
+            addChild(_loc4_);
+            _loc3_++;
+         }
+         this.§_-Md§[1].rotationY = -Math.PI / 2;
+         this.§_-Md§[1].scaleY = -1;
+         this.§_-Md§[0].rotationY = Math.PI / 2;
+         this.§_-Md§[0].scaleY = -1;
+         this.§_-Md§[3].rotationX = -Math.PI / 2;
+         this.§_-Md§[3].rotationZ = Math.PI;
+         this.§_-Md§[3].scaleX = -1;
+         this.§_-Md§[2].rotationX = -Math.PI / 2;
+         this.§_-Md§[2].scaleY = -1;
+         this.§_-Md§[5].rotationX = Math.PI;
+         this.§_-Md§[5].scaleX = -1;
+         this.§_-Md§[4].rotationX = 0;
+         this.§_-Md§[4].scaleY = -1;
+      }
+      
+      override public function toString() : String
+      {
+         return "[OmniLight radius:" + this.§_-JX§ + "]";
+      }
+      
+      public function render(param1:Context3D) : void
+      {
+         var _loc2_:int = 0;
+         while(_loc2_ < 6)
+         {
+            param1.setRenderToTexture(this.§_-De§,true,0,_loc2_);
+            this.§_-Md§[_loc2_].renderToOmniShadowMap();
+            _loc2_++;
+         }
+         param1.setRenderToBackBuffer();
+      }
+   }
+}
+

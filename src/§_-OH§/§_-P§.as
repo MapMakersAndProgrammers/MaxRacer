@@ -1,0 +1,164 @@
+package §_-OH§
+{
+   import §_-KU§.§_-6T§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.geom.Matrix3D;
+   import flash.geom.Orientation3D;
+   import flash.geom.Vector3D;
+   
+   use namespace alternativa3d;
+   
+   public class §_-P§ extends §_-7z§
+   {
+      
+      private static var §_-3E§:Vector3D = new Vector3D();
+      
+      private static var §_-8d§:§_-0h§ = new §_-0h§();
+      
+      private var §_-K5§:§_-0h§;
+      
+      public function §_-P§(param1:String)
+      {
+         super();
+         this.object = param1;
+      }
+      
+      override alternativa3d function get keyFramesList() : §_-G4§
+      {
+         return this.§_-K5§;
+      }
+      
+      private function §_-IV§(param1:Vector3D) : void
+      {
+         var _loc2_:Number = param1.w * param1.w + param1.x * param1.x + param1.y * param1.y + param1.z * param1.z;
+         if(_loc2_ == 0)
+         {
+            param1.w = 1;
+         }
+         else
+         {
+            _loc2_ = 1 / Math.sqrt(_loc2_);
+            param1.w *= _loc2_;
+            param1.x *= _loc2_;
+            param1.y *= _loc2_;
+            param1.z *= _loc2_;
+         }
+      }
+      
+      override alternativa3d function set keyFramesList(param1:§_-G4§) : void
+      {
+         this.§_-K5§ = §_-0h§(param1);
+      }
+      
+      override alternativa3d function createKeyFrame() : §_-G4§
+      {
+         return new §_-0h§();
+      }
+      
+      private function §_-5c§(param1:Number, param2:Number, param3:Number) : Vector3D
+      {
+         var _loc4_:Vector3D = new Vector3D();
+         this.§_-0T§(_loc4_,1,0,0,param1);
+         this.§_-0T§(§_-3E§,0,1,0,param2);
+         this.§_-LF§(_loc4_,§_-3E§);
+         this.§_-IV§(_loc4_);
+         this.§_-0T§(§_-3E§,0,0,1,param3);
+         this.§_-LF§(_loc4_,§_-3E§);
+         this.§_-IV§(_loc4_);
+         return _loc4_;
+      }
+      
+      private function §_-0T§(param1:Vector3D, param2:Number, param3:Number, param4:Number, param5:Number) : void
+      {
+         param1.w = Math.cos(0.5 * param5);
+         var _loc6_:Number = Math.sin(0.5 * param5) / Math.sqrt(param2 * param2 + param3 * param3 + param4 * param4);
+         param1.x = param2 * _loc6_;
+         param1.y = param3 * _loc6_;
+         param1.z = param4 * _loc6_;
+      }
+      
+      private function §_-LF§(param1:Vector3D, param2:Vector3D) : void
+      {
+         var _loc3_:Number = param2.w * param1.w - param2.x * param1.x - param2.y * param1.y - param2.z * param1.z;
+         var _loc4_:Number = param2.w * param1.x + param2.x * param1.w + param2.y * param1.z - param2.z * param1.y;
+         var _loc5_:Number = param2.w * param1.y + param2.y * param1.w + param2.z * param1.x - param2.x * param1.z;
+         var _loc6_:Number = param2.w * param1.z + param2.z * param1.w + param2.x * param1.y - param2.y * param1.x;
+         param1.w = _loc3_;
+         param1.x = _loc4_;
+         param1.y = _loc5_;
+         param1.z = _loc6_;
+      }
+      
+      override public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : §_-7z§
+      {
+         var _loc3_:§_-P§ = new §_-P§(object);
+         §_-E3§(_loc3_,param1,param2);
+         return _loc3_;
+      }
+      
+      public function §_-Oq§(param1:Number, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 0, param6:Number = 0, param7:Number = 0, param8:Number = 1, param9:Number = 1, param10:Number = 1) : §_-0h§
+      {
+         var _loc11_:§_-0h§ = new §_-0h§();
+         _loc11_.§_-MD§ = param1;
+         _loc11_.x = param2;
+         _loc11_.y = param3;
+         _loc11_.z = param4;
+         _loc11_.rotation = this.§_-5c§(param5,param6,param7);
+         _loc11_.scaleX = param8;
+         _loc11_.scaleY = param9;
+         _loc11_.scaleZ = param10;
+         §_-52§(_loc11_);
+         return _loc11_;
+      }
+      
+      override alternativa3d function interpolateKeyFrame(param1:§_-G4§, param2:§_-G4§, param3:§_-G4§, param4:Number) : void
+      {
+         §_-0h§(param1).final(§_-0h§(param2),§_-0h§(param3),param4);
+      }
+      
+      override alternativa3d function blend(param1:Number, param2:Number, param3:§_-6T§) : void
+      {
+         var _loc4_:§_-0h§ = null;
+         var _loc5_:§_-0h§ = this.§_-K5§;
+         while(_loc5_ != null && _loc5_.§_-MD§ < param1)
+         {
+            _loc4_ = _loc5_;
+            _loc5_ = _loc5_.next;
+         }
+         if(_loc4_ != null)
+         {
+            if(_loc5_ != null)
+            {
+               §_-8d§.final(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
+               param3.§_-6z§(§_-8d§,param2);
+            }
+            else
+            {
+               param3.§_-6z§(_loc4_,param2);
+            }
+         }
+         else if(_loc5_ != null)
+         {
+            param3.§_-6z§(_loc5_,param2);
+         }
+      }
+      
+      public function §else §(param1:Number, param2:Matrix3D) : §_-0h§
+      {
+         var _loc3_:§_-0h§ = null;
+         _loc3_ = new §_-0h§();
+         _loc3_.§_-MD§ = param1;
+         var _loc4_:Vector.<Vector3D> = param2.decompose(Orientation3D.QUATERNION);
+         _loc3_.x = _loc4_[0].x;
+         _loc3_.y = _loc4_[0].y;
+         _loc3_.z = _loc4_[0].z;
+         _loc3_.rotation = _loc4_[1];
+         _loc3_.scaleX = _loc4_[2].x;
+         _loc3_.scaleY = _loc4_[2].y;
+         _loc3_.scaleZ = _loc4_[2].z;
+         §_-52§(_loc3_);
+         return _loc3_;
+      }
+   }
+}
+

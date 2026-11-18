@@ -1,0 +1,558 @@
+package §_-9S§
+{
+   import §_-5k§.§_-9F§;
+   import §_-LB§.§_-1i§;
+   import §_-LB§.§_-1v§;
+   import §_-LB§.§else§;
+   import §_-U§.§_-8l§;
+   import §_-U§.§_-Bm§;
+   import alternativa.engine3d.alternativa3d;
+   import flash.display.BitmapData;
+   import flash.display3D.Context3D;
+   import flash.display3D.Context3DBlendFactor;
+   import flash.display3D.Context3DCompareMode;
+   import flash.display3D.Context3DProgramType;
+   import flash.display3D.Context3DTriangleFace;
+   import flash.display3D.Context3DVertexBufferFormat;
+   import flash.display3D.IndexBuffer3D;
+   import flash.display3D.Program3D;
+   import flash.display3D.VertexBuffer3D;
+   import flash.display3D.textures.CubeTexture;
+   import flash.display3D.textures.Texture;
+   import flash.geom.Matrix;
+   import flash.geom.Matrix3D;
+   import flash.geom.Vector3D;
+   import flash.utils.ByteArray;
+   
+   use namespace alternativa3d;
+   
+   public class §_-E-§ extends §_-Ip§
+   {
+      
+      private static const §_-BP§:int = 0;
+      
+      private static const §_-1C§:int = 1;
+      
+      private static const §_-Fh§:int = 2;
+      
+      private static const §_-f§:int = 3;
+      
+      private static const §_-7-§:int = 4;
+      
+      private static const §_-L0§:int = 5;
+      
+      private static const §_-Jr§:int = 6;
+      
+      private static const ALL:int = 7;
+      
+      private static var §_-Cb§:int = 7;
+      
+      private static var §_-i§:Vector.<Number> = Vector.<Number>([0,1,0,1]);
+      
+      private var opacity3D:Texture;
+      
+      public var §_-Af§:Boolean = true;
+      
+      public var §_-7D§:CubeTexture;
+      
+      public var §_-6o§:Texture;
+      
+      public var §_-3y§:Texture;
+      
+      public var §_-Ox§:Boolean = true;
+      
+      public var §_-1P§:Texture;
+      
+      public var §_-0m§:String;
+      
+      public var repeat:Boolean = true;
+      
+      public var §_-62§:Texture;
+      
+      public var §_-68§:String;
+      
+      public var §_-5Q§:Number = 0;
+      
+      public var §_-9w§:String;
+      
+      public var §_-JG§:Boolean = false;
+      
+      public var §_-F6§:Boolean = false;
+      
+      public var §_-CB§:Boolean = false;
+      
+      public var §_-FU§:String;
+      
+      public var §_-A1§:String;
+      
+      public var §_-Lz§:uint = 0;
+      
+      public var §_-N4§:Number = 50;
+      
+      public function §_-E-§()
+      {
+         super();
+         alternativa3d::§_-CS§ = true;
+      }
+      
+      public static function §_-2f§(param1:Texture, param2:BitmapData) : void
+      {
+         var _loc3_:int = param2.width;
+         var _loc4_:int = param2.height;
+         var _loc5_:int = 0;
+         var _loc6_:BitmapData = new BitmapData(param2.width,param2.height);
+         var _loc7_:Matrix = new Matrix();
+         while(_loc3_ > 1 && _loc4_ > 1)
+         {
+            _loc6_.draw(param2,_loc7_,null,null,null,true);
+            param1.uploadFromBitmapData(_loc6_,_loc5_);
+            _loc7_.scale(0.5,0.5);
+            _loc5_++;
+            _loc3_ >>= 1;
+            _loc4_ >>= 1;
+         }
+         _loc6_.dispose();
+      }
+      
+      public static function reset() : void
+      {
+         §_-Cb§ = ALL;
+      }
+      
+      public static function §_-ID§() : void
+      {
+         §_-Cb§ = §_-Cb§ == 7 ? 0 : int(§_-Cb§ + 1);
+      }
+      
+      override alternativa3d function get isTransparent() : Boolean
+      {
+         return this.opacity3D != null;
+      }
+      
+      override alternativa3d function drawSkin(param1:§_-1i§, param2:§_-8l§, param3:Vector.<§else§>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      {
+         var _loc11_:§_-9F§ = null;
+         var _loc12_:§_-9F§ = null;
+         var _loc13_:Matrix3D = null;
+         var _loc14_:Vector3D = null;
+         var _loc15_:Vector3D = null;
+         var _loc16_:Matrix3D = null;
+         if(this.§_-1P§ == null || this.§_-62§ == null)
+         {
+            return;
+         }
+         var _loc9_:Context3D = param2.view.§_-OJ§;
+         var _loc10_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§ && this.§_-JG§;
+         _loc9_.setProgram(this.§_-8k§(param2,_loc9_,_loc10_));
+         if(this.opacity3D != null)
+         {
+            _loc9_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
+            _loc9_.setDepthTest(false,Context3DCompareMode.LESS);
+         }
+         _loc9_.setVertexBufferAt(0,param6,0,Context3DVertexBufferFormat.FLOAT_3);
+         _loc9_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
+         _loc9_.setVertexBufferAt(1,param6,3,Context3DVertexBufferFormat.FLOAT_2);
+         if(this.§_-Af§)
+         {
+            _loc9_.setVertexBufferAt(2,param6,5,Context3DVertexBufferFormat.FLOAT_4);
+            _loc9_.setVertexBufferAt(3,param6,9,Context3DVertexBufferFormat.FLOAT_3);
+         }
+         if(this.§_-Lz§ > 0)
+         {
+            _loc9_.setVertexBufferAt(4,param1.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
+         }
+         _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.§_-N4§,this.§_-5Q§,1]),1);
+         if(_loc10_)
+         {
+            _loc11_ = param2.shadowCaster;
+            _loc11_.§_-Jn§(_loc9_,param1,12,5,2);
+         }
+         if(param2.numDirectionalLights > 0)
+         {
+            _loc12_ = param2.directionalLights[0];
+            _loc13_ = param1.cameraMatrix.clone();
+            _loc13_.append(_loc12_.§_-3I§);
+            _loc13_.invert();
+            _loc14_ = _loc13_.deltaTransformVector(Vector3D.Z_AXIS);
+            _loc14_.normalize();
+            if(this.§_-Af§)
+            {
+               _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,5,Vector.<Number>([-_loc14_.x,-_loc14_.y,-_loc14_.z,1]),1);
+            }
+            else
+            {
+               _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,1,Vector.<Number>([-_loc14_.x,-_loc14_.y,-_loc14_.z,1]),1);
+            }
+            _loc13_.identity();
+            _loc13_.append(param1.cameraMatrix);
+            _loc13_.invert();
+            _loc15_ = _loc13_.position;
+            _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,Vector.<Number>([_loc15_.x,_loc15_.y,_loc15_.z,1]),1);
+            _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,6,§_-i§,1);
+            _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,3,_loc12_.color,1);
+         }
+         else
+         {
+            _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,1,Vector.<Number>([0,0,1,1]),1);
+         }
+         if(param2.fog != null)
+         {
+            param2.fog.§_-5-§(_loc9_,param1,16,17,4);
+         }
+         _loc9_.setTextureAt(0,this.§_-1P§);
+         _loc9_.setTextureAt(1,this.§_-62§);
+         if(this.opacity3D != null)
+         {
+            _loc9_.setTextureAt(2,this.opacity3D);
+         }
+         if(this.§_-6o§ != null)
+         {
+            _loc9_.setTextureAt(3,this.§_-6o§);
+         }
+         if(this.§_-Ox§ && this.§_-3y§ != null)
+         {
+            _loc9_.setTextureAt(4,this.§_-3y§);
+         }
+         if(this.§_-7D§ != null)
+         {
+            _loc16_ = param1.cameraMatrix.clone();
+            _loc16_.append(param2.globalMatrix);
+            _loc16_.invert();
+            _loc9_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,8,_loc16_);
+            _loc9_.setTextureAt(6,this.§_-7D§);
+         }
+         _loc9_.setCulling(Context3DTriangleFace.FRONT);
+         _loc9_.drawTriangles(param7,0,param8);
+         if(_loc10_)
+         {
+            _loc11_.§_-FY§(_loc9_,5);
+         }
+         _loc9_.setVertexBufferAt(1,null);
+         if(this.§_-Af§)
+         {
+            _loc9_.setVertexBufferAt(2,null);
+            _loc9_.setVertexBufferAt(3,null);
+         }
+         if(this.§_-Lz§ > 0)
+         {
+            _loc9_.setVertexBufferAt(4,null);
+         }
+         if(this.opacity3D != null)
+         {
+            _loc9_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
+            _loc9_.setDepthTest(true,Context3DCompareMode.LESS);
+         }
+      }
+      
+      public function set §_-Fa§(param1:Texture) : void
+      {
+         this.opacity3D = param1;
+         §_-CS§ = param1 == null;
+      }
+      
+      private function §_-JF§(param1:§_-Bm§, param2:Boolean, param3:§_-9F§) : String
+      {
+         var _loc4_:String = "";
+         _loc4_ = _loc4_ + ("tex ft0, v0, fs0 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n");
+         if(this.opacity3D != null)
+         {
+            _loc4_ += "tex ft1, v0, fs2 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "mov ft0.w, ft1.x \n";
+         }
+         if(§_-Cb§ == §_-BP§)
+         {
+            return _loc4_ + "mov oc, ft0";
+         }
+         _loc4_ += "tex ft1, v0, fs1 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n";
+         _loc4_ = _loc4_ + "sub ft1, ft1, fc0.xxxx \n";
+         _loc4_ = _loc4_ + "add ft1, ft1, ft1 \n";
+         if(this.§_-F6§ || this.§_-CB§)
+         {
+            _loc4_ += this.§_-F6§ && this.§_-CB§ ? "neg ft1.xy, ft1.xy \n" : (this.§_-F6§ ? "neg ft1.x, ft1.x \n" : "neg ft1.y, ft1.y \n");
+         }
+         if(this.§_-Af§)
+         {
+            _loc4_ += "nrm ft4.xyz, v2.xyz \n";
+            _loc4_ = _loc4_ + "mov ft4.w, fc0.w \n";
+            _loc4_ = _loc4_ + "dp3 ft2, ft1, ft4 \n";
+         }
+         else
+         {
+            _loc4_ += "dp3 ft2, ft1, fc1 \n";
+         }
+         _loc4_ += "sat ft2.x, ft2.x \n";
+         if(§_-Cb§ == §_-1C§)
+         {
+            _loc4_ += "mov ft2.w, fc0.w\n";
+            _loc4_ = _loc4_ + "mov ft2.xyz, ft2.xxx\n";
+            return _loc4_ + "mov oc, ft2";
+         }
+         if(param2)
+         {
+            _loc4_ += param3.§_-Jt§("ft5","v3",5,2);
+            if(§_-Cb§ == §_-Fh§)
+            {
+               return _loc4_ + "mov oc, ft5";
+            }
+            _loc4_ += "mul ft2.x, ft2.x, ft5.x \n";
+         }
+         else if(§_-Cb§ == §_-Fh§)
+         {
+            _loc4_ += "mov ft5, fc0.wwww\n";
+            return _loc4_ + "mov oc, ft5";
+         }
+         if(this.§_-5Q§ > 0)
+         {
+            _loc4_ += "add ft2.x, ft2.x, fc0.z \n";
+         }
+         if(this.§_-6o§ != null)
+         {
+            _loc4_ += "tex ft3, " + (this.§_-Lz§ > 0 ? "v4" : "v0") + ", fs3 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "add ft3, ft3, ft3 \n" + "add ft2.x, ft2.x, ft3.x \n";
+         }
+         _loc4_ += "mul ft2, ft2.xxxx, fc3 \n";
+         if(this.§_-7D§ != null)
+         {
+            _loc4_ += "tex ft3, v5, fs6 <cube, linear, mipnone>\n";
+            if(§_-Cb§ == §_-Jr§)
+            {
+               return _loc4_ + "mov oc, ft3 \n";
+            }
+            if(§_-Cb§ == ALL)
+            {
+               _loc4_ += "add ft2, ft2, ft3\n";
+            }
+         }
+         _loc4_ += "mul ft0.xyz, ft0.xyz, ft2.xyz \n";
+         if(§_-Cb§ == §_-f§)
+         {
+            return _loc4_ + "mov oc, ft0";
+         }
+         if(this.§_-Ox§ && this.§_-3y§ != null)
+         {
+            _loc4_ += "nrm ft2.xyz, v1.xyz \n";
+            if(this.§_-Af§)
+            {
+               _loc4_ += "add ft2, ft2, ft4 \n";
+            }
+            else
+            {
+               _loc4_ += "add ft2, ft2, fc1 \n";
+            }
+            _loc4_ += "nrm ft2.xyz, ft2.xyz \ndp3 ft2, ft2, ft1 \nsat ft2.x, ft2.x \npow ft2.x, ft2.x, fc0.y \n";
+            _loc4_ = _loc4_ + "mul ft2, ft2.x, fc3 \n";
+            _loc4_ = _loc4_ + ("tex ft1, v0, fs4 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "mul ft2, ft2, ft1.x \n");
+            if(§_-Cb§ == §_-7-§)
+            {
+               return _loc4_ + "mov oc, ft2";
+            }
+            if(param2)
+            {
+               _loc4_ += "mul ft2, ft2, ft5.x \n";
+            }
+            _loc4_ += "add ft0.xyz, ft0.xyz, ft2.xxx \n";
+         }
+         else if(§_-Cb§ == §_-7-§)
+         {
+            _loc4_ += "mov ft2.x, fc1.w \n";
+            _loc4_ = _loc4_ + "neg ft0.xyz, ft2.x \n";
+            return _loc4_ + "mov oc, ft0";
+         }
+         if(param1 != null)
+         {
+            _loc4_ += param1.§_-ME§("v6","ft0","ft1","ft2",4);
+         }
+         return _loc4_ + "mov oc, ft0";
+      }
+      
+      override alternativa3d function drawMesh(param1:§_-1v§, param2:§_-8l§) : void
+      {
+         var _loc5_:§_-9F§ = null;
+         var _loc6_:§_-9F§ = null;
+         var _loc7_:Matrix3D = null;
+         var _loc8_:Vector3D = null;
+         var _loc9_:Vector3D = null;
+         var _loc10_:Matrix3D = null;
+         if(this.§_-1P§ == null || this.§_-62§ == null)
+         {
+            return;
+         }
+         var _loc3_:Context3D = param2.view.§_-OJ§;
+         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§ && this.§_-JG§;
+         _loc3_.setProgram(this.§_-8k§(param2,_loc3_,_loc4_));
+         if(this.opacity3D != null)
+         {
+            _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
+            _loc3_.setDepthTest(false,Context3DCompareMode.LESS);
+         }
+         §_-4U§(_loc3_,param1);
+         _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
+         if(this.§_-Af§)
+         {
+            _loc3_.setVertexBufferAt(2,param1.geometry.vertexBuffer,5,Context3DVertexBufferFormat.FLOAT_4);
+            _loc3_.setVertexBufferAt(3,param1.geometry.vertexBuffer,9,Context3DVertexBufferFormat.FLOAT_3);
+         }
+         if(this.§_-Lz§ > 0)
+         {
+            _loc3_.setVertexBufferAt(4,param1.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
+         }
+         _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.§_-N4§,this.§_-5Q§,1]),1);
+         if(_loc4_)
+         {
+            _loc5_ = param2.shadowCaster;
+            _loc5_.§_-Jn§(_loc3_,param1,12,5,2);
+         }
+         else
+         {
+            _loc3_.setTextureAt(5,null);
+         }
+         if(param2.numDirectionalLights > 0)
+         {
+            _loc6_ = param2.directionalLights[0];
+            _loc7_ = param1.cameraMatrix.clone();
+            _loc7_.append(_loc6_.§_-3I§);
+            _loc7_.invert();
+            _loc8_ = _loc7_.deltaTransformVector(Vector3D.Z_AXIS);
+            _loc8_.normalize();
+            if(this.§_-Af§)
+            {
+               _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,5,Vector.<Number>([-_loc8_.x,-_loc8_.y,-_loc8_.z,1]),1);
+            }
+            else
+            {
+               _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,1,Vector.<Number>([-_loc8_.x,-_loc8_.y,-_loc8_.z,1]),1);
+            }
+            _loc7_.identity();
+            _loc7_.append(param1.cameraMatrix);
+            _loc7_.invert();
+            _loc9_ = _loc7_.position;
+            _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,Vector.<Number>([_loc9_.x,_loc9_.y,_loc9_.z,1]),1);
+            _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,6,Vector.<Number>([0,1,0,1]),1);
+            _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,3,_loc6_.color,1);
+         }
+         else
+         {
+            _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,1,Vector.<Number>([0,0,1,1]),1);
+         }
+         if(param2.fog != null)
+         {
+            param2.fog.§_-5-§(_loc3_,param1,16,17,4);
+         }
+         _loc3_.setTextureAt(0,this.§_-1P§);
+         if(§_-Cb§ != §_-BP§)
+         {
+            _loc3_.setTextureAt(1,this.§_-62§);
+            if(this.§_-Ox§)
+            {
+               _loc3_.setTextureAt(4,this.§_-3y§);
+            }
+            else
+            {
+               _loc3_.setTextureAt(4,null);
+            }
+            if(this.§_-7D§ != null)
+            {
+               _loc10_ = param1.cameraMatrix.clone();
+               _loc10_.append(param2.globalMatrix);
+               _loc10_.invert();
+               _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,8,_loc10_);
+               _loc3_.setTextureAt(6,this.§_-7D§);
+            }
+            else
+            {
+               _loc3_.setTextureAt(6,null);
+            }
+            _loc3_.setTextureAt(3,this.§_-6o§);
+         }
+         else
+         {
+            _loc3_.setTextureAt(1,null);
+            _loc3_.setTextureAt(3,null);
+            _loc3_.setTextureAt(4,null);
+            _loc3_.setTextureAt(6,null);
+         }
+         _loc3_.setTextureAt(2,this.opacity3D);
+         _loc3_.setCulling(Context3DTriangleFace.FRONT);
+         _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
+         if(_loc4_)
+         {
+            _loc5_.§_-FY§(_loc3_,5);
+         }
+         param2.view.§_-2d§(7);
+         _loc3_.setVertexBufferAt(1,null);
+         if(this.§_-Af§)
+         {
+            _loc3_.setVertexBufferAt(2,null);
+            _loc3_.setVertexBufferAt(3,null);
+         }
+         if(this.§_-Lz§ > 0)
+         {
+            _loc3_.setVertexBufferAt(4,null);
+         }
+         if(this.opacity3D != null)
+         {
+            _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
+            _loc3_.setDepthTest(true,Context3DCompareMode.LESS);
+         }
+      }
+      
+      private function §_-4S§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      {
+         var _loc4_:§_-9F§ = null;
+         if(param3)
+         {
+            _loc4_ = param1.shadowCaster;
+         }
+         var _loc5_:String = §_-GN§("op") + "mov v0, va1 \n";
+         if(this.§_-Af§)
+         {
+            _loc5_ += "mov vt2, va3 \ncrs vt0.xyz, vt2, va2 \nmov vt0.w, va2.w \nsub vt1, vc4, va0 \ndp3 v1.x, vt1, va2 \ndp3 v1.y, vt1, vt0 \ndp3 v1.z, vt1, va3 \nmov v1.w, vc5.w \ndp3 v2.x, vc5, va2 \ndp3 v2.y, vc5, vt0 \ndp3 v2.z, vc5, va3 \nmov v2.w, vc5.w \n";
+         }
+         else
+         {
+            _loc5_ += "sub v1, vc4, va0 \n";
+         }
+         if(this.§_-Lz§ > 0)
+         {
+            _loc5_ += "mov v4, va4 \n";
+         }
+         if(param3)
+         {
+            _loc5_ += _loc4_.§_-Ms§("v3",12);
+         }
+         if(this.§_-7D§ != null)
+         {
+            _loc5_ += "dp3 vt0.x, va3, vc8 \ndp3 vt0.y, va3, vc9 \ndp3 vt0.z, va3, vc10 \ndp3 vt0.w, va3, vc11 \nneg vt0.y, vt0.y\nmov v5, vt0 \n";
+         }
+         var _loc6_:§_-Bm§ = param1.fog;
+         if(_loc6_ != null)
+         {
+            _loc5_ += _loc6_.§_-Ih§("v6","vt0",16,17);
+         }
+         var _loc7_:String = this.§_-JF§(_loc6_,param3,_loc4_);
+         var _loc8_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc5_,false);
+         var _loc9_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc7_,false);
+         var _loc10_:Program3D = param2.createProgram();
+         _loc10_.upload(_loc8_,_loc9_);
+         return _loc10_;
+      }
+      
+      private function §_-8k§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      {
+         var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.§_-Af§ ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.§_-6o§ != null ? "E" : "e") + (this.§_-Ox§ && this.§_-3y§ != null ? "S" : "s") + (this.§_-F6§ ? "X" : "x") + (this.§_-CB§ ? "Y" : "y") + (this.§_-Lz§ > 0 ? "E" : "e") + (this.§_-7D§ != null ? "A" : "a") + (param3 ? "1" : "0") + (param1.fog != null ? "F" : "f");
+         var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
+         if(_loc5_ == null)
+         {
+            _loc5_ = this.§_-4S§(param1,param2,param3);
+            param1.context3dCachedPrograms[_loc4_] = _loc5_;
+         }
+         return _loc5_;
+      }
+      
+      public function get §_-Fa§() : Texture
+      {
+         return this.opacity3D;
+      }
+   }
+}
+
+§else§;
+

@@ -1,0 +1,49 @@
+package §_-64§
+{
+   import §_-8r§.Matrix3;
+   import §_-8r§.§_-H9§;
+   
+   public class §_-OA§
+   {
+      
+      public function §_-OA§()
+      {
+         super();
+      }
+      
+      public static function §_-Lk§(param1:Number, param2:§_-H9§, param3:Matrix3) : void
+      {
+         if(param1 <= 0)
+         {
+            throw new ArgumentError();
+         }
+         param3.copy(Matrix3.ZERO);
+         if(param1 == Infinity)
+         {
+            return;
+         }
+         var _loc4_:Number = param2.x * param2.x;
+         var _loc5_:Number = param2.y * param2.y;
+         var _loc6_:Number = param2.z * param2.z;
+         param3.a = 3 / (param1 * (_loc5_ + _loc6_));
+         param3.f = 3 / (param1 * (_loc6_ + _loc4_));
+         param3.k = 3 / (param1 * (_loc4_ + _loc5_));
+      }
+      
+      public static function §if§(param1:Number, param2:Number, param3:Number, param4:Matrix3) : void
+      {
+         if(param1 <= 0)
+         {
+            throw new ArgumentError();
+         }
+         param4.copy(Matrix3.ZERO);
+         if(param1 == Infinity)
+         {
+            return;
+         }
+         param4.a = param4.f = 1 / (param1 * (param3 * param3 / 12 + param2 * param2 / 4));
+         param4.k = 2 / (param1 * param2 * param2);
+      }
+   }
+}
+

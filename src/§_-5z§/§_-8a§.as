@@ -1,0 +1,550 @@
+package §_-5z§
+{
+   import §_-KU§.§_-OW§;
+   import §_-LB§.§_-1i§;
+   import §_-LB§.§else§;
+   import §_-U§.Object3D;
+   import §_-U§.§_-1§;
+   import §_-U§.§_-90§;
+   import alternativa.engine3d.*;
+   import flash.geom.Matrix3D;
+   import flash.utils.Dictionary;
+   
+   use namespace alternativa3d;
+   use namespace collada;
+   
+   public class §_-8a§ extends §_-Jq§
+   {
+      
+      private var §_-CQ§:Vector.<Vector.<Number>>;
+      
+      private var §_-6f§:Array;
+      
+      private var §_-NE§:§_-4y§;
+      
+      private var §_-EB§:§_-4y§;
+      
+      private var §_-I0§:int;
+      
+      private var indices:Array;
+      
+      public function §_-8a§(param1:XML, param2:§_-5Y§)
+      {
+         super(param1,param2);
+      }
+      
+      override protected function parseImplementation() : Boolean
+      {
+         var _loc1_:XML = data.skin.vertex_weights[0];
+         if(_loc1_ == null)
+         {
+            return false;
+         }
+         var _loc2_:XML = _loc1_.vcount[0];
+         if(_loc2_ == null)
+         {
+            return false;
+         }
+         this.§_-6f§ = §_-2s§(_loc2_);
+         var _loc3_:XML = _loc1_.v[0];
+         if(_loc3_ == null)
+         {
+            return false;
+         }
+         this.indices = §_-2s§(_loc3_);
+         this.§_-Ab§();
+         this.§try §();
+         return true;
+      }
+      
+      private function §_-8Y§(param1:Vector.<§_-AV§>, param2:int) : Vector.<§else§>
+      {
+         var _loc3_:Vector.<§else§> = new Vector.<§else§>();
+         var _loc4_:int = 0;
+         while(_loc4_ < param2)
+         {
+            _loc3_[_loc4_] = §else§(param1[_loc4_].object);
+            _loc4_++;
+         }
+         return _loc3_;
+      }
+      
+      private function §_-Kb§(param1:Vector.<§_-AV§>) : void
+      {
+         var _loc4_:§_-AV§ = null;
+         var _loc5_:Vector.<Number> = null;
+         var _loc2_:int = 0;
+         var _loc3_:int = int(this.§_-CQ§.length);
+         while(_loc2_ < _loc3_)
+         {
+            _loc4_ = param1[_loc2_];
+            _loc5_ = this.§_-CQ§[_loc2_];
+            §else§(_loc4_.object).§_-FW§(new Matrix3D(Vector.<Number>([_loc5_[0],_loc5_[4],_loc5_[8],_loc5_[12],_loc5_[1],_loc5_[5],_loc5_[9],_loc5_[13],_loc5_[2],_loc5_[6],_loc5_[10],_loc5_[14],_loc5_[3],_loc5_[7],_loc5_[11],_loc5_[15]])));
+            _loc2_++;
+         }
+      }
+      
+      public function §_-Eq§(param1:Object, param2:Vector.<§_-8e§>, param3:Vector.<§_-8e§>) : §_-AV§
+      {
+         var _loc5_:§_-1i§ = null;
+         var _loc6_:§_-Dg§ = null;
+         var _loc7_:§_-90§ = null;
+         var _loc8_:Vector.<§_-1§> = null;
+         var _loc9_:Vector.<§_-AV§> = null;
+         var _loc4_:XML = data.skin[0];
+         if(_loc4_ != null)
+         {
+            _loc5_ = new §_-1i§();
+            _loc6_ = this.geometry;
+            if(_loc6_ != null)
+            {
+               _loc6_.§_-JN§();
+               _loc7_ = new §_-90§();
+               _loc8_ = _loc6_.§_-KC§(_loc7_,param1);
+               this.§_-D5§(_loc7_);
+               _loc9_ = this.§_-OO§(_loc5_,param2,this.§ true§(param3));
+               this.§_-Kb§(_loc9_);
+               this.§_-0I§(_loc9_,_loc8_);
+               _loc6_.§_-C5§(_loc7_);
+               _loc5_.geometry = _loc7_;
+               _loc5_.§_-3u§ = this.§_-8Y§(_loc9_,this.§_-CQ§.length);
+               _loc5_.material = _loc6_.§catch§(param1);
+               _loc5_.calculateBounds();
+               return new §_-AV§(_loc5_,this.§_-94§(_loc5_,_loc9_));
+            }
+            _loc5_.calculateBounds();
+            return new §_-AV§(_loc5_);
+         }
+         return null;
+      }
+      
+      private function §try §() : void
+      {
+         var jointsXML:XML = null;
+         var jointsSource:§_-Dj§ = null;
+         var stride:int = 0;
+         var count:int = 0;
+         var i:int = 0;
+         var index:int = 0;
+         var matrix:Vector.<Number> = null;
+         var j:int = 0;
+         jointsXML = data.skin.joints.input.(@semantic == "INV_BIND_MATRIX")[0];
+         if(jointsXML != null)
+         {
+            jointsSource = §_-6v§.findSource(jointsXML.@source[0]);
+            if(jointsSource != null)
+            {
+               if(jointsSource.§_-JN§() && jointsSource.§_-2y§ != null && jointsSource.stride >= 16)
+               {
+                  stride = jointsSource.stride;
+                  count = jointsSource.§_-2y§.length / stride;
+                  this.§_-CQ§ = new Vector.<Vector.<Number>>(count);
+                  i = 0;
+                  while(i < count)
+                  {
+                     index = stride * i;
+                     matrix = new Vector.<Number>(16);
+                     this.§_-CQ§[i] = matrix;
+                     j = 0;
+                     while(j < 16)
+                     {
+                        matrix[j] = jointsSource.§_-2y§[int(index + j)];
+                        j++;
+                     }
+                     i++;
+                  }
+               }
+            }
+            else
+            {
+               §_-6v§.logger.logNotFoundError(jointsXML.@source[0]);
+            }
+         }
+      }
+      
+      private function §_-AO§(param1:§else§, param2:Vector.<§_-AV§>, param3:§_-8e§, param4:Dictionary) : void
+      {
+         var _loc5_:§_-AV§ = null;
+         var _loc9_:§_-8e§ = null;
+         var _loc10_:§else§ = null;
+         var _loc6_:Vector.<§_-8e§> = param3.nodes;
+         var _loc7_:int = 0;
+         var _loc8_:int = int(_loc6_.length);
+         while(_loc7_ < _loc8_)
+         {
+            _loc9_ = _loc6_[_loc7_];
+            if(_loc9_ in param4)
+            {
+               _loc10_ = new §else§();
+               _loc10_.name = _loc9_.name;
+               _loc5_ = _loc9_.§_-Gj§(_loc9_.§_-DA§(_loc10_));
+               _loc5_.§_-5r§ = _loc9_;
+               param2[param4[_loc9_]] = _loc5_;
+               param1.§_-A3§(_loc10_);
+               this.§_-AO§(_loc10_,param2,_loc9_,param4);
+            }
+            else if(this.§_-GB§(_loc9_,param4))
+            {
+               _loc10_ = new §else§();
+               _loc10_.name = _loc9_.name;
+               _loc5_ = _loc9_.§_-Gj§(_loc9_.§_-DA§(_loc10_));
+               _loc5_.§_-5r§ = _loc9_;
+               param2.push(_loc5_);
+               param1.§_-A3§(_loc10_);
+               this.§_-AO§(_loc10_,param2,_loc9_,param4);
+            }
+            _loc7_++;
+         }
+      }
+      
+      private function §_-GB§(param1:§_-8e§, param2:Dictionary) : Boolean
+      {
+         var _loc6_:§_-8e§ = null;
+         var _loc3_:Vector.<§_-8e§> = param1.nodes;
+         var _loc4_:int = 0;
+         var _loc5_:int = int(_loc3_.length);
+         while(_loc4_ < _loc5_)
+         {
+            _loc6_ = _loc3_[_loc4_];
+            if(_loc6_ in param2 || this.§_-GB§(_loc6_,param2))
+            {
+               return true;
+            }
+            _loc4_++;
+         }
+         return false;
+      }
+      
+      public function §_-5b§(param1:Vector.<§_-8e§>) : Vector.<§_-8e§>
+      {
+         var _loc5_:Dictionary = null;
+         var _loc6_:Vector.<§_-8e§> = null;
+         var _loc7_:§_-8e§ = null;
+         var _loc2_:Vector.<§_-8e§> = this.§ true§(param1);
+         var _loc3_:int = 0;
+         var _loc4_:int = int(_loc2_.length);
+         if(_loc4_ > 0)
+         {
+            _loc5_ = new Dictionary();
+            _loc3_ = 0;
+            while(_loc3_ < _loc4_)
+            {
+               _loc5_[_loc2_[_loc3_]] = _loc3_;
+               _loc3_++;
+            }
+            _loc6_ = new Vector.<§_-8e§>();
+            _loc3_ = 0;
+            while(_loc3_ < _loc4_)
+            {
+               _loc7_ = _loc2_[_loc3_];
+               if(this.§_-FH§(_loc7_,_loc5_))
+               {
+                  _loc6_.push(_loc7_);
+               }
+               _loc3_++;
+            }
+            return _loc6_;
+         }
+         return null;
+      }
+      
+      private function §_-HH§(param1:§_-1i§, param2:§_-8e§, param3:Vector.<§_-AV§>, param4:Dictionary) : §_-AV§
+      {
+         var _loc5_:§else§ = new §else§();
+         _loc5_.name = param2.name;
+         param1.§_-A3§(_loc5_);
+         var _loc6_:§_-AV§ = param2.§_-Gj§(param2.§_-DA§(_loc5_));
+         _loc6_.§_-5r§ = param2;
+         if(param2 in param4)
+         {
+            param3[param4[param2]] = _loc6_;
+         }
+         else
+         {
+            param3.push(_loc6_);
+         }
+         return _loc6_;
+      }
+      
+      private function §_-FH§(param1:§_-8e§, param2:Dictionary) : Boolean
+      {
+         var _loc3_:§_-8e§ = param1.parent;
+         while(_loc3_ != null)
+         {
+            if(_loc3_ in param2)
+            {
+               return false;
+            }
+            _loc3_ = _loc3_.parent;
+         }
+         return true;
+      }
+      
+      private function §_-Gw§(param1:Vector.<§_-AV§>) : Boolean
+      {
+         var _loc4_:§_-AV§ = null;
+         var _loc2_:int = 0;
+         var _loc3_:int = int(param1.length);
+         while(_loc2_ < _loc3_)
+         {
+            _loc4_ = param1[_loc2_];
+            if(_loc4_.§_-3§ != null)
+            {
+               return true;
+            }
+            _loc2_++;
+         }
+         return false;
+      }
+      
+      private function §_-94§(param1:§_-1i§, param2:Vector.<§_-AV§>) : §_-OW§
+      {
+         var _loc7_:§_-AV§ = null;
+         var _loc8_:§_-OW§ = null;
+         var _loc9_:Object3D = null;
+         var _loc10_:int = 0;
+         if(!this.§_-Gw§(param2))
+         {
+            return null;
+         }
+         var _loc3_:§_-OW§ = new §_-OW§();
+         var _loc4_:Array = [param1];
+         var _loc5_:int = 0;
+         var _loc6_:int = int(param2.length);
+         while(_loc5_ < _loc6_)
+         {
+            _loc7_ = param2[_loc5_];
+            _loc8_ = _loc7_.§_-3§;
+            if(_loc8_ != null)
+            {
+               _loc10_ = 0;
+               while(_loc10_ < _loc8_.§_-No§)
+               {
+                  _loc3_.§_-3s§(_loc8_.§_-8-§(_loc10_));
+                  _loc10_++;
+               }
+            }
+            else
+            {
+               _loc3_.§_-3s§(_loc7_.§_-5r§.§_-24§());
+            }
+            _loc9_ = _loc7_.object;
+            _loc9_.name = _loc7_.§_-5r§.§_-D7§;
+            _loc4_.push(_loc9_);
+            _loc5_++;
+         }
+         _loc3_.§if § = _loc4_;
+         return _loc3_;
+      }
+      
+      private function findNode(param1:String, param2:Vector.<§_-8e§>) : §_-8e§
+      {
+         var _loc5_:§_-8e§ = null;
+         var _loc3_:int = int(param2.length);
+         var _loc4_:int = 0;
+         while(_loc4_ < _loc3_)
+         {
+            _loc5_ = param2[_loc4_].getNodeBySid(param1);
+            if(_loc5_ != null)
+            {
+               return _loc5_;
+            }
+            _loc4_++;
+         }
+         return null;
+      }
+      
+      private function §_-O6§(param1:int, param2:§_-1§, param3:Number) : void
+      {
+         if(param2.§_-1u§ == null)
+         {
+            param2.§_-1u§ = new Vector.<uint>();
+            param2.§_-5F§ = new Vector.<Number>();
+         }
+         param2.§_-1u§.push(param1);
+         param2.§_-5F§.push(param3);
+         while(true)
+         {
+            param2 = param2.value;
+            if(param2 == null)
+            {
+               break;
+            }
+            if(param2.§_-1u§ == null)
+            {
+               param2.§_-1u§ = new Vector.<uint>();
+               param2.§_-5F§ = new Vector.<Number>();
+            }
+            param2.§_-1u§.push(param1);
+            param2.§_-5F§.push(param3);
+         }
+      }
+      
+      private function get geometry() : §_-Dg§
+      {
+         var _loc1_:§_-Dg§ = §_-6v§.findGeometry(data.skin.@source[0]);
+         if(_loc1_ == null)
+         {
+            §_-6v§.logger.logNotFoundError(data.@source[0]);
+         }
+         return _loc1_;
+      }
+      
+      private function §_-0I§(param1:Vector.<§_-AV§>, param2:Vector.<§_-1§>) : void
+      {
+         var _loc11_:§_-1§ = null;
+         var _loc12_:int = 0;
+         var _loc13_:int = 0;
+         var _loc14_:int = 0;
+         var _loc15_:int = 0;
+         var _loc16_:int = 0;
+         var _loc17_:Number = NaN;
+         var _loc3_:int = this.§_-EB§.offset;
+         var _loc4_:int = this.§_-NE§.offset;
+         var _loc5_:§_-Dj§ = this.§_-NE§.prepareSource(1);
+         var _loc6_:Vector.<Number> = _loc5_.§_-2y§;
+         var _loc7_:int = _loc5_.stride;
+         var _loc8_:int = 0;
+         var _loc9_:int = 0;
+         var _loc10_:int = int(param2.length);
+         while(_loc9_ < _loc10_)
+         {
+            _loc11_ = param2[_loc9_];
+            _loc12_ = int(this.§_-6f§[_loc9_]);
+            _loc13_ = 0;
+            while(_loc13_ < _loc12_)
+            {
+               _loc14_ = this.§_-I0§ * (_loc8_ + _loc13_);
+               _loc15_ = int(this.indices[int(_loc14_ + _loc3_)]);
+               if(_loc15_ >= 0)
+               {
+                  _loc16_ = int(this.indices[int(_loc14_ + _loc4_)]);
+                  _loc17_ = _loc6_[int(_loc7_ * _loc16_)];
+                  this.§_-O6§(_loc15_,_loc11_,_loc17_);
+               }
+               _loc13_++;
+            }
+            _loc8_ += _loc12_;
+            _loc9_++;
+         }
+      }
+      
+      private function § true§(param1:Vector.<§_-8e§>) : Vector.<§_-8e§>
+      {
+         var jointsXML:XML = null;
+         var jointsSource:§_-Dj§ = null;
+         var stride:int = 0;
+         var count:int = 0;
+         var nodes:Vector.<§_-8e§> = null;
+         var i:int = 0;
+         var node:§_-8e§ = null;
+         var skeletons:Vector.<§_-8e§> = param1;
+         jointsXML = data.skin.joints.input.(@semantic == "JOINT")[0];
+         if(jointsXML != null)
+         {
+            jointsSource = §_-6v§.findSource(jointsXML.@source[0]);
+            if(jointsSource != null)
+            {
+               if(jointsSource.§_-JN§() && jointsSource.§_-7g§ != null)
+               {
+                  stride = jointsSource.stride;
+                  count = jointsSource.§_-7g§.length / stride;
+                  nodes = new Vector.<§_-8e§>(count);
+                  i = 0;
+                  while(i < count)
+                  {
+                     node = this.findNode(jointsSource.§_-7g§[int(stride * i)],skeletons);
+                     if(node == null)
+                     {
+                     }
+                     nodes[i] = node;
+                     i++;
+                  }
+                  return nodes;
+               }
+            }
+            else
+            {
+               §_-6v§.logger.logNotFoundError(jointsXML.@source[0]);
+            }
+         }
+         return null;
+      }
+      
+      private function §_-OO§(param1:§_-1i§, param2:Vector.<§_-8e§>, param3:Vector.<§_-8e§>) : Vector.<§_-AV§>
+      {
+         var _loc6_:int = 0;
+         var _loc9_:§_-8e§ = null;
+         var _loc10_:§_-AV§ = null;
+         var _loc4_:Dictionary = new Dictionary();
+         var _loc5_:int = int(param3.length);
+         _loc6_ = 0;
+         while(_loc6_ < _loc5_)
+         {
+            _loc4_[param3[_loc6_]] = _loc6_;
+            _loc6_++;
+         }
+         var _loc7_:Vector.<§_-AV§> = new Vector.<§_-AV§>(_loc5_);
+         var _loc8_:int = int(param2.length);
+         _loc6_ = 0;
+         while(_loc6_ < _loc8_)
+         {
+            _loc9_ = param2[_loc6_];
+            _loc10_ = this.§_-HH§(param1,_loc9_,_loc7_,_loc4_);
+            this.§_-AO§(§else§(_loc10_.object),_loc7_,_loc9_,_loc4_);
+            _loc6_++;
+         }
+         return _loc7_;
+      }
+      
+      private function §_-Ab§() : void
+      {
+         var _loc5_:§_-4y§ = null;
+         var _loc6_:String = null;
+         var _loc7_:int = 0;
+         var _loc1_:XMLList = data.skin.vertex_weights.input;
+         var _loc2_:int = 0;
+         var _loc3_:int = 0;
+         var _loc4_:int = _loc1_.length();
+         for(; _loc3_ < _loc4_; _loc7_ = _loc5_.offset,_loc2_ = _loc7_ > _loc2_ ? _loc7_ : _loc2_,_loc3_++)
+         {
+            _loc5_ = new §_-4y§(_loc1_[_loc3_],§_-6v§);
+            _loc6_ = _loc5_.semantic;
+            if(_loc6_ == null)
+            {
+               continue;
+            }
+            switch(_loc6_)
+            {
+               case "JOINT":
+                  if(this.§_-EB§ == null)
+                  {
+                     this.§_-EB§ = _loc5_;
+                  }
+                  break;
+               case "WEIGHT":
+                  if(this.§_-NE§ == null)
+                  {
+                     this.§_-NE§ = _loc5_;
+                  }
+            }
+         }
+         this.§_-I0§ = _loc2_ + 1;
+      }
+      
+      private function §_-D5§(param1:§_-90§) : void
+      {
+         var _loc3_:Array = null;
+         var _loc2_:XML = data.skin.bind_shape_matrix[0];
+         if(_loc2_ != null)
+         {
+            _loc3_ = §_-D-§(_loc2_);
+            if(_loc3_.length >= 16)
+            {
+               param1.transform(new Matrix3D(Vector.<Number>([_loc3_[0],_loc3_[4],_loc3_[8],_loc3_[12],_loc3_[1],_loc3_[5],_loc3_[9],_loc3_[13],_loc3_[2],_loc3_[6],_loc3_[10],_loc3_[14],_loc3_[3],_loc3_[7],_loc3_[11],_loc3_[15]])));
+            }
+         }
+      }
+   }
+}
+

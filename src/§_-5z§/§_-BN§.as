@@ -1,0 +1,20 @@
+package §_-5z§
+{
+   public class §_-BN§
+   {
+      
+      public var §_-5R§:Vector.<int> = new Vector.<int>();
+      
+      public var §_-4p§:int;
+      
+      public var §_-9z§:int;
+      
+      public var §_-HN§:int;
+      
+      public function §_-BN§()
+      {
+         super();
+      }
+   }
+}
+

@@ -1,0 +1,124 @@
+package §_-OH§
+{
+   import alternativa.engine3d.alternativa3d;
+   import flash.geom.Matrix3D;
+   import flash.geom.Orientation3D;
+   import flash.geom.Vector3D;
+   
+   use namespace alternativa3d;
+   
+   public class §_-0h§ extends §_-G4§
+   {
+      
+      alternativa3d var rotation:Vector3D = new Vector3D(0,0,0,1);
+      
+      alternativa3d var scaleX:Number = 1;
+      
+      alternativa3d var scaleY:Number = 1;
+      
+      alternativa3d var next:§_-0h§;
+      
+      alternativa3d var scaleZ:Number = 1;
+      
+      alternativa3d var x:Number = 0;
+      
+      alternativa3d var y:Number = 0;
+      
+      alternativa3d var z:Number = 0;
+      
+      public function §_-0h§()
+      {
+         super();
+      }
+      
+      public function final(param1:§_-0h§, param2:§_-0h§, param3:Number) : void
+      {
+         var _loc4_:Number = 1 - param3;
+         this.x = _loc4_ * param1.x + param3 * param2.x;
+         this.y = _loc4_ * param1.y + param3 * param2.y;
+         this.z = _loc4_ * param1.z + param3 * param2.z;
+         this.§_-Ed§(param1.rotation,param2.rotation,param3,this.rotation);
+         this.scaleX = _loc4_ * param1.scaleX + param3 * param2.scaleX;
+         this.scaleY = _loc4_ * param1.scaleY + param3 * param2.scaleY;
+         this.scaleZ = _loc4_ * param1.scaleZ + param3 * param2.scaleZ;
+      }
+      
+      override alternativa3d function set nextKeyFrame(param1:§_-G4§) : void
+      {
+         this.next = §_-0h§(param1);
+      }
+      
+      override alternativa3d function get nextKeyFrame() : §_-G4§
+      {
+         return this.next;
+      }
+      
+      override public function set value(param1:Object) : void
+      {
+         var _loc2_:Matrix3D = Matrix3D(param1);
+         var _loc3_:Vector.<Vector3D> = _loc2_.decompose(Orientation3D.QUATERNION);
+         this.x = _loc3_[0].x;
+         this.y = _loc3_[0].y;
+         this.z = _loc3_[0].z;
+         this.rotation = _loc3_[1];
+         this.scaleX = _loc3_[2].x;
+         this.scaleY = _loc3_[2].y;
+         this.scaleZ = _loc3_[2].z;
+      }
+      
+      private function §_-Ed§(param1:Vector3D, param2:Vector3D, param3:Number, param4:Vector3D) : void
+      {
+         var _loc7_:Number = NaN;
+         var _loc8_:Number = NaN;
+         var _loc9_:Number = NaN;
+         var _loc10_:Number = NaN;
+         var _loc11_:Number = NaN;
+         var _loc12_:Number = NaN;
+         var _loc13_:Number = NaN;
+         var _loc5_:Number = 1;
+         var _loc6_:Number = param1.w * param2.w + param1.x * param2.x + param1.y * param2.y + param1.z * param2.z;
+         if(_loc6_ < 0)
+         {
+            _loc6_ = -_loc6_;
+            _loc5_ = -1;
+         }
+         if(1 - _loc6_ < 0.001)
+         {
+            _loc7_ = 1 - param3;
+            _loc8_ = param3 * _loc5_;
+            param4.w = param1.w * _loc7_ + param2.w * _loc8_;
+            param4.x = param1.x * _loc7_ + param2.x * _loc8_;
+            param4.y = param1.y * _loc7_ + param2.y * _loc8_;
+            param4.z = param1.z * _loc7_ + param2.z * _loc8_;
+            _loc9_ = param4.w * param4.w + param4.x * param4.x + param4.y * param4.y + param4.z * param4.z;
+            if(_loc9_ == 0)
+            {
+               param4.w = 1;
+            }
+            else
+            {
+               param4.scaleBy(1 / Math.sqrt(_loc9_));
+            }
+         }
+         else
+         {
+            _loc10_ = Math.acos(_loc6_);
+            _loc11_ = Math.sin(_loc10_);
+            _loc12_ = Math.sin((1 - param3) * _loc10_) / _loc11_;
+            _loc13_ = Math.sin(param3 * _loc10_) / _loc11_ * _loc5_;
+            param4.w = param1.w * _loc12_ + param2.w * _loc13_;
+            param4.x = param1.x * _loc12_ + param2.x * _loc13_;
+            param4.y = param1.y * _loc12_ + param2.y * _loc13_;
+            param4.z = param1.z * _loc12_ + param2.z * _loc13_;
+         }
+      }
+      
+      override public function get value() : Object
+      {
+         var _loc1_:Matrix3D = new Matrix3D();
+         _loc1_.recompose(Vector.<Vector3D>([new Vector3D(this.x,this.y,this.z),this.rotation,new Vector3D(this.scaleX,this.scaleY,this.scaleZ)]),Orientation3D.QUATERNION);
+         return _loc1_;
+      }
+   }
+}
+

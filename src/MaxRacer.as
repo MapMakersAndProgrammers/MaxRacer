@@ -1,0 +1,498 @@
+package
+{
+   import §_-8r§.§_-4W§;
+   import §_-Nk§.PeerStatusEvent;
+   import classes.§_-3d§;
+   import classes.§_-Bo§;
+   import flash.display.Bitmap;
+   import flash.display.Sprite;
+   import flash.display.StageAlign;
+   import flash.display.StageDisplayState;
+   import flash.display.StageScaleMode;
+   import flash.events.Event;
+   import flash.events.KeyboardEvent;
+   import flash.events.MouseEvent;
+   import flash.geom.Matrix3D;
+   import flash.geom.Orientation3D;
+   import flash.geom.Vector3D;
+   import flash.system.Capabilities;
+   import flash.text.TextField;
+   import flash.text.TextFieldAutoSize;
+   import flash.text.TextFormat;
+   import flash.ui.Keyboard;
+   
+   [SWF(width="800", height="600", backgroundColor="#000000", frameRate="60")]
+   public class MaxRacer extends Sprite
+   {
+      
+      private static const §_-AN§:Class = §_-Mj§;
+      
+      private var §_-G1§:§_-3d§;
+      
+      private var §_-FD§:uint = 0;
+      
+      private var §_-Nu§:§_-Lp§;
+      
+      private var §_-1Q§:Boolean;
+      
+      private var §_-3z§:Object;
+      
+      private var §_-OQ§:Boolean = true;
+      
+      private var §_-5h§:Vector.<Vector3D> = Vector.<Vector3D>([new Vector3D(28.469690322875977,403.74139404296875,2.25,-3.1293911933898926),new Vector3D(7.635417938232422,403.140625,2.25,-3.13801646232605),new Vector3D(-12.436567306518555,404.0030822753906,2.25,3.1361024379730225),new Vector3D(-32.868892669677734,403.59613037109375,2.25,-3.1224372386932373),new Vector3D(-51.90442657470703,404.34661865234375,2.25,3.133643865585327),new Vector3D(-125.4504623413086,403.6596984863281,2.25,3.1298420429229736),new Vector3D(-143.600341796875,399.4233093261719,2.25,3.128678798675537),new Vector3D(-162.8849639892578,403.3783264160156,2.25,3.1340348720550537),new Vector3D(-180.8509063720703,398.47491455078125,2.25,-3.140871047973633),new Vector3D(62.601139068603516,352.6192321777344,2.25,1.556465744972229),new Vector3D(66.19168853759766,335.3806457519531,2.25,1.6146711111068726),new Vector3D(65.0479507446289,317.1761474609375,2.25,1.566292643547058),new Vector3D(62.70530700683594,297.9415588378906,2.25
+      ,1.5539741516113281),new Vector3D(64.41414642333984,279.8424377441406,2.25,1.5968772172927856),new Vector3D(65.37686920166016,243.6803741455078,2.25,1.5911556482315063),new Vector3D(63.83879852294922,225.2935791015625,2.25,1.5686169862747192),new Vector3D(63.106201171875,205.81544494628906,2.25,1.5773969888687134),new Vector3D(63.30295944213867,188.31643676757812,2.25,1.5557734966278076),new Vector3D(-254.70831298828125,398.9560241699219,2.25,2.407231092453003),new Vector3D(-293.55084228515625,398.94488525390625,2.25,2.538860321044922),new Vector3D(-345.47296142578125,395.4963684082031,2.25,2.435419797897339),new Vector3D(-380.0648498535156,394.5567626953125,2.25,2.375352382659912),new Vector3D(-437.8392639160156,393.37567138671875,2.25,2.3235185146331787),new Vector3D(-469.9001770019531,393.8197937011719,2.25,2.370573043823242),new Vector3D(-523.2445068359375,395.2174072265625,2.25,2.286144971847534),new Vector3D(-556.6046142578125,395.19464111328125,2.25,2.399090528488159),new Vector3D(-611.7443237304688
+      ,394.21185302734375,2.25,2.291438102722168),new Vector3D(-641.3359375,394.4681396484375,2.25,2.4181861877441406),new Vector3D(-695.9609375,398.6226501464844,2.25,2.330472946166992),new Vector3D(-734.903564453125,394.4290771484375,2.25,2.3987388610839844),new Vector3D(-790.2210693359375,395.8014221191406,2.25,2.1514859199523926)]);
+      
+      private var static:§_-L1§;
+      
+      public function MaxRacer()
+      {
+         var _loc1_:Bitmap = null;
+         super();
+         stage.scaleMode = StageScaleMode.NO_SCALE;
+         stage.align = StageAlign.TOP_LEFT;
+         if(int(Capabilities.version.split(" ")[1].split(",")[0]) < 11)
+         {
+            _loc1_ = new §_-AN§();
+            _loc1_.x = (stage.stageWidth - _loc1_.width) / 2;
+            _loc1_.y = (stage.stageHeight - _loc1_.height) / 2;
+            addChild(_loc1_);
+            return;
+         }
+         if(§_-BY§.§_-G§ == null)
+         {
+            §_-BY§.§_-G§ = new TextField();
+            §_-BY§.§_-G§.autoSize = TextFieldAutoSize.LEFT;
+            §_-BY§.§_-G§.defaultTextFormat = new TextFormat("Tahoma",9,10066329);
+            §_-BY§.log("Log:");
+         }
+         this.§_-G1§ = new §_-3d§();
+         this.§_-G1§.§_-HO§();
+         addChild(this.§_-G1§);
+         this.§_-G1§.§_-Ji§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.§_-In§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.§_-El§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
+         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-Gs§);
+      }
+      
+      public function receiveMovement(param1:String, param2:uint, param3:Boolean) : void
+      {
+         var _loc4_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         if(_loc4_ != null)
+         {
+            switch(param2)
+            {
+               case 8:
+                  _loc4_.§_-M§ = param3;
+                  _loc4_.§_-9I§ = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
+                  break;
+               case 5:
+                  _loc4_.§_-7o§ = param3;
+                  _loc4_.§_-9I§ = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
+                  break;
+               case 4:
+                  _loc4_.§_-Ju§ = param3;
+                  _loc4_.§_-Jg§ = int(_loc4_.§_-NF§) - int(_loc4_.§_-Ju§);
+                  break;
+               case 6:
+                  _loc4_.§_-NF§ = param3;
+                  _loc4_.§_-Jg§ = int(_loc4_.§_-NF§) - int(_loc4_.§_-Ju§);
+                  break;
+               case 100:
+                  _loc4_.§_-N2§ = param3;
+                  break;
+               case 101:
+                  if(param3)
+                  {
+                     _loc4_.§_-5M§.§_-Nr§();
+                  }
+            }
+         }
+      }
+      
+      private function §_-Nz§(param1:KeyboardEvent) : void
+      {
+         switch(param1.keyCode)
+         {
+            case 81:
+               this.§_-Nu§.§_-Mz§();
+               break;
+            case 70:
+               this.§_-Lj§();
+               break;
+            case 82:
+               if(!this.§_-OQ§)
+               {
+                  this.§_-Nu§.§_-M6§();
+               }
+               break;
+            case 67:
+               if(!this.§_-OQ§)
+               {
+                  this.§_-Nu§.§_-Z§();
+               }
+               break;
+            case Keyboard.ENTER:
+               this.start();
+               break;
+            case Keyboard.LEFT:
+               if(this.§_-OQ§)
+               {
+                  this.§_-G1§.§_-O4§();
+               }
+               break;
+            case Keyboard.RIGHT:
+               if(this.§_-OQ§)
+               {
+                  this.§_-G1§.§_-1H§();
+               }
+               break;
+            case Keyboard.UP:
+               if(this.§_-OQ§)
+               {
+                  this.§_-G1§.§_-J3§();
+               }
+               break;
+            case Keyboard.DOWN:
+               if(this.§_-OQ§)
+               {
+                  this.§_-G1§.§_-B4§();
+               }
+         }
+      }
+      
+      public function §_-8R§(param1:Object) : void
+      {
+         ++this.§_-FD§;
+         if(this.§_-FD§ > 20)
+         {
+            this.§_-FD§ = 0;
+            this.static.§_-3e§(param1);
+         }
+      }
+      
+      private function §_-L-§() : void
+      {
+         if(this.static != null)
+         {
+            this.static.removeEventListener(Event.CONNECT,this.§_-HD§);
+            this.static.removeEventListener(Event.CHANGE,this.onUserListChange);
+            if(this.static.§_-3j§ != null)
+            {
+               if(this.static.§_-3j§.§_-8m§ != null)
+               {
+               }
+               this.static.§_-3j§.§_-8j§.close();
+            }
+            this.static = null;
+         }
+         if(this.§_-Nu§.§_-LG§ != null)
+         {
+            this.§_-Nu§.§_-LG§.§_-GH§(null);
+         }
+         this.§_-Nu§.§_-AY§();
+         this.§_-Nu§.§_-4i§();
+         addEventListener(Event.ENTER_FRAME,this.§_-M9§);
+         removeEventListener(Event.ENTER_FRAME,this.§_-EP§);
+         stage.removeEventListener(KeyboardEvent.KEY_DOWN,this.§_-9P§);
+         stage.removeEventListener(KeyboardEvent.KEY_UP,this.§_-9P§);
+         this.§_-OQ§ = true;
+      }
+      
+      private function §_-9P§(param1:KeyboardEvent) : void
+      {
+         var _loc2_:Boolean = param1.type == KeyboardEvent.KEY_DOWN;
+         switch(param1.keyCode)
+         {
+            case Keyboard.UP:
+               if(this.§_-Nu§.§_-LG§.§_-M§ != _loc2_)
+               {
+                  this.§_-Nu§.§_-LG§.§_-M§ = _loc2_;
+                  this.§_-Nu§.§_-LG§.§_-9I§ = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
+                  if(this.§_-1Q§)
+                  {
+                     this.static.§_-Ex§(8,_loc2_);
+                  }
+               }
+               break;
+            case Keyboard.DOWN:
+               if(this.§_-Nu§.§_-LG§.§_-7o§ != _loc2_)
+               {
+                  this.§_-Nu§.§_-LG§.§_-7o§ = _loc2_;
+                  this.§_-Nu§.§_-LG§.§_-9I§ = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
+                  if(this.§_-1Q§)
+                  {
+                     this.static.§_-Ex§(5,_loc2_);
+                  }
+               }
+               break;
+            case Keyboard.LEFT:
+               if(this.§_-Nu§.§_-LG§.§_-Ju§ != _loc2_)
+               {
+                  this.§_-Nu§.§_-LG§.§_-Ju§ = _loc2_;
+                  this.§_-Nu§.§_-LG§.§_-Jg§ = int(this.§_-Nu§.§_-LG§.§_-NF§) - int(this.§_-Nu§.§_-LG§.§_-Ju§);
+                  if(this.§_-1Q§)
+                  {
+                     this.static.§_-Ex§(4,_loc2_);
+                  }
+               }
+               break;
+            case Keyboard.RIGHT:
+               if(this.§_-Nu§.§_-LG§.§_-NF§ != _loc2_)
+               {
+                  this.§_-Nu§.§_-LG§.§_-NF§ = _loc2_;
+                  this.§_-Nu§.§_-LG§.§_-Jg§ = int(this.§_-Nu§.§_-LG§.§_-NF§) - int(this.§_-Nu§.§_-LG§.§_-Ju§);
+                  if(this.§_-1Q§)
+                  {
+                     this.static.§_-Ex§(6,_loc2_);
+                  }
+               }
+               break;
+            case Keyboard.SPACE:
+               if(this.§_-Nu§.§_-LG§.§_-N2§ != _loc2_)
+               {
+                  this.§_-Nu§.§_-LG§.§_-N2§ = _loc2_;
+                  if(this.§_-1Q§)
+                  {
+                     this.static.§_-Ex§(100,_loc2_);
+                  }
+               }
+               break;
+            case 88:
+               if(this.§_-Nu§.§_-LG§.§_-Ac§ != _loc2_)
+               {
+                  this.§_-Nu§.§_-LG§.§_-Ac§ = _loc2_;
+                  if(_loc2_)
+                  {
+                     this.§_-Nu§.§_-LG§.§_-5M§.§_-Nr§();
+                  }
+                  if(this.§_-1Q§ && _loc2_)
+                  {
+                     this.static.§_-Ex§(101,_loc2_);
+                  }
+               }
+         }
+      }
+      
+      private function §_-B9§(param1:Event = null) : void
+      {
+         this.§_-G1§.§_-Ji§.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.§_-In§.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.§_-El§.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
+         stage.removeEventListener(KeyboardEvent.KEY_DOWN,this.§_-Gs§);
+         this.§_-G1§.§_-B§.parent.removeChild(this.§_-G1§.§_-B§);
+         this.§_-G1§.§_-Ji§.parent.removeChild(this.§_-G1§.§_-Ji§);
+         this.§_-G1§.§_-In§.parent.removeChild(this.§_-G1§.§_-In§);
+         this.§_-G1§.§_-El§.parent.removeChild(this.§_-G1§.§_-El§);
+         this.§_-Nu§ = new §_-Lp§("images/","images/" + (this.§_-G1§.§_-Ji§.alpha > 0 ? "high/" : (this.§_-G1§.§_-In§.alpha > 0 ? "medium/" : "low/")));
+         this.§_-Nu§.addEventListener(Event.COMPLETE,this.§_-KO§);
+         addChild(this.§_-Nu§);
+         addChild(this.§_-G1§);
+         addEventListener(Event.ENTER_FRAME,this.§ null§);
+      }
+      
+      private function §_-M9§(param1:Event) : void
+      {
+         this.§_-Nu§.color = this.§_-G1§.color;
+      }
+      
+      private function §_-7X§() : void
+      {
+         var _loc2_:* = undefined;
+         var _loc3_:§_-Bo§ = null;
+         this.§_-Nu§.§_-Mh§();
+         if(!this.§_-1Q§)
+         {
+            this.§_-Nu§.§_-LG§ = this.§_-Nu§.§_-2Z§(this.§_-Nu§.color,"MainCar",false,new Vector3D(0,0,2.25,0));
+            this.§_-G1§.§_-Km§([]);
+         }
+         else
+         {
+            this.§_-3z§ = new Object();
+            for(_loc2_ in null)
+            {
+               if(_loc2_ != this.static.§_-3j§.§_-1X§.id)
+               {
+                  this.§_-3z§[_loc2_] = null[_loc2_].name;
+               }
+            }
+            _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-G1§.color,this.static.§_-3j§.§_-1X§.id,false,this.§_-5h§[int(Math.random() * this.§_-5h§.length)]);
+            _loc3_.name = this.§_-G1§.§_-1T§.text + "|" + this.§_-G1§.color;
+            this.§_-Nu§.§_-LG§.§_-GH§(this.§_-8R§);
+            this.§_-Km§();
+         }
+         removeEventListener(Event.ENTER_FRAME,this.§_-M9§);
+         addEventListener(Event.ENTER_FRAME,this.§_-EP§);
+         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-9P§);
+         stage.addEventListener(KeyboardEvent.KEY_UP,this.§_-9P§);
+         this.§_-OQ§ = false;
+      }
+      
+      public function receiveRotation(param1:String, param2:Number) : void
+      {
+         var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         if(_loc3_ != null)
+         {
+            _loc3_.§_-Jg§ = param2;
+         }
+      }
+      
+      protected function §_-4w§(param1:PeerStatusEvent) : void
+      {
+         if(param1.info.id != this.static.§_-3j§.§_-1X§.id)
+         {
+            this.§_-3z§[param1.info.id] = param1.info.name;
+         }
+      }
+      
+      protected function onUserListChange(param1:Event) : void
+      {
+      }
+      
+      public function receivePosition(param1:String, param2:Object) : void
+      {
+         var _loc4_:Matrix3D = null;
+         var _loc5_:Vector.<Vector3D> = null;
+         var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         if(_loc3_ == null && param1 != this.static.§_-3j§.§_-1X§.id)
+         {
+            _loc4_ = new Matrix3D();
+            _loc4_.recompose(Vector.<Vector3D>([new Vector3D(param2.x,param2.y,param2.z),new Vector3D(param2.ox,param2.oy,param2.oz,param2.ow),new Vector3D(1,1,1)]),Orientation3D.QUATERNION);
+            _loc5_ = _loc4_.decompose(Orientation3D.EULER_ANGLES);
+            _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-3z§[param1].split("|")[1],param1,true,new Vector3D(_loc5_[0].x,_loc5_[0].y,_loc5_[0].z,_loc5_[1].z));
+            _loc3_.name = this.§_-3z§[param1];
+            delete this.§_-3z§[param1];
+            this.§_-Km§();
+         }
+         if(_loc3_ != null)
+         {
+            _loc3_.§_-2B§(param2.x,param2.y,param2.z);
+            _loc3_.§_-8X§(new §_-4W§(param2.ow,param2.ox,param2.oy,param2.oz));
+            _loc3_.§_-BQ§(param2.rx,param2.ry,param2.rz);
+            _loc3_.§_-Ko§(param2.vx,param2.vy,param2.vz);
+         }
+      }
+      
+      private function §_-Km§() : void
+      {
+         var _loc2_:§_-Bo§ = null;
+         var _loc1_:Array = [];
+         for each(_loc2_ in this.§_-Nu§.§_-15§)
+         {
+            _loc1_.push(_loc2_.name);
+         }
+         this.§_-G1§.§_-Km§(_loc1_);
+      }
+      
+      private function §_-Gs§(param1:KeyboardEvent) : void
+      {
+         switch(param1.keyCode)
+         {
+            case Keyboard.TAB:
+               if(this.§_-G1§.§_-Ji§.alpha > 0)
+               {
+                  this.§_-G1§.§_-In§.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
+                  break;
+               }
+               if(this.§_-G1§.§_-In§.alpha > 0)
+               {
+                  this.§_-G1§.§_-El§.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
+                  break;
+               }
+               this.§_-G1§.§_-Ji§.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
+               break;
+            case Keyboard.ENTER:
+               this.§_-B9§();
+         }
+      }
+      
+      private function start(param1:Event = null) : void
+      {
+         if(!this.§_-G1§.§_-5C§)
+         {
+            if(this.§_-OQ§)
+            {
+               if(this.§_-G1§.§ try§.alpha > 0)
+               {
+                  this.§_-1Q§ = false;
+                  this.§_-G1§.§_-FQ§(this.§_-7X§,this.§_-G1§.§_-8T§);
+                  stage.focus = null;
+               }
+               else
+               {
+                  this.§_-1Q§ = true;
+                  this.static = new §_-L1§();
+                  this.static.addEventListener(Event.CONNECT,this.§_-HD§);
+                  this.static.addEventListener(Event.CHANGE,this.onUserListChange);
+                  this.static.§_-MM§(this.receiveMovement);
+                  this.static.§_-Iq§(this.receivePosition);
+                  this.static.§_-9K§(this.receiveRotation);
+                  this.static.§_-0W§(this.receiveSpeed);
+                  this.static.connect(this.§_-G1§.§_-1T§.text + "|" + this.§_-G1§.color);
+                  stage.focus = null;
+               }
+            }
+            else
+            {
+               this.§_-G1§.§_-FQ§(this.§_-L-§,this.§_-G1§.§_-L-§);
+            }
+         }
+      }
+      
+      private function §_-KO§(param1:Event) : void
+      {
+         this.§_-G1§.§_-CG§ = 1;
+         removeEventListener(Event.ENTER_FRAME,this.§ null§);
+         this.§_-G1§.§_-FQ§(this.§_-L-§,this.§_-G1§.§_-L-§,this.§_-Nu§.start);
+         this.§_-G1§.§ try§.addEventListener(MouseEvent.CLICK,this.start);
+         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-Nz§);
+      }
+      
+      public function receiveSpeed(param1:String, param2:Number) : void
+      {
+         var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         if(_loc3_ != null)
+         {
+            _loc3_.§_-9I§ = param2;
+         }
+      }
+      
+      private function § null§(param1:Event) : void
+      {
+         this.§_-G1§.§_-CG§ = this.§_-Nu§.§_-CG§;
+      }
+      
+      private function §_-EP§(param1:Event) : void
+      {
+         this.§_-G1§.§_-9I§ = this.§_-Nu§.§_-LG§ != null ? this.§_-Nu§.§_-LG§.§_-G6§ : 0;
+      }
+      
+      protected function §_-HD§(param1:Event) : void
+      {
+         this.§_-G1§.§_-FQ§(this.§_-7X§,this.§_-G1§.§_-8T§);
+      }
+      
+      private function §_-Lj§(param1:Event = null) : void
+      {
+         if(stage.displayState == StageDisplayState.NORMAL)
+         {
+            stage.displayState = StageDisplayState.FULL_SCREEN;
+         }
+         else
+         {
+            stage.displayState = StageDisplayState.NORMAL;
+         }
+      }
+      
+      protected function §_-KA§(param1:PeerStatusEvent) : void
+      {
+         if(this.§_-Nu§.§_-Og§(param1.info.id))
+         {
+            this.§_-Nu§.§_-Is§(param1.info.id);
+            this.§_-Km§();
+         }
+         delete this.§_-3z§[param1.info.id];
+      }
+   }
+}
+

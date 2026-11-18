@@ -1,0 +1,496 @@
+package classes
+{
+   import §_-2I§.§_-1Z§;
+   import §_-64§.Body;
+   import §_-64§.§_-OA§;
+   import §_-8r§.Matrix3;
+   import §_-8r§.Matrix4;
+   import §_-8r§.§_-4W§;
+   import §_-8r§.§_-H9§;
+   import §_-C4§.§_-0M§;
+   import §_-He§.§_-K1§;
+   import §_-LB§.§_-1v§;
+   import §_-U§.Object3D;
+   import §_-U§.Object3DContainer;
+   import §_-U§.§_-8l§;
+   import §_-U§.§_-90§;
+   import §_-U§.§_-W§;
+   import flash.display.BitmapData;
+   import flash.display3D.textures.Texture;
+   import flash.geom.Matrix3D;
+   import flash.geom.Orientation3D;
+   import flash.geom.Vector3D;
+   import flash.utils.ByteArray;
+   
+   public class §_-Bo§ extends Body implements §_-0M§
+   {
+      
+      public static var §_-5f§:Texture;
+      
+      public static var §_-AK§:Texture;
+      
+      private static var §_-Eg§:§_-H9§;
+      
+      private static var §_-KN§:§_-K1§;
+      
+      public static var §_-Dp§:Texture;
+      
+      public static var §_-Ew§:Texture;
+      
+      public static var §_-6d§:Texture;
+      
+      public static var §_-CM§:Texture;
+      
+      private static const §_-Dy§:Class = set;
+      
+      private static var position:§_-H9§ = new §_-H9§();
+      
+      private static var §_-1U§:§_-H9§ = new §_-H9§();
+      
+      private static var orientation:§_-4W§ = new §_-4W§();
+      
+      private static var §_-J8§:Vector3D = new Vector3D();
+      
+      private static var rotation:Vector3D = new Vector3D();
+      
+      private static var scale:Vector3D = new Vector3D(1,1,1);
+      
+      private static var §_-8i§:Vector.<Vector3D> = Vector.<Vector3D>([§_-J8§,rotation,scale]);
+      
+      private static var matrix:Matrix3D = new Matrix3D();
+      
+      protected var §_-0K§:§_-Lv§;
+      
+      public var §_-Ac§:Boolean = false;
+      
+      public var skin:Object3DContainer = new Object3DContainer();
+      
+      public var §_-Ju§:Boolean;
+      
+      public var §_-5M§:§_-NN§;
+      
+      private var matrix3:Matrix3 = new Matrix3();
+      
+      private var §_-HB§:Number = 0;
+      
+      public var §_-NF§:Boolean;
+      
+      public var §_-2E§:§_-1v§;
+      
+      private var §get §:Function;
+      
+      public var §_-CI§:§_-AH§ = §_-AH§.§_-FF§;
+      
+      private var §_-M8§:Number = 0;
+      
+      public var §_-9a§:§_-1v§;
+      
+      public var §_-9o§:Number = 250;
+      
+      public var §_-M§:Boolean;
+      
+      public var §_-5B§:Boolean;
+      
+      public var §_-9I§:Number = 0;
+      
+      private var §_-8K§:Number = 0;
+      
+      public var §_-Mc§:§_-1v§;
+      
+      private var §_-8O§:Number = 0.5235987755982988;
+      
+      public var §_-IH§:§_-1v§;
+      
+      private var §_-4G§:Object;
+      
+      private var §_-CL§:Number = 0;
+      
+      public var §_-G-§:§_-1v§;
+      
+      public var §_-7o§:Boolean;
+      
+      public var §_-S§:each;
+      
+      protected var §_-AL§:§_-Lv§;
+      
+      public var §_-3U§:§_-1v§;
+      
+      public var §_-KK§:String;
+      
+      protected var § each§:§_-Lv§;
+      
+      public var §_-Jg§:Number = 0;
+      
+      public var §_-N2§:Boolean = false;
+      
+      public var §_-6-§:int;
+      
+      protected var §_-1J§:§_-Lv§;
+      
+      public function §_-Bo§(param1:§_-W§, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
+      {
+         var _loc15_:ByteArray = null;
+         var _loc16_:Object3D = null;
+         var _loc17_:§_-1v§ = null;
+         super(1 / param4,Matrix3.§_-MR§);
+         this.§_-5B§ = param3;
+         if(§_-KN§ == null)
+         {
+            _loc15_ = new §_-Dy§();
+            _loc15_.uncompress();
+            §_-KN§ = new §_-K1§(param1.§_-2m§);
+            §_-KN§.§_-0X§(_loc15_);
+            for each(_loc16_ in §_-KN§.§_-7u§)
+            {
+               _loc17_ = _loc16_ as §_-1v§;
+               if(_loc17_ != null)
+               {
+                  if(_loc17_.name == "Body")
+                  {
+                     §_-Eg§ = new §_-H9§((_loc17_.boundMaxX - _loc17_.boundMinX) / 2,(_loc17_.boundMaxY - _loc17_.boundMinY) / 2,(_loc17_.boundMaxZ - _loc17_.boundMinZ) / 2 / 2);
+                  }
+                  §_-86§.§_-AQ§(param1,_loc17_.geometry,true);
+               }
+            }
+         }
+         if(§_-Ew§ == null)
+         {
+            §_-Ew§ = §_-86§.§_-M7§(param1,new BitmapData(1,1,false,16777215),true);
+         }
+         var _loc6_:§_-1v§ = §_-KN§.§_-Ks§("Body").clone() as §_-1v§;
+         this.§_-S§ = new each(param1,§_-AK§,§_-5f§,§_-6d§,true,param2);
+         _loc6_.material = this.§_-S§;
+         this.skin.addChild(_loc6_);
+         var _loc7_:§_-1v§ = §_-KN§.§_-Ks§("left_window").clone() as §_-1v§;
+         var _loc8_:§_-1v§ = §_-KN§.§_-Ks§("right_window").clone() as §_-1v§;
+         var _loc9_:§_-1v§ = §_-KN§.§_-Ks§("back_window").clone() as §_-1v§;
+         var _loc10_:§_-1v§ = §_-KN§.§_-Ks§("front_window").clone() as §_-1v§;
+         _loc7_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         _loc8_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         _loc9_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         _loc10_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         this.skin.addChild(_loc7_);
+         this.skin.addChild(_loc8_);
+         this.skin.addChild(_loc9_);
+         this.skin.addChild(_loc10_);
+         var _loc11_:§_-1v§ = §_-KN§.§_-Ks§("left_fara").clone() as §_-1v§;
+         var _loc12_:§_-1v§ = §_-KN§.§_-Ks§("right_fara").clone() as §_-1v§;
+         _loc11_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         _loc12_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         this.skin.addChild(_loc11_);
+         this.skin.addChild(_loc12_);
+         this.§_-9a§ = §_-KN§.§_-Ks§("Taillgts_On").clone() as §_-1v§;
+         this.§_-9a§.material = new §_-3k§(param1,§_-AK§,§_-5f§);
+         this.§_-9a§.visible = false;
+         this.skin.addChild(this.§_-9a§);
+         this.§_-G-§ = §_-KN§.§_-Ks§("Wheel3").clone() as §_-1v§;
+         this.§_-3U§ = §_-KN§.§_-Ks§("Wheel4").clone() as §_-1v§;
+         this.§_-IH§ = §_-KN§.§_-Ks§("Wheel2").clone() as §_-1v§;
+         this.§_-Mc§ = §_-KN§.§_-Ks§("Wheel1").clone() as §_-1v§;
+         this.§_-G-§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
+         this.§_-3U§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
+         this.§_-IH§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
+         this.§_-Mc§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
+         this.skin.addChild(this.§_-G-§);
+         this.skin.addChild(this.§_-3U§);
+         this.skin.addChild(this.§_-IH§);
+         this.skin.addChild(this.§_-Mc§);
+         this.§_-HB§ = this.§_-G-§.z;
+         this.§_-2E§ = new §_-1v§();
+         this.§_-2E§.material = new §_-3h§(param1);
+         this.§_-2E§.geometry = new §_-90§();
+         this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
+         this.§_-2E§.z = -4;
+         §_-OA§.§_-Lk§(param4,§_-Eg§,§_-NO§);
+         §_-Kc§(new §_-1Z§(§_-Eg§,1));
+         §_-Kc§(new §_-1Z§(new §_-H9§(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
+         this.§_-0K§ = new §_-Lv§(this,new §_-H9§(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),§_-H9§.DOWN,param5);
+         this.§_-1J§ = new §_-Lv§(this,new §_-H9§(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),§_-H9§.DOWN,param5);
+         var _loc14_:Number = param5;
+         this.§ each§ = new §_-Lv§(this,new §_-H9§(§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),§_-H9§.DOWN,_loc14_);
+         this.§ each§.§_-Er§ = true;
+         this.§_-AL§ = new §_-Lv§(this,new §_-H9§(-§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),§_-H9§.DOWN,_loc14_);
+         this.§_-AL§.§_-Er§ = true;
+         material.friction = 0.05;
+      }
+      
+      private function §_-HZ§(param1:Number) : void
+      {
+         var _loc3_:Number = NaN;
+         var _loc4_:§_-H9§ = null;
+         var _loc5_:Number = NaN;
+         var _loc6_:§_-H9§ = null;
+         var _loc2_:Number = Math.acos(§_-K-§.k);
+         if(_loc2_ > Math.PI / 3)
+         {
+            _loc3_ = (_loc2_ - this.§_-CL§) / param1;
+            if(_loc3_ > 0)
+            {
+               _loc4_ = new §_-H9§(-§_-K-§.g,§_-K-§.c,0).normalize();
+               _loc5_ = _loc4_.§_-MS§(§_-6D§.rotation);
+               _loc4_.scale(_loc5_);
+               _loc6_ = new §_-H9§().diff(§_-6D§.rotation,_loc4_);
+               _loc4_.normalize().scale(-1);
+               §_-6D§.rotation.copy(_loc6_).add(_loc4_);
+            }
+         }
+         this.§_-CL§ = _loc2_;
+      }
+      
+      public function §_-MN§() : void
+      {
+         §_-Eo§ = this;
+      }
+      
+      public function get §_-G6§() : Number
+      {
+         var _loc1_:Number = 0;
+         _loc1_ += this.§_-0K§.§_-63§;
+         _loc1_ += this.§_-1J§.§_-63§;
+         _loc1_ += this.§_-AL§.§_-63§;
+         _loc1_ += this.§ each§.§_-63§;
+         return _loc1_ / 4 / this.§_-9o§;
+      }
+      
+      public function §_-IN§() : Object
+      {
+         var _loc1_:Object = new Object();
+         _loc1_.x = §_-6D§.pos.x;
+         _loc1_.y = §_-6D§.pos.y;
+         _loc1_.z = §_-6D§.pos.z;
+         _loc1_.rx = §_-6D§.rotation.x;
+         _loc1_.ry = §_-6D§.rotation.y;
+         _loc1_.rz = §_-6D§.rotation.z;
+         _loc1_.ow = §_-6D§.orientation.w;
+         _loc1_.ox = §_-6D§.orientation.x;
+         _loc1_.oy = §_-6D§.orientation.y;
+         _loc1_.oz = §_-6D§.orientation.z;
+         _loc1_.vx = §_-6D§.velocity.x;
+         _loc1_.vy = §_-6D§.velocity.y;
+         _loc1_.vz = §_-6D§.velocity.z;
+         return _loc1_;
+      }
+      
+      public function §_-GH§(param1:Function) : void
+      {
+         this.§get § = param1;
+      }
+      
+      override public function beforePhysicsStep(param1:Number) : void
+      {
+         var _loc2_:Number = this.§_-Jg§;
+         if(_loc2_ > 1)
+         {
+            _loc2_ = 1;
+         }
+         if(_loc2_ < -1)
+         {
+            _loc2_ = -1;
+         }
+         this.§_-M8§ = -_loc2_ * this.§_-8O§;
+         if(this.§_-M8§ > 0)
+         {
+            this.§_-8K§ += 0.03;
+            if(this.§_-8K§ > this.§_-M8§)
+            {
+               this.§_-8K§ = this.§_-M8§;
+            }
+         }
+         else if(this.§_-M8§ < 0)
+         {
+            this.§_-8K§ -= 0.03;
+            if(this.§_-8K§ < this.§_-M8§)
+            {
+               this.§_-8K§ = this.§_-M8§;
+            }
+         }
+         else
+         {
+            this.§_-8K§ *= 0.8;
+         }
+         this.§_-0K§.§_-K8§(this.§_-8K§);
+         this.§_-1J§.§_-K8§(this.§_-8K§);
+         this.§_-G-§.rotationZ = this.§_-8K§;
+         this.§_-3U§.rotationZ = this.§_-8K§;
+         var _loc4_:Number = 1 / §_-Fq§;
+         var _loc5_:Number = _loc4_ * §_-5t§._gravityMagnitude;
+         var _loc6_:Number = _loc5_ / (4 * (this.§_-CI§.§_-AW§ - this.§_-CI§.§_-Kl§));
+         this.§_-0K§.§_-Hj§(this.§_-CI§.§_-AW§);
+         this.§_-0K§.§_-OI§(param1,_loc6_);
+         this.§_-1J§.§_-Hj§(this.§_-CI§.§_-AW§);
+         this.§_-1J§.§_-OI§(param1,_loc6_);
+         this.§ each§.§_-Hj§(this.§_-CI§.§_-AW§);
+         this.§ each§.§_-OI§(param1,_loc6_);
+         this.§_-AL§.§_-Hj§(this.§_-CI§.§_-AW§);
+         this.§_-AL§.§_-OI§(param1,_loc6_);
+         this.§_-G-§.rotationX -= param1 * this.§_-0K§.§_-63§ / 3.5;
+         this.§_-3U§.rotationX -= param1 * this.§_-1J§.§_-63§ / 3.5;
+         if(!this.§_-N2§)
+         {
+            this.§_-IH§.rotationX -= param1 * this.§ each§.§_-63§ / 3.5;
+            this.§_-Mc§.rotationX -= param1 * this.§_-AL§.§_-63§ / 3.5;
+         }
+         this.§_-n§(this.§_-G-§,this.§_-0K§);
+         this.§_-n§(this.§_-3U§,this.§_-1J§);
+         this.§_-n§(this.§_-IH§,this.§ each§);
+         this.§_-n§(this.§_-Mc§,this.§_-AL§);
+         var _loc8_:Object = this.§_-IN§();
+         if(_loc8_ != null)
+         {
+            if(this.§get § != null)
+            {
+               this.§get §.call(this,_loc8_);
+            }
+         }
+         this.§_-HZ§(param1);
+      }
+      
+      public function §_-Fl§() : void
+      {
+         §_-J8§.x = §_-6D§.pos.x;
+         §_-J8§.y = §_-6D§.pos.y;
+         §_-J8§.z = §_-6D§.pos.z;
+         rotation.x = §_-6D§.orientation.x;
+         rotation.y = §_-6D§.orientation.y;
+         rotation.z = §_-6D§.orientation.z;
+         rotation.w = §_-6D§.orientation.w;
+         matrix.recompose(§_-8i§,Orientation3D.QUATERNION);
+         this.skin.matrix = matrix;
+         this.§_-2E§.x = this.skin.x;
+         this.§_-2E§.y = this.skin.y;
+         this.§_-2E§.z = 0.1;
+         this.§_-2E§.rotationZ = this.skin.rotationZ;
+      }
+      
+      public function §_-5o§(param1:§_-8l§) : void
+      {
+      }
+      
+      public function §_-4o§() : void
+      {
+         if(§_-Eo§ != null)
+         {
+            if(this.§_-6-§ == 0)
+            {
+               §_-Eo§ = null;
+            }
+            else
+            {
+               this.§_-6-§ = 0;
+            }
+         }
+      }
+      
+      public function reset() : void
+      {
+         var _loc1_:§_-H9§ = null;
+         var _loc2_:§_-H9§ = null;
+         var _loc3_:Number = NaN;
+         var _loc4_:§_-4W§ = null;
+         this.§_-CL§ = 0;
+         §_-6D§.orientation.reset();
+         if(§_-K-§.b != 0 && §_-K-§.f != 0)
+         {
+            _loc1_ = new §_-H9§(§_-K-§.b,§_-K-§.f,0);
+            _loc1_.normalize();
+            _loc2_ = new §_-H9§();
+            _loc2_.cross2(§_-H9§.Y_AXIS,_loc1_).normalize();
+            _loc3_ = Math.acos(_loc1_.§_-MS§(§_-H9§.Y_AXIS));
+            _loc4_ = §_-4W§.§ set§(_loc2_,_loc3_);
+            _loc4_.normalize();
+            §_-6D§.orientation.copy(_loc4_);
+         }
+      }
+      
+      private function §_-Hi§(param1:Number) : Number
+      {
+         while(param1 > Math.PI)
+         {
+            param1 -= 2 * Math.PI;
+         }
+         while(param1 < -Math.PI)
+         {
+            param1 += 2 * Math.PI;
+         }
+         return param1;
+      }
+      
+      private function §_-n§(param1:§_-1v§, param2:§_-Lv§) : void
+      {
+         if(param2.§_-IY§)
+         {
+            param1.z = this.§_-HB§ - param2.§_-MT§.t + this.§_-CI§.§_-Kl§;
+         }
+         else
+         {
+            param1.z += (this.§_-HB§ - param1.z) * 0.1;
+         }
+      }
+      
+      public function §_-BZ§(param1:Body, param2:Body) : Boolean
+      {
+         ++this.§_-6-§;
+         return false;
+      }
+      
+      public function §_-J1§(param1:Number, param2:Number) : void
+      {
+         var _loc3_:Number = NaN;
+         var _loc4_:§_-H9§ = null;
+         var _loc5_:§_-H9§ = null;
+         §_-Iw§(param1,position,orientation);
+         orientation.toMatrix3(this.matrix3);
+         position.x += this.matrix3.c * §_-Eg§.z;
+         position.y += this.matrix3.g * §_-Eg§.z;
+         position.z += this.matrix3.k * §_-Eg§.z;
+         if(this.§_-5B§)
+         {
+            orientation.§_-7d§(§_-1U§);
+            _loc3_ = 0.2;
+            _loc4_ = §_-82§.velocity;
+            this.skin.x += _loc4_.x * param2 + (position.x - this.skin.x) * _loc3_;
+            this.skin.y += _loc4_.y * param2 + (position.y - this.skin.y) * _loc3_;
+            this.skin.z += _loc4_.z * param2 + (position.z - this.skin.z) * _loc3_;
+            _loc5_ = §_-82§.rotation;
+            this.skin.rotationX += _loc5_.x * param2 + this.§_-IT§(§_-1U§.x,this.skin.rotationX) * _loc3_;
+            this.skin.rotationX = this.§_-Hi§(this.skin.rotationX);
+            this.skin.rotationY += _loc5_.y * param2 + this.§_-IT§(§_-1U§.y,this.skin.rotationY) * _loc3_;
+            this.skin.rotationY = this.§_-Hi§(this.skin.rotationY);
+            this.skin.rotationZ += _loc5_.z * param2 + this.§_-IT§(§_-1U§.z,this.skin.rotationZ) * _loc3_;
+            this.skin.rotationZ = this.§_-Hi§(this.skin.rotationZ);
+         }
+         else
+         {
+            §_-J8§.x = position.x;
+            §_-J8§.y = position.y;
+            §_-J8§.z = position.z;
+            rotation.x = orientation.x;
+            rotation.y = orientation.y;
+            rotation.z = orientation.z;
+            rotation.w = orientation.w;
+            matrix.recompose(§_-8i§,Orientation3D.QUATERNION);
+            this.skin.matrix = matrix;
+         }
+         this.§_-2E§.x = this.skin.x;
+         this.§_-2E§.y = this.skin.y;
+         this.§_-2E§.z = 0.1;
+         this.§_-2E§.rotationZ = this.skin.rotationZ;
+         (this.§_-2E§.material as §_-3h§).rotation = this.skin.rotationZ;
+      }
+      
+      private function §_-IT§(param1:Number, param2:Number) : Number
+      {
+         var _loc3_:Number = param1 - param2;
+         if(_loc3_ > Math.PI)
+         {
+            return _loc3_ - 2 * Math.PI;
+         }
+         if(_loc3_ < -Math.PI)
+         {
+            return _loc3_ + 2 * Math.PI;
+         }
+         return _loc3_;
+      }
+   }
+}
+
