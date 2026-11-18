@@ -8,7 +8,7 @@ package classes
    import alternativa.math.Quaternion;
    import alternativa.math.Vector3;
    import §_-C4§.§_-0M§;
-   import §_-He§.§_-K1§;
+   import alternativa.engine3d.loaders.ParserA3D;
    import §_-LB§.§_-1v§;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
@@ -31,7 +31,7 @@ package classes
       
       private static var §_-Eg§:Vector3;
       
-      private static var §_-KN§:§_-K1§;
+      private static var §_-KN§:ParserA3D;
       
       public static var §_-Dp§:Texture;
       
@@ -138,7 +138,7 @@ package classes
          {
             _loc15_ = new §_-Dy§();
             _loc15_.uncompress();
-            §_-KN§ = new §_-K1§(param1.§_-2m§);
+            §_-KN§ = new ParserA3D(param1.§_-2m§);
             §_-KN§.§_-0X§(_loc15_);
             for each(_loc16_ in §_-KN§.§_-7u§)
             {

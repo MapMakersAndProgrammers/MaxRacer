@@ -1,4 +1,4 @@
-package §_-He§
+package alternativa.engine3d.loaders
 {
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
@@ -20,7 +20,7 @@ package §_-He§
    
    use namespace alternativa3d;
    
-   public class §_-K1§
+   public class ParserA3D
    {
       
       public var §_-2m§:Context3D;
@@ -33,7 +33,7 @@ package §_-He§
       
       public var §_-7U§:Vector.<§_-OW§>;
       
-      public function §_-K1§(param1:Context3D)
+      public function ParserA3D(param1:Context3D)
       {
          super();
          this.§_-2m§ = param1;

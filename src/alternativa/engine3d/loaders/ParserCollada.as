@@ -1,4 +1,4 @@
-package §_-He§
+package alternativa.engine3d.loaders
 {
    import §_-5k§.§_-9f§;
    import alternativa.engine3d.loaders.collada.DaeDocument;
@@ -17,7 +17,7 @@ package §_-He§
    
    use namespace alternativa3d;
    
-   public class §_-0L§
+   public class ParserCollada
    {
       
       private var §_-1s§:Dictionary;
@@ -36,7 +36,7 @@ package §_-He§
       
       public var §_-Gu§:Vector.<Object3D>;
       
-      public function §_-0L§()
+      public function ParserCollada()
       {
          super();
       }

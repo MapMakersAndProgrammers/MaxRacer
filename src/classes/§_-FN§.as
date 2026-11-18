@@ -8,8 +8,8 @@ package classes
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
    import §_-C4§.§_-3N§;
-   import §_-He§.§_-0L§;
-   import §_-He§.§_-K1§;
+   import alternativa.engine3d.loaders.ParserCollada;
+   import alternativa.engine3d.loaders.ParserA3D;
    import §_-LB§.§_-1v§;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
@@ -58,7 +58,7 @@ package classes
       
       private var §_-EK§:String;
       
-      private var §_-KN§:§_-K1§;
+      private var §_-KN§:ParserA3D;
       
       private var §_-4j§:String;
       
@@ -98,7 +98,7 @@ package classes
          var _loc4_:URLLoader = null;
          var _loc5_:String = null;
          var _loc6_:§_-E-§ = null;
-         this.§_-KN§ = new §_-K1§(this.view.§_-2m§);
+         this.§_-KN§ = new ParserA3D(this.view.§_-2m§);
          var _loc2_:ByteArray = param1.target.data;
          _loc2_.uncompress();
          this.§_-KN§.§_-0X§(_loc2_);
@@ -277,11 +277,11 @@ package classes
       private function §_-OB§(param1:Event) : void
       {
          var _loc2_:* = undefined;
-         var _loc3_:§_-0L§ = null;
+         var _loc3_:ParserCollada = null;
          var _loc4_:Object3D = null;
          if(!(param1 is ErrorEvent))
          {
-            _loc3_ = new §_-0L§();
+            _loc3_ = new ParserCollada();
             _loc3_.§_-JN§(XML(param1.target.data));
             for each(_loc4_ in _loc3_.§_-7u§)
             {
