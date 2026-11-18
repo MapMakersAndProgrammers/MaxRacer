@@ -2,7 +2,7 @@ package
 {
    import alternativa.physics.collision.primitives.CollisionRect;
    import §_-64§.§_-Ad§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-D4§.§_-4e§;
    import §_-F7§.§_-8N§;
    import §_-U§.Object3DContainer;
@@ -435,13 +435,13 @@ package
          this.§_-43§ = new §_-60§(this.view);
          this.collisionDetector = new §_-DK§();
          this.§_-Em§ = new §_-Ad§();
-         this.§_-Em§.§_-I8§ = new §_-H9§(0,0,-100);
+         this.§_-Em§.§_-I8§ = new Vector3(0,0,-100);
          this.§_-Em§.§_-4T§ = true;
          this.§_-Em§.collisionDetector = this.collisionDetector;
          this.§_-Em§.§_-M0§ = 2;
          var _loc3_:§_-8N§ = new §_-8N§();
          _loc3_.§_-t§(-10000,-10000,-10000,10000,10000,10000);
-         this.§_-3z§.§_-2o§.push(new CollisionRect(new §_-H9§(3000,3000,0),1));
+         this.§_-3z§.§_-2o§.push(new CollisionRect(new Vector3(3000,3000,0),1));
          this.collisionDetector.§extends§(this.§_-3z§.§_-2o§,_loc3_);
          if(this.§_-EG§)
          {

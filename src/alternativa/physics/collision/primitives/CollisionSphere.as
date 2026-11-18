@@ -1,6 +1,6 @@
 package alternativa.physics.collision.primitives
 {
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
    
@@ -26,7 +26,7 @@ package alternativa.physics.collision.primitives
          return §_-H7§;
       }
       
-      override public function raycast(param1:§_-H9§, param2:§_-H9§, param3:Number, param4:§_-H9§) : Number
+      override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
       {
          var _loc5_:Number = param1.x - transform.d;
          var _loc6_:Number = param1.y - transform.h;

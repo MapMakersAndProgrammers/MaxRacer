@@ -1,13 +1,13 @@
-package §_-8r§
+package alternativa.math
 {
    import flash.geom.Vector3D;
    
-   public class §_-4W§
+   public class Quaternion
    {
       
-      public static const §_-MR§:§_-4W§ = new §_-4W§();
+      public static const §_-MR§:Quaternion = new Quaternion();
       
-      private static var §_-At§:§_-4W§ = new §_-4W§();
+      private static var §_-At§:Quaternion = new Quaternion();
       
       public var w:Number;
       
@@ -17,7 +17,7 @@ package §_-8r§
       
       public var z:Number;
       
-      public function §_-4W§(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0)
+      public function Quaternion(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0)
       {
          super();
          this.w = param1;
@@ -26,7 +26,7 @@ package §_-8r§
          this.z = param4;
       }
       
-      public static function §_-Bq§(param1:§_-4W§, param2:§_-4W§, param3:§_-4W§) : void
+      public static function §_-Bq§(param1:Quaternion, param2:Quaternion, param3:Quaternion) : void
       {
          param3.w = param1.w * param2.w - param1.x * param2.x - param1.y * param2.y - param1.z * param2.z;
          param3.x = param1.w * param2.x + param1.x * param2.w + param1.y * param2.z - param1.z * param2.y;
@@ -34,23 +34,23 @@ package §_-8r§
          param3.z = param1.w * param2.z + param1.z * param2.w + param1.x * param2.y - param1.y * param2.x;
       }
       
-      public static function § set§(param1:§_-H9§, param2:Number) : §_-4W§
+      public static function § set§(param1:Vector3, param2:Number) : Quaternion
       {
-         var _loc3_:§_-4W§ = new §_-4W§();
+         var _loc3_:Quaternion = new Quaternion();
          _loc3_.§_-Dz§(param1,param2);
          return _loc3_;
       }
       
-      public static function §_-7n§(param1:Number, param2:Number, param3:Number, param4:Number) : §_-4W§
+      public static function §_-7n§(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
       {
-         var _loc5_:§_-4W§ = new §_-4W§();
+         var _loc5_:Quaternion = new Quaternion();
          _loc5_.§_-0R§(param1,param2,param3,param4);
          return _loc5_;
       }
       
-      public static function §_-J2§(param1:Number, param2:Number, param3:Number) : §_-4W§
+      public static function §_-J2§(param1:Number, param2:Number, param3:Number) : Quaternion
       {
-         var _loc4_:§_-4W§ = new §_-4W§();
+         var _loc4_:Quaternion = new Quaternion();
          _loc4_.§_-0R§(1,0,0,param1);
          §_-At§.§_-0R§(0,1,0,param2);
          _loc4_.append(§_-At§);
@@ -61,7 +61,7 @@ package §_-8r§
          return _loc4_;
       }
       
-      public function reset(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0) : §_-4W§
+      public function reset(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0) : Quaternion
       {
          this.w = param1;
          this.x = param2;
@@ -70,7 +70,7 @@ package §_-8r§
          return this;
       }
       
-      public function normalize() : §_-4W§
+      public function normalize() : Quaternion
       {
          var _loc1_:Number = this.w * this.w + this.x * this.x + this.y * this.y + this.z * this.z;
          if(_loc1_ == 0)
@@ -88,7 +88,7 @@ package §_-8r§
          return this;
       }
       
-      public function prepend(param1:§_-4W§) : §_-4W§
+      public function prepend(param1:Quaternion) : Quaternion
       {
          var _loc2_:Number = this.w * param1.w - this.x * param1.x - this.y * param1.y - this.z * param1.z;
          var _loc3_:Number = this.w * param1.x + this.x * param1.w + this.y * param1.z - this.z * param1.y;
@@ -101,7 +101,7 @@ package §_-8r§
          return this;
       }
       
-      public function append(param1:§_-4W§) : §_-4W§
+      public function append(param1:Quaternion) : Quaternion
       {
          var _loc2_:Number = param1.w * this.w - param1.x * this.x - param1.y * this.y - param1.z * this.z;
          var _loc3_:Number = param1.w * this.x + param1.x * this.w + param1.y * this.z - param1.z * this.y;
@@ -114,7 +114,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-Ll§(param1:§_-H9§) : §_-4W§
+      public function §_-Ll§(param1:Vector3) : Quaternion
       {
          var _loc2_:Number = -param1.x * this.x - param1.y * this.y - param1.z * this.z;
          var _loc3_:Number = param1.x * this.w + param1.y * this.z - param1.z * this.y;
@@ -127,7 +127,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-4Q§(param1:§_-H9§, param2:Number) : §_-4W§
+      public function §_-4Q§(param1:Vector3, param2:Number) : Quaternion
       {
          var _loc3_:Number = param1.x * param2;
          var _loc4_:Number = param1.y * param2;
@@ -156,7 +156,7 @@ package §_-8r§
          return this;
       }
       
-      public function toMatrix3(param1:Matrix3) : §_-4W§
+      public function toMatrix3(param1:Matrix3) : Quaternion
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
@@ -185,7 +185,7 @@ package §_-8r§
          return this;
       }
       
-      public function toMatrix4(param1:Matrix4) : §_-4W§
+      public function toMatrix4(param1:Matrix4) : Quaternion
       {
          var _loc4_:Number = NaN;
          var _loc5_:Number = NaN;
@@ -223,7 +223,7 @@ package §_-8r§
          return this.w * this.w + this.x * this.x + this.y * this.y + this.z * this.z;
       }
       
-      public function §_-Dz§(param1:§_-H9§, param2:Number) : §_-4W§
+      public function §_-Dz§(param1:Vector3, param2:Number) : Quaternion
       {
          this.w = Math.cos(0.5 * param2);
          var _loc3_:Number = Math.sin(0.5 * param2) / Math.sqrt(param1.x * param1.x + param1.y * param1.y + param1.z * param1.z);
@@ -233,7 +233,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-0R§(param1:Number, param2:Number, param3:Number, param4:Number) : §_-4W§
+      public function §_-0R§(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
       {
          this.w = Math.cos(0.5 * param4);
          var _loc5_:Number = Math.sin(0.5 * param4) / Math.sqrt(param1 * param1 + param2 * param2 + param3 * param3);
@@ -243,7 +243,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-4L§(param1:§_-H9§ = null) : §_-H9§
+      public function §_-4L§(param1:Vector3 = null) : Vector3
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
@@ -253,7 +253,7 @@ package §_-8r§
          }
          if(param1 == null)
          {
-            param1 = new §_-H9§();
+            param1 = new Vector3();
          }
          if(this.w > -1 && this.w < 1)
          {
@@ -281,7 +281,7 @@ package §_-8r§
          return param1;
       }
       
-      public function §_-7d§(param1:§_-H9§) : §_-H9§
+      public function §_-7d§(param1:Vector3) : Vector3
       {
          var _loc2_:Number = 2 * this.x * this.x;
          var _loc3_:Number = 2 * this.y * this.y;
@@ -303,7 +303,7 @@ package §_-8r§
          {
             if(param1 == null)
             {
-               param1 = new §_-H9§(Math.atan2(_loc16_,_loc17_),-Math.asin(_loc15_),Math.atan2(_loc13_,_loc11_));
+               param1 = new Vector3(Math.atan2(_loc16_,_loc17_),-Math.asin(_loc15_),Math.atan2(_loc13_,_loc11_));
             }
             else
             {
@@ -314,7 +314,7 @@ package §_-8r§
          }
          else if(param1 == null)
          {
-            param1 = new §_-H9§(0,0.5 * (_loc15_ <= -1 ? Math.PI : -Math.PI),Math.atan2(-_loc12_,_loc14_));
+            param1 = new Vector3(0,0.5 * (_loc15_ <= -1 ? Math.PI : -Math.PI),Math.atan2(-_loc12_,_loc14_));
          }
          else
          {
@@ -344,7 +344,7 @@ package §_-8r§
          this.z = -this.z;
       }
       
-      public function §_-Ok§(param1:§_-4W§, param2:§_-4W§, param3:Number) : §_-4W§
+      public function §_-Ok§(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
       {
          var _loc4_:Number = 1 - param3;
          this.w = param1.w * _loc4_ + param2.w * param3;
@@ -367,7 +367,7 @@ package §_-8r§
          return this;
       }
       
-      public function subtract(param1:§_-4W§) : §_-4W§
+      public function subtract(param1:Quaternion) : Quaternion
       {
          this.w -= param1.w;
          this.x -= param1.x;
@@ -376,7 +376,7 @@ package §_-8r§
          return this;
       }
       
-      public function diff(param1:§_-4W§, param2:§_-4W§) : §_-4W§
+      public function diff(param1:Quaternion, param2:Quaternion) : Quaternion
       {
          this.w = param2.w - param1.w;
          this.x = param2.x - param1.x;
@@ -385,7 +385,7 @@ package §_-8r§
          return this;
       }
       
-      public function copy(param1:§_-4W§) : §_-4W§
+      public function copy(param1:Quaternion) : Quaternion
       {
          this.w = param1.w;
          this.x = param1.x;
@@ -403,9 +403,9 @@ package §_-8r§
          return param1;
       }
       
-      public function clone() : §_-4W§
+      public function clone() : Quaternion
       {
-         return new §_-4W§(this.w,this.x,this.y,this.z);
+         return new Quaternion(this.w,this.x,this.y,this.z);
       }
       
       public function toString() : String
@@ -413,7 +413,7 @@ package §_-8r§
          return "[" + this.w + ", " + this.x + ", " + this.y + ", " + this.z + "]";
       }
       
-      public function §_-Ed§(param1:§_-4W§, param2:§_-4W§, param3:Number) : §_-4W§
+      public function §_-Ed§(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
       {
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;

@@ -2,7 +2,7 @@ package §_-C4§
 {
    import §_-64§.Body;
    import §_-64§.§_-HX§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-DF§.§_-6b§;
    import §_-DF§.§_-E9§;
    import §_-DF§.§_-Iu§;
@@ -28,9 +28,9 @@ package §_-C4§
       
       private var §_-MD§:MinMax = new MinMax();
       
-      private var §_-88§:§_-H9§ = new §_-H9§();
+      private var §_-88§:Vector3 = new Vector3();
       
-      private var §_-La§:§_-H9§ = new §_-H9§();
+      private var §_-La§:Vector3 = new Vector3();
       
       private var §_-Ja§:§_-Bk§ = new §_-Bk§();
       
@@ -126,7 +126,7 @@ package §_-C4§
          return false;
       }
       
-      public function raycast(param1:§_-H9§, param2:§_-H9§, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
+      public function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
       {
          var _loc7_:Boolean = this.§_-IW§(param1,param2,param3,param4,param5,param6);
          var _loc8_:Boolean = this.§_-Ch§(param1,param2,param3,param4,param5,this.§_-Ja§);
@@ -150,7 +150,7 @@ package §_-C4§
          return true;
       }
       
-      public function §_-IW§(param1:§_-H9§, param2:§_-H9§, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
+      public function §_-IW§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
       {
          if(!this.§_-8f§(param1,param2,this.§_-r§.§_-2T§.§_-96§,this.§_-MD§))
          {
@@ -196,7 +196,7 @@ package §_-C4§
          return null;
       }
       
-      private function §_-Ch§(param1:§_-H9§, param2:§_-H9§, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
+      private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
       {
          var _loc10_:Number = NaN;
          var _loc12_:§_-3N§ = null;
@@ -272,7 +272,7 @@ package §_-C4§
          return true;
       }
       
-      private function §_-8f§(param1:§_-H9§, param2:§_-H9§, param3:§_-8N§, param4:MinMax) : Boolean
+      private function §_-8f§(param1:Vector3, param2:Vector3, param3:§_-8N§, param4:MinMax) : Boolean
       {
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
@@ -350,7 +350,7 @@ package §_-C4§
          return true;
       }
       
-      private function §var §(param1:§_-CO§, param2:§_-H9§, param3:§_-H9§, param4:§_-H9§, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
+      private function §var §(param1:§_-CO§, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
       {
          var _loc10_:Number = NaN;
          var _loc11_:§_-CO§ = null;
@@ -413,7 +413,7 @@ package §_-C4§
          return this.§var §(_loc11_ == param1.§_-Ov§ ? param1.§_-8P§ : param1.§_-Ov§,param2,this.§_-La§,param4,param5,_loc10_,param7,param8,param9);
       }
       
-      private function §_-CE§(param1:§_-H9§, param2:§_-H9§, param3:int, param4:Vector.<§_-3N§>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
+      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<§_-3N§>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
       {
          var _loc11_:§_-3N§ = null;
          var _loc12_:Number = NaN;

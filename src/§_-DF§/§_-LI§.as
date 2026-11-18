@@ -3,16 +3,16 @@ package §_-DF§
    import alternativa.physics.collision.primitives.CollisionSphere;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    import §_-C4§.§_-5H§;
    
    public class §_-LI§ implements §_-5H§
    {
       
-      private var p1:§_-H9§ = new §_-H9§();
+      private var p1:Vector3 = new Vector3();
       
-      private var p2:§_-H9§ = new §_-H9§();
+      private var p2:Vector3 = new Vector3();
       
       public function §_-LI§()
       {

@@ -1,6 +1,6 @@
 package §_-F7§
 {
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    
    public class §_-Bk§
@@ -8,9 +8,9 @@ package §_-F7§
       
       public var primitive:§_-3N§;
       
-      public var pos:§_-H9§ = new §_-H9§();
+      public var pos:Vector3 = new Vector3();
       
-      public var §_-4c§:§_-H9§ = new §_-H9§();
+      public var §_-4c§:Vector3 = new Vector3();
       
       public var t:Number = 0;
       

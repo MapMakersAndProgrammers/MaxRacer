@@ -1,18 +1,18 @@
 package §_-64§
 {
-   import §_-8r§.§_-4W§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Quaternion;
+   import alternativa.math.Vector3;
    
    public class §_-6M§
    {
       
-      public var pos:§_-H9§ = new §_-H9§();
+      public var pos:Vector3 = new Vector3();
       
-      public var orientation:§_-4W§ = new §_-4W§();
+      public var orientation:Quaternion = new Quaternion();
       
-      public var velocity:§_-H9§ = new §_-H9§();
+      public var velocity:Vector3 = new Vector3();
       
-      public var rotation:§_-H9§ = new §_-H9§();
+      public var rotation:Vector3 = new Vector3();
       
       public function §_-6M§()
       {

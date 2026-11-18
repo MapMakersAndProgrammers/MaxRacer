@@ -1,7 +1,7 @@
 package §_-DF§
 {
    import §_-64§.§_-HX§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    import §_-C4§.§_-5H§;
    
@@ -23,9 +23,9 @@ package §_-DF§
          return false;
       }
       
-      protected function §_-L6§(param1:§_-H9§, param2:int, param3:Boolean, param4:Vector.<§_-H9§>) : void
+      protected function §_-L6§(param1:Vector3, param2:int, param3:Boolean, param4:Vector.<Vector3>) : void
       {
-         var _loc5_:§_-H9§ = null;
+         var _loc5_:Vector3 = null;
          switch(param2)
          {
             case 0:
@@ -144,18 +144,18 @@ package §_-DF§
          }
       }
       
-      protected function §_-CN§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      protected function §_-CN§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc6_:Number = NaN;
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-H9§ = null;
+         var _loc14_:Vector3 = null;
          _loc6_ = param1 - param5;
          var _loc7_:int = 0;
-         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc8_:Vector3 = param3[int(param2 - 1)];
          var _loc15_:int = 0;
          while(_loc15_ < param2)
          {
@@ -198,17 +198,17 @@ package §_-DF§
          return _loc7_;
       }
       
-      protected function §_-D6§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      protected function §_-D6§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-H9§ = null;
+         var _loc14_:Vector3 = null;
          var _loc6_:Number = param1 + param5;
          var _loc7_:int = 0;
-         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc8_:Vector3 = param3[int(param2 - 1)];
          var _loc15_:int = 0;
          while(_loc15_ < param2)
          {
@@ -251,17 +251,17 @@ package §_-DF§
          return _loc7_;
       }
       
-      protected function §_-Fn§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      protected function §_-Fn§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-H9§ = null;
+         var _loc14_:Vector3 = null;
          var _loc6_:Number = param1 - param5;
          var _loc7_:int = 0;
-         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc8_:Vector3 = param3[int(param2 - 1)];
          var _loc15_:int = 0;
          while(_loc15_ < param2)
          {
@@ -304,17 +304,17 @@ package §_-DF§
          return _loc7_;
       }
       
-      protected function §_-Nw§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      protected function §_-Nw§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-H9§ = null;
+         var _loc14_:Vector3 = null;
          var _loc6_:Number = param1 + param5;
          var _loc7_:int = 0;
-         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc8_:Vector3 = param3[int(param2 - 1)];
          var _loc15_:int = 0;
          while(_loc15_ < param2)
          {
@@ -357,17 +357,17 @@ package §_-DF§
          return _loc7_;
       }
       
-      protected function §_-89§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      protected function §_-89§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-H9§ = null;
+         var _loc14_:Vector3 = null;
          var _loc6_:Number = param1 - param5;
          var _loc7_:int = 0;
-         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc8_:Vector3 = param3[int(param2 - 1)];
          var _loc15_:int = 0;
          while(_loc15_ < param2)
          {
@@ -410,17 +410,17 @@ package §_-DF§
          return _loc7_;
       }
       
-      protected function §_-IF§(param1:Number, param2:int, param3:Vector.<§_-H9§>, param4:Vector.<§_-H9§>, param5:Number) : int
+      protected function §_-IF§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
-         var _loc14_:§_-H9§ = null;
+         var _loc14_:Vector3 = null;
          var _loc6_:Number = param1 + param5;
          var _loc7_:int = 0;
-         var _loc8_:§_-H9§ = param3[int(param2 - 1)];
+         var _loc8_:Vector3 = param3[int(param2 - 1)];
          var _loc15_:int = 0;
          while(_loc15_ < param2)
          {

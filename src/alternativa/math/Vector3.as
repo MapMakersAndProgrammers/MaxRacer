@@ -1,29 +1,29 @@
-package §_-8r§
+package alternativa.math
 {
    import flash.geom.Vector3D;
    
-   public class §_-H9§
+   public class Vector3
    {
       
-      public static const ZERO:§_-H9§ = new §_-H9§(0,0,0);
+      public static const ZERO:Vector3 = new Vector3(0,0,0);
       
-      public static const X_AXIS:§_-H9§ = new §_-H9§(1,0,0);
+      public static const X_AXIS:Vector3 = new Vector3(1,0,0);
       
-      public static const Y_AXIS:§_-H9§ = new §_-H9§(0,1,0);
+      public static const Y_AXIS:Vector3 = new Vector3(0,1,0);
       
-      public static const Z_AXIS:§_-H9§ = new §_-H9§(0,0,1);
+      public static const Z_AXIS:Vector3 = new Vector3(0,0,1);
       
-      public static const RIGHT:§_-H9§ = new §_-H9§(1,0,0);
+      public static const RIGHT:Vector3 = new Vector3(1,0,0);
       
-      public static const LEFT:§_-H9§ = new §_-H9§(-1,0,0);
+      public static const LEFT:Vector3 = new Vector3(-1,0,0);
       
-      public static const §_-34§:§_-H9§ = new §_-H9§(0,1,0);
+      public static const §_-34§:Vector3 = new Vector3(0,1,0);
       
-      public static const BACK:§_-H9§ = new §_-H9§(0,-1,0);
+      public static const BACK:Vector3 = new Vector3(0,-1,0);
       
-      public static const UP:§_-H9§ = new §_-H9§(0,0,1);
+      public static const UP:Vector3 = new Vector3(0,0,1);
       
-      public static const DOWN:§_-H9§ = new §_-H9§(0,0,-1);
+      public static const DOWN:Vector3 = new Vector3(0,0,-1);
       
       public var x:Number;
       
@@ -31,7 +31,7 @@ package §_-8r§
       
       public var z:Number;
       
-      public function §_-H9§(param1:Number = 0, param2:Number = 0, param3:Number = 0)
+      public function Vector3(param1:Number = 0, param2:Number = 0, param3:Number = 0)
       {
          super();
          this.x = param1;
@@ -49,7 +49,7 @@ package §_-8r§
          return this.x * this.x + this.y * this.y + this.z * this.z;
       }
       
-      public function §_-C9§(param1:Number) : §_-H9§
+      public function §_-C9§(param1:Number) : Vector3
       {
          var _loc3_:Number = NaN;
          var _loc2_:Number = this.x * this.x + this.y * this.y + this.z * this.z;
@@ -67,7 +67,7 @@ package §_-8r§
          return this;
       }
       
-      public function normalize() : §_-H9§
+      public function normalize() : Vector3
       {
          var _loc1_:Number = this.x * this.x + this.y * this.y + this.z * this.z;
          if(_loc1_ == 0)
@@ -84,7 +84,7 @@ package §_-8r§
          return this;
       }
       
-      public function add(param1:§_-H9§) : §_-H9§
+      public function add(param1:Vector3) : Vector3
       {
          this.x += param1.x;
          this.y += param1.y;
@@ -92,7 +92,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-Ka§(param1:Number, param2:§_-H9§) : §_-H9§
+      public function §_-Ka§(param1:Number, param2:Vector3) : Vector3
       {
          this.x += param1 * param2.x;
          this.y += param1 * param2.y;
@@ -100,7 +100,7 @@ package §_-8r§
          return this;
       }
       
-      public function subtract(param1:§_-H9§) : §_-H9§
+      public function subtract(param1:Vector3) : Vector3
       {
          this.x -= param1.x;
          this.y -= param1.y;
@@ -108,7 +108,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-Aa§(param1:§_-H9§, param2:§_-H9§) : §_-H9§
+      public function §_-Aa§(param1:Vector3, param2:Vector3) : Vector3
       {
          this.x = param1.x + param2.x;
          this.y = param1.y + param2.y;
@@ -116,7 +116,7 @@ package §_-8r§
          return this;
       }
       
-      public function diff(param1:§_-H9§, param2:§_-H9§) : §_-H9§
+      public function diff(param1:Vector3, param2:Vector3) : Vector3
       {
          this.x = param1.x - param2.x;
          this.y = param1.y - param2.y;
@@ -124,7 +124,7 @@ package §_-8r§
          return this;
       }
       
-      public function scale(param1:Number) : §_-H9§
+      public function scale(param1:Number) : Vector3
       {
          this.x *= param1;
          this.y *= param1;
@@ -132,7 +132,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-Bp§() : §_-H9§
+      public function §_-Bp§() : Vector3
       {
          this.x = -this.x;
          this.y = -this.y;
@@ -140,12 +140,12 @@ package §_-8r§
          return this;
       }
       
-      public function §_-MS§(param1:§_-H9§) : Number
+      public function §_-MS§(param1:Vector3) : Number
       {
          return this.x * param1.x + this.y * param1.y + this.z * param1.z;
       }
       
-      public function §_-CH§(param1:§_-H9§) : §_-H9§
+      public function §_-CH§(param1:Vector3) : Vector3
       {
          var _loc2_:Number = this.y * param1.z - this.z * param1.y;
          var _loc3_:Number = this.z * param1.x - this.x * param1.z;
@@ -156,7 +156,7 @@ package §_-8r§
          return this;
       }
       
-      public function cross2(param1:§_-H9§, param2:§_-H9§) : §_-H9§
+      public function cross2(param1:Vector3, param2:Vector3) : Vector3
       {
          this.x = param1.y * param2.z - param1.z * param2.y;
          this.y = param1.z * param2.x - param1.x * param2.z;
@@ -164,7 +164,7 @@ package §_-8r§
          return this;
       }
       
-      public function transform3(param1:Matrix3) : §_-H9§
+      public function transform3(param1:Matrix3) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
@@ -175,7 +175,7 @@ package §_-8r§
          return this;
       }
       
-      public function transformTransposed3(param1:Matrix3) : §_-H9§
+      public function transformTransposed3(param1:Matrix3) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
@@ -186,7 +186,7 @@ package §_-8r§
          return this;
       }
       
-      public function transform4(param1:Matrix4) : §_-H9§
+      public function transform4(param1:Matrix4) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
@@ -197,7 +197,7 @@ package §_-8r§
          return this;
       }
       
-      public function transformTransposed4(param1:Matrix4) : §_-H9§
+      public function transformTransposed4(param1:Matrix4) : Vector3
       {
          var _loc2_:Number = this.x - param1.d;
          var _loc3_:Number = this.y - param1.h;
@@ -208,7 +208,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-Js§(param1:Matrix4) : §_-H9§
+      public function §_-Js§(param1:Matrix4) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
@@ -219,7 +219,7 @@ package §_-8r§
          return this;
       }
       
-      public function reset(param1:Number = 0, param2:Number = 0, param3:Number = 0) : §_-H9§
+      public function reset(param1:Number = 0, param2:Number = 0, param3:Number = 0) : Vector3
       {
          this.x = param1;
          this.y = param2;
@@ -227,7 +227,7 @@ package §_-8r§
          return this;
       }
       
-      public function copy(param1:§_-H9§) : §_-H9§
+      public function copy(param1:Vector3) : Vector3
       {
          this.x = param1.x;
          this.y = param1.y;
@@ -235,9 +235,9 @@ package §_-8r§
          return this;
       }
       
-      public function clone() : §_-H9§
+      public function clone() : Vector3
       {
-         return new §_-H9§(this.x,this.y,this.z);
+         return new Vector3(this.x,this.y,this.z);
       }
       
       public function §_-1Y§(param1:Vector3D) : Vector3D
@@ -248,7 +248,7 @@ package §_-8r§
          return param1;
       }
       
-      public function §_-3l§(param1:Vector3D) : §_-H9§
+      public function §_-3l§(param1:Vector3D) : Vector3
       {
          this.x = param1.x;
          this.y = param1.y;
@@ -256,7 +256,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-JO§(param1:§_-H9§) : Number
+      public function §_-JO§(param1:Vector3) : Number
       {
          var _loc2_:Number = this.x - param1.x;
          var _loc3_:Number = this.y - param1.y;

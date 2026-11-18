@@ -4,20 +4,20 @@ package §_-DF§
    import alternativa.physics.collision.primitives.CollisionSphere;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    import §_-C4§.§_-5H§;
    
    public class §_-E9§ implements §_-5H§
    {
       
-      private var §_-70§:§_-H9§ = new §_-H9§();
+      private var §_-70§:Vector3 = new Vector3();
       
-      private var §_-Cn§:§_-H9§ = new §_-H9§();
+      private var §_-Cn§:Vector3 = new Vector3();
       
-      private var §_-JT§:§_-H9§ = new §_-H9§();
+      private var §_-JT§:Vector3 = new Vector3();
       
-      private var §_-2r§:§_-H9§ = new §_-H9§();
+      private var §_-2r§:Vector3 = new Vector3();
       
       public function §_-E9§()
       {
@@ -40,7 +40,7 @@ package §_-DF§
          _loc4_.transform.getAxis(3,this.§_-2r§);
          _loc5_.transform.getAxis(3,this.§_-JT§);
          _loc5_.transform.transformPointTransposed(this.§_-2r§,this.§_-70§);
-         var _loc6_:§_-H9§ = _loc5_.§_-3D§;
+         var _loc6_:Vector3 = _loc5_.§_-3D§;
          var _loc7_:Number = _loc6_.x + _loc4_.r;
          var _loc8_:Number = _loc6_.y + _loc4_.r;
          var _loc9_:Number = _loc6_.z + _loc4_.r;
@@ -117,7 +117,7 @@ package §_-DF§
          _loc3_.transform.getAxis(3,this.§_-2r§);
          _loc4_.transform.getAxis(3,this.§_-JT§);
          _loc4_.transform.transformPointTransposed(this.§_-2r§,this.§_-70§);
-         var _loc5_:§_-H9§ = _loc4_.§_-3D§;
+         var _loc5_:Vector3 = _loc4_.§_-3D§;
          var _loc6_:Number = _loc5_.x + _loc3_.r;
          var _loc7_:Number = _loc5_.y + _loc3_.r;
          var _loc8_:Number = _loc5_.z + _loc3_.r;

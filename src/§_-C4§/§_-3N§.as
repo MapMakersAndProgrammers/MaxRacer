@@ -1,8 +1,8 @@
 package §_-C4§
 {
    import §_-64§.Body;
-   import §_-8r§.Matrix4;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix4;
+   import alternativa.math.Vector3;
    import §_-F7§.§_-8N§;
    
    public class §_-3N§
@@ -68,7 +68,7 @@ package §_-C4§
          return this.§_-H7§;
       }
       
-      public function raycast(param1:§_-H9§, param2:§_-H9§, param3:Number, param4:§_-H9§) : Number
+      public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
       {
          return -1;
       }

@@ -3,8 +3,8 @@ package §_-DF§
    import alternativa.physics.collision.primitives.CollisionBox;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
-   import §_-8r§.Matrix4;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix4;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    
    public class §_-6b§ extends §_-02§
@@ -12,29 +12,29 @@ package §_-DF§
       
       private var §_-CV§:Number = 0.001;
       
-      private var §_-Kn§:§_-H9§ = new §_-H9§();
+      private var §_-Kn§:Vector3 = new Vector3();
       
-      private var §finally§:§_-H9§ = new §_-H9§();
+      private var §finally§:Vector3 = new Vector3();
       
-      private var axis10:§_-H9§ = new §_-H9§();
+      private var axis10:Vector3 = new Vector3();
       
-      private var axis11:§_-H9§ = new §_-H9§();
+      private var axis11:Vector3 = new Vector3();
       
-      private var axis12:§_-H9§ = new §_-H9§();
+      private var axis12:Vector3 = new Vector3();
       
-      private var axis20:§_-H9§ = new §_-H9§();
+      private var axis20:Vector3 = new Vector3();
       
-      private var axis21:§_-H9§ = new §_-H9§();
+      private var axis21:Vector3 = new Vector3();
       
-      private var axis22:§_-H9§ = new §_-H9§();
+      private var axis22:Vector3 = new Vector3();
       
       private var §_-HA§:int;
       
       private var §_-II§:Number;
       
-      private var points1:Vector.<§_-H9§> = new Vector.<§_-H9§>(8,true);
+      private var points1:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
-      private var points2:Vector.<§_-H9§> = new Vector.<§_-H9§>(8,true);
+      private var points2:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
       private var §_-z§:Vector.<§_-I4§> = new Vector.<§_-I4§>(8,true);
       
@@ -47,8 +47,8 @@ package §_-DF§
          while(_loc1_ < 8)
          {
             this.§_-z§[_loc1_] = new §_-I4§();
-            this.points1[_loc1_] = new §_-H9§();
-            this.points2[_loc1_] = new §_-H9§();
+            this.points1[_loc1_] = new Vector3();
+            this.points2[_loc1_] = new Vector3();
             _loc1_++;
          }
       }
@@ -191,19 +191,19 @@ package §_-DF§
          return true;
       }
       
-      private function §_-4k§(param1:CollisionBox, param2:CollisionBox, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
+      private function §_-4k§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
       {
          var _loc8_:Matrix4 = null;
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc13_:Number = NaN;
          var _loc17_:Number = NaN;
          var _loc19_:CollisionBox = null;
          var _loc20_:Number = NaN;
          var _loc21_:Number = NaN;
-         var _loc22_:§_-H9§ = null;
+         var _loc22_:Vector3 = null;
          var _loc23_:§_-I4§ = null;
-         var _loc24_:§_-H9§ = null;
-         var _loc25_:§_-H9§ = null;
+         var _loc24_:Vector3 = null;
+         var _loc25_:Vector3 = null;
          var _loc6_:Boolean = false;
          if(param4 > 2)
          {
@@ -310,8 +310,8 @@ package §_-DF§
          var _loc3_:§_-I4§ = null;
          var _loc4_:§_-I4§ = null;
          var _loc5_:Number = NaN;
-         var _loc6_:§_-H9§ = null;
-         var _loc7_:§_-H9§ = null;
+         var _loc6_:Vector3 = null;
+         var _loc7_:Vector3 = null;
          var _loc8_:int = 0;
          var _loc9_:Number = NaN;
          var _loc10_:Number = NaN;
@@ -360,7 +360,7 @@ package §_-DF§
          }
       }
       
-      private function §_-9Y§(param1:§_-H9§, param2:§_-H9§, param3:int, param4:Boolean) : Number
+      private function §_-9Y§(param1:Vector3, param2:Vector3, param3:int, param4:Boolean) : Number
       {
          switch(param3)
          {
@@ -390,7 +390,7 @@ package §_-DF§
          }
       }
       
-      private function §_-5j§(param1:§_-H9§, param2:int) : int
+      private function §_-5j§(param1:Vector3, param2:int) : int
       {
          var _loc3_:int = 4;
          switch(param2)
@@ -454,7 +454,7 @@ package §_-DF§
          }
       }
       
-      private function §_-NB§(param1:CollisionBox, param2:CollisionBox, param3:§_-H9§, param4:int, param5:int, param6:§_-HX§) : void
+      private function §_-NB§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:int, param6:§_-HX§) : void
       {
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
@@ -462,7 +462,7 @@ package §_-DF§
          var _loc8_:Matrix4 = param2.transform;
          _loc7_.getAxis(param4,this.axis10);
          _loc8_.getAxis(param5,this.axis20);
-         var _loc9_:§_-H9§ = param6.§_-4c§;
+         var _loc9_:Vector3 = param6.§_-4c§;
          _loc9_.x = this.axis10.y * this.axis20.z - this.axis10.z * this.axis20.y;
          _loc9_.y = this.axis10.z * this.axis20.x - this.axis10.x * this.axis20.z;
          _loc9_.z = this.axis10.x * this.axis20.y - this.axis10.y * this.axis20.x;
@@ -556,11 +556,11 @@ package §_-DF§
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
          param6.§_-0Q§ = 1;
          var _loc27_:§_-I4§ = param6.§_-BR§[0];
-         var _loc28_:§_-H9§ = _loc27_.pos;
+         var _loc28_:Vector3 = _loc27_.pos;
          _loc27_.pos.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);
          _loc27_.pos.y = 0.5 * (_loc20_ + this.axis10.y * _loc25_ + _loc17_ + this.axis20.y * _loc26_);
          _loc27_.pos.z = 0.5 * (_loc21_ + this.axis10.z * _loc25_ + _loc18_ + this.axis20.z * _loc26_);
-         var _loc29_:§_-H9§ = _loc27_.r1;
+         var _loc29_:Vector3 = _loc27_.r1;
          _loc29_.x = _loc28_.x - _loc7_.d;
          _loc29_.y = _loc28_.y - _loc7_.h;
          _loc29_.z = _loc28_.z - _loc7_.l;
@@ -571,7 +571,7 @@ package §_-DF§
          _loc27_.penetration = this.§_-II§;
       }
       
-      private function §_-7j§(param1:CollisionBox, param2:CollisionBox, param3:§_-H9§, param4:int, param5:§_-H9§) : Boolean
+      private function §_-7j§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:Vector3) : Boolean
       {
          var _loc6_:Number = this.§_-NR§(param1,param2,param3,param5);
          if(_loc6_ < -this.§_-CV§)
@@ -586,7 +586,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-4M§(param1:CollisionBox, param2:CollisionBox, param3:§_-H9§, param4:§_-H9§, param5:int, param6:§_-H9§) : Boolean
+      private function §_-4M§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
       {
          this.§finally§.x = param3.y * param4.z - param3.z * param4.y;
          this.§finally§.y = param3.z * param4.x - param3.x * param4.z;
@@ -613,7 +613,7 @@ package §_-DF§
          return true;
       }
       
-      public function §_-NR§(param1:CollisionBox, param2:CollisionBox, param3:§_-H9§, param4:§_-H9§) : Number
+      public function §_-NR§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:Vector3) : Number
       {
          var _loc5_:Matrix4 = param1.transform;
          var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.§_-3D§.x;
@@ -663,12 +663,12 @@ package §_-DF§
    }
 }
 
-import §_-8r§.§_-H9§;
+import alternativa.math.Vector3;
 
 class CollisionPointTmp
 {
    
-   public var pos:§_-H9§ = new §_-H9§();
+   public var pos:Vector3 = new Vector3();
    
    public var penetration:Number;
    

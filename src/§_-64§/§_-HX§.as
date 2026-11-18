@@ -1,6 +1,6 @@
 package §_-64§
 {
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    
    public class §_-HX§
    {
@@ -13,7 +13,7 @@ package §_-64§
       
       public var friction:Number;
       
-      public var §_-4c§:§_-H9§ = new §_-H9§();
+      public var §_-4c§:Vector3 = new Vector3();
       
       public var §_-BR§:Vector.<§_-I4§>;
       

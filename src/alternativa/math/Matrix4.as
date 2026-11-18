@@ -1,4 +1,4 @@
-package §_-8r§
+package alternativa.math
 {
    public class Matrix4
    {
@@ -175,14 +175,14 @@ package §_-8r§
          return this;
       }
       
-      public function §_-9v§(param1:§_-H9§, param2:§_-H9§) : void
+      public function §_-9v§(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z + this.d;
          param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z + this.h;
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z + this.l;
       }
       
-      public function transformPointTransposed(param1:§_-H9§, param2:§_-H9§) : void
+      public function transformPointTransposed(param1:Vector3, param2:Vector3) : void
       {
          var _loc3_:Number = param1.x - this.d;
          var _loc4_:Number = param1.y - this.h;
@@ -192,10 +192,10 @@ package §_-8r§
          param2.z = this.c * _loc3_ + this.g * _loc4_ + this.k * _loc5_;
       }
       
-      public function §_-48§(param1:Vector.<§_-H9§>, param2:Vector.<§_-H9§>) : void
+      public function §_-48§(param1:Vector.<Vector3>, param2:Vector.<Vector3>) : void
       {
-         var _loc4_:§_-H9§ = null;
-         var _loc5_:§_-H9§ = null;
+         var _loc4_:Vector3 = null;
+         var _loc5_:Vector3 = null;
          var _loc3_:int = int(param1.length);
          var _loc6_:int = 0;
          while(_loc6_ < _loc3_)
@@ -209,10 +209,10 @@ package §_-8r§
          }
       }
       
-      public function dynamic(param1:Vector.<§_-H9§>, param2:Vector.<§_-H9§>, param3:int) : void
+      public function dynamic(param1:Vector.<Vector3>, param2:Vector.<Vector3>, param3:int) : void
       {
-         var _loc4_:§_-H9§ = null;
-         var _loc5_:§_-H9§ = null;
+         var _loc4_:Vector3 = null;
+         var _loc5_:Vector3 = null;
          var _loc6_:int = 0;
          while(_loc6_ < param3)
          {
@@ -225,10 +225,10 @@ package §_-8r§
          }
       }
       
-      public function §_-OE§(param1:Vector.<§_-H9§>, param2:Vector.<§_-H9§>) : void
+      public function §_-OE§(param1:Vector.<Vector3>, param2:Vector.<Vector3>) : void
       {
-         var _loc4_:§_-H9§ = null;
-         var _loc5_:§_-H9§ = null;
+         var _loc4_:Vector3 = null;
+         var _loc5_:Vector3 = null;
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
@@ -248,10 +248,10 @@ package §_-8r§
          }
       }
       
-      public function §_-Gv§(param1:Vector.<§_-H9§>, param2:Vector.<§_-H9§>, param3:int) : void
+      public function §_-Gv§(param1:Vector.<Vector3>, param2:Vector.<Vector3>, param3:int) : void
       {
-         var _loc4_:§_-H9§ = null;
-         var _loc5_:§_-H9§ = null;
+         var _loc4_:Vector3 = null;
+         var _loc5_:Vector3 = null;
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
@@ -270,7 +270,7 @@ package §_-8r§
          }
       }
       
-      public function getAxis(param1:int, param2:§_-H9§) : void
+      public function getAxis(param1:int, param2:Vector3) : void
       {
          switch(param1)
          {
@@ -299,7 +299,7 @@ package §_-8r§
          }
       }
       
-      public function §_-4E§(param1:§_-H9§, param2:§_-H9§, param3:§_-H9§, param4:§_-H9§) : void
+      public function §_-4E§(param1:Vector3, param2:Vector3, param3:Vector3, param4:Vector3) : void
       {
          this.a = param1.x;
          this.e = param1.y;
@@ -315,14 +315,14 @@ package §_-8r§
          this.l = param4.z;
       }
       
-      public function transformVector(param1:§_-H9§, param2:§_-H9§) : void
+      public function transformVector(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z;
          param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z;
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
       }
       
-      public function §_-AA§(param1:§_-H9§, param2:§_-H9§) : void
+      public function §_-AA§(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.e * param1.y + this.i * param1.z;
          param2.y = this.b * param1.x + this.f * param1.y + this.j * param1.z;
@@ -346,7 +346,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-55§(param1:Matrix3, param2:§_-H9§) : Matrix4
+      public function §_-55§(param1:Matrix3, param2:Vector3) : Matrix4
       {
          this.a = param1.a;
          this.b = param1.b;
@@ -377,7 +377,7 @@ package §_-8r§
          return this;
       }
       
-      public function §_-7d§(param1:§_-H9§) : void
+      public function §_-7d§(param1:Vector3) : void
       {
          if(-1 < this.i && this.i < 1)
          {
@@ -394,7 +394,7 @@ package §_-8r§
          }
       }
       
-      public function §_-3q§(param1:§_-H9§) : void
+      public function §_-3q§(param1:Vector3) : void
       {
          this.d = param1.x;
          this.h = param1.y;
@@ -439,7 +439,7 @@ package §_-8r§
          this.k = _loc6_ * _loc4_;
       }
       
-      public function §_-2a§(param1:§_-H9§, param2:Number) : void
+      public function §_-2a§(param1:Vector3, param2:Number) : void
       {
          var _loc3_:Number = Math.cos(param2);
          var _loc4_:Number = Math.sin(param2);

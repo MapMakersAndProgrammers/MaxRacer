@@ -4,8 +4,8 @@ package §_-DF§
    import alternativa.physics.collision.primitives.CollisionTriangle;
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
-   import §_-8r§.Matrix4;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix4;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    
    public class §_-LC§ extends §_-02§
@@ -17,33 +17,33 @@ package §_-DF§
       
       private var §_-II§:Number;
       
-      private var §_-Li§:§_-H9§ = new §_-H9§();
+      private var §_-Li§:Vector3 = new Vector3();
       
-      private var §finally§:§_-H9§ = new §_-H9§();
+      private var §finally§:Vector3 = new Vector3();
       
-      private var §_-12§:§_-H9§ = new §_-H9§();
+      private var §_-12§:Vector3 = new Vector3();
       
-      private var axis10:§_-H9§ = new §_-H9§();
+      private var axis10:Vector3 = new Vector3();
       
-      private var axis11:§_-H9§ = new §_-H9§();
+      private var axis11:Vector3 = new Vector3();
       
-      private var axis12:§_-H9§ = new §_-H9§();
+      private var axis12:Vector3 = new Vector3();
       
-      private var axis20:§_-H9§ = new §_-H9§();
+      private var axis20:Vector3 = new Vector3();
       
-      private var axis21:§_-H9§ = new §_-H9§();
+      private var axis21:Vector3 = new Vector3();
       
-      private var axis22:§_-H9§ = new §_-H9§();
+      private var axis22:Vector3 = new Vector3();
       
-      private var point1:§_-H9§ = new §_-H9§();
+      private var point1:Vector3 = new Vector3();
       
-      private var point2:§_-H9§ = new §_-H9§();
+      private var point2:Vector3 = new Vector3();
       
-      private var §_-i§:§_-H9§ = new §_-H9§();
+      private var §_-i§:Vector3 = new Vector3();
       
-      private var points1:Vector.<§_-H9§> = new Vector.<§_-H9§>(8,true);
+      private var points1:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
-      private var points2:Vector.<§_-H9§> = new Vector.<§_-H9§>(8,true);
+      private var points2:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
       public function §_-LC§()
       {
@@ -51,8 +51,8 @@ package §_-DF§
          var _loc1_:int = 0;
          while(_loc1_ < 8)
          {
-            this.points1[_loc1_] = new §_-H9§();
-            this.points2[_loc1_] = new §_-H9§();
+            this.points1[_loc1_] = new Vector3();
+            this.points2[_loc1_] = new Vector3();
             _loc1_++;
          }
       }
@@ -105,7 +105,7 @@ package §_-DF§
          var _loc3_:CollisionTriangle = null;
          var _loc4_:CollisionBox = null;
          var _loc6_:Matrix4 = null;
-         var _loc7_:§_-H9§ = null;
+         var _loc7_:Vector3 = null;
          _loc3_ = param1 as CollisionTriangle;
          if(_loc3_ == null)
          {
@@ -201,7 +201,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-7j§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:§_-H9§) : Boolean
+      private function §_-7j§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:Vector3) : Boolean
       {
          var _loc6_:Number = this.§_-NR§(param1,param2,param3,param5);
          if(_loc6_ < -this.§_-CV§)
@@ -216,7 +216,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-4M§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:§_-H9§, param5:int, param6:§_-H9§) : Boolean
+      private function §_-4M§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
       {
          this.§finally§.x = param3.y * param4.z - param3.z * param4.y;
          this.§finally§.y = param3.z * param4.x - param3.x * param4.z;
@@ -243,7 +243,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-NR§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:§_-H9§) : Number
+      private function §_-NR§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:Vector3) : Number
       {
          var _loc5_:Matrix4 = param1.transform;
          var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.§_-3D§.x;
@@ -302,7 +302,7 @@ package §_-DF§
          return _loc6_ + _loc12_ - _loc8_;
       }
       
-      private function §_-4k§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
+      private function §_-4k§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
       {
          if(param4 == 0)
          {
@@ -311,14 +311,14 @@ package §_-DF§
          return this.§_-Ny§(param1,param2,param3,param4,param5);
       }
       
-      private function §_-8§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:§_-HX§) : Boolean
+      private function §_-8§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:§_-HX§) : Boolean
       {
          var _loc15_:§_-I4§ = null;
          var _loc17_:Number = NaN;
          var _loc18_:Number = NaN;
-         var _loc19_:§_-H9§ = null;
-         var _loc20_:§_-H9§ = null;
-         var _loc21_:§_-H9§ = null;
+         var _loc19_:Vector3 = null;
+         var _loc20_:Vector3 = null;
+         var _loc21_:Vector3 = null;
          var _loc5_:Matrix4 = param1.transform;
          var _loc6_:Matrix4 = param2.transform;
          this.§_-12§.x = _loc6_.c;
@@ -392,12 +392,12 @@ package §_-DF§
          return true;
       }
       
-      private function §_-Ny§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:§_-HX§) : Boolean
+      private function §_-Ny§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
       {
          var _loc12_:Number = NaN;
          var _loc14_:§_-I4§ = null;
-         var _loc15_:§_-H9§ = null;
-         var _loc16_:§_-H9§ = null;
+         var _loc15_:Vector3 = null;
+         var _loc16_:Vector3 = null;
          param4--;
          var _loc6_:Matrix4 = param1.transform;
          var _loc7_:Matrix4 = param2.transform;
@@ -418,7 +418,7 @@ package §_-DF§
             this.§_-12§.y = -this.§_-12§.y;
             this.§_-12§.z = -this.§_-12§.z;
          }
-         var _loc10_:§_-H9§ = this.points1[0];
+         var _loc10_:Vector3 = this.points1[0];
          _loc10_.x = param2.v0.x;
          _loc10_.y = param2.v0.y;
          _loc10_.z = param2.v0.z;
@@ -464,7 +464,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-9Y§(param1:§_-H9§, param2:§_-H9§, param3:int, param4:Boolean) : Number
+      private function §_-9Y§(param1:Vector3, param2:Vector3, param3:int, param4:Boolean) : Number
       {
          switch(param3)
          {
@@ -494,7 +494,7 @@ package §_-DF§
          }
       }
       
-      private function §_-L2§(param1:§_-H9§, param2:int) : int
+      private function §_-L2§(param1:Vector3, param2:int) : int
       {
          var _loc3_:int = 3;
          switch(param2)
@@ -574,16 +574,16 @@ package §_-DF§
          return this.§_-C-§(param1.v2,param1.e2,this.points1,_loc2_,this.points2);
       }
       
-      private function §_-C-§(param1:§_-H9§, param2:§_-H9§, param3:Vector.<§_-H9§>, param4:int, param5:Vector.<§_-H9§>) : int
+      private function §_-C-§(param1:Vector3, param2:Vector3, param3:Vector.<Vector3>, param4:int, param5:Vector.<Vector3>) : int
       {
          var _loc11_:Number = NaN;
-         var _loc12_:§_-H9§ = null;
-         var _loc15_:§_-H9§ = null;
+         var _loc12_:Vector3 = null;
+         var _loc15_:Vector3 = null;
          var _loc16_:Number = NaN;
          var _loc6_:Number = -param2.y;
          var _loc7_:Number = param2.x;
          var _loc8_:Number = param1.x * _loc6_ + param1.y * _loc7_;
-         var _loc9_:§_-H9§ = param3[int(param4 - 1)];
+         var _loc9_:Vector3 = param3[int(param4 - 1)];
          var _loc10_:Number = _loc9_.x * _loc6_ + _loc9_.y * _loc7_;
          var _loc13_:int = 0;
          var _loc14_:int = 0;
@@ -627,7 +627,7 @@ package §_-DF§
          return _loc13_;
       }
       
-      private function §_-NB§(param1:CollisionBox, param2:CollisionTriangle, param3:§_-H9§, param4:int, param5:int, param6:§_-HX§) : Boolean
+      private function §_-NB§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:int, param6:§_-HX§) : Boolean
       {
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
@@ -672,7 +672,7 @@ package §_-DF§
          var _loc16_:Number = _loc13_.i * _loc10_ + _loc13_.j * _loc11_ + _loc13_.k * _loc12_ + _loc13_.l;
          var _loc17_:Matrix4 = param1.transform;
          _loc17_.getAxis(param4,this.axis10);
-         var _loc18_:§_-H9§ = param6.§_-4c§;
+         var _loc18_:Vector3 = param6.§_-4c§;
          _loc18_.x = this.axis10.y * this.axis20.z - this.axis10.z * this.axis20.y;
          _loc18_.y = this.axis10.z * this.axis20.x - this.axis10.x * this.axis20.z;
          _loc18_.z = this.axis10.x * this.axis20.y - this.axis10.y * this.axis20.x;
@@ -759,7 +759,7 @@ package §_-DF§
          _loc18_.x = 0.5 * (_loc20_ + this.axis10.x * _loc30_ + _loc14_ + this.axis20.x * _loc31_);
          _loc18_.y = 0.5 * (_loc21_ + this.axis10.y * _loc30_ + _loc15_ + this.axis20.y * _loc31_);
          _loc18_.z = 0.5 * (_loc22_ + this.axis10.z * _loc30_ + _loc16_ + this.axis20.z * _loc31_);
-         var _loc33_:§_-H9§ = _loc32_.r1;
+         var _loc33_:Vector3 = _loc32_.r1;
          _loc33_.x = _loc18_.x - _loc17_.d;
          _loc33_.y = _loc18_.y - _loc17_.h;
          _loc33_.z = _loc18_.z - _loc17_.l;

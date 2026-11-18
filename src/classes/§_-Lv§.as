@@ -1,20 +1,20 @@
 package classes
 {
    import §_-64§.§_-6M§;
-   import §_-8r§.Matrix3;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix3;
+   import alternativa.math.Vector3;
    import §_-F7§.§_-Bk§;
    
    public class §_-Lv§
    {
       
-      private static var §_-LS§:§_-H9§;
+      private static var §_-LS§:Vector3;
       
-      private static var §_-2x§:§_-H9§ = new §_-H9§();
+      private static var §_-2x§:Vector3 = new Vector3();
       
-      private static var §_-Ak§:§_-H9§ = new §_-H9§();
+      private static var §_-Ak§:Vector3 = new Vector3();
       
-      private static var §_-9r§:§_-H9§ = new §_-H9§();
+      private static var §_-9r§:Vector3 = new Vector3();
       
       public static var §_-Ow§:Number = 50;
       
@@ -34,9 +34,9 @@ package classes
       
       public var §_-IY§:Boolean = false;
       
-      public var §_-2n§:§_-H9§ = new §_-H9§();
+      public var §_-2n§:Vector3 = new Vector3();
       
-      public var §_-GV§:§_-H9§ = new §_-H9§();
+      public var §_-GV§:Vector3 = new Vector3();
       
       public var §_-Er§:Boolean = false;
       
@@ -48,15 +48,15 @@ package classes
       
       public var next:§_-Lv§;
       
-      private var §_-9§:§_-H9§ = new §_-H9§();
+      private var §_-9§:Vector3 = new Vector3();
       
       private var §_-BC§:RayPredicate;
       
-      private var §_-Fv§:§_-H9§ = new §_-H9§();
+      private var §_-Fv§:Vector3 = new Vector3();
       
       public var §_-MT§:§_-Bk§ = new §_-Bk§();
       
-      public function §_-Lv§(param1:§_-Bo§, param2:§_-H9§, param3:§_-H9§, param4:Number)
+      public function §_-Lv§(param1:§_-Bo§, param2:Vector3, param3:Vector3, param4:Number)
       {
          super();
          this.§_-6e§ = param1;
@@ -103,7 +103,7 @@ package classes
             return;
          }
          var _loc3_:§_-AH§ = this.§_-6e§.§_-CI§;
-         var _loc4_:§_-H9§ = this.§_-6e§.§_-6D§.rotation;
+         var _loc4_:Vector3 = this.§_-6e§.§_-6D§.rotation;
          var _loc5_:Number = this.§_-6e§.§_-9I§;
          if(_loc5_ > 1)
          {
@@ -260,7 +260,7 @@ package classes
       {
          this.§_-6e§.§_-K-§.transformVector(this.§_-9§,this.§_-2n§);
          this.§_-6e§.§_-K-§.transformVector(this.§_-Fv§,this.§_-GV§);
-         var _loc2_:§_-H9§ = this.§_-6e§.§_-6D§.pos;
+         var _loc2_:Vector3 = this.§_-6e§.§_-6D§.pos;
          this.§_-GV§.x += _loc2_.x;
          this.§_-GV§.y += _loc2_.y;
          this.§_-GV§.z += _loc2_.z;

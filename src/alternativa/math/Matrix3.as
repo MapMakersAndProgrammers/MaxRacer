@@ -1,4 +1,4 @@
-package §_-8r§
+package alternativa.math
 {
    import flash.geom.Vector3D;
    
@@ -183,28 +183,28 @@ package §_-8r§
          return this;
       }
       
-      public function transformVector(param1:§_-H9§, param2:§_-H9§) : void
+      public function transformVector(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z;
          param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z;
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
       }
       
-      public function §_-AA§(param1:§_-H9§, param2:§_-H9§) : void
+      public function §_-AA§(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.e * param1.y + this.i * param1.z;
          param2.y = this.b * param1.x + this.f * param1.y + this.j * param1.z;
          param2.z = this.c * param1.x + this.g * param1.y + this.k * param1.z;
       }
       
-      public function transformVector3To3D(param1:§_-H9§, param2:Vector3D) : void
+      public function transformVector3To3D(param1:Vector3, param2:Vector3D) : void
       {
          param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z;
          param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z;
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
       }
       
-      public function §_-GK§(param1:§_-H9§) : Matrix3
+      public function §_-GK§(param1:Vector3) : Matrix3
       {
          this.a = this.f = this.k = 0;
          this.b = -param1.z;
@@ -251,7 +251,7 @@ package §_-8r§
          this.k = _loc6_ * _loc4_;
       }
       
-      public function §_-2a§(param1:§_-H9§, param2:Number) : void
+      public function §_-2a§(param1:Vector3, param2:Number) : void
       {
          var _loc3_:Number = Math.cos(param2);
          var _loc4_:Number = Math.sin(param2);
@@ -280,7 +280,7 @@ package §_-8r§
          return "[Matrix3 (" + this.a + ", " + this.b + ", " + this.c + "), (" + this.e + ", " + this.f + ", " + this.g + "), (" + this.i + ", " + this.j + ", " + this.k + ")]";
       }
       
-      public function §_-7d§(param1:§_-H9§) : void
+      public function §_-7d§(param1:Vector3) : void
       {
          if(-1 < this.i && this.i < 1)
          {

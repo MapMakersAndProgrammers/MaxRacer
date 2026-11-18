@@ -1,11 +1,11 @@
 package §_-64§
 {
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    
    public class §_-I4§
    {
       
-      public var pos:§_-H9§ = new §_-H9§();
+      public var pos:Vector3 = new Vector3();
       
       public var penetration:Number;
       
@@ -23,9 +23,9 @@ package §_-64§
       
       public var angularInertia2:Number;
       
-      public var r1:§_-H9§ = new §_-H9§();
+      public var r1:Vector3 = new Vector3();
       
-      public var r2:§_-H9§ = new §_-H9§();
+      public var r2:Vector3 = new Vector3();
       
       public var §_-2K§:Number;
       

@@ -1,25 +1,25 @@
 package alternativa.physics.collision.primitives
 {
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
    
    public class CollisionTriangle extends §_-3N§
    {
       
-      public var v0:§_-H9§ = new §_-H9§();
+      public var v0:Vector3 = new Vector3();
       
-      public var v1:§_-H9§ = new §_-H9§();
+      public var v1:Vector3 = new Vector3();
       
-      public var v2:§_-H9§ = new §_-H9§();
+      public var v2:Vector3 = new Vector3();
       
-      public var e0:§_-H9§ = new §_-H9§();
+      public var e0:Vector3 = new Vector3();
       
-      public var e1:§_-H9§ = new §_-H9§();
+      public var e1:Vector3 = new Vector3();
       
-      public var e2:§_-H9§ = new §_-H9§();
+      public var e2:Vector3 = new Vector3();
       
-      public function CollisionTriangle(param1:§_-H9§, param2:§_-H9§, param3:§_-H9§, param4:int)
+      public function CollisionTriangle(param1:Vector3, param2:Vector3, param3:Vector3, param4:int)
       {
          super(§_-Cj§,param4);
          this.§_-01§(param1,param2,param3);
@@ -194,7 +194,7 @@ package alternativa.physics.collision.primitives
          return §_-H7§;
       }
       
-      override public function raycast(param1:§_-H9§, param2:§_-H9§, param3:Number, param4:§_-H9§) : Number
+      override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
       {
          var _loc10_:Number = NaN;
          var _loc5_:Number = param2.x * transform.c + param2.y * transform.g + param2.z * transform.k;
@@ -252,7 +252,7 @@ package alternativa.physics.collision.primitives
          return new CollisionTriangle(this.v0,this.v1,this.v2,§_-5J§);
       }
       
-      private function §_-01§(param1:§_-H9§, param2:§_-H9§, param3:§_-H9§) : void
+      private function §_-01§(param1:Vector3, param2:Vector3, param3:Vector3) : void
       {
          this.v0.copy(param1);
          this.v1.copy(param2);

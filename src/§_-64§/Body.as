@@ -1,9 +1,9 @@
 package §_-64§
 {
-   import §_-8r§.Matrix3;
-   import §_-8r§.Matrix4;
-   import §_-8r§.§_-4W§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix3;
+   import alternativa.math.Matrix4;
+   import alternativa.math.Quaternion;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-0M§;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
@@ -15,11 +15,11 @@ package §_-64§
       
       public static var §_-Mn§:Number = 0.997;
       
-      private static var §_-Bu§:§_-H9§ = new §_-H9§();
+      private static var §_-Bu§:Vector3 = new Vector3();
       
-      private static var §_-Db§:§_-H9§ = new §_-H9§();
+      private static var §_-Db§:Vector3 = new Vector3();
       
-      private static var §_-At§:§_-4W§ = new §_-4W§();
+      private static var §_-At§:Quaternion = new Quaternion();
       
       public var id:int;
       
@@ -45,9 +45,9 @@ package §_-64§
       
       public var §_-82§:§_-6M§ = new §_-6M§();
       
-      public var §_-Kk§:§_-H9§ = new §_-H9§();
+      public var §_-Kk§:Vector3 = new Vector3();
       
-      public var §_-A7§:§_-H9§ = new §_-H9§();
+      public var §_-A7§:Vector3 = new Vector3();
       
       public var material:§_-8q§ = new §_-8q§();
       
@@ -67,9 +67,9 @@ package §_-64§
       
       public var §_-2o§:§_-9X§;
       
-      public var §_-4x§:§_-H9§ = new §_-H9§();
+      public var §_-4x§:Vector3 = new Vector3();
       
-      public var §_-D8§:§_-H9§ = new §_-H9§();
+      public var §_-D8§:Vector3 = new Vector3();
       
       public function Body(param1:Number, param2:Matrix3)
       {
@@ -106,7 +106,7 @@ package §_-64§
          }
       }
       
-      public function final(param1:Number, param2:§_-H9§, param3:§_-4W§) : void
+      public function final(param1:Number, param2:Vector3, param3:Quaternion) : void
       {
          var _loc4_:Number = NaN;
          _loc4_ = 1 - param1;
@@ -119,7 +119,7 @@ package §_-64§
          param3.z = this.§_-82§.orientation.z * _loc4_ + this.§_-6D§.orientation.z * param1;
       }
       
-      public function §_-Iw§(param1:Number, param2:§_-H9§, param3:§_-4W§) : void
+      public function §_-Iw§(param1:Number, param2:Vector3, param3:Quaternion) : void
       {
          var _loc4_:Number = NaN;
          _loc4_ = 1 - param1;
@@ -155,7 +155,7 @@ package §_-64§
          §_-At§.toMatrix4(param2);
       }
       
-      public function §_-3q§(param1:§_-H9§) : void
+      public function §_-3q§(param1:Vector3) : void
       {
          this.§_-6D§.pos.copy(param1);
       }
@@ -165,7 +165,7 @@ package §_-64§
          this.§_-6D§.pos.reset(param1,param2,param3);
       }
       
-      public function §_-JZ§(param1:§_-H9§) : void
+      public function §_-JZ§(param1:Vector3) : void
       {
          this.§_-6D§.velocity.copy(param1);
       }
@@ -175,7 +175,7 @@ package §_-64§
          this.§_-6D§.velocity.reset(param1,param2,param3);
       }
       
-      public function §_-IR§(param1:§_-H9§) : void
+      public function §_-IR§(param1:Vector3) : void
       {
          this.§_-6D§.rotation.copy(param1);
       }
@@ -185,12 +185,12 @@ package §_-64§
          this.§_-6D§.rotation.reset(param1,param2,param3);
       }
       
-      public function §_-8X§(param1:§_-4W§) : void
+      public function §_-8X§(param1:Quaternion) : void
       {
          this.§_-6D§.orientation.copy(param1);
       }
       
-      public function §_-Ee§(param1:§_-H9§, param2:§_-H9§, param3:Number) : void
+      public function §_-Ee§(param1:Vector3, param2:Vector3, param3:Number) : void
       {
          var _loc4_:Number = NaN;
          _loc4_ = param3 * this.§_-Fq§;
@@ -205,7 +205,7 @@ package §_-64§
          this.§_-6D§.rotation.z += this.§_-MP§.i * _loc5_ + this.§_-MP§.j * _loc6_ + this.§_-MP§.k * _loc7_;
       }
       
-      public function §_-OI§(param1:§_-H9§) : void
+      public function §_-OI§(param1:Vector3) : void
       {
          this.§_-4x§.add(param1);
       }
@@ -222,7 +222,7 @@ package §_-64§
          this.§_-4x§.x += param4;
          this.§_-4x§.y += param5;
          this.§_-4x§.z += param6;
-         var _loc7_:§_-H9§ = this.§_-6D§.pos;
+         var _loc7_:Vector3 = this.§_-6D§.pos;
          var _loc8_:Number = param1 - _loc7_.x;
          var _loc9_:Number = param2 - _loc7_.y;
          var _loc10_:Number = param3 - _loc7_.z;
@@ -231,13 +231,13 @@ package §_-64§
          this.§_-D8§.z += _loc8_ * param5 - _loc9_ * param4;
       }
       
-      public function §_-5q§(param1:§_-H9§, param2:§_-H9§) : void
+      public function §_-5q§(param1:Vector3, param2:Vector3) : void
       {
          this.§_-4x§.add(param2);
          this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).§_-CH§(param2));
       }
       
-      public function § do§(param1:§_-H9§, param2:§_-H9§, param3:Number) : void
+      public function § do§(param1:Vector3, param2:Vector3, param3:Number) : void
       {
          §_-Db§.x = param3 * param2.x;
          §_-Db§.y = param3 * param2.y;
@@ -246,7 +246,7 @@ package §_-64§
          this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).§_-CH§(§_-Db§));
       }
       
-      public function §_-Ei§(param1:§_-H9§, param2:§_-H9§) : void
+      public function §_-Ei§(param1:Vector3, param2:Vector3) : void
       {
          this.§_-K-§.transformVector(param1,§_-Bu§);
          this.§_-K-§.transformVector(param2,§_-Db§);
@@ -254,7 +254,7 @@ package §_-64§
          this.§_-D8§.add(§_-Bu§.§_-CH§(§_-Db§));
       }
       
-      public function §_-7S§(param1:§_-H9§, param2:§_-H9§) : void
+      public function §_-7S§(param1:Vector3, param2:Vector3) : void
       {
          this.§_-K-§.transformVector(param1,§_-Bu§);
          this.§_-4x§.add(param2);
@@ -265,7 +265,7 @@ package §_-64§
       {
       }
       
-      public function §_-A§(param1:§_-H9§) : void
+      public function §_-A§(param1:Vector3) : void
       {
          this.§_-D8§.add(param1);
       }

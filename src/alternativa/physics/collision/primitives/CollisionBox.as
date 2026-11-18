@@ -1,18 +1,18 @@
 package alternativa.physics.collision.primitives
 {
-   import §_-8r§.Matrix4;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix4;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-3N§;
    import §_-F7§.§_-8N§;
    
    public class CollisionBox extends §_-3N§
    {
       
-      public var §_-3D§:§_-H9§ = new §_-H9§();
+      public var §_-3D§:Vector3 = new Vector3();
       
       public var §_-N-§:int;
       
-      public function CollisionBox(param1:§_-H9§, param2:int)
+      public function CollisionBox(param1:Vector3, param2:int)
       {
          super(§_-9U§,param2);
          this.§_-3D§.copy(param1);
@@ -66,7 +66,7 @@ package alternativa.physics.collision.primitives
          return new CollisionBox(this.§_-3D§,§_-5J§);
       }
       
-      override public function raycast(param1:§_-H9§, param2:§_-H9§, param3:Number, param4:§_-H9§) : Number
+      override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
       {
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;

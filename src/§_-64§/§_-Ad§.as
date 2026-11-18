@@ -1,7 +1,7 @@
 package §_-64§
 {
-   import §_-8r§.Matrix3;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix3;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-5O§;
    import §_-C4§.§_-BU§;
    import §_-Ob§.§_-If§;
@@ -31,7 +31,7 @@ package §_-64§
       
       public var §_-Fp§:Number = 0.01;
       
-      public var §_-ET§:§_-H9§ = new §_-H9§(0,0,-9.8);
+      public var §_-ET§:Vector3 = new Vector3(0,0,-9.8);
       
       public var _gravityMagnitude:Number = 9.8;
       
@@ -51,9 +51,9 @@ package §_-64§
       
       private var §_-EN§:§_-HX§;
       
-      private var §_-Oe§:§_-H9§ = new §_-H9§();
+      private var §_-Oe§:Vector3 = new Vector3();
       
-      private var §_-4§:§_-H9§ = new §_-H9§();
+      private var §_-4§:Vector3 = new Vector3();
       
       public function §_-Ad§()
       {
@@ -70,12 +70,12 @@ package §_-64§
          this.collisionDetector = new §_-5O§();
       }
       
-      public function get §_-I8§() : §_-H9§
+      public function get §_-I8§() : Vector3
       {
          return this.§_-ET§.clone();
       }
       
-      public function set §_-I8§(param1:§_-H9§) : void
+      public function set §_-I8§(param1:Vector3) : void
       {
          this.§_-ET§.copy(param1);
          this._gravityMagnitude = this.§_-ET§.length();
@@ -141,7 +141,7 @@ package §_-64§
          var _loc6_:Body = null;
          var _loc7_:int = 0;
          var _loc8_:§_-I4§ = null;
-         var _loc9_:§_-H9§ = null;
+         var _loc9_:Vector3 = null;
          var _loc2_:§_-3F§ = this.§_-Ef§.head;
          while(_loc2_ != null)
          {
@@ -305,7 +305,7 @@ package §_-64§
          var _loc7_:* = 0;
          var _loc4_:Body = param1.body1;
          var _loc5_:Body = param1.body2;
-         var _loc6_:§_-H9§ = param1.§_-4c§;
+         var _loc6_:Vector3 = param1.§_-4c§;
          if(param3)
          {
             _loc7_ = 0;
@@ -326,9 +326,9 @@ package §_-64§
          }
       }
       
-      private function §_-G7§(param1:int, param2:Body, param3:Body, param4:§_-HX§, param5:§_-H9§, param6:Boolean) : void
+      private function §_-G7§(param1:int, param2:Body, param3:Body, param4:§_-HX§, param5:Vector3, param6:Boolean) : void
       {
-         var _loc18_:§_-H9§ = null;
+         var _loc18_:Vector3 = null;
          var _loc19_:Matrix3 = null;
          var _loc20_:Number = NaN;
          var _loc21_:Number = NaN;
@@ -341,7 +341,7 @@ package §_-64§
          }
          var _loc8_:Number = 0;
          this.§_-N9§(param2,param3,_loc7_,this.§_-4§);
-         var _loc9_:§_-H9§ = param4.§_-4c§;
+         var _loc9_:Vector3 = param4.§_-4c§;
          var _loc10_:Number = this.§_-4§.x * _loc9_.x + this.§_-4§.y * _loc9_.y + this.§_-4§.z * _loc9_.z;
          if(param6)
          {
@@ -445,10 +445,10 @@ package §_-64§
          }
       }
       
-      private function §_-N9§(param1:Body, param2:Body, param3:§_-I4§, param4:§_-H9§) : void
+      private function §_-N9§(param1:Body, param2:Body, param3:§_-I4§, param4:Vector3) : void
       {
-         var _loc5_:§_-H9§ = param1.§_-6D§.rotation;
-         var _loc6_:§_-H9§ = param3.r1;
+         var _loc5_:Vector3 = param1.§_-6D§.rotation;
+         var _loc6_:Vector3 = param3.r1;
          var _loc7_:Number = _loc5_.y * _loc6_.z - _loc5_.z * _loc6_.y;
          var _loc8_:Number = _loc5_.z * _loc6_.x - _loc5_.x * _loc6_.z;
          var _loc9_:Number = _loc5_.x * _loc6_.y - _loc5_.y * _loc6_.x;

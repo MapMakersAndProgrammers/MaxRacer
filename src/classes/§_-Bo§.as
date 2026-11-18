@@ -3,10 +3,10 @@ package classes
    import alternativa.physics.collision.primitives.CollisionBox;
    import §_-64§.Body;
    import §_-64§.§_-OA§;
-   import §_-8r§.Matrix3;
-   import §_-8r§.Matrix4;
-   import §_-8r§.§_-4W§;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix3;
+   import alternativa.math.Matrix4;
+   import alternativa.math.Quaternion;
+   import alternativa.math.Vector3;
    import §_-C4§.§_-0M§;
    import §_-He§.§_-K1§;
    import §_-LB§.§_-1v§;
@@ -29,7 +29,7 @@ package classes
       
       public static var §_-AK§:Texture;
       
-      private static var §_-Eg§:§_-H9§;
+      private static var §_-Eg§:Vector3;
       
       private static var §_-KN§:§_-K1§;
       
@@ -43,11 +43,11 @@ package classes
       
       private static const §_-Dy§:Class = set;
       
-      private static var position:§_-H9§ = new §_-H9§();
+      private static var position:Vector3 = new Vector3();
       
-      private static var §_-1U§:§_-H9§ = new §_-H9§();
+      private static var §_-1U§:Vector3 = new Vector3();
       
-      private static var orientation:§_-4W§ = new §_-4W§();
+      private static var orientation:Quaternion = new Quaternion();
       
       private static var §_-J8§:Vector3D = new Vector3D();
       
@@ -147,7 +147,7 @@ package classes
                {
                   if(_loc17_.name == "Body")
                   {
-                     §_-Eg§ = new §_-H9§((_loc17_.boundMaxX - _loc17_.boundMinX) / 2,(_loc17_.boundMaxY - _loc17_.boundMinY) / 2,(_loc17_.boundMaxZ - _loc17_.boundMinZ) / 2 / 2);
+                     §_-Eg§ = new Vector3((_loc17_.boundMaxX - _loc17_.boundMinX) / 2,(_loc17_.boundMaxY - _loc17_.boundMinY) / 2,(_loc17_.boundMaxZ - _loc17_.boundMinZ) / 2 / 2);
                   }
                   §_-86§.§_-AQ§(param1,_loc17_.geometry,true);
                }
@@ -203,13 +203,13 @@ package classes
          this.§_-2E§.z = -4;
          §_-OA§.§_-Lk§(param4,§_-Eg§,§_-NO§);
          §_-Kc§(new CollisionBox(§_-Eg§,1));
-         §_-Kc§(new CollisionBox(new §_-H9§(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
-         this.§_-0K§ = new §_-Lv§(this,new §_-H9§(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),§_-H9§.DOWN,param5);
-         this.§_-1J§ = new §_-Lv§(this,new §_-H9§(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),§_-H9§.DOWN,param5);
+         §_-Kc§(new CollisionBox(new Vector3(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
+         this.§_-0K§ = new §_-Lv§(this,new Vector3(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
+         this.§_-1J§ = new §_-Lv§(this,new Vector3(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
          var _loc14_:Number = param5;
-         this.§ each§ = new §_-Lv§(this,new §_-H9§(§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),§_-H9§.DOWN,_loc14_);
+         this.§ each§ = new §_-Lv§(this,new Vector3(§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
          this.§ each§.§_-Er§ = true;
-         this.§_-AL§ = new §_-Lv§(this,new §_-H9§(-§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),§_-H9§.DOWN,_loc14_);
+         this.§_-AL§ = new §_-Lv§(this,new Vector3(-§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
          this.§_-AL§.§_-Er§ = true;
          material.friction = 0.05;
       }
@@ -217,19 +217,19 @@ package classes
       private function §_-HZ§(param1:Number) : void
       {
          var _loc3_:Number = NaN;
-         var _loc4_:§_-H9§ = null;
+         var _loc4_:Vector3 = null;
          var _loc5_:Number = NaN;
-         var _loc6_:§_-H9§ = null;
+         var _loc6_:Vector3 = null;
          var _loc2_:Number = Math.acos(§_-K-§.k);
          if(_loc2_ > Math.PI / 3)
          {
             _loc3_ = (_loc2_ - this.§_-CL§) / param1;
             if(_loc3_ > 0)
             {
-               _loc4_ = new §_-H9§(-§_-K-§.g,§_-K-§.c,0).normalize();
+               _loc4_ = new Vector3(-§_-K-§.g,§_-K-§.c,0).normalize();
                _loc5_ = _loc4_.§_-MS§(§_-6D§.rotation);
                _loc4_.scale(_loc5_);
-               _loc6_ = new §_-H9§().diff(§_-6D§.rotation,_loc4_);
+               _loc6_ = new Vector3().diff(§_-6D§.rotation,_loc4_);
                _loc4_.normalize().scale(-1);
                §_-6D§.rotation.copy(_loc6_).add(_loc4_);
             }
@@ -383,20 +383,20 @@ package classes
       
       public function reset() : void
       {
-         var _loc1_:§_-H9§ = null;
-         var _loc2_:§_-H9§ = null;
+         var _loc1_:Vector3 = null;
+         var _loc2_:Vector3 = null;
          var _loc3_:Number = NaN;
-         var _loc4_:§_-4W§ = null;
+         var _loc4_:Quaternion = null;
          this.§_-CL§ = 0;
          §_-6D§.orientation.reset();
          if(§_-K-§.b != 0 && §_-K-§.f != 0)
          {
-            _loc1_ = new §_-H9§(§_-K-§.b,§_-K-§.f,0);
+            _loc1_ = new Vector3(§_-K-§.b,§_-K-§.f,0);
             _loc1_.normalize();
-            _loc2_ = new §_-H9§();
-            _loc2_.cross2(§_-H9§.Y_AXIS,_loc1_).normalize();
-            _loc3_ = Math.acos(_loc1_.§_-MS§(§_-H9§.Y_AXIS));
-            _loc4_ = §_-4W§.§ set§(_loc2_,_loc3_);
+            _loc2_ = new Vector3();
+            _loc2_.cross2(Vector3.Y_AXIS,_loc1_).normalize();
+            _loc3_ = Math.acos(_loc1_.§_-MS§(Vector3.Y_AXIS));
+            _loc4_ = Quaternion.§ set§(_loc2_,_loc3_);
             _loc4_.normalize();
             §_-6D§.orientation.copy(_loc4_);
          }
@@ -436,8 +436,8 @@ package classes
       public function §_-J1§(param1:Number, param2:Number) : void
       {
          var _loc3_:Number = NaN;
-         var _loc4_:§_-H9§ = null;
-         var _loc5_:§_-H9§ = null;
+         var _loc4_:Vector3 = null;
+         var _loc5_:Vector3 = null;
          §_-Iw§(param1,position,orientation);
          orientation.toMatrix3(this.matrix3);
          position.x += this.matrix3.c * §_-Eg§.z;

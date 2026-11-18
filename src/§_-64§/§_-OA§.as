@@ -1,7 +1,7 @@
 package §_-64§
 {
-   import §_-8r§.Matrix3;
-   import §_-8r§.§_-H9§;
+   import alternativa.math.Matrix3;
+   import alternativa.math.Vector3;
    
    public class §_-OA§
    {
@@ -11,7 +11,7 @@ package §_-64§
          super();
       }
       
-      public static function §_-Lk§(param1:Number, param2:§_-H9§, param3:Matrix3) : void
+      public static function §_-Lk§(param1:Number, param2:Vector3, param3:Matrix3) : void
       {
          if(param1 <= 0)
          {
