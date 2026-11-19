@@ -8,7 +8,7 @@ package alternativa.engine3d.loaders
    import §_-9S§.§_-Ck§;
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
-   import §_-KU§.§_-OW§;
+   import alternativa.engine3d.animation.AnimationClip;
    import §_-OH§.§_-7z§;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
@@ -32,7 +32,7 @@ package alternativa.engine3d.loaders
       
       public var §_-JH§:Vector.<§_-Ip§>;
       
-      public var §_-7U§:Vector.<§_-OW§>;
+      public var §_-7U§:Vector.<AnimationClip>;
       
       public var §_-Gu§:Vector.<Object3D>;
       
@@ -41,18 +41,18 @@ package alternativa.engine3d.loaders
          super();
       }
       
-      public static function §_-Gz§(param1:XML) : §_-OW§
+      public static function §_-Gz§(param1:XML) : AnimationClip
       {
          var _loc2_:DaeDocument = new DaeDocument(param1);
-         var _loc3_:§_-OW§ = new §_-OW§();
+         var _loc3_:AnimationClip = new AnimationClip();
          §_-KH§(_loc3_,_loc2_.scene.nodes);
          return _loc3_.§_-No§ > 0 ? _loc3_ : null;
       }
       
-      private static function §_-KH§(param1:§_-OW§, param2:Vector.<DaeNode>) : void
+      private static function §_-KH§(param1:AnimationClip, param2:Vector.<DaeNode>) : void
       {
          var _loc5_:DaeNode = null;
-         var _loc6_:§_-OW§ = null;
+         var _loc6_:AnimationClip = null;
          var _loc7_:int = 0;
          var _loc8_:int = 0;
          var _loc9_:§_-7z§ = null;
@@ -173,7 +173,7 @@ package alternativa.engine3d.loaders
          this.§_-Gh§ = new Vector.<Object3D>();
          this.§_-Gu§ = new Vector.<Object3D>();
          this.§_-25§ = new Vector.<§_-9f§>();
-         this.§_-7U§ = new Vector.<§_-OW§>();
+         this.§_-7U§ = new Vector.<AnimationClip>();
          this.§_-JH§ = new Vector.<§_-Ip§>();
          this.§_-Gf§ = new Vector.<§_-Ck§>();
          this.§_-1s§ = new Dictionary();
@@ -282,9 +282,9 @@ package alternativa.engine3d.loaders
          return param2 + "/" + param1;
       }
       
-      public function §_-DU§(param1:Object) : §_-OW§
+      public function §_-DU§(param1:Object) : AnimationClip
       {
-         var _loc2_:§_-OW§ = null;
+         var _loc2_:AnimationClip = null;
          var _loc3_:Array = null;
          for each(_loc2_ in this.§_-7U§)
          {

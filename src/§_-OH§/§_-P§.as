@@ -1,6 +1,6 @@
 package §_-OH§
 {
-   import §_-KU§.§_-6T§;
+   import alternativa.engine3d.animation.AnimationState;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Matrix3D;
    import flash.geom.Orientation3D;
@@ -116,7 +116,7 @@ package §_-OH§
          §_-0h§(param1).final(§_-0h§(param2),§_-0h§(param3),param4);
       }
       
-      override alternativa3d function blend(param1:Number, param2:Number, param3:§_-6T§) : void
+      override alternativa3d function blend(param1:Number, param2:Number, param3:AnimationState) : void
       {
          var _loc4_:§_-0h§ = null;
          var _loc5_:§_-0h§ = this.§_-K5§;

@@ -1,26 +1,26 @@
-package §_-KU§
+package alternativa.engine3d.animation
 {
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
    
-   public class §_-Kx§
+   public class AnimationNode
    {
       
-      alternativa3d var _parent:§_-Kx§;
+      alternativa3d var _parent:AnimationNode;
       
       public var §_-9I§:Number = 1;
       
       alternativa3d var §_-29§:Boolean = false;
       
-      alternativa3d var controller:§_-P1§;
+      alternativa3d var controller:AnimationController;
       
-      public function §_-Kx§()
+      public function AnimationNode()
       {
          super();
       }
       
-      alternativa3d function §_-EX§(param1:§_-Kx§) : void
+      alternativa3d function §_-EX§(param1:AnimationNode) : void
       {
          if(param1._parent != null)
          {
@@ -30,7 +30,7 @@ package §_-KU§
          param1.setController(this.controller);
       }
       
-      alternativa3d function §_-8h§(param1:§_-Kx§) : void
+      alternativa3d function §_-8h§(param1:AnimationNode) : void
       {
          param1.setController(null);
          param1.§_-29§ = false;
@@ -41,7 +41,7 @@ package §_-KU§
       {
       }
       
-      public function get parent() : §_-Kx§
+      public function get parent() : AnimationNode
       {
          return this._parent;
       }
@@ -51,7 +51,7 @@ package §_-KU§
          return this.§_-29§ && this.controller != null;
       }
       
-      alternativa3d function setController(param1:§_-P1§) : void
+      alternativa3d function setController(param1:AnimationController) : void
       {
          this.controller = param1;
       }

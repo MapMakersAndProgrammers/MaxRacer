@@ -1,4 +1,4 @@
-package §_-KU§
+package alternativa.engine3d.animation
 {
    import §_-7C§.§_-GF§;
    import §_-U§.Object3D;
@@ -8,10 +8,10 @@ package §_-KU§
    
    use namespace alternativa3d;
    
-   public class §_-P1§
+   public class AnimationController
    {
       
-      private var §_-Bc§:§_-Kx§;
+      private var §_-Bc§:AnimationNode;
       
       private var §_-EO§:int = -1;
       
@@ -25,9 +25,9 @@ package §_-KU§
       
       private var §_-6c§:Dictionary = new Dictionary();
       
-      alternativa3d var nearestNotifyers:§_-0p§;
+      alternativa3d var nearestNotifyers:AnimationNotify;
       
-      public function §_-P1§()
+      public function AnimationController()
       {
          super();
       }
@@ -60,7 +60,7 @@ package §_-KU§
       public function update() : void
       {
          var _loc1_:Number = NaN;
-         var _loc2_:§_-6T§ = null;
+         var _loc2_:AnimationState = null;
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          var _loc6_:int = 0;
@@ -101,7 +101,7 @@ package §_-KU§
             }
             _loc3_++;
          }
-         var _loc5_:§_-0p§ = this.nearestNotifyers;
+         var _loc5_:AnimationNotify = this.nearestNotifyers;
          while(_loc5_ != null)
          {
             if(_loc5_.willTrigger(§_-GF§.§_-7P§))
@@ -113,7 +113,7 @@ package §_-KU§
          this.nearestNotifyers = null;
       }
       
-      public function get root() : §_-Kx§
+      public function get root() : AnimationNode
       {
          return this.§_-Bc§;
       }
@@ -161,18 +161,18 @@ package §_-KU§
          }
       }
       
-      alternativa3d function getState(param1:String) : §_-6T§
+      alternativa3d function getState(param1:String) : AnimationState
       {
-         var _loc2_:§_-6T§ = this.§_-Do§[param1];
+         var _loc2_:AnimationState = this.§_-Do§[param1];
          if(_loc2_ == null)
          {
-            _loc2_ = new §_-6T§();
+            _loc2_ = new AnimationState();
             this.§_-Do§[param1] = _loc2_;
          }
          return _loc2_;
       }
       
-      public function set root(param1:§_-Kx§) : void
+      public function set root(param1:AnimationNode) : void
       {
          if(this.§_-Bc§ != param1)
          {

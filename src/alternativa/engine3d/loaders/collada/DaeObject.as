@@ -1,18 +1,18 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-KU§.§_-OW§;
+   import alternativa.engine3d.animation.AnimationClip;
    import §_-U§.Object3D;
    
    public class DaeObject
    {
       
-      public var §_-3§:§_-OW§;
+      public var §_-3§:AnimationClip;
       
       public var object:Object3D;
       
       public var §_-5r§:DaeNode;
       
-      public function DaeObject(param1:Object3D, param2:§_-OW§ = null)
+      public function DaeObject(param1:Object3D, param2:AnimationClip = null)
       {
          super();
          this.object = param1;

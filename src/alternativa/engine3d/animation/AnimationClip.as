@@ -1,4 +1,4 @@
-package §_-KU§
+package alternativa.engine3d.animation
 {
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Joint;
@@ -8,12 +8,12 @@ package §_-KU§
    
    use namespace alternativa3d;
    
-   public class §_-OW§ extends §_-Kx§
+   public class AnimationClip extends AnimationNode
    {
       
       public var name:String;
       
-      private var §_-IC§:§_-0p§;
+      private var §_-IC§:AnimationNotify;
       
       alternativa3d var §if §:Array;
       
@@ -29,7 +29,7 @@ package §_-KU§
       
       private var §_-OT§:int = 0;
       
-      public function §_-OW§(param1:String = null)
+      public function AnimationClip(param1:String = null)
       {
          super();
          this.name = param1;
@@ -53,7 +53,7 @@ package §_-KU§
       
       alternativa3d function §_-LQ§(param1:Number, param2:Number) : void
       {
-         var _loc3_:§_-0p§ = this.§_-IC§;
+         var _loc3_:AnimationNotify = this.§_-IC§;
          while(_loc3_ != null)
          {
             if(_loc3_.§_-MD§ > param1)
@@ -98,7 +98,7 @@ package §_-KU§
       {
          var _loc4_:int = 0;
          var _loc5_:§_-7z§ = null;
-         var _loc6_:§_-6T§ = null;
+         var _loc6_:AnimationState = null;
          var _loc3_:Number = this.§_-MD§;
          if(this.§_-6a§)
          {
@@ -152,11 +152,11 @@ package §_-KU§
          }
       }
       
-      public function §_-1G§(param1:Number, param2:String = null) : §_-0p§
+      public function §_-1G§(param1:Number, param2:String = null) : AnimationNotify
       {
-         var _loc4_:§_-0p§ = null;
+         var _loc4_:AnimationNotify = null;
          param1 = param1 <= 0 ? 0 : (param1 >= this.length ? this.length : param1);
-         var _loc3_:§_-0p§ = new §_-0p§(param2);
+         var _loc3_:AnimationNotify = new AnimationNotify(param2);
          _loc3_.§_-MD§ = param1;
          if(this.§_-IC§ == null)
          {
@@ -208,7 +208,7 @@ package §_-KU§
          }
       }
       
-      private function §_-LL§(param1:Array, param2:§_-P1§, param3:Array, param4:§_-P1§) : void
+      private function §_-LL§(param1:Array, param2:AnimationController, param3:Array, param4:AnimationController) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
@@ -244,9 +244,9 @@ package §_-KU§
          this.§_-MD§ = param1 * this.length;
       }
       
-      public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : §_-OW§
+      public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : AnimationClip
       {
-         var _loc3_:§_-OW§ = new §_-OW§(this.name);
+         var _loc3_:AnimationClip = new AnimationClip(this.name);
          _loc3_.§if § = this.§if § == null ? null : [].concat(this.§if §);
          var _loc4_:int = 0;
          while(_loc4_ < this.§_-OT§)
@@ -262,11 +262,11 @@ package §_-KU§
          this.§_-MD§ = param1;
       }
       
-      public function get §_-7e§() : Vector.<§_-0p§>
+      public function get §_-7e§() : Vector.<AnimationNotify>
       {
-         var _loc1_:Vector.<§_-0p§> = new Vector.<§_-0p§>();
+         var _loc1_:Vector.<AnimationNotify> = new Vector.<AnimationNotify>();
          var _loc2_:int = 0;
-         var _loc3_:§_-0p§ = this.§_-IC§;
+         var _loc3_:AnimationNotify = this.§_-IC§;
          while(_loc3_ != null)
          {
             _loc1_[_loc2_] = _loc3_;
@@ -276,9 +276,9 @@ package §_-KU§
          return _loc1_;
       }
       
-      public function clone() : §_-OW§
+      public function clone() : AnimationClip
       {
-         var _loc1_:§_-OW§ = new §_-OW§(this.name);
+         var _loc1_:AnimationClip = new AnimationClip(this.name);
          _loc1_.§if § = this.§if § == null ? null : [].concat(this.§if §);
          var _loc2_:int = 0;
          while(_loc2_ < this.§_-OT§)
@@ -290,7 +290,7 @@ package §_-KU§
          return _loc1_;
       }
       
-      override alternativa3d function setController(param1:§_-P1§) : void
+      override alternativa3d function setController(param1:AnimationController) : void
       {
          this.§_-LL§(this.§if §,controller,this.§if §,param1);
          this.controller = param1;
@@ -307,9 +307,9 @@ package §_-KU§
          return this.length == 0 ? 0 : this.§_-MD§ / this.length;
       }
       
-      public function §_-4P§(param1:§_-0p§) : §_-0p§
+      public function §_-4P§(param1:AnimationNotify) : AnimationNotify
       {
-         var _loc2_:§_-0p§ = null;
+         var _loc2_:AnimationNotify = null;
          if(this.§_-IC§ != null)
          {
             if(this.§_-IC§ == param1)
@@ -420,7 +420,7 @@ package §_-KU§
          return null;
       }
       
-      public function §_-0z§(param1:Number = 0, param2:String = null) : §_-0p§
+      public function §_-0z§(param1:Number = 0, param2:String = null) : AnimationNotify
       {
          return this.§_-1G§(this.length - param1,param2);
       }

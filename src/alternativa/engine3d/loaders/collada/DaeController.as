@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-KU§.§_-OW§;
+   import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Joint;
    import §_-U§.Object3D;
@@ -297,17 +297,17 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      private function §_-94§(param1:Skin, param2:Vector.<DaeObject>) : §_-OW§
+      private function §_-94§(param1:Skin, param2:Vector.<DaeObject>) : AnimationClip
       {
          var _loc7_:DaeObject = null;
-         var _loc8_:§_-OW§ = null;
+         var _loc8_:AnimationClip = null;
          var _loc9_:Object3D = null;
          var _loc10_:int = 0;
          if(!this.§_-Gw§(param2))
          {
             return null;
          }
-         var _loc3_:§_-OW§ = new §_-OW§();
+         var _loc3_:AnimationClip = new AnimationClip();
          var _loc4_:Array = [param1];
          var _loc5_:int = 0;
          var _loc6_:int = int(param2.length);

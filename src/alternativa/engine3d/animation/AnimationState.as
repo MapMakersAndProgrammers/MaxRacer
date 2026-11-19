@@ -1,4 +1,4 @@
-package §_-KU§
+package alternativa.engine3d.animation
 {
    import §_-OH§.§_-0h§;
    import §_-U§.Object3D;
@@ -7,7 +7,7 @@ package §_-KU§
    
    use namespace alternativa3d;
    
-   public class §_-6T§
+   public class AnimationState
    {
       
       public var §_-5V§:Number = 0;
@@ -20,7 +20,7 @@ package §_-KU§
       
       public var transform:§_-0h§ = new §_-0h§();
       
-      public function §_-6T§()
+      public function AnimationState()
       {
          super();
       }

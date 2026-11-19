@@ -2,7 +2,7 @@ package alternativa.engine3d.loaders
 {
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
-   import §_-KU§.§_-OW§;
+   import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Mesh;
    import §_-OH§.§_-0h§;
    import §_-OH§.§_-7z§;
@@ -31,7 +31,7 @@ package alternativa.engine3d.loaders
       
       public var §_-JH§:Vector.<§_-Ip§>;
       
-      public var §_-7U§:Vector.<§_-OW§>;
+      public var §_-7U§:Vector.<AnimationClip>;
       
       public function ParserA3D(param1:Context3D)
       {
@@ -191,7 +191,7 @@ package alternativa.engine3d.loaders
          return param1 == "" ? null : param1;
       }
       
-      private function §_-KY§(param1:§_-OW§, param2:Vector.<int>, param3:ByteArray) : void
+      private function §_-KY§(param1:AnimationClip, param2:Vector.<int>, param3:ByteArray) : void
       {
          var _loc5_:int = 0;
          var _loc6_:§_-7z§ = null;
@@ -263,10 +263,10 @@ package alternativa.engine3d.loaders
          param2.§_-N4§ = param1.readFloat();
       }
       
-      public function §_-7G§(param1:Vector.<Object3D>, param2:Vector.<§_-OW§>) : ByteArray
+      public function §_-7G§(param1:Vector.<Object3D>, param2:Vector.<AnimationClip>) : ByteArray
       {
          var _loc7_:int = 0;
-         var _loc8_:§_-OW§ = null;
+         var _loc8_:AnimationClip = null;
          var _loc9_:Vector.<int> = null;
          var _loc3_:Vector.<§_-E-§> = new Vector.<§_-E-§>();
          var _loc4_:Vector.<§_-90§> = new Vector.<§_-90§>();
@@ -338,7 +338,7 @@ package alternativa.engine3d.loaders
       
       private function §_-BF§(param1:ByteArray, param2:Vector.<Object3D>) : void
       {
-         var _loc5_:§_-OW§ = null;
+         var _loc5_:AnimationClip = null;
          var _loc6_:uint = 0;
          var _loc7_:int = 0;
          var _loc8_:int = 0;
@@ -351,11 +351,11 @@ package alternativa.engine3d.loaders
          {
             return;
          }
-         this.§_-7U§ = new Vector.<§_-OW§>(_loc3_);
+         this.§_-7U§ = new Vector.<AnimationClip>(_loc3_);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
-            _loc5_ = new §_-OW§(param1.readUTF());
+            _loc5_ = new AnimationClip(param1.readUTF());
             _loc5_.length = param1.readFloat();
             _loc6_ = param1.readUnsignedShort();
             _loc7_ = 0;

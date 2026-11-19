@@ -1,6 +1,6 @@
 package §_-OH§
 {
-   import §_-KU§.§_-6T§;
+   import alternativa.engine3d.animation.AnimationState;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
@@ -99,7 +99,7 @@ package §_-OH§
       {
       }
       
-      alternativa3d function blend(param1:Number, param2:Number, param3:§_-6T§) : void
+      alternativa3d function blend(param1:Number, param2:Number, param3:AnimationState) : void
       {
       }
       

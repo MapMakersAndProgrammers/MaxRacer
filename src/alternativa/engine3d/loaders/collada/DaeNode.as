@@ -1,7 +1,7 @@
 package alternativa.engine3d.loaders.collada
 {
    import §_-5k§.§_-9f§;
-   import §_-KU§.§_-OW§;
+   import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
    import §_-OH§.§_-7z§;
@@ -44,7 +44,7 @@ package alternativa.engine3d.loaders.collada
          this.§_-4f§();
       }
       
-      private function §true§(param1:§_-OW§, param2:Vector.<§_-7z§>) : void
+      private function §true§(param1:AnimationClip, param2:Vector.<§_-7z§>) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = int(param2.length);
@@ -102,7 +102,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §_-Gz§(param1:Object3D = null) : §_-OW§
+      public function §_-Gz§(param1:Object3D = null) : AnimationClip
       {
          if(this.§in § == null || !this.§_-HI§())
          {
@@ -113,7 +113,7 @@ package alternativa.engine3d.loaders.collada
          {
             return this.§_-Dd§(_loc2_.§_-Ao§);
          }
-         var _loc3_:§_-OW§ = new §_-OW§();
+         var _loc3_:AnimationClip = new AnimationClip();
          var _loc4_:Vector.<Vector3D> = param1 != null ? null : this.§_-AP§().decompose();
          _loc2_ = this.§_-Dn§(DaeChannel.§_-Os§);
          if(_loc2_ != null)
@@ -522,7 +522,7 @@ package alternativa.engine3d.loaders.collada
       
       public function §_-Gj§(param1:Object3D) : DaeObject
       {
-         var _loc2_:§_-OW§ = this.§_-Gz§(param1);
+         var _loc2_:AnimationClip = this.§_-Gz§(param1);
          if(_loc2_ == null)
          {
             return new DaeObject(param1);
@@ -575,9 +575,9 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      private function §_-Dd§(param1:Vector.<§_-7z§>) : §_-OW§
+      private function §_-Dd§(param1:Vector.<§_-7z§>) : AnimationClip
       {
-         var _loc2_:§_-OW§ = new §_-OW§();
+         var _loc2_:AnimationClip = new AnimationClip();
          var _loc3_:int = 0;
          var _loc4_:int = int(param1.length);
          while(_loc3_ < _loc4_)
