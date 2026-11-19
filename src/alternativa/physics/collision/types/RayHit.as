@@ -1,9 +1,9 @@
-package §_-F7§
+package alternativa.physics.collision.types
 {
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
    
-   public class §_-Bk§
+   public class RayHit
    {
       
       public var primitive:CollisionPrimitive;
@@ -14,12 +14,12 @@ package §_-F7§
       
       public var t:Number = 0;
       
-      public function §_-Bk§()
+      public function RayHit()
       {
          super();
       }
       
-      public function copy(param1:§_-Bk§) : void
+      public function copy(param1:RayHit) : void
       {
          this.primitive = param1.primitive;
          this.pos.copy(param1.pos);

@@ -2,7 +2,7 @@ package alternativa.physics.collision.primitives
 {
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionTriangle extends CollisionPrimitive
    {
@@ -25,7 +25,7 @@ package alternativa.physics.collision.primitives
          this.§_-01§(param1,param2,param3);
       }
       
-      override public function calculateAABB() : §_-8N§
+      override public function calculateAABB() : BoundBox
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;

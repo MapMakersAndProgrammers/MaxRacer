@@ -1,11 +1,11 @@
 package alternativa.physics.collision
 {
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionKdTree2D
    {
       
-      private static const §_-IB§:§_-8N§ = new §_-8N§();
+      private static const §_-IB§:BoundBox = new BoundBox();
       
       private static const §_-Ii§:Vector.<Number> = new Vector.<Number>();
       
@@ -61,11 +61,11 @@ package alternativa.physics.collision
          var _loc2_:Vector.<int> = null;
          var _loc3_:int = 0;
          var _loc4_:* = 0;
-         var _loc5_:§_-8N§ = null;
+         var _loc5_:BoundBox = null;
          var _loc8_:* = 0;
          var _loc9_:* = 0;
          var _loc10_:* = 0;
-         var _loc16_:§_-8N§ = null;
+         var _loc16_:BoundBox = null;
          var _loc17_:Number = NaN;
          var _loc18_:Number = NaN;
          if(param1.indices.length <= this.§_-Ge§)
@@ -81,7 +81,7 @@ package alternativa.physics.collision
          §_-IB§.maxY = _loc5_.maxY - this.§_-O5§;
          §_-IB§.maxZ = _loc5_.maxZ - this.§_-O5§;
          var _loc6_:Number = this.§_-O5§ * 2;
-         var _loc7_:Vector.<§_-8N§> = this.§_-8V§.§_-35§;
+         var _loc7_:Vector.<BoundBox> = this.§_-8V§.§_-35§;
          var _loc11_:int = int(_loc2_.length);
          _loc3_ = 0;
          while(_loc3_ < _loc11_)
@@ -244,11 +244,11 @@ package alternativa.physics.collision
          var _loc19_:int = 0;
          var _loc20_:int = 0;
          var _loc21_:Number = NaN;
-         var _loc22_:§_-8N§ = null;
+         var _loc22_:BoundBox = null;
          var _loc6_:int = (param2 + 1) % 3;
          var _loc7_:int = (param2 + 2) % 3;
          var _loc8_:Number = (param5[_loc6_ + 3] - param5[_loc6_]) * (param5[_loc7_ + 3] - param5[_loc7_]);
-         var _loc9_:Vector.<§_-8N§> = this.§_-8V§.§_-35§;
+         var _loc9_:Vector.<BoundBox> = this.§_-8V§.§_-35§;
          var _loc10_:int = 0;
          while(_loc10_ < param3)
          {

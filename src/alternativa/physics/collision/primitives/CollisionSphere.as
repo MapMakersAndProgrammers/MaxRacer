@@ -2,7 +2,7 @@ package alternativa.physics.collision.primitives
 {
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionSphere extends CollisionPrimitive
    {
@@ -15,7 +15,7 @@ package alternativa.physics.collision.primitives
          this.r = param1;
       }
       
-      override public function calculateAABB() : §_-8N§
+      override public function calculateAABB() : BoundBox
       {
          §_-H7§.maxX = transform.d + this.r;
          §_-H7§.minX = transform.d - this.r;

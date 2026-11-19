@@ -6,7 +6,7 @@ package §_-64§
    import alternativa.math.Vector3;
    import alternativa.physics.collision.IBodyCollisionFilter;
    import alternativa.physics.collision.CollisionPrimitive;
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class Body
    {
@@ -37,7 +37,7 @@ package §_-64§
       
       public var §_-1c§:Boolean = true;
       
-      public var §_-H7§:§_-8N§ = new §_-8N§();
+      public var §_-H7§:BoundBox = new BoundBox();
       
       public var §_-Eo§:IBodyCollisionFilter;
       

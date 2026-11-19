@@ -1,6 +1,6 @@
 package alternativa.physics.collision
 {
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionKdNode
    {
@@ -9,7 +9,7 @@ package alternativa.physics.collision
       
       public var §_-HM§:Vector.<int>;
       
-      public var §_-96§:§_-8N§;
+      public var §_-96§:BoundBox;
       
       public var parent:CollisionKdNode;
       

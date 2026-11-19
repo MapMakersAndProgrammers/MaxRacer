@@ -3,7 +3,7 @@ package alternativa.physics.collision.primitives
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionRect extends CollisionPrimitive
    {
@@ -20,7 +20,7 @@ package alternativa.physics.collision.primitives
          this.§_-3D§.copy(param1);
       }
       
-      override public function calculateAABB() : §_-8N§
+      override public function calculateAABB() : BoundBox
       {
          var _loc1_:Matrix4 = null;
          _loc1_ = transform;

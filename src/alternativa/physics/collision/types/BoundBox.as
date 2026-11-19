@@ -1,6 +1,6 @@
-package §_-F7§
+package alternativa.physics.collision.types
 {
-   public class §_-8N§
+   public class BoundBox
    {
       
       public var minX:Number = 1e+308;
@@ -15,7 +15,7 @@ package §_-F7§
       
       public var maxZ:Number = -1e+308;
       
-      public function §_-8N§()
+      public function BoundBox()
       {
          super();
       }
@@ -30,7 +30,7 @@ package §_-F7§
          this.maxZ = param6;
       }
       
-      public function §_-BG§(param1:§_-8N§) : void
+      public function §_-BG§(param1:BoundBox) : void
       {
          this.minX = param1.minX < this.minX ? param1.minX : this.minX;
          this.minY = param1.minY < this.minY ? param1.minY : this.minY;
@@ -78,12 +78,12 @@ package §_-F7§
          this.maxZ = -1e+308;
       }
       
-      public function §_-Bh§(param1:§_-8N§, param2:Number) : Boolean
+      public function §_-Bh§(param1:BoundBox, param2:Number) : Boolean
       {
          return !(this.minX > param1.maxX + param2 || this.maxX < param1.minX - param2 || this.minY > param1.maxY + param2 || this.maxY < param1.minY - param2 || this.minZ > param1.maxZ + param2 || this.maxZ < param1.minZ - param2);
       }
       
-      public function copyFrom(param1:§_-8N§) : void
+      public function copyFrom(param1:BoundBox) : void
       {
          this.minX = param1.minX;
          this.minY = param1.minY;
@@ -93,9 +93,9 @@ package §_-F7§
          this.maxZ = param1.maxZ;
       }
       
-      public function clone() : §_-8N§
+      public function clone() : BoundBox
       {
-         var _loc1_:§_-8N§ = new §_-8N§();
+         var _loc1_:BoundBox = new BoundBox();
          _loc1_.copyFrom(this);
          return _loc1_;
       }

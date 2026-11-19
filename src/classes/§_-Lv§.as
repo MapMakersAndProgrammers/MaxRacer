@@ -3,7 +3,7 @@ package classes
    import §_-64§.§_-6M§;
    import alternativa.math.Matrix3;
    import alternativa.math.Vector3;
-   import §_-F7§.§_-Bk§;
+   import alternativa.physics.collision.types.RayHit;
    
    public class §_-Lv§
    {
@@ -54,7 +54,7 @@ package classes
       
       private var §_-Fv§:Vector3 = new Vector3();
       
-      public var §_-MT§:§_-Bk§ = new §_-Bk§();
+      public var §_-MT§:RayHit = new RayHit();
       
       public function §_-Lv§(param1:§_-Bo§, param2:Vector3, param3:Vector3, param4:Number)
       {

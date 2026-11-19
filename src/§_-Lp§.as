@@ -4,7 +4,7 @@ package
    import §_-64§.§_-Ad§;
    import alternativa.math.Vector3;
    import §_-D4§.§_-4e§;
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    import §_-U§.Object3DContainer;
    import §_-U§.§_-8l§;
    import §_-U§.§_-W§;
@@ -439,7 +439,7 @@ package
          this.§_-Em§.§_-4T§ = true;
          this.§_-Em§.collisionDetector = this.collisionDetector;
          this.§_-Em§.§_-M0§ = 2;
-         var _loc3_:§_-8N§ = new §_-8N§();
+         var _loc3_:BoundBox = new BoundBox();
          _loc3_.§_-t§(-10000,-10000,-10000,10000,10000,10000);
          this.§_-3z§.§_-2o§.push(new CollisionRect(new Vector3(3000,3000,0),1));
          this.collisionDetector.§extends§(this.§_-3z§.§_-2o§,_loc3_);

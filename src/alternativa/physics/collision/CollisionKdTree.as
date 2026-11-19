@@ -1,11 +1,11 @@
 package alternativa.physics.collision
 {
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionKdTree
    {
       
-      private static const §_-IB§:§_-8N§ = new §_-8N§();
+      private static const §_-IB§:BoundBox = new BoundBox();
       
       private static const §_-Ii§:Vector.<Number> = new Vector.<Number>();
       
@@ -27,7 +27,7 @@ package alternativa.physics.collision
       
       public var §_-G9§:int;
       
-      public var §_-35§:Vector.<§_-8N§> = new Vector.<§_-8N§>();
+      public var §_-35§:Vector.<BoundBox> = new Vector.<BoundBox>();
       
       private var §_-17§:int;
       
@@ -40,15 +40,15 @@ package alternativa.physics.collision
          super();
       }
       
-      public function §_-5U§(param1:Vector.<CollisionPrimitive>, param2:§_-8N§ = null) : void
+      public function §_-5U§(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
       {
          var _loc5_:CollisionPrimitive = null;
-         var _loc6_:§_-8N§ = null;
+         var _loc6_:BoundBox = null;
          this.§_-Gx§ = param1.concat();
          this.§_-G9§ = this.§_-Gx§.length;
          this.§_-2T§ = new CollisionKdNode();
          this.§_-2T§.indices = new Vector.<int>();
-         var _loc3_:§_-8N§ = this.§_-2T§.§_-96§ = param2 != null ? param2 : new §_-8N§();
+         var _loc3_:BoundBox = this.§_-2T§.§_-96§ = param2 != null ? param2 : new BoundBox();
          var _loc4_:int = 0;
          while(_loc4_ < this.§_-G9§)
          {
@@ -65,10 +65,10 @@ package alternativa.physics.collision
       
       private function §_-47§(param1:CollisionKdNode) : void
       {
-         var _loc4_:§_-8N§ = null;
+         var _loc4_:BoundBox = null;
          var _loc6_:int = 0;
          var _loc7_:* = 0;
-         var _loc15_:§_-8N§ = null;
+         var _loc15_:BoundBox = null;
          var _loc16_:Number = NaN;
          var _loc17_:Number = NaN;
          var _loc2_:Vector.<int> = param1.indices;
@@ -296,7 +296,7 @@ package alternativa.physics.collision
          var _loc18_:int = 0;
          var _loc19_:int = 0;
          var _loc20_:Number = NaN;
-         var _loc21_:§_-8N§ = null;
+         var _loc21_:BoundBox = null;
          var _loc6_:int = (param2 + 1) % 3;
          var _loc7_:int = (param2 + 2) % 3;
          var _loc8_:Number = (param5[_loc6_ + 3] - param5[_loc6_]) * (param5[_loc7_ + 3] - param5[_loc7_]);

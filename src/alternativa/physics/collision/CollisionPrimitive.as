@@ -3,7 +3,7 @@ package alternativa.physics.collision
    import §_-64§.Body;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
-   import §_-F7§.§_-8N§;
+   import alternativa.physics.collision.types.BoundBox;
    
    public class CollisionPrimitive
    {
@@ -30,7 +30,7 @@ package alternativa.physics.collision
       
       public var transform:Matrix4 = new Matrix4();
       
-      public var §_-H7§:§_-8N§ = new §_-8N§();
+      public var §_-H7§:BoundBox = new BoundBox();
       
       public function CollisionPrimitive(param1:int, param2:int)
       {
@@ -63,7 +63,7 @@ package alternativa.physics.collision
          }
       }
       
-      public function calculateAABB() : §_-8N§
+      public function calculateAABB() : BoundBox
       {
          return this.§_-H7§;
       }

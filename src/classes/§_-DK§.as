@@ -18,14 +18,14 @@ package classes
    import §_-DF§.§_-E9§;
    import §_-DF§.§_-Iu§;
    import §_-DF§.§_-LC§;
-   import §_-F7§.§_-8N§;
-   import §_-F7§.§_-Bk§;
+   import alternativa.physics.collision.types.BoundBox;
+   import alternativa.physics.collision.types.RayHit;
    import flash.utils.Dictionary;
    
    public class §_-DK§ implements ICollisionDetector
    {
       
-      private var §_-Hs§:§_-8N§ = new §_-8N§();
+      private var §_-Hs§:BoundBox = new BoundBox();
       
       private var §_-83§:§_-F5§ = new §_-F5§();
       
@@ -33,7 +33,7 @@ package classes
       
       private var §_-H1§:§_-F5§;
       
-      private var §_-Ja§:§_-Bk§ = new §_-Bk§();
+      private var §_-Ja§:RayHit = new RayHit();
       
       public var §_-O5§:Number = 0.0001;
       
@@ -239,10 +239,10 @@ package classes
          this.§_-H1§.append(param1);
       }
       
-      private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
+      private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:RayHit) : Boolean
       {
          var _loc12_:Body = null;
-         var _loc13_:§_-8N§ = null;
+         var _loc13_:BoundBox = null;
          var _loc14_:§_-Ls§ = null;
          var _loc15_:CollisionPrimitive = null;
          var _loc16_:Number = NaN;
@@ -402,7 +402,7 @@ package classes
          return false;
       }
       
-      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
+      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:§_-7c§, param7:RayHit) : Boolean
       {
          var _loc11_:CollisionPrimitive = null;
          var _loc12_:Number = NaN;
@@ -440,7 +440,7 @@ package classes
          return true;
       }
       
-      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
+      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:RayHit) : Boolean
       {
          var _loc10_:Number = NaN;
          var _loc11_:CollisionKdNode = null;
@@ -625,7 +625,7 @@ package classes
          return false;
       }
       
-      public function §extends§(param1:Vector.<CollisionPrimitive>, param2:§_-8N§ = null) : void
+      public function §extends§(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
       {
          this.§_-r§.§_-5U§(param1,param2);
       }
@@ -635,7 +635,7 @@ package classes
          this.§_-3b§[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
       }
       
-      public function §_-IW§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
+      public function §_-IW§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:RayHit) : Boolean
       {
          if(!this.§_-8f§(param1,param2,this.§_-r§.§_-2T§.§_-96§,this.§_-MD§))
          {
@@ -666,7 +666,7 @@ package classes
          return _loc7_ ? param6.t <= param4 : false;
       }
       
-      public function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
+      public function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:RayHit) : Boolean
       {
          var _loc7_:Boolean = this.§_-IW§(param1,param2,param3,param4,param5,param6);
          var _loc8_:Boolean = this.§_-Ch§(param1,param2,param3,param4,param5,this.§_-Ja§);
@@ -690,7 +690,7 @@ package classes
          return true;
       }
       
-      private function §_-8f§(param1:Vector3, param2:Vector3, param3:§_-8N§, param4:MinMax) : Boolean
+      private function §_-8f§(param1:Vector3, param2:Vector3, param3:BoundBox, param4:MinMax) : Boolean
       {
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
