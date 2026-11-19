@@ -1,8 +1,8 @@
 package alternativa.engine3d.loaders.collada
 {
    import §_-KU§.§_-OW§;
-   import §_-LB§.§_-1i§;
-   import §_-LB§.§else§;
+   import alternativa.engine3d.objects.Skin;
+   import alternativa.engine3d.objects.Joint;
    import §_-U§.Object3D;
    import §_-U§.§_-1§;
    import §_-U§.§_-90§;
@@ -57,13 +57,13 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function §_-8Y§(param1:Vector.<DaeObject>, param2:int) : Vector.<§else§>
+      private function §_-8Y§(param1:Vector.<DaeObject>, param2:int) : Vector.<Joint>
       {
-         var _loc3_:Vector.<§else§> = new Vector.<§else§>();
+         var _loc3_:Vector.<Joint> = new Vector.<Joint>();
          var _loc4_:int = 0;
          while(_loc4_ < param2)
          {
-            _loc3_[_loc4_] = §else§(param1[_loc4_].object);
+            _loc3_[_loc4_] = Joint(param1[_loc4_].object);
             _loc4_++;
          }
          return _loc3_;
@@ -79,14 +79,14 @@ package alternativa.engine3d.loaders.collada
          {
             _loc4_ = param1[_loc2_];
             _loc5_ = this.§_-CQ§[_loc2_];
-            §else§(_loc4_.object).§_-FW§(new Matrix3D(Vector.<Number>([_loc5_[0],_loc5_[4],_loc5_[8],_loc5_[12],_loc5_[1],_loc5_[5],_loc5_[9],_loc5_[13],_loc5_[2],_loc5_[6],_loc5_[10],_loc5_[14],_loc5_[3],_loc5_[7],_loc5_[11],_loc5_[15]])));
+            Joint(_loc4_.object).§_-FW§(new Matrix3D(Vector.<Number>([_loc5_[0],_loc5_[4],_loc5_[8],_loc5_[12],_loc5_[1],_loc5_[5],_loc5_[9],_loc5_[13],_loc5_[2],_loc5_[6],_loc5_[10],_loc5_[14],_loc5_[3],_loc5_[7],_loc5_[11],_loc5_[15]])));
             _loc2_++;
          }
       }
       
       public function §_-Eq§(param1:Object, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : DaeObject
       {
-         var _loc5_:§_-1i§ = null;
+         var _loc5_:Skin = null;
          var _loc6_:DaeGeometry = null;
          var _loc7_:§_-90§ = null;
          var _loc8_:Vector.<§_-1§> = null;
@@ -94,7 +94,7 @@ package alternativa.engine3d.loaders.collada
          var _loc4_:XML = data.skin[0];
          if(_loc4_ != null)
          {
-            _loc5_ = new §_-1i§();
+            _loc5_ = new Skin();
             _loc6_ = this.geometry;
             if(_loc6_ != null)
             {
@@ -162,11 +162,11 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      private function §_-AO§(param1:§else§, param2:Vector.<DaeObject>, param3:DaeNode, param4:Dictionary) : void
+      private function §_-AO§(param1:Joint, param2:Vector.<DaeObject>, param3:DaeNode, param4:Dictionary) : void
       {
          var _loc5_:DaeObject = null;
          var _loc9_:DaeNode = null;
-         var _loc10_:§else§ = null;
+         var _loc10_:Joint = null;
          var _loc6_:Vector.<DaeNode> = param3.nodes;
          var _loc7_:int = 0;
          var _loc8_:int = int(_loc6_.length);
@@ -175,7 +175,7 @@ package alternativa.engine3d.loaders.collada
             _loc9_ = _loc6_[_loc7_];
             if(_loc9_ in param4)
             {
-               _loc10_ = new §else§();
+               _loc10_ = new Joint();
                _loc10_.name = _loc9_.name;
                _loc5_ = _loc9_.§_-Gj§(_loc9_.§_-DA§(_loc10_));
                _loc5_.§_-5r§ = _loc9_;
@@ -185,7 +185,7 @@ package alternativa.engine3d.loaders.collada
             }
             else if(this.§_-GB§(_loc9_,param4))
             {
-               _loc10_ = new §else§();
+               _loc10_ = new Joint();
                _loc10_.name = _loc9_.name;
                _loc5_ = _loc9_.§_-Gj§(_loc9_.§_-DA§(_loc10_));
                _loc5_.§_-5r§ = _loc9_;
@@ -248,9 +248,9 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-HH§(param1:§_-1i§, param2:DaeNode, param3:Vector.<DaeObject>, param4:Dictionary) : DaeObject
+      private function §_-HH§(param1:Skin, param2:DaeNode, param3:Vector.<DaeObject>, param4:Dictionary) : DaeObject
       {
-         var _loc5_:§else§ = new §else§();
+         var _loc5_:Joint = new Joint();
          _loc5_.name = param2.name;
          param1.§_-A3§(_loc5_);
          var _loc6_:DaeObject = param2.§_-Gj§(param2.§_-DA§(_loc5_));
@@ -297,7 +297,7 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      private function §_-94§(param1:§_-1i§, param2:Vector.<DaeObject>) : §_-OW§
+      private function §_-94§(param1:Skin, param2:Vector.<DaeObject>) : §_-OW§
       {
          var _loc7_:DaeObject = null;
          var _loc8_:§_-OW§ = null;
@@ -471,7 +471,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-OO§(param1:§_-1i§, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : Vector.<DaeObject>
+      private function §_-OO§(param1:Skin, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : Vector.<DaeObject>
       {
          var _loc6_:int = 0;
          var _loc9_:DaeNode = null;
@@ -491,7 +491,7 @@ package alternativa.engine3d.loaders.collada
          {
             _loc9_ = param2[_loc6_];
             _loc10_ = this.§_-HH§(param1,_loc9_,_loc7_,_loc4_);
-            this.§_-AO§(§else§(_loc10_.object),_loc7_,_loc9_,_loc4_);
+            this.§_-AO§(Joint(_loc10_.object),_loc7_,_loc9_,_loc4_);
             _loc6_++;
          }
          return _loc7_;

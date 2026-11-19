@@ -1,4 +1,4 @@
-package §_-LB§
+package alternativa.engine3d.objects
 {
    import §_-5k§.§_-9F§;
    import §_-5k§.§_-I2§;
@@ -18,7 +18,7 @@ package §_-LB§
    
    use namespace alternativa3d;
    
-   public class §_-1v§ extends Object3D
+   public class Mesh extends Object3D
    {
       
       private static const §_-7W§:Vector.<Number> = Vector.<Number>([0,0,1,0,0,0]);
@@ -37,7 +37,7 @@ package §_-LB§
       
       alternativa3d var §_-KL§:Vector.<Number> = new Vector.<Number>();
       
-      public function §_-1v§()
+      public function Mesh()
       {
          super();
       }
@@ -45,7 +45,7 @@ package §_-LB§
       override protected function cloneBaseProperties(param1:Object3D) : void
       {
          super.cloneBaseProperties(param1);
-         var _loc2_:§_-1v§ = param1 as §_-1v§;
+         var _loc2_:Mesh = param1 as Mesh;
          this.geometry = _loc2_.geometry;
          this.material = _loc2_.material;
       }
@@ -303,7 +303,7 @@ package §_-LB§
       
       override public function clone() : Object3D
       {
-         var _loc1_:§_-1v§ = new §_-1v§();
+         var _loc1_:Mesh = new Mesh();
          _loc1_.cloneBaseProperties(this);
          return _loc1_;
       }

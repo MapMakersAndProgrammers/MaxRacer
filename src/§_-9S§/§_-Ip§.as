@@ -1,9 +1,9 @@
 package §_-9S§
 {
    import §_-5k§.§_-9F§;
-   import §_-LB§.§_-1i§;
-   import §_-LB§.§_-1v§;
-   import §_-LB§.§else§;
+   import alternativa.engine3d.objects.Skin;
+   import alternativa.engine3d.objects.Mesh;
+   import alternativa.engine3d.objects.Joint;
    import §_-U§.§_-8l§;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
@@ -46,11 +46,11 @@ package §_-9S§
          return false;
       }
       
-      alternativa3d function drawSkin(param1:§_-1i§, param2:§_-8l§, param3:Vector.<§else§>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      alternativa3d function drawSkin(param1:Skin, param2:§_-8l§, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
       {
       }
       
-      alternativa3d function §_-Le§(param1:§_-1v§, param2:§_-8l§, param3:§_-9F§) : void
+      alternativa3d function §_-Le§(param1:Mesh, param2:§_-8l§, param3:§_-9F§) : void
       {
          var _loc4_:Context3D = param2.view.§_-OJ§;
          var _loc5_:String = "Smesh" + (§_-9F§.§_-K9§ ? "M" : "m");
@@ -98,11 +98,11 @@ package §_-9S§
          return _loc6_;
       }
       
-      alternativa3d function §_-CJ§(param1:Context3D, param2:Vector.<§else§>, param3:uint, param4:VertexBuffer3D) : void
+      alternativa3d function §_-CJ§(param1:Context3D, param2:Vector.<Joint>, param3:uint, param4:VertexBuffer3D) : void
       {
          var _loc5_:int = 0;
          var _loc7_:String = null;
-         var _loc8_:§else§ = null;
+         var _loc8_:Joint = null;
          param1.setVertexBufferAt(0,param4,0,Context3DVertexBufferFormat.FLOAT_3);
          var _loc6_:int = int(param3 / 4);
          _loc5_ = 0;
@@ -159,7 +159,7 @@ package §_-9S§
          return _loc5_ + ("mov " + param2 + ", " + param4 + " \n");
       }
       
-      alternativa3d function §_-B5§(param1:§_-1v§, param2:§_-8l§) : void
+      alternativa3d function §_-B5§(param1:Mesh, param2:§_-8l§) : void
       {
          var _loc3_:Context3D = param2.view.§_-OJ§;
          if(§_-2Y§ == null)
@@ -177,11 +177,11 @@ package §_-9S§
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
       }
       
-      alternativa3d function drawMesh(param1:§_-1v§, param2:§_-8l§) : void
+      alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
       {
       }
       
-      alternativa3d function §_-4U§(param1:Context3D, param2:§_-1v§) : void
+      alternativa3d function §_-4U§(param1:Context3D, param2:Mesh) : void
       {
          param1.setVertexBufferAt(0,param2.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param2.projectionMatrix,true);
@@ -204,5 +204,5 @@ package §_-9S§
    }
 }
 
-§else§;
+Joint;
 

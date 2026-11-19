@@ -9,7 +9,7 @@ package classes
    import alternativa.math.Vector3;
    import §_-C4§.§_-0M§;
    import alternativa.engine3d.loaders.ParserA3D;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
    import §_-U§.§_-8l§;
@@ -75,7 +75,7 @@ package classes
       
       public var §_-NF§:Boolean;
       
-      public var §_-2E§:§_-1v§;
+      public var §_-2E§:Mesh;
       
       private var §get §:Function;
       
@@ -83,7 +83,7 @@ package classes
       
       private var §_-M8§:Number = 0;
       
-      public var §_-9a§:§_-1v§;
+      public var §_-9a§:Mesh;
       
       public var §_-9o§:Number = 250;
       
@@ -95,17 +95,17 @@ package classes
       
       private var §_-8K§:Number = 0;
       
-      public var §_-Mc§:§_-1v§;
+      public var §_-Mc§:Mesh;
       
       private var §_-8O§:Number = 0.5235987755982988;
       
-      public var §_-IH§:§_-1v§;
+      public var §_-IH§:Mesh;
       
       private var §_-4G§:Object;
       
       private var §_-CL§:Number = 0;
       
-      public var §_-G-§:§_-1v§;
+      public var §_-G-§:Mesh;
       
       public var §_-7o§:Boolean;
       
@@ -113,7 +113,7 @@ package classes
       
       protected var §_-AL§:§_-Lv§;
       
-      public var §_-3U§:§_-1v§;
+      public var §_-3U§:Mesh;
       
       public var §_-KK§:String;
       
@@ -131,7 +131,7 @@ package classes
       {
          var _loc15_:ByteArray = null;
          var _loc16_:Object3D = null;
-         var _loc17_:§_-1v§ = null;
+         var _loc17_:Mesh = null;
          super(1 / param4,Matrix3.§_-MR§);
          this.§_-5B§ = param3;
          if(§_-KN§ == null)
@@ -142,7 +142,7 @@ package classes
             §_-KN§.§_-0X§(_loc15_);
             for each(_loc16_ in §_-KN§.§_-7u§)
             {
-               _loc17_ = _loc16_ as §_-1v§;
+               _loc17_ = _loc16_ as Mesh;
                if(_loc17_ != null)
                {
                   if(_loc17_.name == "Body")
@@ -157,14 +157,14 @@ package classes
          {
             §_-Ew§ = §_-86§.§_-M7§(param1,new BitmapData(1,1,false,16777215),true);
          }
-         var _loc6_:§_-1v§ = §_-KN§.§_-Ks§("Body").clone() as §_-1v§;
+         var _loc6_:Mesh = §_-KN§.§_-Ks§("Body").clone() as Mesh;
          this.§_-S§ = new each(param1,§_-AK§,§_-5f§,§_-6d§,true,param2);
          _loc6_.material = this.§_-S§;
          this.skin.addChild(_loc6_);
-         var _loc7_:§_-1v§ = §_-KN§.§_-Ks§("left_window").clone() as §_-1v§;
-         var _loc8_:§_-1v§ = §_-KN§.§_-Ks§("right_window").clone() as §_-1v§;
-         var _loc9_:§_-1v§ = §_-KN§.§_-Ks§("back_window").clone() as §_-1v§;
-         var _loc10_:§_-1v§ = §_-KN§.§_-Ks§("front_window").clone() as §_-1v§;
+         var _loc7_:Mesh = §_-KN§.§_-Ks§("left_window").clone() as Mesh;
+         var _loc8_:Mesh = §_-KN§.§_-Ks§("right_window").clone() as Mesh;
+         var _loc9_:Mesh = §_-KN§.§_-Ks§("back_window").clone() as Mesh;
+         var _loc10_:Mesh = §_-KN§.§_-Ks§("front_window").clone() as Mesh;
          _loc7_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          _loc8_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          _loc9_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
@@ -173,20 +173,20 @@ package classes
          this.skin.addChild(_loc8_);
          this.skin.addChild(_loc9_);
          this.skin.addChild(_loc10_);
-         var _loc11_:§_-1v§ = §_-KN§.§_-Ks§("left_fara").clone() as §_-1v§;
-         var _loc12_:§_-1v§ = §_-KN§.§_-Ks§("right_fara").clone() as §_-1v§;
+         var _loc11_:Mesh = §_-KN§.§_-Ks§("left_fara").clone() as Mesh;
+         var _loc12_:Mesh = §_-KN§.§_-Ks§("right_fara").clone() as Mesh;
          _loc11_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          _loc12_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          this.skin.addChild(_loc11_);
          this.skin.addChild(_loc12_);
-         this.§_-9a§ = §_-KN§.§_-Ks§("Taillgts_On").clone() as §_-1v§;
+         this.§_-9a§ = §_-KN§.§_-Ks§("Taillgts_On").clone() as Mesh;
          this.§_-9a§.material = new §_-3k§(param1,§_-AK§,§_-5f§);
          this.§_-9a§.visible = false;
          this.skin.addChild(this.§_-9a§);
-         this.§_-G-§ = §_-KN§.§_-Ks§("Wheel3").clone() as §_-1v§;
-         this.§_-3U§ = §_-KN§.§_-Ks§("Wheel4").clone() as §_-1v§;
-         this.§_-IH§ = §_-KN§.§_-Ks§("Wheel2").clone() as §_-1v§;
-         this.§_-Mc§ = §_-KN§.§_-Ks§("Wheel1").clone() as §_-1v§;
+         this.§_-G-§ = §_-KN§.§_-Ks§("Wheel3").clone() as Mesh;
+         this.§_-3U§ = §_-KN§.§_-Ks§("Wheel4").clone() as Mesh;
+         this.§_-IH§ = §_-KN§.§_-Ks§("Wheel2").clone() as Mesh;
+         this.§_-Mc§ = §_-KN§.§_-Ks§("Wheel1").clone() as Mesh;
          this.§_-G-§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
          this.§_-3U§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
          this.§_-IH§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
@@ -196,7 +196,7 @@ package classes
          this.skin.addChild(this.§_-IH§);
          this.skin.addChild(this.§_-Mc§);
          this.§_-HB§ = this.§_-G-§.z;
-         this.§_-2E§ = new §_-1v§();
+         this.§_-2E§ = new Mesh();
          this.§_-2E§.material = new §_-3h§(param1);
          this.§_-2E§.geometry = new §_-90§();
          this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
@@ -415,7 +415,7 @@ package classes
          return param1;
       }
       
-      private function §_-n§(param1:§_-1v§, param2:§_-Lv§) : void
+      private function §_-n§(param1:Mesh, param2:§_-Lv§) : void
       {
          if(param2.§_-IY§)
          {

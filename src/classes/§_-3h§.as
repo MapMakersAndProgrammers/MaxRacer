@@ -2,7 +2,7 @@ package classes
 {
    import §_-9S§.§_-Ip§;
    import §_-9S§.§_-Nx§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.§_-8l§;
    import §_-U§.§_-W§;
    import alternativa.engine3d.alternativa3d;
@@ -72,7 +72,7 @@ package classes
          return _loc5_;
       }
       
-      override alternativa3d function drawMesh(param1:§_-1v§, param2:§_-8l§) : void
+      override alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
       {
          var _loc3_:Context3D = param2.view.§_-2m§;
          if(this.transparent)

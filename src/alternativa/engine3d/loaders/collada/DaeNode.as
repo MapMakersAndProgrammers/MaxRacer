@@ -2,8 +2,8 @@ package alternativa.engine3d.loaders.collada
 {
    import §_-5k§.§_-9f§;
    import §_-KU§.§_-OW§;
-   import §_-LB§.§_-1i§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Skin;
+   import alternativa.engine3d.objects.Mesh;
    import §_-OH§.§_-7z§;
    import §_-OH§.§_-Cs§;
    import §_-OH§.§_-P§;
@@ -333,9 +333,9 @@ package alternativa.engine3d.loaders.collada
          var _loc7_:DaeGeometry = null;
          var _loc8_:§_-9f§ = null;
          var _loc9_:Matrix3D = null;
-         var _loc10_:Vector.<§_-1v§> = null;
+         var _loc10_:Vector.<Mesh> = null;
          var _loc11_:int = 0;
-         var _loc12_:§_-1v§ = null;
+         var _loc12_:Mesh = null;
          var _loc1_:Vector.<DaeObject> = new Vector.<DaeObject>();
          var _loc2_:XMLList = data.children();
          var _loc3_:int = 0;
@@ -411,7 +411,7 @@ package alternativa.engine3d.loaders.collada
       {
          var _loc4_:DaeInstanceController = null;
          var _loc5_:DaeObject = null;
-         var _loc6_:§_-1i§ = null;
+         var _loc6_:Skin = null;
          if(this.§_-GE§ == null)
          {
             return null;
@@ -426,7 +426,7 @@ package alternativa.engine3d.loaders.collada
             _loc5_ = _loc4_.§_-Eq§(this.§_-9x§(_loc4_.data));
             if(_loc5_ != null)
             {
-               _loc6_ = §_-1i§(_loc5_.object);
+               _loc6_ = Skin(_loc5_.object);
                _loc6_.name = _loc4_.node.name;
                _loc1_.push(_loc5_);
             }

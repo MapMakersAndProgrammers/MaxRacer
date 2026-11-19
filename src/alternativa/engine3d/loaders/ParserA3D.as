@@ -3,7 +3,7 @@ package alternativa.engine3d.loaders
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
    import §_-KU§.§_-OW§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-OH§.§_-0h§;
    import §_-OH§.§_-7z§;
    import §_-OH§.§_-8M§;
@@ -165,11 +165,11 @@ package alternativa.engine3d.loaders
                _loc8_ = _loc8_.next;
             }
          }
-         else if(param1 is §_-1v§)
+         else if(param1 is Mesh)
          {
             _loc6_.geometryIndex = param5.length;
-            param5.push(§_-1v§(param1).geometry);
-            _loc9_ = §_-1v§(param1).material as §_-E-§;
+            param5.push(Mesh(param1).geometry);
+            _loc9_ = Mesh(param1).material as §_-E-§;
             if(_loc9_ != null)
             {
                _loc6_.materialIndex = param3.indexOf(_loc9_);
@@ -506,7 +506,7 @@ package alternativa.engine3d.loaders
          var _loc10_:int = 0;
          var _loc11_:int = 0;
          var _loc12_:int = 0;
-         var _loc13_:§_-1v§ = null;
+         var _loc13_:Mesh = null;
          var _loc3_:uint = param1.readUnsignedShort();
          this.§_-JH§ = new Vector.<§_-Ip§>(_loc3_);
          _loc2_ = 0;
@@ -538,7 +538,7 @@ package alternativa.engine3d.loaders
             _loc12_ = param1.readInt();
             if(_loc10_ >= 0)
             {
-               _loc13_ = new §_-1v§();
+               _loc13_ = new Mesh();
                _loc13_.geometry = _loc5_[_loc10_];
                if(_loc12_ > -1)
                {

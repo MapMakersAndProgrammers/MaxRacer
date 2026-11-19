@@ -1,7 +1,7 @@
-package §_-4r§
+package alternativa.engine3d.primitives
 {
    import §_-9S§.§_-Ip§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.Object3D;
    import §_-U§.§_-1§;
    import §_-U§.§_-3o§;
@@ -11,10 +11,10 @@ package §_-4r§
    
    use namespace alternativa3d;
    
-   public class §_-5d§ extends §_-1v§
+   public class Box extends Mesh
    {
       
-      public function §_-5d§(param1:Number = 100, param2:Number = 100, param3:Number = 100, param4:uint = 1, param5:uint = 1, param6:uint = 1, param7:Boolean = false, param8:Boolean = false, param9:§_-Ip§ = null)
+      public function Box(param1:Number = 100, param2:Number = 100, param3:Number = 100, param4:uint = 1, param5:uint = 1, param6:uint = 1, param7:Boolean = false, param8:Boolean = false, param9:§_-Ip§ = null)
       {
          var _loc10_:int = 0;
          var _loc11_:int = 0;
@@ -288,7 +288,7 @@ package §_-4r§
       
       override public function clone() : Object3D
       {
-         var _loc1_:§_-5d§ = new §_-5d§();
+         var _loc1_:Box = new Box();
          _loc1_.cloneBaseProperties(this);
          _loc1_.material = material;
          _loc1_.geometry = geometry;

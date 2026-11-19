@@ -1,6 +1,6 @@
 package classes
 {
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.Object3DContainer;
    import §_-U§.§_-90§;
    import §_-U§.§_-W§;
@@ -23,40 +23,40 @@ package classes
       
       public function §_-O-§(param1:§_-W§, param2:Number)
       {
-         var _loc3_:§_-1v§ = null;
+         var _loc3_:Mesh = null;
          var _loc4_:§_-90§ = null;
          super();
-         _loc3_ = new §_-1v§();
+         _loc3_ = new Mesh();
          _loc4_ = new §_-90§();
          _loc4_.§_-Fy§(Vector.<Number>([-param2,-param2,param2,-param2,-param2,-param2,-param2,param2,-param2,-param2,param2,param2]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
          _loc3_.geometry = _loc4_;
          _loc3_.material = new §_-3k§(param1,§_-GZ§);
          addChild(_loc3_);
-         _loc3_ = new §_-1v§();
+         _loc3_ = new Mesh();
          _loc4_ = new §_-90§();
          _loc4_.§_-Fy§(Vector.<Number>([param2,param2,param2,param2,param2,-param2,param2,-param2,-param2,param2,-param2,param2]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
          _loc3_.geometry = _loc4_;
          _loc3_.material = new §_-3k§(param1,§_-B8§);
          addChild(_loc3_);
-         _loc3_ = new §_-1v§();
+         _loc3_ = new Mesh();
          _loc4_ = new §_-90§();
          _loc4_.§_-Fy§(Vector.<Number>([param2,-param2,param2,param2,-param2,-param2,-param2,-param2,-param2,-param2,-param2,param2]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
          _loc3_.geometry = _loc4_;
          _loc3_.material = new §_-3k§(param1,§_-6O§);
          addChild(_loc3_);
-         _loc3_ = new §_-1v§();
+         _loc3_ = new Mesh();
          _loc4_ = new §_-90§();
          _loc4_.§_-Fy§(Vector.<Number>([-param2,param2,param2,-param2,param2,-param2,param2,param2,-param2,param2,param2,param2]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
          _loc3_.geometry = _loc4_;
          _loc3_.material = new §_-3k§(param1,§_-NA§);
          addChild(_loc3_);
-         _loc3_ = new §_-1v§();
+         _loc3_ = new Mesh();
          _loc4_ = new §_-90§();
          _loc4_.§_-Fy§(Vector.<Number>([-param2,param2,-param2,-param2,-param2,-param2,param2,-param2,-param2,param2,param2,-param2]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
          _loc3_.geometry = _loc4_;
          _loc3_.material = new §_-3k§(param1,§_-9R§);
          addChild(_loc3_);
-         _loc3_ = new §_-1v§();
+         _loc3_ = new Mesh();
          _loc4_ = new §_-90§();
          _loc4_.§_-Fy§(Vector.<Number>([-param2,-param2,param2,-param2,param2,param2,param2,param2,param2,param2,-param2,param2]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
          _loc3_.geometry = _loc4_;

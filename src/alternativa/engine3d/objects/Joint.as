@@ -1,4 +1,4 @@
-package §_-LB§
+package alternativa.engine3d.objects
 {
    import §_-U§.Object3D;
    import alternativa.engine3d.alternativa3d;
@@ -6,12 +6,12 @@ package §_-LB§
    
    use namespace alternativa3d;
    
-   public class §else§ extends Object3D
+   public class Joint extends Object3D
    {
       
       private var §_-7R§:Matrix3D;
       
-      private var §_-N3§:Vector.<§else§>;
+      private var §_-N3§:Vector.<Joint>;
       
       alternativa3d var §_-DQ§:Matrix3D = new Matrix3D();
       
@@ -19,7 +19,7 @@ package §_-LB§
       
       alternativa3d var index:int;
       
-      public function §else§()
+      public function Joint()
       {
          super();
       }
@@ -28,15 +28,15 @@ package §_-LB§
       {
          var _loc3_:int = 0;
          super.cloneBaseProperties(param1);
-         var _loc2_:§else§ = §else§(param1);
+         var _loc2_:Joint = Joint(param1);
          this.§_-8L§ = _loc2_.§_-8L§;
          if(this.§_-8L§ > 0)
          {
-            this.§_-N3§ = new Vector.<§else§>(this.§_-8L§);
+            this.§_-N3§ = new Vector.<Joint>(this.§_-8L§);
             _loc3_ = 0;
             while(_loc3_ < this.§_-8L§)
             {
-               this.§_-N3§[_loc3_] = §else§(_loc2_.§_-N3§[_loc3_].clone());
+               this.§_-N3§[_loc3_] = Joint(_loc2_.§_-N3§[_loc3_].clone());
                _loc3_++;
             }
          }
@@ -48,7 +48,7 @@ package §_-LB§
       
       public function §_-LD§() : void
       {
-         var _loc2_:§else§ = null;
+         var _loc2_:Joint = null;
          var _loc1_:int = 0;
          while(_loc1_ < this.§_-8L§)
          {
@@ -70,7 +70,7 @@ package §_-LB§
          }
       }
       
-      public function §_-A3§(param1:§else§) : §else§
+      public function §_-A3§(param1:Joint) : Joint
       {
          if(param1 == null)
          {
@@ -78,7 +78,7 @@ package §_-LB§
          }
          if(this.§_-N3§ == null)
          {
-            this.§_-N3§ = new Vector.<§else§>();
+            this.§_-N3§ = new Vector.<Joint>();
          }
          this.§_-N3§[this.§_-8L§++] = param1;
          return param1;
@@ -89,7 +89,7 @@ package §_-LB§
          this.§_-7R§ = param1;
       }
       
-      public function §return§(param1:§else§) : §else§
+      public function §return§(param1:Joint) : Joint
       {
          var _loc2_:int = this.§_-N3§.indexOf(param1);
          if(_loc2_ < 0)
@@ -115,7 +115,7 @@ package §_-LB§
          return param1;
       }
       
-      public function §_-6x§(param1:int) : §else§
+      public function §_-6x§(param1:int) : Joint
       {
          return this.§_-N3§[param1];
       }
@@ -127,7 +127,7 @@ package §_-LB§
       
       override public function clone() : Object3D
       {
-         var _loc1_:§else§ = new §else§();
+         var _loc1_:Joint = new Joint();
          _loc1_.cloneBaseProperties(this);
          return _loc1_;
       }

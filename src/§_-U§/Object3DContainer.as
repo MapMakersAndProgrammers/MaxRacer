@@ -434,7 +434,7 @@ package §_-U§
          throw new ArgumentError("Cannot remove child.");
       }
       
-      public function §_-1V§(param1:int) : Object3D
+      public function Mesh(param1:int) : Object3D
       {
          if(param1 < 0)
          {

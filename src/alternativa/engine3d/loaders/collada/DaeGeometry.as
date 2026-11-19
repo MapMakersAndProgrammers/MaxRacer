@@ -1,7 +1,7 @@
 package alternativa.engine3d.loaders.collada
 {
    import §_-9S§.§_-Ip§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.§_-1§;
    import §_-U§.§_-90§;
    import alternativa.engine3d.alternativa3d;
@@ -22,16 +22,16 @@ package alternativa.engine3d.loaders.collada
          this.§_-I1§();
       }
       
-      public function §_-IK§(param1:Object) : §_-1v§
+      public function §_-IK§(param1:Object) : Mesh
       {
          var _loc2_:§_-90§ = null;
-         var _loc3_:§_-1v§ = null;
+         var _loc3_:Mesh = null;
          if(data.mesh.length() > 0)
          {
             _loc2_ = new §_-90§();
             this.§_-KC§(_loc2_,param1);
             this.§_-C5§(_loc2_);
-            _loc3_ = new §_-1v§();
+            _loc3_ = new Mesh();
             _loc3_.geometry = _loc2_;
             _loc3_.material = this.§catch§(param1);
             _loc3_.calculateBounds();
@@ -91,9 +91,9 @@ package alternativa.engine3d.loaders.collada
          return _loc3_;
       }
       
-      public function §_-LJ§(param1:Object) : Vector.<§_-1v§>
+      public function §_-LJ§(param1:Object) : Vector.<Mesh>
       {
-         var _loc2_:Vector.<§_-1v§> = null;
+         var _loc2_:Vector.<Mesh> = null;
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          var _loc5_:§_-90§ = null;
@@ -101,10 +101,10 @@ package alternativa.engine3d.loaders.collada
          var _loc7_:Vector.<DaeVertex> = null;
          var _loc8_:DaePrimitive = null;
          var _loc9_:DaeInstanceMaterial = null;
-         var _loc10_:§_-1v§ = null;
+         var _loc10_:Mesh = null;
          if(data.mesh.length() > 0)
          {
-            _loc2_ = new Vector.<§_-1v§>();
+            _loc2_ = new Vector.<Mesh>();
             this.vertices.§_-JN§();
             _loc3_ = 0;
             _loc4_ = int(this.§_-F4§.length);
@@ -121,7 +121,7 @@ package alternativa.engine3d.loaders.collada
                   _loc9_ = param1[_loc8_.materialSymbol];
                   _loc8_.§_-KC§(_loc5_,_loc6_,_loc7_,_loc9_);
                   this.§_-C5§(_loc5_);
-                  _loc10_ = new §_-1v§();
+                  _loc10_ = new Mesh();
                   _loc10_.geometry = _loc5_;
                   _loc10_.material = _loc9_ == null ? null : _loc9_.material.material;
                   _loc10_.calculateBounds();

@@ -2,7 +2,7 @@ package classes
 {
    import alternativa.physics.collision.primitives.CollisionBox;
    import alternativa.physics.collision.primitives.CollisionRect;
-   import §_-4r§.§_-5d§;
+   import alternativa.engine3d.primitives.Box;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import §_-9S§.§_-E-§;
@@ -10,7 +10,7 @@ package classes
    import §_-C4§.§_-3N§;
    import alternativa.engine3d.loaders.ParserCollada;
    import alternativa.engine3d.loaders.ParserA3D;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
    import §_-U§.§_-1§;
@@ -164,7 +164,7 @@ package classes
          _loc4_.load(new URLRequest(this.§_-EK§ + this.§_-99§));
       }
       
-      private function §_-2i§(param1:§_-1v§, param2:Vector.<§_-3N§>) : void
+      private function §_-2i§(param1:Mesh, param2:Vector.<§_-3N§>) : void
       {
          var _loc3_:§_-6j§ = null;
          var _loc4_:§_-1§ = null;
@@ -177,7 +177,7 @@ package classes
          var _loc11_:CollisionRect = null;
          var _loc12_:Matrix4 = null;
          var _loc13_:Matrix4 = null;
-         var _loc14_:§_-1v§ = null;
+         var _loc14_:Mesh = null;
          var _loc15_:Vector3 = null;
          param1.geometry.§_-DI§(0.1,Number.MAX_VALUE);
          param1.geometry.§continue§(0.1,Number.MAX_VALUE,0.1);
@@ -211,7 +211,7 @@ package classes
                _loc12_.append(_loc13_);
                _loc11_.transform.copy(_loc12_);
                param2.push(_loc11_);
-               _loc14_ = new §_-1v§();
+               _loc14_ = new Mesh();
                _loc14_.material = debugMaterial2;
                _loc14_.geometry = new §_-90§();
                _loc14_.geometry.§_-Fy§(Vector.<Number>([-_loc10_.x,_loc10_.y,0,-_loc10_.x,-_loc10_.y,0,_loc10_.x,-_loc10_.y,0,_loc10_.x,_loc10_.y,0]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
@@ -228,7 +228,7 @@ package classes
          }
       }
       
-      private function §_-Gg§(param1:§_-1v§) : CollisionBox
+      private function §_-Gg§(param1:Mesh) : CollisionBox
       {
          param1.calculateBounds();
          var _loc2_:Vector3 = new Vector3((param1.boundMaxX - param1.boundMinX) / 2,(param1.boundMaxY - param1.boundMinY) / 2,(param1.boundMaxZ - param1.boundMinZ) / 2);
@@ -254,7 +254,7 @@ package classes
          _loc6_.k = _loc5_[10];
          _loc6_.l = _loc5_[14];
          _loc3_.transform.copy(_loc6_);
-         var _loc7_:§_-1v§ = new §_-5d§(_loc2_.x * 2,_loc2_.y * 2,_loc2_.z * 2,1,1,1,false,false,§_-OC§);
+         var _loc7_:Mesh = new Box(_loc2_.x * 2,_loc2_.y * 2,_loc2_.z * 2,1,1,1,false,false,§_-OC§);
          _loc7_.matrix = _loc4_;
          this.§_-NK§.addChild(_loc7_);
          return _loc3_;
@@ -423,9 +423,9 @@ package classes
          var _loc7_:Texture = null;
          var _loc8_:Texture = null;
          var _loc9_:Texture = null;
-         var _loc10_:§_-1v§ = null;
+         var _loc10_:Mesh = null;
          var _loc11_:§_-5A§ = null;
-         var _loc12_:§_-1v§ = null;
+         var _loc12_:Mesh = null;
          var _loc1_:Dictionary = new Dictionary();
          for each(_loc4_ in this.§_-KN§.§_-JH§)
          {
@@ -465,7 +465,7 @@ package classes
          this.§_-2o§ = new Vector.<§_-3N§>();
          for each(_loc5_ in this.§_-KN§.§_-7u§)
          {
-            _loc10_ = _loc5_ as §_-1v§;
+            _loc10_ = _loc5_ as Mesh;
             if(_loc10_ != null)
             {
                if(_loc10_.name.toLowerCase().indexOf("box") >= 0)
@@ -483,7 +483,7 @@ package classes
                   if(_loc10_.material is §_-5A§)
                   {
                      _loc11_ = _loc10_.material as §_-5A§;
-                     _loc12_ = _loc10_.clone() as §_-1v§;
+                     _loc12_ = _loc10_.clone() as Mesh;
                      _loc12_.material = new §_-5A§(this.view,_loc11_.§ in§,_loc11_.§_-D§,_loc11_.§_-6P§,!_loc11_.transparent,_loc11_.§_-O5§);
                      this.§_-06§.addChild(_loc12_);
                   }

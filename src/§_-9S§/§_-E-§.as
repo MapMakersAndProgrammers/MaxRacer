@@ -1,9 +1,9 @@
 package §_-9S§
 {
    import §_-5k§.§_-9F§;
-   import §_-LB§.§_-1i§;
-   import §_-LB§.§_-1v§;
-   import §_-LB§.§else§;
+   import alternativa.engine3d.objects.Skin;
+   import alternativa.engine3d.objects.Mesh;
+   import alternativa.engine3d.objects.Joint;
    import §_-U§.§_-8l§;
    import §_-U§.§_-Bm§;
    import alternativa.engine3d.alternativa3d;
@@ -129,7 +129,7 @@ package §_-9S§
          return this.opacity3D != null;
       }
       
-      override alternativa3d function drawSkin(param1:§_-1i§, param2:§_-8l§, param3:Vector.<§else§>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      override alternativa3d function drawSkin(param1:Skin, param2:§_-8l§, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
       {
          var _loc11_:§_-9F§ = null;
          var _loc12_:§_-9F§ = null;
@@ -363,7 +363,7 @@ package §_-9S§
          return _loc4_ + "mov oc, ft0";
       }
       
-      override alternativa3d function drawMesh(param1:§_-1v§, param2:§_-8l§) : void
+      override alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
       {
          var _loc5_:§_-9F§ = null;
          var _loc6_:§_-9F§ = null;
@@ -554,5 +554,5 @@ package §_-9S§
    }
 }
 
-§else§;
+Joint;
 

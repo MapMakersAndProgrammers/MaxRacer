@@ -14,7 +14,7 @@ package §break§
       
       public static var §_-Fd§:Boolean = false;
       
-      private const §_-5D§:String = "rtmfp://p2p.rtmfp.net/";
+      private const Box:String = "rtmfp://p2p.rtmfp.net/";
       
       private const §_-7f§:String = "2237f854c6a521b2abdbe8ef-14778a1f3679";
       
@@ -41,7 +41,7 @@ package §break§
       {
          this.§_-8j§ = new NetConnection();
          this.§_-8j§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
-         this.§_-8j§.connect(this.§_-5D§ + this.§_-7f§);
+         this.§_-8j§.connect(this.Box + this.§_-7f§);
          this.§_-Eh§(§_-8G§.§_-FO§);
       }
       

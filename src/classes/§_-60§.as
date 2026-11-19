@@ -1,6 +1,6 @@
 package classes
 {
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.Object3DContainer;
    import §_-U§.§_-90§;
    import §_-U§.§_-W§;
@@ -12,7 +12,7 @@ package classes
       
       private var §_-JK§:§_-Bo§;
       
-      private var §_-58§:§_-1v§;
+      private var §_-58§:Mesh;
       
       private var §_-5w§:Number;
       
@@ -29,7 +29,7 @@ package classes
          this.§_-JK§.skin.rotationY = Math.PI;
          this.§_-JK§.skin.z = -8.6;
          addChild(this.§_-JK§.skin);
-         this.§_-58§ = new §_-1v§();
+         this.§_-58§ = new Mesh();
          this.§_-58§.geometry = new §_-90§();
          var _loc5_:Number = 500;
          var _loc6_:Number = 40;

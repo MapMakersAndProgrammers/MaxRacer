@@ -3,7 +3,7 @@ package §_-U§
    import §_-5k§.§_-9F§;
    import §_-5k§.§_-I2§;
    import §_-9S§.§_-Ip§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.alternativa3d;
    import flash.display.Bitmap;
    import flash.display.BitmapData;
@@ -30,7 +30,7 @@ package §_-U§
       
       private static const cachedContext3dCachedPrograms:Dictionary = new Dictionary(true);
       
-      private static var planeMesh:§_-1v§ = createPlaneMesh();
+      private static var planeMesh:Mesh = createPlaneMesh();
       
       public var farClipping:Number;
       
@@ -123,9 +123,9 @@ package §_-U§
          this.farClipping = param2;
       }
       
-      private static function createPlaneMesh() : §_-1v§
+      private static function createPlaneMesh() : Mesh
       {
-         var _loc1_:§_-1v§ = new §_-1v§();
+         var _loc1_:Mesh = new Mesh();
          var _loc2_:§_-90§ = new §_-90§();
          _loc2_.§_-KW§(_loc2_.§_-1a§(-1,1,0,0,1),_loc2_.§_-1a§(1,1,0,1,1),_loc2_.§_-1a§(1,-1,0,1,0),_loc2_.§_-1a§(-1,-1,0,0,0));
          _loc1_.geometry = _loc2_;

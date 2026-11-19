@@ -1,6 +1,6 @@
 package classes
 {
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.§_-1§;
    import §_-U§.§_-6j§;
    import §_-U§.§_-90§;
@@ -215,7 +215,7 @@ package classes
          return _loc9_;
       }
       
-      public static function §_-Aj§(param1:§_-1v§) : void
+      public static function §_-Aj§(param1:Mesh) : void
       {
          var _loc5_:§_-1§ = null;
          var _loc2_:Number = (param1.boundMaxX + param1.boundMinX) / 2;

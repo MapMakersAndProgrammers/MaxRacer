@@ -1,7 +1,7 @@
 package §_-U§
 {
    import §_-9S§.§_-Nx§;
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.Context3DProgramType;
@@ -57,7 +57,7 @@ package §_-U§
          return _loc7_;
       }
       
-      alternativa3d function §_-1p§(param1:Context3D, param2:§_-1v§) : void
+      alternativa3d function §_-1p§(param1:Context3D, param2:Mesh) : void
       {
          param1.setVertexBufferAt(0,param2.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          this.§_-5-§(param1,param2,4,5,0);

@@ -1,7 +1,7 @@
 package §_-KU§
 {
-   import §_-LB§.§_-1i§;
-   import §_-LB§.§else§;
+   import alternativa.engine3d.objects.Skin;
+   import alternativa.engine3d.objects.Joint;
    import §_-OH§.§_-7z§;
    import §_-U§.Object3DContainer;
    import alternativa.engine3d.alternativa3d;
@@ -383,17 +383,17 @@ package §_-KU§
       
       private function §_-3t§(param1:Object) : int
       {
-         if(param1 is §else§)
+         if(param1 is Joint)
          {
-            return §else§(param1).§_-Mv§;
+            return Joint(param1).§_-Mv§;
          }
          if(param1 is Object3DContainer)
          {
             return Object3DContainer(param1).numChildren;
          }
-         if(param1 is §_-1i§)
+         if(param1 is Skin)
          {
-            return §_-1i§(param1).§_-Mv§;
+            return Skin(param1).§_-Mv§;
          }
          return 0;
       }
@@ -405,17 +405,17 @@ package §_-KU§
       
       private function §_-1V§(param1:Object, param2:int) : Object
       {
-         if(param1 is §else§)
+         if(param1 is Joint)
          {
-            return §else§(param1).§_-6x§(param2);
+            return Joint(param1).§_-6x§(param2);
          }
          if(param1 is Object3DContainer)
          {
             return Object3DContainer(param1).§_-1V§(param2);
          }
-         if(param1 is §_-1i§)
+         if(param1 is Skin)
          {
-            return §_-1i§(param1).§_-6x§(param2);
+            return Skin(param1).§_-6x§(param2);
          }
          return null;
       }

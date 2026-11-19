@@ -1,4 +1,4 @@
-package §_-LB§
+package alternativa.engine3d.objects
 {
    import §_-U§.Object3D;
    import §_-U§.§_-1§;
@@ -16,26 +16,26 @@ package §_-LB§
    
    use namespace alternativa3d;
    
-   public class §_-1i§ extends §_-1v§
+   public class Skin extends Mesh
    {
       
       alternativa3d var §_-3X§:Vector.<IndexBuffer3D>;
       
       alternativa3d var §_-Nj§:Vector.<int>;
       
-      alternativa3d var §_-MJ§:§else§ = new §else§();
+      alternativa3d var §_-MJ§:Joint = new Joint();
       
       alternativa3d var §_-JI§:Vector.<int>;
       
-      alternativa3d var §_-Nf§:Vector.<Vector.<§else§>>;
+      alternativa3d var §_-Nf§:Vector.<Vector.<Joint>>;
       
       alternativa3d var §_-Df§:Vector.<VertexBuffer3D>;
       
       public var §_-LZ§:int = 27;
       
-      public var §_-3u§:Vector.<§else§>;
+      public var §_-3u§:Vector.<Joint>;
       
-      public function §_-1i§()
+      public function Skin()
       {
          super();
       }
@@ -102,7 +102,7 @@ package §_-LB§
          var _loc21_:int = 0;
          var _loc22_:Number = NaN;
          var _loc23_:int = 0;
-         var _loc24_:§else§ = null;
+         var _loc24_:Joint = null;
          var _loc25_:Number = NaN;
          var _loc26_:§_-3o§ = null;
          var _loc27_:Vector3D = null;
@@ -262,7 +262,7 @@ package §_-LB§
       
       override public function clone() : Object3D
       {
-         var _loc1_:§_-1i§ = new §_-1i§();
+         var _loc1_:Skin = new Skin();
          _loc1_.cloneBaseProperties(this);
          return _loc1_;
       }
@@ -279,7 +279,7 @@ package §_-LB§
          var _loc10_:int = 0;
          var _loc11_:Number = NaN;
          var _loc12_:int = 0;
-         var _loc13_:§else§ = null;
+         var _loc13_:Joint = null;
          var _loc14_:Number = NaN;
          if(geometry != null)
          {
@@ -350,35 +350,35 @@ package §_-LB§
       override protected function cloneBaseProperties(param1:Object3D) : void
       {
          super.cloneBaseProperties(param1);
-         var _loc2_:§_-1i§ = §_-1i§(param1);
-         this.§_-MJ§ = §else§(_loc2_.§_-MJ§.clone());
+         var _loc2_:Skin = Skin(param1);
+         this.§_-MJ§ = Joint(_loc2_.§_-MJ§.clone());
          this.§_-LZ§ = _loc2_.§_-LZ§;
          if(_loc2_.§_-3u§ != null)
          {
-            this.§_-3u§ = new Vector.<§else§>().concat(_loc2_.§_-3u§);
+            this.§_-3u§ = new Vector.<Joint>().concat(_loc2_.§_-3u§);
             this.§_-1D§(this.§_-MJ§,_loc2_.§_-MJ§);
          }
       }
       
-      public function §return§(param1:§else§) : §else§
+      public function §return§(param1:Joint) : Joint
       {
          return this.§_-MJ§.§return§(param1);
       }
       
-      public function §_-6x§(param1:int) : §else§
+      public function §_-6x§(param1:int) : Joint
       {
          return this.§_-MJ§.§_-6x§(param1);
       }
       
-      public function §_-A3§(param1:§else§) : §else§
+      public function §_-A3§(param1:Joint) : Joint
       {
          return this.§_-MJ§.§_-A3§(param1);
       }
       
-      private function §_-1D§(param1:§else§, param2:§else§) : void
+      private function §_-1D§(param1:Joint, param2:Joint) : void
       {
-         var _loc5_:§else§ = null;
-         var _loc6_:§else§ = null;
+         var _loc5_:Joint = null;
+         var _loc6_:Joint = null;
          var _loc7_:int = 0;
          var _loc3_:int = 0;
          var _loc4_:int = param1.§_-Mv§;
@@ -402,7 +402,7 @@ package §_-LB§
          var _loc4_:int = 0;
          var _loc5_:* = undefined;
          var _loc6_:* = undefined;
-         var _loc7_:§else§ = null;
+         var _loc7_:Joint = null;
          var _loc8_:int = 0;
          var _loc9_:* = 0;
          var _loc10_:§_-6j§ = null;
@@ -414,10 +414,10 @@ package §_-LB§
          var _loc23_:Dictionary = null;
          var _loc24_:Dictionary = null;
          var _loc25_:Boolean = false;
-         var _loc26_:§else§ = null;
+         var _loc26_:Joint = null;
          var _loc27_:Dictionary = null;
          var _loc28_:Dictionary = null;
-         var _loc29_:Vector.<§else§> = null;
+         var _loc29_:Vector.<Joint> = null;
          var _loc30_:§_-1§ = null;
          var _loc31_:int = 0;
          var _loc32_:int = 0;
@@ -555,7 +555,7 @@ package §_-LB§
             while(_loc25_);
          }
          var _loc18_:int = 0;
-         this.§_-Nf§ = new Vector.<Vector.<§else§>>();
+         this.§_-Nf§ = new Vector.<Vector.<Joint>>();
          this.§_-Df§ = new Vector.<VertexBuffer3D>();
          this.§_-3X§ = new Vector.<IndexBuffer3D>();
          this.§_-Nj§ = new Vector.<int>();
@@ -565,7 +565,7 @@ package §_-LB§
          {
             _loc27_ = new Dictionary();
             _loc28_ = new Dictionary();
-            _loc29_ = new Vector.<§else§>();
+            _loc29_ = new Vector.<Joint>();
             for(_loc6_ in _loc15_[_loc3_])
             {
                _loc7_ = _loc6_;

@@ -1,6 +1,6 @@
 package §_-9S§
 {
-   import §_-LB§.§_-1v§;
+   import alternativa.engine3d.objects.Mesh;
    import §_-U§.§_-8l§;
    import alternativa.engine3d.alternativa3d;
    import flash.display.BitmapData;
@@ -88,7 +88,7 @@ package §_-9S§
          return this.§_-ME§(param1,param2,param3,param3,param3,param4);
       }
       
-      override alternativa3d function drawMesh(param1:§_-1v§, param2:§_-8l§) : void
+      override alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
       {
          var _loc3_:Context3D = param2.view.§_-OJ§;
          var _loc4_:Boolean = param1.useShadows && param2.numDirectionalLights > 0;
