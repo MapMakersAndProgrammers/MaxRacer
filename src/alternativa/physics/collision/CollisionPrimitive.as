@@ -1,11 +1,11 @@
-package §_-C4§
+package alternativa.physics.collision
 {
    import §_-64§.Body;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import §_-F7§.§_-8N§;
    
-   public class §_-3N§
+   public class CollisionPrimitive
    {
       
       public static const §_-9U§:int = 1;
@@ -22,7 +22,7 @@ package §_-C4§
       
       public var §_-5J§:int;
       
-      public var §_-Eo§:§_-Iv§;
+      public var §_-Eo§:IRaycastFilter;
       
       public var body:Body;
       
@@ -32,7 +32,7 @@ package §_-C4§
       
       public var §_-H7§:§_-8N§ = new §_-8N§();
       
-      public function §_-3N§(param1:int, param2:int)
+      public function CollisionPrimitive(param1:int, param2:int)
       {
          super();
          this.type = param1;
@@ -73,13 +73,13 @@ package §_-C4§
          return -1;
       }
       
-      public function clone() : §_-3N§
+      public function clone() : CollisionPrimitive
       {
-         var _loc1_:§_-3N§ = this.createPrimitive();
+         var _loc1_:CollisionPrimitive = this.createPrimitive();
          return _loc1_.copyFrom(this);
       }
       
-      public function copyFrom(param1:§_-3N§) : §_-3N§
+      public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive
       {
          if(param1 == null)
          {
@@ -98,9 +98,9 @@ package §_-C4§
          return "[CollisionPrimitive type=" + this.type + "]";
       }
       
-      protected function createPrimitive() : §_-3N§
+      protected function createPrimitive() : CollisionPrimitive
       {
-         return new §_-3N§(this.type,this.§_-5J§);
+         return new CollisionPrimitive(this.type,this.§_-5J§);
       }
    }
 }

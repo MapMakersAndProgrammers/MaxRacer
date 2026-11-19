@@ -1,8 +1,8 @@
-package §_-C4§
+package alternativa.physics.collision
 {
    import §_-F7§.§_-8N§;
    
-   public class §_-CO§
+   public class CollisionKdNode
    {
       
       public var indices:Vector.<int>;
@@ -11,7 +11,7 @@ package §_-C4§
       
       public var §_-96§:§_-8N§;
       
-      public var parent:§_-CO§;
+      public var parent:CollisionKdNode;
       
       public var §_-Ah§:CollisionKdTree2D;
       
@@ -19,11 +19,11 @@ package §_-C4§
       
       public var §_-Mo§:Number;
       
-      public var §_-8P§:§_-CO§;
+      public var §_-8P§:CollisionKdNode;
       
-      public var §_-Ov§:§_-CO§;
+      public var §_-Ov§:CollisionKdNode;
       
-      public function §_-CO§()
+      public function CollisionKdNode()
       {
          super();
       }

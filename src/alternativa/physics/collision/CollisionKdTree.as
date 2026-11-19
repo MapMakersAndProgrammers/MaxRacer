@@ -1,8 +1,8 @@
-package §_-C4§
+package alternativa.physics.collision
 {
    import §_-F7§.§_-8N§;
    
-   public class §_-4a§
+   public class CollisionKdTree
    {
       
       private static const §_-IB§:§_-8N§ = new §_-8N§();
@@ -21,9 +21,9 @@ package §_-C4§
       
       public var §_-Ge§:int = 1;
       
-      public var §_-2T§:§_-CO§;
+      public var §_-2T§:CollisionKdNode;
       
-      public var §_-Gx§:Vector.<§_-3N§>;
+      public var §_-Gx§:Vector.<CollisionPrimitive>;
       
       public var §_-G9§:int;
       
@@ -35,18 +35,18 @@ package §_-C4§
       
       private var §_-2V§:Number;
       
-      public function §_-4a§()
+      public function CollisionKdTree()
       {
          super();
       }
       
-      public function §_-5U§(param1:Vector.<§_-3N§>, param2:§_-8N§ = null) : void
+      public function §_-5U§(param1:Vector.<CollisionPrimitive>, param2:§_-8N§ = null) : void
       {
-         var _loc5_:§_-3N§ = null;
+         var _loc5_:CollisionPrimitive = null;
          var _loc6_:§_-8N§ = null;
          this.§_-Gx§ = param1.concat();
          this.§_-G9§ = this.§_-Gx§.length;
-         this.§_-2T§ = new §_-CO§();
+         this.§_-2T§ = new CollisionKdNode();
          this.§_-2T§.indices = new Vector.<int>();
          var _loc3_:§_-8N§ = this.§_-2T§.§_-96§ = param2 != null ? param2 : new §_-8N§();
          var _loc4_:int = 0;
@@ -63,7 +63,7 @@ package §_-C4§
          §_-Ii§.length = §_-2q§.length = §_-Du§.length = 0;
       }
       
-      private function §_-47§(param1:§_-CO§) : void
+      private function §_-47§(param1:CollisionKdNode) : void
       {
          var _loc4_:§_-8N§ = null;
          var _loc6_:int = 0;
@@ -192,10 +192,10 @@ package §_-C4§
          var _loc12_:Boolean = this.§_-17§ == 1;
          param1.§finally§ = this.§_-17§;
          param1.§_-Mo§ = this.§_-6I§;
-         param1.§_-Ov§ = new §_-CO§();
+         param1.§_-Ov§ = new CollisionKdNode();
          param1.§_-Ov§.parent = param1;
          param1.§_-Ov§.§_-96§ = _loc4_.clone();
-         param1.§_-8P§ = new §_-CO§();
+         param1.§_-8P§ = new CollisionKdNode();
          param1.§_-8P§.parent = param1;
          param1.§_-8P§.§_-96§ = _loc4_.clone();
          if(_loc11_)
@@ -283,7 +283,7 @@ package §_-C4§
          }
       }
       
-      private function §_-Ai§(param1:§_-CO§, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
+      private function §_-Ai§(param1:CollisionKdNode, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
       {
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
@@ -371,7 +371,7 @@ package §_-C4§
          this.§_-Ep§("",this.§_-2T§);
       }
       
-      private function §_-Ep§(param1:String, param2:§_-CO§) : void
+      private function §_-Ep§(param1:String, param2:CollisionKdNode) : void
       {
          if(param2 == null)
          {

@@ -7,13 +7,13 @@ package classes
    import §_-64§.§_-I4§;
    import §_-64§.§_-Ls§;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-0M§;
-   import §_-C4§.§_-3N§;
-   import §_-C4§.§_-4a§;
-   import §_-C4§.§_-5H§;
-   import §_-C4§.§_-7c§;
-   import §_-C4§.§_-BU§;
-   import §_-C4§.§_-CO§;
+   import alternativa.physics.collision.IBodyCollisionFilter;
+   import alternativa.physics.collision.CollisionPrimitive;
+   import alternativa.physics.collision.CollisionKdTree;
+   import alternativa.physics.collision.ICollider;
+   import alternativa.physics.collision.§_-7c§;
+   import alternativa.physics.collision.ICollisionDetector;
+   import alternativa.physics.collision.CollisionKdNode;
    import §_-DF§.§_-6b§;
    import §_-DF§.§_-E9§;
    import §_-DF§.§_-Iu§;
@@ -22,14 +22,14 @@ package classes
    import §_-F7§.§_-Bk§;
    import flash.utils.Dictionary;
    
-   public class §_-DK§ implements §_-BU§
+   public class §_-DK§ implements ICollisionDetector
    {
       
       private var §_-Hs§:§_-8N§ = new §_-8N§();
       
       private var §_-83§:§_-F5§ = new §_-F5§();
       
-      private var §_-r§:§_-4a§;
+      private var §_-r§:CollisionKdTree;
       
       private var §_-H1§:§_-F5§;
       
@@ -50,12 +50,12 @@ package classes
       public function §_-DK§()
       {
          super();
-         this.§_-r§ = new §_-4a§();
+         this.§_-r§ = new CollisionKdTree();
          this.§_-H1§ = new §_-F5§();
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-9U§,new §_-6b§());
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-4v§,new §_-Iu§());
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-Cj§,new §_-LC§());
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-J4§,new §_-E9§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new §_-6b§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new §_-Iu§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new §_-LC§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new §_-E9§());
       }
       
       public function §_-E6§(param1:§_-HX§) : §_-HX§
@@ -106,12 +106,12 @@ package classes
          return param1;
       }
       
-      private function §_-O7§(param1:Vector.<§_-3N§>, param2:Vector.<§_-3N§>, param3:§_-HX§) : §_-HX§
+      private function §_-O7§(param1:Vector.<CollisionPrimitive>, param2:Vector.<CollisionPrimitive>, param3:§_-HX§) : §_-HX§
       {
-         var _loc7_:§_-3N§ = null;
+         var _loc7_:CollisionPrimitive = null;
          var _loc8_:int = 0;
-         var _loc9_:§_-3N§ = null;
-         var _loc10_:§_-0M§ = null;
+         var _loc9_:CollisionPrimitive = null;
+         var _loc10_:IBodyCollisionFilter = null;
          var _loc4_:int = int(param1.length);
          var _loc5_:int = int(param2.length);
          var _loc6_:int = 0;
@@ -143,11 +143,11 @@ package classes
          return param3;
       }
       
-      private function §_-L3§(param1:§_-CO§, param2:§_-3N§, param3:§_-HX§) : §_-HX§
+      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:§_-HX§) : §_-HX§
       {
          var _loc4_:Number = NaN;
          var _loc5_:Number = NaN;
-         var _loc6_:Vector.<§_-3N§> = null;
+         var _loc6_:Vector.<CollisionPrimitive> = null;
          var _loc7_:Vector.<int> = null;
          var _loc8_:* = 0;
          if(param1.indices != null)
@@ -197,12 +197,12 @@ package classes
          return param3;
       }
       
-      public function §_-DX§(param1:§_-3N§) : Boolean
+      public function §_-DX§(param1:CollisionPrimitive) : Boolean
       {
          return this.§_-5§(param1,this.§_-r§.§_-2T§);
       }
       
-      public function §_-2J§(param1:§_-3N§, param2:§_-3N§) : Boolean
+      public function §_-2J§(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
       {
          if((param1.§_-5J§ & param2.§_-5J§) == 0)
          {
@@ -217,7 +217,7 @@ package classes
             return false;
          }
          var _loc3_:int = param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type;
-         var _loc4_:§_-5H§ = this.§_-3b§[_loc3_];
+         var _loc4_:ICollider = this.§_-3b§[_loc3_];
          if(_loc4_ != null && _loc4_.haveCollision(param1,param2))
          {
             if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
@@ -244,7 +244,7 @@ package classes
          var _loc12_:Body = null;
          var _loc13_:§_-8N§ = null;
          var _loc14_:§_-Ls§ = null;
-         var _loc15_:§_-3N§ = null;
+         var _loc15_:CollisionPrimitive = null;
          var _loc16_:Number = NaN;
          var _loc7_:Number = param1.x + param2.x * param4;
          var _loc8_:Number = param1.y + param2.y * param4;
@@ -339,11 +339,11 @@ package classes
          return true;
       }
       
-      private function §_-5§(param1:§_-3N§, param2:§_-CO§) : Boolean
+      private function §_-5§(param1:CollisionPrimitive, param2:CollisionKdNode) : Boolean
       {
          var _loc3_:Number = NaN;
          var _loc4_:Number = NaN;
-         var _loc5_:Vector.<§_-3N§> = null;
+         var _loc5_:Vector.<CollisionPrimitive> = null;
          var _loc6_:Vector.<int> = null;
          var _loc7_:* = 0;
          if(param2.indices != null)
@@ -402,9 +402,9 @@ package classes
          return false;
       }
       
-      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<§_-3N§>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
+      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
       {
-         var _loc11_:§_-3N§ = null;
+         var _loc11_:CollisionPrimitive = null;
          var _loc12_:Number = NaN;
          var _loc8_:int = int(param5.length);
          var _loc9_:Number = 1e+308;
@@ -440,14 +440,14 @@ package classes
          return true;
       }
       
-      private function §var §(param1:§_-CO§, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
+      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
       {
          var _loc10_:Number = NaN;
-         var _loc11_:§_-CO§ = null;
+         var _loc11_:CollisionKdNode = null;
          var _loc12_:Boolean = false;
-         var _loc13_:§_-CO§ = null;
+         var _loc13_:CollisionKdNode = null;
          var _loc14_:* = 0;
-         var _loc15_:§_-3N§ = null;
+         var _loc15_:CollisionPrimitive = null;
          if(param1.indices != null && this.§_-CE§(param2,param4,param5,this.§_-r§.§_-Gx§,param1.indices,param8,param9))
          {
             return true;
@@ -566,7 +566,7 @@ package classes
          return param3;
       }
       
-      public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
       {
          var _loc6_:Body = null;
          var _loc7_:Body = null;
@@ -585,7 +585,7 @@ package classes
             return false;
          }
          var _loc4_:int = param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type;
-         var _loc5_:§_-5H§ = this.§_-3b§[_loc4_];
+         var _loc5_:ICollider = this.§_-3b§[_loc4_];
          if(_loc5_ != null && _loc5_.getContact(param1,param2,param3))
          {
             if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
@@ -625,12 +625,12 @@ package classes
          return false;
       }
       
-      public function §extends§(param1:Vector.<§_-3N§>, param2:§_-8N§ = null) : void
+      public function §extends§(param1:Vector.<CollisionPrimitive>, param2:§_-8N§ = null) : void
       {
          this.§_-r§.§_-5U§(param1,param2);
       }
       
-      private function §_-Ag§(param1:int, param2:int, param3:§_-5H§) : void
+      private function §_-Ag§(param1:int, param2:int, param3:ICollider) : void
       {
          this.§_-3b§[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
       }

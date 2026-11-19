@@ -1,12 +1,12 @@
 package §_-F7§
 {
    import alternativa.math.Vector3;
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    
    public class §_-Bk§
    {
       
-      public var primitive:§_-3N§;
+      public var primitive:CollisionPrimitive;
       
       public var pos:Vector3 = new Vector3();
       

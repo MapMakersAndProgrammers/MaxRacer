@@ -2,10 +2,10 @@ package §_-DF§
 {
    import §_-64§.§_-HX§;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-3N§;
-   import §_-C4§.§_-5H§;
+   import alternativa.physics.collision.CollisionPrimitive;
+   import alternativa.physics.collision.ICollider;
    
-   public class §_-02§ implements §_-5H§
+   public class §_-02§ implements ICollider
    {
       
       public function §_-02§()
@@ -13,12 +13,12 @@ package §_-DF§
          super();
       }
       
-      public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
       {
          return false;
       }
       
-      public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
+      public function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
       {
          return false;
       }

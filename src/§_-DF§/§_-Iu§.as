@@ -6,7 +6,7 @@ package §_-DF§
    import §_-64§.§_-I4§;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    
    public class §_-Iu§ extends §_-02§
    {
@@ -49,7 +49,7 @@ package §_-DF§
          }
       }
       
-      override public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
       {
          var _loc5_:CollisionRect = null;
          if(!this.haveCollision(param1,param2))
@@ -92,7 +92,7 @@ package §_-DF§
          return true;
       }
       
-      override public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
+      override public function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
       {
          var _loc3_:CollisionBox = null;
          var _loc4_:CollisionRect = null;

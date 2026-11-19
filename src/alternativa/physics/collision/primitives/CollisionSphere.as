@@ -1,10 +1,10 @@
 package alternativa.physics.collision.primitives
 {
    import alternativa.math.Vector3;
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    import §_-F7§.§_-8N§;
    
-   public class CollisionSphere extends §_-3N§
+   public class CollisionSphere extends CollisionPrimitive
    {
       
       public var r:Number = 0;
@@ -45,7 +45,7 @@ package alternativa.physics.collision.primitives
          return -(_loc8_ + Math.sqrt(_loc10_)) / _loc9_;
       }
       
-      override public function copyFrom(param1:§_-3N§) : §_-3N§
+      override public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive
       {
          var _loc2_:CollisionSphere = param1 as CollisionSphere;
          if(_loc2_ == null)
@@ -57,7 +57,7 @@ package alternativa.physics.collision.primitives
          return this;
       }
       
-      override protected function createPrimitive() : §_-3N§
+      override protected function createPrimitive() : CollisionPrimitive
       {
          return new CollisionSphere(this.r,§_-5J§);
       }

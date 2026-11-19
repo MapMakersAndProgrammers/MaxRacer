@@ -5,10 +5,10 @@ package §_-DF§
    import §_-64§.§_-HX§;
    import §_-64§.§_-I4§;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-3N§;
-   import §_-C4§.§_-5H§;
+   import alternativa.physics.collision.CollisionPrimitive;
+   import alternativa.physics.collision.ICollider;
    
-   public class §_-E9§ implements §_-5H§
+   public class §_-E9§ implements ICollider
    {
       
       private var §_-70§:Vector3 = new Vector3();
@@ -24,7 +24,7 @@ package §_-DF§
          super();
       }
       
-      public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
       {
          var _loc5_:CollisionBox = null;
          var _loc4_:CollisionSphere = param1 as CollisionSphere;
@@ -101,7 +101,7 @@ package §_-DF§
          return true;
       }
       
-      public function haveCollision(param1:§_-3N§, param2:§_-3N§) : Boolean
+      public function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
       {
          var _loc4_:CollisionBox = null;
          var _loc3_:CollisionSphere = param1 as CollisionSphere;

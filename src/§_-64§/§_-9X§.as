@@ -1,6 +1,6 @@
 package §_-64§
 {
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    
    public class §_-9X§
    {
@@ -16,7 +16,7 @@ package §_-64§
          super();
       }
       
-      public function append(param1:§_-3N§) : void
+      public function append(param1:CollisionPrimitive) : void
       {
          var _loc2_:§_-Ls§ = §_-Ls§.§_-9-§(param1);
          if(this.head == null)
@@ -32,7 +32,7 @@ package §_-64§
          ++this.§_-6K§;
       }
       
-      public function §_-Be§(param1:§_-3N§) : void
+      public function §_-Be§(param1:CollisionPrimitive) : void
       {
          var _loc2_:§_-Ls§ = this.§_-5W§(param1);
          if(_loc2_ == null)
@@ -65,7 +65,7 @@ package §_-64§
          --this.§_-6K§;
       }
       
-      public function §_-5W§(param1:§_-3N§) : §_-Ls§
+      public function §_-5W§(param1:CollisionPrimitive) : §_-Ls§
       {
          var _loc2_:§_-Ls§ = this.head;
          while(_loc2_ != null && _loc2_.primitive != param1)

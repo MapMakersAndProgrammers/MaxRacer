@@ -2,10 +2,10 @@ package alternativa.physics.collision.primitives
 {
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    import §_-F7§.§_-8N§;
    
-   public class CollisionRect extends §_-3N§
+   public class CollisionRect extends CollisionPrimitive
    {
       
       private static const §_-KT§:Number = 0.005;
@@ -48,7 +48,7 @@ package alternativa.physics.collision.primitives
          return §_-H7§;
       }
       
-      override public function copyFrom(param1:§_-3N§) : §_-3N§
+      override public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive
       {
          var _loc2_:CollisionRect = param1 as CollisionRect;
          if(_loc2_ == null)
@@ -65,7 +65,7 @@ package alternativa.physics.collision.primitives
          return "[CollisionRect hs=" + this.§_-3D§ + "]";
       }
       
-      override protected function createPrimitive() : §_-3N§
+      override protected function createPrimitive() : CollisionPrimitive
       {
          return new CollisionRect(this.§_-3D§,§_-5J§);
       }

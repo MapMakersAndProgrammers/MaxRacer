@@ -275,7 +275,7 @@ package classes
 }
 
 import §_-64§.Body;
-import §_-C4§.§_-7c§;
+import alternativa.physics.collision.§_-7c§;
 
 class RayPredicate implements §_-7c§
 {

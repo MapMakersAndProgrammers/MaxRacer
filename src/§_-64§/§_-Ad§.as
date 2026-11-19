@@ -2,8 +2,8 @@ package §_-64§
 {
    import alternativa.math.Matrix3;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-5O§;
-   import §_-C4§.§_-BU§;
+   import alternativa.physics.collision.KdTreeCollisionDetector;
+   import alternativa.physics.collision.ICollisionDetector;
    import §_-Ob§.§_-If§;
    
    public class §_-Ad§
@@ -35,7 +35,7 @@ package §_-64§
       
       public var _gravityMagnitude:Number = 9.8;
       
-      public var collisionDetector:§_-BU§;
+      public var collisionDetector:ICollisionDetector;
       
       public var §_-Ef§:§_-F5§ = new §_-F5§();
       
@@ -67,7 +67,7 @@ package §_-64§
             _loc1_ = _loc1_.next;
             _loc2_++;
          }
-         this.collisionDetector = new §_-5O§();
+         this.collisionDetector = new KdTreeCollisionDetector();
       }
       
       public function get §_-I8§() : Vector3

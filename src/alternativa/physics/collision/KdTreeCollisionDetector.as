@@ -1,4 +1,4 @@
-package §_-C4§
+package alternativa.physics.collision
 {
    import §_-64§.Body;
    import §_-64§.§_-HX§;
@@ -11,14 +11,14 @@ package §_-C4§
    import §_-F7§.§_-8N§;
    import §_-F7§.§_-Bk§;
    
-   public class §_-5O§ implements §_-BU§
+   public class KdTreeCollisionDetector implements ICollisionDetector
    {
       
       private static var §_-Hs§:§_-8N§ = new §_-8N§();
       
-      public var §_-r§:§_-4a§;
+      public var §_-r§:CollisionKdTree;
       
-      public var §_-Ki§:Vector.<§_-3N§>;
+      public var §_-Ki§:Vector.<CollisionPrimitive>;
       
       public var §_-4u§:int;
       
@@ -34,29 +34,29 @@ package §_-C4§
       
       private var §_-Ja§:§_-Bk§ = new §_-Bk§();
       
-      public function §_-5O§()
+      public function KdTreeCollisionDetector()
       {
          super();
-         this.§_-r§ = new §_-4a§();
-         this.§_-Ki§ = new Vector.<§_-3N§>();
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-9U§,new §_-6b§());
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-J4§,new §_-E9§());
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-4v§,new §_-Iu§());
-         this.§_-Ag§(§_-3N§.§_-9U§,§_-3N§.§_-Cj§,new §_-LC§());
-         this.§_-Ag§(§_-3N§.§_-J4§,§_-3N§.§_-J4§,new §_-LI§());
+         this.§_-r§ = new CollisionKdTree();
+         this.§_-Ki§ = new Vector.<CollisionPrimitive>();
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new §_-6b§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new §_-E9§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new §_-Iu§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new §_-LC§());
+         this.§_-Ag§(CollisionPrimitive.§_-J4§,CollisionPrimitive.§_-J4§,new §_-LI§());
       }
       
-      public function §_-HU§(param1:§_-3N§, param2:Boolean = true) : Boolean
+      public function §_-HU§(param1:CollisionPrimitive, param2:Boolean = true) : Boolean
       {
          return true;
       }
       
-      public function §_-IX§(param1:§_-3N§, param2:Boolean = true) : Boolean
+      public function §_-IX§(param1:CollisionPrimitive, param2:Boolean = true) : Boolean
       {
          return true;
       }
       
-      public function §_-3Y§(param1:Vector.<§_-3N§>) : void
+      public function §_-3Y§(param1:Vector.<CollisionPrimitive>) : void
       {
          this.§_-r§.§_-5U§(param1);
       }
@@ -66,7 +66,7 @@ package §_-C4§
          return param1;
       }
       
-      public function getContact(param1:§_-3N§, param2:§_-3N§, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
       {
          if((param1.§_-5J§ & param2.§_-5J§) == 0)
          {
@@ -80,7 +80,7 @@ package §_-C4§
          {
             return false;
          }
-         var _loc4_:§_-5H§ = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as §_-5H§;
+         var _loc4_:ICollider = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
          if(_loc4_ != null && _loc4_.getContact(param1,param2,param3))
          {
             if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
@@ -96,7 +96,7 @@ package §_-C4§
          return false;
       }
       
-      public function §_-2J§(param1:§_-3N§, param2:§_-3N§) : Boolean
+      public function §_-2J§(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
       {
          if((param1.§_-5J§ & param2.§_-5J§) == 0)
          {
@@ -110,7 +110,7 @@ package §_-C4§
          {
             return false;
          }
-         var _loc3_:§_-5H§ = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as §_-5H§;
+         var _loc3_:ICollider = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
          if(_loc3_ != null && _loc3_.haveCollision(param1,param2))
          {
             if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
@@ -181,17 +181,17 @@ package §_-C4§
          return _loc7_ ? param6.t <= param4 : false;
       }
       
-      public function §_-Jh§(param1:Body, param2:§_-3N§) : Boolean
+      public function §_-Jh§(param1:Body, param2:CollisionPrimitive) : Boolean
       {
          return false;
       }
       
-      private function §_-Ag§(param1:int, param2:int, param3:§_-5H§) : void
+      private function §_-Ag§(param1:int, param2:int, param3:ICollider) : void
       {
          this.§_-3b§[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
       }
       
-      private function §_-L3§(param1:§_-CO§, param2:§_-3N§, param3:§_-HX§) : §_-HX§
+      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:§_-HX§) : §_-HX§
       {
          return null;
       }
@@ -199,7 +199,7 @@ package §_-C4§
       private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:§_-Bk§) : Boolean
       {
          var _loc10_:Number = NaN;
-         var _loc12_:§_-3N§ = null;
+         var _loc12_:CollisionPrimitive = null;
          var _loc13_:§_-8N§ = null;
          var _loc14_:Number = NaN;
          var _loc7_:Number = param1.x + param2.x * param4;
@@ -350,10 +350,10 @@ package §_-C4§
          return true;
       }
       
-      private function §var §(param1:§_-CO§, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
+      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:§_-Bk§) : Boolean
       {
          var _loc10_:Number = NaN;
-         var _loc11_:§_-CO§ = null;
+         var _loc11_:CollisionKdNode = null;
          var _loc12_:Boolean = false;
          if(param1.indices != null && this.§_-CE§(param2,param4,param5,this.§_-r§.§_-Gx§,param1.indices,param8,param9))
          {
@@ -413,9 +413,9 @@ package §_-C4§
          return this.§var §(_loc11_ == param1.§_-Ov§ ? param1.§_-8P§ : param1.§_-Ov§,param2,this.§_-La§,param4,param5,_loc10_,param7,param8,param9);
       }
       
-      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<§_-3N§>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
+      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:§_-7c§, param7:§_-Bk§) : Boolean
       {
-         var _loc11_:§_-3N§ = null;
+         var _loc11_:CollisionPrimitive = null;
          var _loc12_:Number = NaN;
          var _loc8_:int = int(param5.length);
          var _loc9_:Number = 1e+308;

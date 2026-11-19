@@ -4,8 +4,8 @@ package §_-64§
    import alternativa.math.Matrix4;
    import alternativa.math.Quaternion;
    import alternativa.math.Vector3;
-   import §_-C4§.§_-0M§;
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.IBodyCollisionFilter;
+   import alternativa.physics.collision.CollisionPrimitive;
    import §_-F7§.§_-8N§;
    
    public class Body
@@ -39,7 +39,7 @@ package §_-64§
       
       public var §_-H7§:§_-8N§ = new §_-8N§();
       
-      public var §_-Eo§:§_-0M§;
+      public var §_-Eo§:IBodyCollisionFilter;
       
       public var §_-6D§:§_-6M§ = new §_-6M§();
       
@@ -78,7 +78,7 @@ package §_-64§
          this.§_-NO§.copy(param2);
       }
       
-      public function §_-Kc§(param1:§_-3N§, param2:Matrix4 = null) : void
+      public function §_-Kc§(param1:CollisionPrimitive, param2:Matrix4 = null) : void
       {
          if(param1 == null)
          {
@@ -92,7 +92,7 @@ package §_-64§
          param1.§_-Ca§(this,param2);
       }
       
-      public function §_-3Q§(param1:§_-3N§) : void
+      public function §_-3Q§(param1:CollisionPrimitive) : void
       {
          if(this.§_-2o§ == null)
          {
@@ -289,7 +289,7 @@ package §_-64§
       public function §_-AI§() : void
       {
          var _loc1_:§_-Ls§ = null;
-         var _loc2_:§_-3N§ = null;
+         var _loc2_:CollisionPrimitive = null;
          this.§_-6D§.orientation.toMatrix3(this.§_-K-§);
          this.§_-MP§.copy(this.§_-NO§).append(this.§_-K-§).§_-L8§(this.§_-K-§);
          if(this.§_-2o§ != null)

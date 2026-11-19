@@ -1,25 +1,25 @@
 package §_-64§
 {
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    
    public class §_-Ls§
    {
       
       private static var §_-EQ§:§_-Ls§;
       
-      public var primitive:§_-3N§;
+      public var primitive:CollisionPrimitive;
       
       public var next:§_-Ls§;
       
       public var §_-0Y§:§_-Ls§;
       
-      public function §_-Ls§(param1:§_-3N§)
+      public function §_-Ls§(param1:CollisionPrimitive)
       {
          super();
          this.primitive = param1;
       }
       
-      public static function §_-9-§(param1:§_-3N§) : §_-Ls§
+      public static function §_-9-§(param1:CollisionPrimitive) : §_-Ls§
       {
          var _loc2_:§_-Ls§ = null;
          if(§_-EQ§ == null)

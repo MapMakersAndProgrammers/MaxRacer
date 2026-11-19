@@ -1,4 +1,4 @@
-package §_-C4§
+package alternativa.physics.collision
 {
    import §_-F7§.§_-8N§;
    
@@ -21,11 +21,11 @@ package §_-C4§
       
       public var §_-Ge§:int = 1;
       
-      public var §_-8V§:§_-4a§;
+      public var §_-8V§:CollisionKdTree;
       
-      public var §_-MF§:§_-CO§;
+      public var §_-MF§:CollisionKdNode;
       
-      public var §_-2T§:§_-CO§;
+      public var §_-2T§:CollisionKdNode;
       
       private var §_-17§:int;
       
@@ -33,7 +33,7 @@ package §_-C4§
       
       private var §_-6I§:Number;
       
-      public function CollisionKdTree2D(param1:§_-4a§, param2:§_-CO§)
+      public function CollisionKdTree2D(param1:CollisionKdTree, param2:CollisionKdNode)
       {
          super();
          this.§_-8V§ = param1;
@@ -42,7 +42,7 @@ package §_-C4§
       
       public function §_-5U§() : void
       {
-         this.§_-2T§ = new §_-CO§();
+         this.§_-2T§ = new CollisionKdNode();
          this.§_-2T§.§_-96§ = this.§_-MF§.§_-96§.clone();
          this.§_-2T§.indices = new Vector.<int>();
          var _loc1_:int = int(this.§_-MF§.§_-HM§.length);
@@ -56,7 +56,7 @@ package §_-C4§
          §_-Ii§.length = §_-2q§.length = §_-Du§.length = 0;
       }
       
-      private function §_-47§(param1:§_-CO§) : void
+      private function §_-47§(param1:CollisionKdNode) : void
       {
          var _loc2_:Vector.<int> = null;
          var _loc3_:int = 0;
@@ -151,10 +151,10 @@ package §_-C4§
          var _loc13_:Boolean = this.§_-17§ == 1;
          param1.§finally§ = this.§_-17§;
          param1.§_-Mo§ = this.§_-6I§;
-         param1.§_-Ov§ = new §_-CO§();
+         param1.§_-Ov§ = new CollisionKdNode();
          param1.§_-Ov§.parent = param1;
          param1.§_-Ov§.§_-96§ = _loc5_.clone();
-         param1.§_-8P§ = new §_-CO§();
+         param1.§_-8P§ = new CollisionKdNode();
          param1.§_-8P§.parent = param1;
          param1.§_-8P§.§_-96§ = _loc5_.clone();
          if(_loc12_)
@@ -231,7 +231,7 @@ package §_-C4§
          }
       }
       
-      private function §_-Ai§(param1:§_-CO§, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
+      private function §_-Ai§(param1:CollisionKdNode, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
       {
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;

@@ -7,7 +7,7 @@ package classes
    import alternativa.math.Vector3;
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
-   import §_-C4§.§_-3N§;
+   import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.engine3d.loaders.ParserCollada;
    import alternativa.engine3d.loaders.ParserA3D;
    import alternativa.engine3d.objects.Mesh;
@@ -78,7 +78,7 @@ package classes
       
       private var counter:int;
       
-      public var §_-2o§:Vector.<§_-3N§>;
+      public var §_-2o§:Vector.<CollisionPrimitive>;
       
       public function §_-FN§(param1:§_-W§, param2:§_-Ky§ = null)
       {
@@ -164,7 +164,7 @@ package classes
          _loc4_.load(new URLRequest(this.§_-EK§ + this.§_-99§));
       }
       
-      private function §_-2i§(param1:Mesh, param2:Vector.<§_-3N§>) : void
+      private function §_-2i§(param1:Mesh, param2:Vector.<CollisionPrimitive>) : void
       {
          var _loc3_:§_-6j§ = null;
          var _loc4_:§_-1§ = null;
@@ -462,7 +462,7 @@ package classes
          this.§_-59§ = null;
          this.§_-06§ = new Object3DContainer();
          this.§_-NK§ = new Object3DContainer();
-         this.§_-2o§ = new Vector.<§_-3N§>();
+         this.§_-2o§ = new Vector.<CollisionPrimitive>();
          for each(_loc5_ in this.§_-KN§.§_-7u§)
          {
             _loc10_ = _loc5_ as Mesh;
