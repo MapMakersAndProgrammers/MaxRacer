@@ -1,6 +1,6 @@
 package alternativa.engine3d.animation
 {
-   import §_-7C§.§_-GF§;
+   import alternativa.engine3d.animation.events.NotifyEvent;
    import §_-U§.Object3D;
    import alternativa.engine3d.alternativa3d;
    import flash.utils.Dictionary;
@@ -104,9 +104,9 @@ package alternativa.engine3d.animation
          var _loc5_:AnimationNotify = this.nearestNotifyers;
          while(_loc5_ != null)
          {
-            if(_loc5_.willTrigger(§_-GF§.§_-7P§))
+            if(_loc5_.willTrigger(NotifyEvent.§_-7P§))
             {
-               _loc5_.dispatchEvent(new §_-GF§(_loc5_));
+               _loc5_.dispatchEvent(new NotifyEvent(_loc5_));
             }
             _loc5_ = _loc5_.§_-2G§;
          }

@@ -1,14 +1,14 @@
-package §_-7C§
+package alternativa.engine3d.animation.events
 {
    import alternativa.engine3d.animation.AnimationNotify;
    import flash.events.Event;
    
-   public class §_-GF§ extends Event
+   public class NotifyEvent extends Event
    {
       
       public static const §_-7P§:String = "notify";
       
-      public function §_-GF§(param1:AnimationNotify)
+      public function NotifyEvent(param1:AnimationNotify)
       {
          super(§_-7P§);
       }
