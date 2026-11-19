@@ -1,34 +1,34 @@
-package §_-OH§
+package alternativa.engine3d.animation.keys
 {
    import alternativa.engine3d.animation.AnimationState;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
    
-   public class §_-7z§
+   public class Track
    {
       
       alternativa3d var §_-EU§:Number = 0;
       
       public var object:String;
       
-      public function §_-7z§()
+      public function Track()
       {
          super();
       }
       
-      alternativa3d function get keyFramesList() : §_-G4§
+      alternativa3d function get keyFramesList() : Keyframe
       {
          return null;
       }
       
-      alternativa3d function §_-E3§(param1:§_-7z§, param2:Number, param3:Number) : void
+      alternativa3d function §_-E3§(param1:Track, param2:Number, param3:Number) : void
       {
-         var _loc5_:§_-G4§ = null;
-         var _loc8_:§_-G4§ = null;
+         var _loc5_:Keyframe = null;
+         var _loc8_:Keyframe = null;
          var _loc4_:Number = param2 > 0 ? param2 : 0;
-         var _loc6_:§_-G4§ = this.keyFramesList;
-         var _loc7_:§_-G4§ = this.createKeyFrame();
+         var _loc6_:Keyframe = this.keyFramesList;
+         var _loc7_:Keyframe = this.createKeyFrame();
          while(_loc6_ != null && _loc6_.§_-MD§ <= param2)
          {
             _loc5_ = _loc6_;
@@ -91,11 +91,11 @@ package §_-OH§
          return this.§_-EU§;
       }
       
-      alternativa3d function set keyFramesList(param1:§_-G4§) : void
+      alternativa3d function set keyFramesList(param1:Keyframe) : void
       {
       }
       
-      alternativa3d function interpolateKeyFrame(param1:§_-G4§, param2:§_-G4§, param3:§_-G4§, param4:Number) : void
+      alternativa3d function interpolateKeyFrame(param1:Keyframe, param2:Keyframe, param3:Keyframe, param4:Number) : void
       {
       }
       
@@ -103,16 +103,16 @@ package §_-OH§
       {
       }
       
-      public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : §_-7z§
+      public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : Track
       {
          return null;
       }
       
-      public function get §_-Hp§() : Vector.<§_-G4§>
+      public function get §_-Hp§() : Vector.<Keyframe>
       {
-         var _loc1_:Vector.<§_-G4§> = new Vector.<§_-G4§>();
+         var _loc1_:Vector.<Keyframe> = new Vector.<Keyframe>();
          var _loc2_:int = 0;
-         var _loc3_:§_-G4§ = this.keyFramesList;
+         var _loc3_:Keyframe = this.keyFramesList;
          while(_loc3_ != null)
          {
             _loc1_[_loc2_] = _loc3_;
@@ -122,9 +122,9 @@ package §_-OH§
          return _loc1_;
       }
       
-      alternativa3d function §_-52§(param1:§_-G4§) : void
+      alternativa3d function §_-52§(param1:Keyframe) : void
       {
-         var _loc3_:§_-G4§ = null;
+         var _loc3_:Keyframe = null;
          var _loc2_:Number = param1.§_-MD§;
          if(this.keyFramesList == null)
          {
@@ -155,14 +155,14 @@ package §_-OH§
          }
       }
       
-      alternativa3d function createKeyFrame() : §_-G4§
+      alternativa3d function createKeyFrame() : Keyframe
       {
          return null;
       }
       
-      public function §_-DG§(param1:§_-G4§) : §_-G4§
+      public function §_-DG§(param1:Keyframe) : Keyframe
       {
-         var _loc2_:§_-G4§ = null;
+         var _loc2_:Keyframe = null;
          if(this.keyFramesList != null)
          {
             if(this.keyFramesList == param1)

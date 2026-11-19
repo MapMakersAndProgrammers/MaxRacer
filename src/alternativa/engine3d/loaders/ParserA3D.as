@@ -4,12 +4,12 @@ package alternativa.engine3d.loaders
    import §_-9S§.§_-Ip§;
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Mesh;
-   import §_-OH§.§_-0h§;
-   import §_-OH§.§_-7z§;
-   import §_-OH§.§_-8M§;
-   import §_-OH§.§_-Cs§;
-   import §_-OH§.§_-G4§;
-   import §_-OH§.§_-P§;
+   import alternativa.engine3d.animation.keys.TransformKey;
+   import alternativa.engine3d.animation.keys.Track;
+   import alternativa.engine3d.animation.keys.NumberKey;
+   import alternativa.engine3d.animation.keys.NumberTrack;
+   import alternativa.engine3d.animation.keys.Keyframe;
+   import alternativa.engine3d.animation.keys.TransformTrack;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
    import §_-U§.§_-90§;
@@ -62,11 +62,11 @@ package alternativa.engine3d.loaders
          this.§_-m§(param1.object.name,param2);
       }
       
-      private function §_-NJ§(param1:§_-7z§, param2:ByteArray) : void
+      private function §_-NJ§(param1:Track, param2:ByteArray) : void
       {
-         var _loc4_:§_-0h§ = null;
+         var _loc4_:TransformKey = null;
          this.§_-m§(param1.object,param2);
-         var _loc3_:Vector.<§_-G4§> = param1.§_-Hp§;
+         var _loc3_:Vector.<Keyframe> = param1.§_-Hp§;
          if(_loc3_ == null)
          {
             param2.writeShort(0);
@@ -114,13 +114,13 @@ package alternativa.engine3d.loaders
          param2.§_-5a§(this.§_-2m§,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
       }
       
-      private function §_-B0§(param1:ByteArray) : §_-7z§
+      private function §_-B0§(param1:ByteArray) : Track
       {
-         var _loc7_:§_-8M§ = null;
-         var _loc9_:§_-8M§ = null;
+         var _loc7_:NumberKey = null;
+         var _loc9_:NumberKey = null;
          var _loc2_:String = param1.readUTF();
          var _loc3_:String = param1.readUTF();
-         var _loc4_:§_-Cs§ = new §_-Cs§(_loc2_,_loc3_);
+         var _loc4_:NumberTrack = new NumberTrack(_loc2_,_loc3_);
          var _loc5_:uint = param1.readUnsignedShort();
          if(_loc5_ == 0)
          {
@@ -130,7 +130,7 @@ package alternativa.engine3d.loaders
          var _loc8_:int = 0;
          while(_loc8_ < _loc5_)
          {
-            _loc9_ = new §_-8M§();
+            _loc9_ = new NumberKey();
             _loc9_.§_-MD§ = param1.readFloat();
             _loc9_.§_-L7§ = param1.readFloat();
             if(_loc7_ == null)
@@ -194,7 +194,7 @@ package alternativa.engine3d.loaders
       private function §_-KY§(param1:AnimationClip, param2:Vector.<int>, param3:ByteArray) : void
       {
          var _loc5_:int = 0;
-         var _loc6_:§_-7z§ = null;
+         var _loc6_:Track = null;
          this.§_-m§(param1.name,param3);
          param3.writeFloat(param1.length);
          param3.writeShort(param1.§_-No§);
@@ -202,15 +202,15 @@ package alternativa.engine3d.loaders
          while(_loc4_ < param1.§_-No§)
          {
             _loc6_ = param1.§_-8-§(_loc4_);
-            if(_loc6_ is §_-Cs§)
+            if(_loc6_ is NumberTrack)
             {
                param3.writeByte(1);
-               this.§_-Hq§(§_-Cs§(_loc6_),param3);
+               this.§_-Hq§(NumberTrack(_loc6_),param3);
             }
-            if(_loc6_ is §_-P§)
+            if(_loc6_ is TransformTrack)
             {
                param3.writeByte(2);
-               this.§_-NJ§(§_-P§(_loc6_),param3);
+               this.§_-NJ§(TransformTrack(_loc6_),param3);
             }
             _loc4_++;
          }
@@ -315,12 +315,12 @@ package alternativa.engine3d.loaders
          return _loc6_;
       }
       
-      private function §_-Hq§(param1:§_-Cs§, param2:ByteArray) : void
+      private function §_-Hq§(param1:NumberTrack, param2:ByteArray) : void
       {
-         var _loc4_:§_-8M§ = null;
+         var _loc4_:NumberKey = null;
          this.§_-m§(param1.object,param2);
          this.§_-m§(param1.§_-1W§,param2);
-         var _loc3_:Vector.<§_-G4§> = param1.§_-Hp§;
+         var _loc3_:Vector.<Keyframe> = param1.§_-Hp§;
          if(_loc3_ == null)
          {
             param2.writeShort(0);
@@ -436,11 +436,11 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-Cl§(param1:ByteArray) : §_-7z§
+      private function §_-Cl§(param1:ByteArray) : Track
       {
-         var _loc5_:§_-0h§ = null;
-         var _loc7_:§_-0h§ = null;
-         var _loc2_:§_-P§ = new §_-P§(param1.readUTF());
+         var _loc5_:TransformKey = null;
+         var _loc7_:TransformKey = null;
+         var _loc2_:TransformTrack = new TransformTrack(param1.readUTF());
          var _loc3_:uint = param1.readUnsignedShort();
          if(_loc3_ == 0)
          {
@@ -450,7 +450,7 @@ package alternativa.engine3d.loaders
          var _loc6_:int = 0;
          while(_loc6_ < _loc3_)
          {
-            _loc7_ = new §_-0h§();
+            _loc7_ = new TransformKey();
             _loc7_.§_-MD§ = param1.readFloat();
             _loc7_.x = param1.readFloat();
             _loc7_.y = param1.readFloat();

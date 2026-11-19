@@ -2,7 +2,7 @@ package alternativa.engine3d.animation
 {
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Joint;
-   import §_-OH§.§_-7z§;
+   import alternativa.engine3d.animation.keys.Track;
    import §_-U§.Object3DContainer;
    import alternativa.engine3d.alternativa3d;
    
@@ -23,7 +23,7 @@ package alternativa.engine3d.animation
       
       public var length:Number = 0;
       
-      private var §_-1h§:Vector.<§_-7z§> = new Vector.<§_-7z§>();
+      private var §_-1h§:Vector.<Track> = new Vector.<Track>();
       
       private var §_-MD§:Number = 0;
       
@@ -97,7 +97,7 @@ package alternativa.engine3d.animation
       override alternativa3d function update(param1:Number, param2:Number) : void
       {
          var _loc4_:int = 0;
-         var _loc5_:§_-7z§ = null;
+         var _loc5_:Track = null;
          var _loc6_:AnimationState = null;
          var _loc3_:Number = this.§_-MD§;
          if(this.§_-6a§)
@@ -193,7 +193,7 @@ package alternativa.engine3d.animation
       
       public function §package§() : void
       {
-         var _loc2_:§_-7z§ = null;
+         var _loc2_:Track = null;
          var _loc3_:Number = NaN;
          var _loc1_:int = 0;
          while(_loc1_ < this.§_-OT§)
@@ -331,9 +331,9 @@ package alternativa.engine3d.animation
          throw new Error("Notify not found");
       }
       
-      public function §_-IE§(param1:§_-7z§) : §_-7z§
+      public function §_-IE§(param1:Track) : Track
       {
-         var _loc5_:§_-7z§ = null;
+         var _loc5_:Track = null;
          var _loc2_:int = this.§_-1h§.indexOf(param1);
          if(_loc2_ < 0)
          {
@@ -362,7 +362,7 @@ package alternativa.engine3d.animation
          return param1;
       }
       
-      public function §_-3s§(param1:§_-7z§) : §_-7z§
+      public function §_-3s§(param1:Track) : Track
       {
          if(param1 == null)
          {
@@ -398,7 +398,7 @@ package alternativa.engine3d.animation
          return 0;
       }
       
-      public function §_-8-§(param1:int) : §_-7z§
+      public function §_-8-§(param1:int) : Track
       {
          return this.§_-1h§[param1];
       }

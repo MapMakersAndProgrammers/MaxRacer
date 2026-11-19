@@ -9,7 +9,7 @@ package alternativa.engine3d.loaders
    import §_-9S§.§_-E-§;
    import §_-9S§.§_-Ip§;
    import alternativa.engine3d.animation.AnimationClip;
-   import §_-OH§.§_-7z§;
+   import alternativa.engine3d.animation.keys.Track;
    import §_-U§.Object3D;
    import §_-U§.Object3DContainer;
    import alternativa.engine3d.alternativa3d;
@@ -55,7 +55,7 @@ package alternativa.engine3d.loaders
          var _loc6_:AnimationClip = null;
          var _loc7_:int = 0;
          var _loc8_:int = 0;
-         var _loc9_:§_-7z§ = null;
+         var _loc9_:Track = null;
          var _loc3_:int = 0;
          var _loc4_:int = int(param2.length);
          while(_loc3_ < _loc4_)

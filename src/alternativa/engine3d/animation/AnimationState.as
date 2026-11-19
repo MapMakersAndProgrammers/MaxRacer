@@ -1,6 +1,6 @@
 package alternativa.engine3d.animation
 {
-   import §_-OH§.§_-0h§;
+   import alternativa.engine3d.animation.keys.TransformKey;
    import §_-U§.Object3D;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Vector3D;
@@ -18,7 +18,7 @@ package alternativa.engine3d.animation
       
       public var §_-2y§:Object = new Object();
       
-      public var transform:§_-0h§ = new §_-0h§();
+      public var transform:TransformKey = new TransformKey();
       
       public function AnimationState()
       {
@@ -261,7 +261,7 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function §_-6z§(param1:§_-0h§, param2:Number) : void
+      public function §_-6z§(param1:TransformKey, param2:Number) : void
       {
          this.§_-5V§ += param2;
          this.transform.final(this.transform,param1,param2 / this.§_-5V§);

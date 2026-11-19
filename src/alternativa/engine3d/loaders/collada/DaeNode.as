@@ -4,9 +4,9 @@ package alternativa.engine3d.loaders.collada
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
-   import §_-OH§.§_-7z§;
-   import §_-OH§.§_-Cs§;
-   import §_-OH§.§_-P§;
+   import alternativa.engine3d.animation.keys.Track;
+   import alternativa.engine3d.animation.keys.NumberTrack;
+   import alternativa.engine3d.animation.keys.TransformTrack;
    import §_-U§.Object3D;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Matrix3D;
@@ -44,7 +44,7 @@ package alternativa.engine3d.loaders.collada
          this.§_-4f§();
       }
       
-      private function §true§(param1:AnimationClip, param2:Vector.<§_-7z§>) : void
+      private function §true§(param1:AnimationClip, param2:Vector.<Track>) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = int(param2.length);
@@ -73,7 +73,7 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function §_-F3§(param1:Vector.<§_-7z§>, param2:Vector.<§_-7z§>) : void
+      private function §_-F3§(param1:Vector.<Track>, param2:Vector.<Track>) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = int(param1.length);
@@ -506,16 +506,16 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      private function §_-7§(param1:String, param2:Number) : §_-7z§
+      private function §_-7§(param1:String, param2:Number) : Track
       {
-         var _loc3_:§_-Cs§ = new §_-Cs§(this.§_-D7§,param1);
+         var _loc3_:NumberTrack = new NumberTrack(this.§_-D7§,param1);
          _loc3_.§else §(0,param2);
          return _loc3_;
       }
       
-      public function §_-24§() : §_-P§
+      public function §_-24§() : TransformTrack
       {
-         var _loc1_:§_-P§ = new §_-P§(this.§_-D7§);
+         var _loc1_:TransformTrack = new TransformTrack(this.§_-D7§);
          _loc1_.§else §(0,this.§_-AP§());
          return _loc1_;
       }
@@ -575,7 +575,7 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      private function §_-Dd§(param1:Vector.<§_-7z§>) : AnimationClip
+      private function §_-Dd§(param1:Vector.<Track>) : AnimationClip
       {
          var _loc2_:AnimationClip = new AnimationClip();
          var _loc3_:int = 0;

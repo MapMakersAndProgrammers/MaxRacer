@@ -1,8 +1,8 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-OH§.§_-7z§;
-   import §_-OH§.§_-Cs§;
-   import §_-OH§.§_-P§;
+   import alternativa.engine3d.animation.keys.Track;
+   import alternativa.engine3d.animation.keys.NumberTrack;
+   import alternativa.engine3d.animation.keys.TransformTrack;
    import flash.geom.Matrix3D;
    
    use namespace collada;
@@ -62,22 +62,22 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      public function §_-Ec§(param1:String, param2:String, param3:String, param4:String) : Vector.<§_-7z§>
+      public function §_-Ec§(param1:String, param2:String, param3:String, param4:String) : Vector.<Track>
       {
-         var _loc5_:§_-Cs§ = null;
-         var _loc6_:§_-Cs§ = null;
-         var _loc7_:§_-Cs§ = null;
+         var _loc5_:NumberTrack = null;
+         var _loc6_:NumberTrack = null;
+         var _loc7_:NumberTrack = null;
          var _loc8_:int = 0;
          var _loc9_:int = 0;
          var _loc10_:int = 0;
          var _loc11_:Number = NaN;
          if(this.§_-v§ != null && this.values != null && this.§_-6B§ != 0)
          {
-            _loc5_ = new §_-Cs§(param1,param2);
+            _loc5_ = new NumberTrack(param1,param2);
             _loc5_.object = param1;
-            _loc6_ = new §_-Cs§(param1,param3);
+            _loc6_ = new NumberTrack(param1,param3);
             _loc6_.object = param1;
-            _loc7_ = new §_-Cs§(param1,param4);
+            _loc7_ = new NumberTrack(param1,param4);
             _loc7_.object = param1;
             _loc8_ = this.§_-v§.length / this.§_-6B§;
             _loc9_ = 0;
@@ -90,21 +90,21 @@ package alternativa.engine3d.loaders.collada
                _loc7_.§else §(_loc11_,this.values[_loc10_ + 2]);
                _loc9_++;
             }
-            return Vector.<§_-7z§>([_loc5_,_loc6_,_loc7_]);
+            return Vector.<Track>([_loc5_,_loc6_,_loc7_]);
          }
          return null;
       }
       
-      public function §_-9c§(param1:String) : §_-7z§
+      public function §_-9c§(param1:String) : Track
       {
-         var _loc2_:§_-P§ = null;
+         var _loc2_:TransformTrack = null;
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
          var _loc6_:Matrix3D = null;
          if(this.§_-v§ != null && this.values != null && this.§_-6B§ != 0)
          {
-            _loc2_ = new §_-P§(param1);
+            _loc2_ = new TransformTrack(param1);
             _loc3_ = this.§_-v§.length / this.§_-6B§;
             _loc4_ = 0;
             while(_loc4_ < _loc3_)
@@ -119,14 +119,14 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §_-C6§(param1:String, param2:String) : §_-Cs§
+      public function §_-C6§(param1:String, param2:String) : NumberTrack
       {
-         var _loc3_:§_-Cs§ = null;
+         var _loc3_:NumberTrack = null;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
          if(this.§_-v§ != null && this.values != null && this.§_-6B§ > 0)
          {
-            _loc3_ = new §_-Cs§(param1,param2);
+            _loc3_ = new NumberTrack(param1,param2);
             _loc4_ = this.§_-v§.length / this.§_-6B§;
             _loc5_ = 0;
             while(_loc5_ < _loc4_)

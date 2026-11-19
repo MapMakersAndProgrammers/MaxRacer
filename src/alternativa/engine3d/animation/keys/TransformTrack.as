@@ -1,4 +1,4 @@
-package §_-OH§
+package alternativa.engine3d.animation.keys
 {
    import alternativa.engine3d.animation.AnimationState;
    import alternativa.engine3d.alternativa3d;
@@ -8,22 +8,22 @@ package §_-OH§
    
    use namespace alternativa3d;
    
-   public class §_-P§ extends §_-7z§
+   public class TransformTrack extends Track
    {
       
       private static var §_-3E§:Vector3D = new Vector3D();
       
-      private static var §_-8d§:§_-0h§ = new §_-0h§();
+      private static var §_-8d§:TransformKey = new TransformKey();
       
-      private var §_-K5§:§_-0h§;
+      private var §_-K5§:TransformKey;
       
-      public function §_-P§(param1:String)
+      public function TransformTrack(param1:String)
       {
          super();
          this.object = param1;
       }
       
-      override alternativa3d function get keyFramesList() : §_-G4§
+      override alternativa3d function get keyFramesList() : Keyframe
       {
          return this.§_-K5§;
       }
@@ -45,14 +45,14 @@ package §_-OH§
          }
       }
       
-      override alternativa3d function set keyFramesList(param1:§_-G4§) : void
+      override alternativa3d function set keyFramesList(param1:Keyframe) : void
       {
-         this.§_-K5§ = §_-0h§(param1);
+         this.§_-K5§ = TransformKey(param1);
       }
       
-      override alternativa3d function createKeyFrame() : §_-G4§
+      override alternativa3d function createKeyFrame() : Keyframe
       {
-         return new §_-0h§();
+         return new TransformKey();
       }
       
       private function §_-5c§(param1:Number, param2:Number, param3:Number) : Vector3D
@@ -89,16 +89,16 @@ package §_-OH§
          param1.z = _loc6_;
       }
       
-      override public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : §_-7z§
+      override public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : Track
       {
-         var _loc3_:§_-P§ = new §_-P§(object);
+         var _loc3_:TransformTrack = new TransformTrack(object);
          §_-E3§(_loc3_,param1,param2);
          return _loc3_;
       }
       
-      public function §_-Oq§(param1:Number, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 0, param6:Number = 0, param7:Number = 0, param8:Number = 1, param9:Number = 1, param10:Number = 1) : §_-0h§
+      public function §_-Oq§(param1:Number, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 0, param6:Number = 0, param7:Number = 0, param8:Number = 1, param9:Number = 1, param10:Number = 1) : TransformKey
       {
-         var _loc11_:§_-0h§ = new §_-0h§();
+         var _loc11_:TransformKey = new TransformKey();
          _loc11_.§_-MD§ = param1;
          _loc11_.x = param2;
          _loc11_.y = param3;
@@ -111,15 +111,15 @@ package §_-OH§
          return _loc11_;
       }
       
-      override alternativa3d function interpolateKeyFrame(param1:§_-G4§, param2:§_-G4§, param3:§_-G4§, param4:Number) : void
+      override alternativa3d function interpolateKeyFrame(param1:Keyframe, param2:Keyframe, param3:Keyframe, param4:Number) : void
       {
-         §_-0h§(param1).final(§_-0h§(param2),§_-0h§(param3),param4);
+         TransformKey(param1).final(TransformKey(param2),TransformKey(param3),param4);
       }
       
       override alternativa3d function blend(param1:Number, param2:Number, param3:AnimationState) : void
       {
-         var _loc4_:§_-0h§ = null;
-         var _loc5_:§_-0h§ = this.§_-K5§;
+         var _loc4_:TransformKey = null;
+         var _loc5_:TransformKey = this.§_-K5§;
          while(_loc5_ != null && _loc5_.§_-MD§ < param1)
          {
             _loc4_ = _loc5_;
@@ -143,10 +143,10 @@ package §_-OH§
          }
       }
       
-      public function §else §(param1:Number, param2:Matrix3D) : §_-0h§
+      public function §else §(param1:Number, param2:Matrix3D) : TransformKey
       {
-         var _loc3_:§_-0h§ = null;
-         _loc3_ = new §_-0h§();
+         var _loc3_:TransformKey = null;
+         _loc3_ = new TransformKey();
          _loc3_.§_-MD§ = param1;
          var _loc4_:Vector.<Vector3D> = param2.decompose(Orientation3D.QUATERNION);
          _loc3_.x = _loc4_[0].x;

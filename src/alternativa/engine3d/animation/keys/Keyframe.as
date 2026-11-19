@@ -1,20 +1,20 @@
-package §_-OH§
+package alternativa.engine3d.animation.keys
 {
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
    
-   public class §_-G4§
+   public class Keyframe
    {
       
       alternativa3d var §_-MD§:Number = 0;
       
-      public function §_-G4§()
+      public function Keyframe()
       {
          super();
       }
       
-      alternativa3d function get nextKeyFrame() : §_-G4§
+      alternativa3d function get nextKeyFrame() : Keyframe
       {
          return null;
       }
@@ -28,7 +28,7 @@ package §_-OH§
       {
       }
       
-      alternativa3d function set nextKeyFrame(param1:§_-G4§) : void
+      alternativa3d function set nextKeyFrame(param1:Keyframe) : void
       {
       }
       

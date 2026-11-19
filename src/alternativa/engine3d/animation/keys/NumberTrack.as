@@ -1,51 +1,51 @@
-package §_-OH§
+package alternativa.engine3d.animation.keys
 {
    import alternativa.engine3d.animation.AnimationState;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
    
-   public class §_-Cs§ extends §_-7z§
+   public class NumberTrack extends Track
    {
       
-      private static var §_-8d§:§_-8M§ = new §_-8M§();
+      private static var §_-8d§:NumberKey = new NumberKey();
       
       public var §_-1W§:String;
       
-      alternativa3d var §_-K5§:§_-8M§;
+      alternativa3d var §_-K5§:NumberKey;
       
-      public function §_-Cs§(param1:String, param2:String)
+      public function NumberTrack(param1:String, param2:String)
       {
          super();
          this.§_-1W§ = param2;
          this.object = param1;
       }
       
-      override alternativa3d function get keyFramesList() : §_-G4§
+      override alternativa3d function get keyFramesList() : Keyframe
       {
          return this.§_-K5§;
       }
       
-      override public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : §_-7z§
+      override public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : Track
       {
-         var _loc3_:§_-Cs§ = new §_-Cs§(object,this.§_-1W§);
+         var _loc3_:NumberTrack = new NumberTrack(object,this.§_-1W§);
          §_-E3§(_loc3_,param1,param2);
          return _loc3_;
       }
       
-      override alternativa3d function set keyFramesList(param1:§_-G4§) : void
+      override alternativa3d function set keyFramesList(param1:Keyframe) : void
       {
-         this.§_-K5§ = §_-8M§(param1);
+         this.§_-K5§ = NumberKey(param1);
       }
       
       override alternativa3d function blend(param1:Number, param2:Number, param3:AnimationState) : void
       {
-         var _loc4_:§_-8M§ = null;
+         var _loc4_:NumberKey = null;
          if(this.§_-1W§ == null)
          {
             return;
          }
-         var _loc5_:§_-8M§ = this.§_-K5§;
+         var _loc5_:NumberKey = this.§_-K5§;
          while(_loc5_ != null && _loc5_.§_-MD§ < param1)
          {
             _loc4_ = _loc5_;
@@ -69,23 +69,23 @@ package §_-OH§
          }
       }
       
-      override alternativa3d function createKeyFrame() : §_-G4§
+      override alternativa3d function createKeyFrame() : Keyframe
       {
-         return new §_-8M§();
+         return new NumberKey();
       }
       
-      public function §else §(param1:Number, param2:Number = 0) : §_-G4§
+      public function §else §(param1:Number, param2:Number = 0) : Keyframe
       {
-         var _loc3_:§_-8M§ = new §_-8M§();
+         var _loc3_:NumberKey = new NumberKey();
          _loc3_.§_-MD§ = param1;
          _loc3_.value = param2;
          §_-52§(_loc3_);
          return _loc3_;
       }
       
-      override alternativa3d function interpolateKeyFrame(param1:§_-G4§, param2:§_-G4§, param3:§_-G4§, param4:Number) : void
+      override alternativa3d function interpolateKeyFrame(param1:Keyframe, param2:Keyframe, param3:Keyframe, param4:Number) : void
       {
-         §_-8M§(param1).final(§_-8M§(param2),§_-8M§(param3),param4);
+         NumberKey(param1).final(NumberKey(param2),NumberKey(param3),param4);
       }
    }
 }

@@ -1,4 +1,4 @@
-package §_-OH§
+package alternativa.engine3d.animation.keys
 {
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Matrix3D;
@@ -7,7 +7,7 @@ package §_-OH§
    
    use namespace alternativa3d;
    
-   public class §_-0h§ extends §_-G4§
+   public class TransformKey extends Keyframe
    {
       
       alternativa3d var rotation:Vector3D = new Vector3D(0,0,0,1);
@@ -16,7 +16,7 @@ package §_-OH§
       
       alternativa3d var scaleY:Number = 1;
       
-      alternativa3d var next:§_-0h§;
+      alternativa3d var next:TransformKey;
       
       alternativa3d var scaleZ:Number = 1;
       
@@ -26,12 +26,12 @@ package §_-OH§
       
       alternativa3d var z:Number = 0;
       
-      public function §_-0h§()
+      public function TransformKey()
       {
          super();
       }
       
-      public function final(param1:§_-0h§, param2:§_-0h§, param3:Number) : void
+      public function final(param1:TransformKey, param2:TransformKey, param3:Number) : void
       {
          var _loc4_:Number = 1 - param3;
          this.x = _loc4_ * param1.x + param3 * param2.x;
@@ -43,12 +43,12 @@ package §_-OH§
          this.scaleZ = _loc4_ * param1.scaleZ + param3 * param2.scaleZ;
       }
       
-      override alternativa3d function set nextKeyFrame(param1:§_-G4§) : void
+      override alternativa3d function set nextKeyFrame(param1:Keyframe) : void
       {
-         this.next = §_-0h§(param1);
+         this.next = TransformKey(param1);
       }
       
-      override alternativa3d function get nextKeyFrame() : §_-G4§
+      override alternativa3d function get nextKeyFrame() : Keyframe
       {
          return this.next;
       }

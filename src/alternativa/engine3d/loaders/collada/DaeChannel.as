@@ -1,8 +1,8 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-OH§.§_-7z§;
-   import §_-OH§.§_-8M§;
-   import §_-OH§.§_-Cs§;
+   import alternativa.engine3d.animation.keys.Track;
+   import alternativa.engine3d.animation.keys.NumberKey;
+   import alternativa.engine3d.animation.keys.NumberTrack;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
@@ -36,7 +36,7 @@ package alternativa.engine3d.loaders.collada
       
       public static const §_-Fw§:String = "matrix";
       
-      public var §_-Ao§:Vector.<§_-7z§>;
+      public var §_-Ao§:Vector.<Track>;
       
       public var §_-Nc§:String = "undefined";
       
@@ -188,16 +188,16 @@ package alternativa.engine3d.loaders.collada
       
       private function §for §() : void
       {
-         var _loc2_:§_-Cs§ = null;
+         var _loc2_:NumberTrack = null;
          var _loc3_:Number = NaN;
-         var _loc4_:§_-8M§ = null;
+         var _loc4_:NumberKey = null;
          var _loc1_:DaeSampler = §_-6v§.findSampler(data.@source[0]);
          if(_loc1_ != null)
          {
             _loc1_.§_-JN§();
             if(this.§_-Nc§ == §_-Fw§)
             {
-               this.§_-Ao§ = Vector.<§_-7z§>([_loc1_.§_-9c§(this.§_-D7§)]);
+               this.§_-Ao§ = Vector.<Track>([_loc1_.§_-9c§(this.§_-D7§)]);
                return;
             }
             if(this.§_-Nc§ == §_-Os§)
@@ -220,12 +220,12 @@ package alternativa.engine3d.loaders.collada
                   _loc4_.§_-L7§ *= _loc3_;
                   _loc4_ = _loc4_.next;
                }
-               this.§_-Ao§ = Vector.<§_-7z§>([_loc2_]);
+               this.§_-Ao§ = Vector.<Track>([_loc2_]);
                return;
             }
             if(this.§_-Nc§ == §super§ || this.§_-Nc§ == §_-1R§ || this.§_-Nc§ == §_-3i§ || this.§_-Nc§ == §_-D9§ || this.§_-Nc§ == §_-4-§ || this.§_-Nc§ == §_-8n§)
             {
-               this.§_-Ao§ = Vector.<§_-7z§>([_loc1_.§_-C6§(this.§_-D7§,this.§_-Nc§)]);
+               this.§_-Ao§ = Vector.<Track>([_loc1_.§_-C6§(this.§_-D7§,this.§_-Nc§)]);
             }
          }
          else
