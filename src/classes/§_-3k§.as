@@ -27,7 +27,7 @@ package classes
       
       public var transparent:Boolean;
       
-      private var §_-1P§:Texture;
+      private var diffuse3D:Texture;
       
       private var §_-H6§:Texture;
       
@@ -50,7 +50,7 @@ package classes
             }
             this.transparent = false;
          }
-         this.§_-1P§ = param2;
+         this.diffuse3D = param2;
          this.§_-H6§ = param3;
       }
       
@@ -79,7 +79,7 @@ package classes
          _loc3_.setVertexBufferAt(0,param1.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
          _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
-         _loc3_.setTextureAt(0,this.§_-1P§);
+         _loc3_.setTextureAt(0,this.diffuse3D);
          if(this.transparent)
          {
             _loc3_.setTextureAt(1,this.§_-H6§);

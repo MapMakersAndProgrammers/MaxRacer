@@ -223,7 +223,7 @@ package alternativa.engine3d.objects
          }
          this.material.update(_loc3_);
          param2.predraw(_loc3_);
-         this.material.§_-Le§(this,param1,param2);
+         this.material.drawMeshInShadowMap(this,param1,param2);
       }
       
       alternativa3d function §_-1-§(param1:Camera3D) : void

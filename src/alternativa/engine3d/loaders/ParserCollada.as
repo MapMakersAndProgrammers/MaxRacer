@@ -351,13 +351,13 @@ package alternativa.engine3d.loaders
          {
             for each(_loc4_ in this.textureMaterials)
             {
-               if(_loc4_.§_-FU§ != null)
+               if(_loc4_.diffuseMapURL != null)
                {
-                  _loc4_.§_-FU§ = this.trimPath(this.fixURL(_loc4_.§_-FU§));
+                  _loc4_.diffuseMapURL = this.trimPath(this.fixURL(_loc4_.diffuseMapURL));
                }
-               if(_loc4_.§_-68§ != null)
+               if(_loc4_.opacityMapURL != null)
                {
-                  _loc4_.§_-68§ = this.trimPath(this.fixURL(_loc4_.§_-68§));
+                  _loc4_.opacityMapURL = this.trimPath(this.fixURL(_loc4_.opacityMapURL));
                }
             }
             for each(_loc6_ in this.materials)
@@ -365,25 +365,25 @@ package alternativa.engine3d.loaders
                _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
-                  if(_loc5_.§_-FU§ != null)
+                  if(_loc5_.diffuseMapURL != null)
                   {
-                     _loc5_.§_-FU§ = this.trimPath(this.fixURL(_loc5_.§_-FU§));
+                     _loc5_.diffuseMapURL = this.trimPath(this.fixURL(_loc5_.diffuseMapURL));
                   }
-                  if(_loc5_.§_-68§ != null)
+                  if(_loc5_.opacityMapURL != null)
                   {
-                     _loc5_.§_-68§ = this.trimPath(this.fixURL(_loc5_.§_-68§));
+                     _loc5_.opacityMapURL = this.trimPath(this.fixURL(_loc5_.opacityMapURL));
                   }
-                  if(_loc5_.§_-A1§ != null)
+                  if(_loc5_.normalMapURL != null)
                   {
-                     _loc5_.§_-A1§ = this.trimPath(this.fixURL(_loc5_.§_-A1§));
+                     _loc5_.normalMapURL = this.trimPath(this.fixURL(_loc5_.normalMapURL));
                   }
-                  if(_loc5_.§_-0m§ != null)
+                  if(_loc5_.specularMapURL != null)
                   {
-                     _loc5_.§_-0m§ = this.trimPath(this.fixURL(_loc5_.§_-0m§));
+                     _loc5_.specularMapURL = this.trimPath(this.fixURL(_loc5_.specularMapURL));
                   }
-                  if(_loc5_.§_-9w§ != null)
+                  if(_loc5_.emissionMapURL != null)
                   {
-                     _loc5_.§_-9w§ = this.trimPath(this.fixURL(_loc5_.§_-9w§));
+                     _loc5_.emissionMapURL = this.trimPath(this.fixURL(_loc5_.emissionMapURL));
                   }
                }
             }
@@ -392,13 +392,13 @@ package alternativa.engine3d.loaders
          {
             for each(_loc4_ in this.textureMaterials)
             {
-               if(_loc4_.§_-FU§ != null)
+               if(_loc4_.diffuseMapURL != null)
                {
-                  _loc4_.§_-FU§ = this.fixURL(_loc4_.§_-FU§);
+                  _loc4_.diffuseMapURL = this.fixURL(_loc4_.diffuseMapURL);
                }
-               if(_loc4_.§_-68§ != null)
+               if(_loc4_.opacityMapURL != null)
                {
-                  _loc4_.§_-68§ = this.fixURL(_loc4_.§_-68§);
+                  _loc4_.opacityMapURL = this.fixURL(_loc4_.opacityMapURL);
                }
             }
             for each(_loc6_ in this.materials)
@@ -406,25 +406,25 @@ package alternativa.engine3d.loaders
                _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
-                  if(_loc5_.§_-FU§ != null)
+                  if(_loc5_.diffuseMapURL != null)
                   {
-                     _loc5_.§_-FU§ = this.fixURL(_loc5_.§_-FU§);
+                     _loc5_.diffuseMapURL = this.fixURL(_loc5_.diffuseMapURL);
                   }
-                  if(_loc5_.§_-68§ != null)
+                  if(_loc5_.opacityMapURL != null)
                   {
-                     _loc5_.§_-68§ = this.fixURL(_loc5_.§_-68§);
+                     _loc5_.opacityMapURL = this.fixURL(_loc5_.opacityMapURL);
                   }
-                  if(_loc5_.§_-A1§ != null)
+                  if(_loc5_.normalMapURL != null)
                   {
-                     _loc5_.§_-A1§ = this.fixURL(_loc5_.§_-A1§);
+                     _loc5_.normalMapURL = this.fixURL(_loc5_.normalMapURL);
                   }
-                  if(_loc5_.§_-0m§ != null)
+                  if(_loc5_.specularMapURL != null)
                   {
-                     _loc5_.§_-0m§ = this.fixURL(_loc5_.§_-0m§);
+                     _loc5_.specularMapURL = this.fixURL(_loc5_.specularMapURL);
                   }
-                  if(_loc5_.§_-9w§ != null)
+                  if(_loc5_.emissionMapURL != null)
                   {
-                     _loc5_.§_-9w§ = this.fixURL(_loc5_.§_-9w§);
+                     _loc5_.emissionMapURL = this.fixURL(_loc5_.emissionMapURL);
                   }
                }
             }
@@ -436,13 +436,13 @@ package alternativa.engine3d.loaders
             _loc8_ = _loc9_ < 0 ? "" : param2.substr(0,_loc9_);
             for each(_loc4_ in this.textureMaterials)
             {
-               if(_loc4_.§_-FU§ != null)
+               if(_loc4_.diffuseMapURL != null)
                {
-                  _loc4_.§_-FU§ = this.resolveURL(_loc4_.§_-FU§,_loc8_);
+                  _loc4_.diffuseMapURL = this.resolveURL(_loc4_.diffuseMapURL,_loc8_);
                }
-               if(_loc4_.§_-68§ != null)
+               if(_loc4_.opacityMapURL != null)
                {
-                  _loc4_.§_-68§ = this.resolveURL(_loc4_.§_-68§,_loc8_);
+                  _loc4_.opacityMapURL = this.resolveURL(_loc4_.opacityMapURL,_loc8_);
                }
             }
             for each(_loc6_ in this.materials)
@@ -450,25 +450,25 @@ package alternativa.engine3d.loaders
                _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
-                  if(_loc5_.§_-FU§ != null)
+                  if(_loc5_.diffuseMapURL != null)
                   {
-                     _loc5_.§_-FU§ = this.resolveURL(_loc5_.§_-FU§,_loc8_);
+                     _loc5_.diffuseMapURL = this.resolveURL(_loc5_.diffuseMapURL,_loc8_);
                   }
-                  if(_loc5_.§_-68§ != null)
+                  if(_loc5_.opacityMapURL != null)
                   {
-                     _loc5_.§_-68§ = this.resolveURL(_loc5_.§_-68§,_loc8_);
+                     _loc5_.opacityMapURL = this.resolveURL(_loc5_.opacityMapURL,_loc8_);
                   }
-                  if(_loc5_.§_-A1§ != null)
+                  if(_loc5_.normalMapURL != null)
                   {
-                     _loc5_.§_-A1§ = this.resolveURL(_loc5_.§_-A1§,_loc8_);
+                     _loc5_.normalMapURL = this.resolveURL(_loc5_.normalMapURL,_loc8_);
                   }
-                  if(_loc5_.§_-0m§ != null)
+                  if(_loc5_.specularMapURL != null)
                   {
-                     _loc5_.§_-0m§ = this.resolveURL(_loc5_.§_-0m§,_loc8_);
+                     _loc5_.specularMapURL = this.resolveURL(_loc5_.specularMapURL,_loc8_);
                   }
-                  if(_loc5_.§_-9w§ != null)
+                  if(_loc5_.emissionMapURL != null)
                   {
-                     _loc5_.§_-9w§ = this.resolveURL(_loc5_.§_-9w§,_loc8_);
+                     _loc5_.emissionMapURL = this.resolveURL(_loc5_.emissionMapURL,_loc8_);
                   }
                }
             }

@@ -18,28 +18,28 @@ package alternativa.engine3d.materials
    public class GridMaterial extends Material
    {
       
-      private static var §_-GC§:Vector.<Number> = Vector.<Number>([0,0,0,1]);
+      private static var tempVector:Vector.<Number> = Vector.<Number>([0,0,0,1]);
       
-      private var §_-9N§:uint;
+      private var groutColor:uint;
       
-      public var §_-EL§:Number;
+      public var groutWidth:Number;
       
-      public var §_-Nv§:Number;
+      public var countHeight:Number;
       
-      public var §_-8C§:Number;
+      public var countWidth:Number;
       
-      private var §_-K0§:Texture;
+      private var tilesTexture:Texture;
       
-      private var §_-LH§:uint;
+      private var tilesColor:uint;
       
       public function GridMaterial(param1:uint = 0, param2:uint = 16777215, param3:Number = 4, param4:Number = 4, param5:Number = 0.1)
       {
          super();
-         this.§_-LH§ = param1;
-         this.§_-9N§ = param2;
-         this.§_-8C§ = param3;
-         this.§_-Nv§ = param4;
-         this.§_-EL§ = param5;
+         this.tilesColor = param1;
+         this.groutColor = param2;
+         this.countWidth = param3;
+         this.countHeight = param4;
+         this.groutWidth = param5;
       }
       
       private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
@@ -53,14 +53,14 @@ package alternativa.engine3d.materials
          return _loc5_;
       }
       
-      alternativa3d function §import§(param1:Context3D, param2:uint, param3:uint) : void
+      alternativa3d function evaluateProgramSetupSimple(param1:Context3D, param2:uint, param3:uint) : void
       {
-         var _loc4_:Number = this.§_-EL§ * this.§_-8C§;
-         §_-GC§[0] = this.§_-8C§;
-         §_-GC§[1] = 0.5 - _loc4_;
-         §_-GC§[2] = 1 / (2 - 2 * _loc4_);
-         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param2,§_-GC§,1);
-         param1.setTextureAt(param3,this.§_-K0§);
+         var _loc4_:Number = this.groutWidth * this.countWidth;
+         tempVector[0] = this.countWidth;
+         tempVector[1] = 0.5 - _loc4_;
+         tempVector[2] = 1 / (2 - 2 * _loc4_);
+         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param2,tempVector,1);
+         param1.setTextureAt(param3,this.tilesTexture);
       }
       
       override alternativa3d function get isTransparent() : Boolean
@@ -71,19 +71,19 @@ package alternativa.engine3d.materials
       override alternativa3d function update(param1:Context3D) : void
       {
          var _loc2_:BitmapData = null;
-         if(this.§_-K0§ == null)
+         if(this.tilesTexture == null)
          {
-            this.§_-K0§ = param1.createTexture(4,4,Context3DTextureFormat.BGRA,false);
-            _loc2_ = new BitmapData(4,4,false,this.§_-9N§);
-            _loc2_.setPixel(1,1,this.§_-LH§);
-            _loc2_.setPixel(1,2,this.§_-LH§);
-            _loc2_.setPixel(2,1,this.§_-LH§);
-            _loc2_.setPixel(2,2,this.§_-LH§);
-            this.§_-K0§.uploadFromBitmapData(_loc2_);
+            this.tilesTexture = param1.createTexture(4,4,Context3DTextureFormat.BGRA,false);
+            _loc2_ = new BitmapData(4,4,false,this.groutColor);
+            _loc2_.setPixel(1,1,this.tilesColor);
+            _loc2_.setPixel(1,2,this.tilesColor);
+            _loc2_.setPixel(2,1,this.tilesColor);
+            _loc2_.setPixel(2,2,this.tilesColor);
+            this.tilesTexture.uploadFromBitmapData(_loc2_);
          }
       }
       
-      alternativa3d function §_-C8§(param1:String, param2:String, param3:uint, param4:uint) : String
+      alternativa3d function evaluateFragmentShaderSimple(param1:String, param2:String, param3:uint, param4:uint) : String
       {
          return this.evaluateFragmentShader(param1,param2,param3,param3,param3,param4);
       }
@@ -104,19 +104,19 @@ package alternativa.engine3d.materials
       
       alternativa3d function evaluateProgramSetup(param1:Context3D, param2:uint, param3:uint, param4:uint, param5:uint) : void
       {
-         var _loc6_:Number = this.§_-EL§ * this.§_-8C§;
-         var _loc7_:Number = this.§_-EL§ * this.§_-Nv§;
-         §_-GC§[0] = this.§_-8C§;
-         §_-GC§[1] = 0.5 - _loc6_;
-         §_-GC§[2] = 1 / (2 - 2 * _loc6_);
-         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param2,§_-GC§,1);
-         §_-GC§[0] = this.§_-Nv§;
-         §_-GC§[1] = 0.5 - _loc7_;
-         §_-GC§[2] = 1 / (2 - 2 * _loc7_);
-         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param3,§_-GC§,1);
-         §_-GC§[2] = 0;
-         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param4,§_-GC§,1);
-         param1.setTextureAt(param5,this.§_-K0§);
+         var _loc6_:Number = this.groutWidth * this.countWidth;
+         var _loc7_:Number = this.groutWidth * this.countHeight;
+         tempVector[0] = this.countWidth;
+         tempVector[1] = 0.5 - _loc6_;
+         tempVector[2] = 1 / (2 - 2 * _loc6_);
+         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param2,tempVector,1);
+         tempVector[0] = this.countHeight;
+         tempVector[1] = 0.5 - _loc7_;
+         tempVector[2] = 1 / (2 - 2 * _loc7_);
+         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param3,tempVector,1);
+         tempVector[2] = 0;
+         param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param4,tempVector,1);
+         param1.setTextureAt(param5,this.tilesTexture);
       }
       
       alternativa3d function evaluateFragmentShader(param1:String, param2:String, param3:uint, param4:uint, param5:uint, param6:uint) : String

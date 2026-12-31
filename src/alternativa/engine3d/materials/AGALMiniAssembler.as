@@ -6,101 +6,101 @@ package alternativa.engine3d.materials
    public class AGALMiniAssembler
    {
       
-      private static var §_-DN§:Boolean = false;
+      private static var initialized:Boolean = false;
       
-      private static const §_-5T§:Dictionary = new Dictionary();
+      private static const OPMAP:Dictionary = new Dictionary();
       
-      private static const §_-5P§:Dictionary = new Dictionary();
+      private static const REGMAP:Dictionary = new Dictionary();
       
-      private static const §_-1w§:Dictionary = new Dictionary();
+      private static const SAMPLEMAP:Dictionary = new Dictionary();
       
-      private static const §_-Ne§:int = 4;
+      private static const MAX_NESTING:int = 4;
       
-      private static const §_-4I§:int = 256;
+      private static const MAX_OPCODES:int = 256;
       
       private static const FRAGMENT:String = Context3DProgramType.FRAGMENT;
       
       private static const VERTEX:String = Context3DProgramType.VERTEX;
       
-      private static const §_-3T§:uint = 12;
+      private static const SAMPLER_DIM_SHIFT:uint = 12;
       
-      private static const §_-4Z§:uint = 16;
+      private static const SAMPLER_SPECIAL_SHIFT:uint = 16;
       
-      private static const §_-4d§:uint = 20;
+      private static const SAMPLER_REPEAT_SHIFT:uint = 20;
       
-      private static const §_-Lh§:uint = 24;
+      private static const SAMPLER_MIPMAP_SHIFT:uint = 24;
       
-      private static const §_-Il§:uint = 28;
+      private static const SAMPLER_FILTER_SHIFT:uint = 28;
       
-      private static const §_-O2§:uint = 1;
+      private static const REG_WRITE:uint = 1;
       
-      private static const §_-9D§:uint = 2;
+      private static const REG_READ:uint = 2;
       
-      private static const §_-7q§:uint = 32;
+      private static const REG_FRAG:uint = 32;
       
-      private static const §_-K§:uint = 64;
+      private static const REG_VERT:uint = 64;
       
-      private static const §_-36§:uint = 1;
+      private static const OP_SCALAR:uint = 1;
       
-      private static const §_-JW§:uint = 2;
+      private static const OP_INC_NEST:uint = 2;
       
-      private static const §_-Jk§:uint = 4;
+      private static const OP_DEC_NEST:uint = 4;
       
-      private static const §_-2M§:uint = 8;
+      private static const OP_SPECIAL_TEX:uint = 8;
       
-      private static const §_-Jz§:uint = 16;
+      private static const OP_SPECIAL_MATRIX:uint = 16;
       
-      private static const §_-CU§:uint = 32;
+      private static const OP_FRAG_ONLY:uint = 32;
       
-      private static const §_-I5§:uint = 64;
+      private static const OP_VERT_ONLY:uint = 64;
       
-      private static const §_-KX§:uint = 128;
+      private static const OP_NO_DEST:uint = 128;
       
-      private static const §_-8g§:String = "mov";
+      private static const MOV:String = "mov";
       
       private static const ADD:String = "add";
       
-      private static const §_-LP§:String = "sub";
+      private static const SUB:String = "sub";
       
-      private static const §_-2O§:String = "mul";
+      private static const MUL:String = "mul";
       
-      private static const §_-2R§:String = "div";
+      private static const DIV:String = "div";
       
-      private static const §_-Dt§:String = "rcp";
+      private static const RCP:String = "rcp";
       
-      private static const §_-Id§:String = "min";
+      private static const MIN:String = "min";
       
-      private static const §_-DR§:String = "max";
+      private static const MAX:String = "max";
       
-      private static const §_-0r§:String = "frc";
+      private static const FRC:String = "frc";
       
-      private static const §_-IO§:String = "sqt";
+      private static const SQT:String = "sqt";
       
-      private static const §_-GW§:String = "rsq";
+      private static const RSQ:String = "rsq";
       
-      private static const §_-6E§:String = "pow";
+      private static const POW:String = "pow";
       
-      private static const §_-9h§:String = "log";
+      private static const LOG:String = "log";
       
-      private static const §_-Gq§:String = "exp";
+      private static const EXP:String = "exp";
       
-      private static const §_-8Q§:String = "nrm";
+      private static const NRM:String = "nrm";
       
-      private static const §_-BS§:String = "sin";
+      private static const SIN:String = "sin";
       
-      private static const § get§:String = "cos";
+      private static const COS:String = "cos";
       
-      private static const §_-Kz§:String = "crs";
+      private static const CRS:String = "crs";
       
       private static const DP3:String = "dp3";
       
       private static const DP4:String = "dp4";
       
-      private static const §_-LY§:String = "abs";
+      private static const ABS:String = "abs";
       
-      private static const §_-0A§:String = "neg";
+      private static const NEG:String = "neg";
       
-      private static const §_-d§:String = "sat";
+      private static const SAT:String = "sat";
       
       private static const M33:String = "m33";
       
@@ -108,101 +108,101 @@ package alternativa.engine3d.materials
       
       private static const M34:String = "m34";
       
-      private static const § var§:String = "ifz";
+      private static const IFZ:String = "ifz";
       
-      private static const §_-M-§:String = "inz";
+      private static const INZ:String = "inz";
       
-      private static const § else§:String = "ife";
+      private static const IFE:String = "ife";
       
-      private static const §_-Lu§:String = "ine";
+      private static const INE:String = "ine";
       
-      private static const §_-6g§:String = "ifg";
+      private static const IFG:String = "ifg";
       
-      private static const §_-AJ§:String = "ifl";
+      private static const IFL:String = "ifl";
       
-      private static const §_-Lb§:String = "ieg";
+      private static const IEG:String = "ieg";
       
-      private static const §_-Dc§:String = "iel";
+      private static const IEL:String = "iel";
       
-      private static const §null §:String = "els";
+      private static const ELS:String = "els";
       
-      private static const §_-OR§:String = "eif";
+      private static const EIF:String = "eif";
       
-      private static const §_-CF§:String = "rep";
+      private static const REP:String = "rep";
       
-      private static const §_-6s§:String = "erp";
+      private static const ERP:String = "erp";
       
-      private static const §_-L9§:String = "brk";
+      private static const BRK:String = "brk";
       
-      private static const §_-Ni§:String = "kil";
+      private static const KIL:String = "kil";
       
-      private static const §_-AS§:String = "tex";
+      private static const TEX:String = "tex";
       
-      private static const §_-KM§:String = "sge";
+      private static const SGE:String = "sge";
       
-      private static const §_-CR§:String = "slt";
+      private static const SLT:String = "slt";
       
-      private static const §_-Ct§:String = "sgn";
+      private static const SGN:String = "sgn";
       
-      private static const §_-9y§:String = "va";
+      private static const VA:String = "va";
       
-      private static const §_-KD§:String = "vc";
+      private static const VC:String = "vc";
       
-      private static const override:String = "vt";
+      private static const VT:String = "vt";
       
-      private static const §_-J5§:String = "op";
+      private static const OP:String = "op";
       
-      private static const §_-80§:String = "v";
+      private static const V:String = "v";
       
-      private static const §_-BH§:String = "fc";
+      private static const FC:String = "fc";
       
-      private static const §_-Nn§:String = "ft";
+      private static const FT:String = "ft";
       
-      private static const §_-J9§:String = "fs";
+      private static const FS:String = "fs";
       
-      private static const §_-MQ§:String = "oc";
+      private static const OC:String = "oc";
       
       private static const D2:String = "2d";
       
       private static const D3:String = "3d";
       
-      private static const §_-Hm§:String = "cube";
+      private static const CUBE:String = "cube";
       
-      private static const §_-HQ§:String = "mipnearest";
+      private static const MIPNEAREST:String = "mipnearest";
       
-      private static const §_-2c§:String = "miplinear";
+      private static const MIPLINEAR:String = "miplinear";
       
-      private static const §_-6n§:String = "mipnone";
+      private static const MIPNONE:String = "mipnone";
       
-      private static const §const§:String = "nomip";
+      private static const NOMIP:String = "nomip";
       
-      private static const §_-K2§:String = "nearest";
+      private static const NEAREST:String = "nearest";
       
-      private static const §_-Oy§:String = "linear";
+      private static const LINEAR:String = "linear";
       
-      private static const §_-EF§:String = "centroid";
+      private static const CENTROID:String = "centroid";
       
-      private static const §_-7M§:String = "single";
+      private static const SINGLE:String = "single";
       
       private static const DEPTH:String = "depth";
       
-      private static const §_-2U§:String = "repeat";
+      private static const REPEAT:String = "repeat";
       
       private static const WRAP:String = "wrap";
       
-      private static const §_-JV§:String = "clamp";
+      private static const CLAMP:String = "clamp";
       
-      private var §_-2H§:String = "";
+      private var _error:String = "";
       
-      private var §_-FE§:ByteArray = new ByteArray();
+      private var _agalcode:ByteArray = new ByteArray();
       
-      private var §_-C§:Boolean = false;
+      private var debugEnabled:Boolean = false;
       
       public function AGALMiniAssembler(param1:Boolean = false)
       {
          super();
-         this.§_-C§ = param1;
-         if(!§_-DN§)
+         this.debugEnabled = param1;
+         if(!initialized)
          {
             init();
          }
@@ -210,75 +210,75 @@ package alternativa.engine3d.materials
       
       private static function init() : void
       {
-         §_-DN§ = true;
-         §_-5T§[§_-8g§] = new OpCode(§_-8g§,2,0,0);
-         §_-5T§[ADD] = new OpCode(ADD,3,1,0);
-         §_-5T§[§_-LP§] = new OpCode(§_-LP§,3,2,0);
-         §_-5T§[§_-2O§] = new OpCode(§_-2O§,3,3,0);
-         §_-5T§[§_-2R§] = new OpCode(§_-2R§,3,4,0);
-         §_-5T§[§_-Dt§] = new OpCode(§_-Dt§,2,5,0);
-         §_-5T§[§_-Id§] = new OpCode(§_-Id§,3,6,0);
-         §_-5T§[§_-DR§] = new OpCode(§_-DR§,3,7,0);
-         §_-5T§[§_-0r§] = new OpCode(§_-0r§,2,8,0);
-         §_-5T§[§_-IO§] = new OpCode(§_-IO§,2,9,0);
-         §_-5T§[§_-GW§] = new OpCode(§_-GW§,2,10,0);
-         §_-5T§[§_-6E§] = new OpCode(§_-6E§,3,11,0);
-         §_-5T§[§_-9h§] = new OpCode(§_-9h§,2,12,0);
-         §_-5T§[§_-Gq§] = new OpCode(§_-Gq§,2,13,0);
-         §_-5T§[§_-8Q§] = new OpCode(§_-8Q§,2,14,0);
-         §_-5T§[§_-BS§] = new OpCode(§_-BS§,2,15,0);
-         §_-5T§[§ get§] = new OpCode(§ get§,2,16,0);
-         §_-5T§[§_-Kz§] = new OpCode(§_-Kz§,3,17,0);
-         §_-5T§[DP3] = new OpCode(DP3,3,18,0);
-         §_-5T§[DP4] = new OpCode(DP4,3,19,0);
-         §_-5T§[§_-LY§] = new OpCode(§_-LY§,2,20,0);
-         §_-5T§[§_-0A§] = new OpCode(§_-0A§,2,21,0);
-         §_-5T§[§_-d§] = new OpCode(§_-d§,2,22,0);
-         §_-5T§[M33] = new OpCode(M33,3,23,§_-Jz§);
-         §_-5T§[M44] = new OpCode(M44,3,24,§_-Jz§);
-         §_-5T§[M34] = new OpCode(M34,3,25,§_-Jz§);
-         §_-5T§[§ var§] = new OpCode(§ var§,1,26,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-M-§] = new OpCode(§_-M-§,1,27,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§ else§] = new OpCode(§ else§,2,28,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-Lu§] = new OpCode(§_-Lu§,2,29,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-6g§] = new OpCode(§_-6g§,2,30,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-AJ§] = new OpCode(§_-AJ§,2,31,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-Lb§] = new OpCode(§_-Lb§,2,32,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-Dc§] = new OpCode(§_-Dc§,2,33,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§null §] = new OpCode(§null §,0,34,§_-KX§ | §_-JW§ | §_-Jk§);
-         §_-5T§[§_-OR§] = new OpCode(§_-OR§,0,35,§_-KX§ | §_-Jk§);
-         §_-5T§[§_-CF§] = new OpCode(§_-CF§,1,36,§_-KX§ | §_-JW§ | §_-36§);
-         §_-5T§[§_-6s§] = new OpCode(§_-6s§,0,37,§_-KX§ | §_-Jk§);
-         §_-5T§[§_-L9§] = new OpCode(§_-L9§,0,38,§_-KX§);
-         §_-5T§[§_-Ni§] = new OpCode(§_-Ni§,1,39,§_-KX§ | §_-CU§);
-         §_-5T§[§_-AS§] = new OpCode(§_-AS§,3,40,§_-CU§ | §_-2M§);
-         §_-5T§[§_-KM§] = new OpCode(§_-KM§,3,41,0);
-         §_-5T§[§_-CR§] = new OpCode(§_-CR§,3,42,0);
-         §_-5T§[§_-Ct§] = new OpCode(§_-Ct§,2,43,0);
-         §_-5P§[§_-9y§] = new Register(§_-9y§,"vertex attribute",0,7,§_-K§ | §_-9D§);
-         §_-5P§[§_-KD§] = new Register(§_-KD§,"vertex constant",1,127,§_-K§ | §_-9D§);
-         §_-5P§[override] = new Register(override,"vertex temporary",2,7,§_-K§ | §_-O2§ | §_-9D§);
-         §_-5P§[§_-J5§] = new Register(§_-J5§,"vertex output",3,0,§_-K§ | §_-O2§);
-         §_-5P§[§_-80§] = new Register(§_-80§,"varying",4,7,§_-K§ | §_-7q§ | §_-9D§ | §_-O2§);
-         §_-5P§[§_-BH§] = new Register(§_-BH§,"fragment constant",1,27,§_-7q§ | §_-9D§);
-         §_-5P§[§_-Nn§] = new Register(§_-Nn§,"fragment temporary",2,7,§_-7q§ | §_-O2§ | §_-9D§);
-         §_-5P§[§_-J9§] = new Register(§_-J9§,"texture sampler",5,7,§_-7q§ | §_-9D§);
-         §_-5P§[§_-MQ§] = new Register(§_-MQ§,"fragment output",3,0,§_-7q§ | §_-O2§);
-         §_-1w§[D2] = new Sampler(D2,§_-3T§,0);
-         §_-1w§[D3] = new Sampler(D3,§_-3T§,2);
-         §_-1w§[§_-Hm§] = new Sampler(§_-Hm§,§_-3T§,1);
-         §_-1w§[§_-HQ§] = new Sampler(§_-HQ§,§_-Lh§,1);
-         §_-1w§[§_-2c§] = new Sampler(§_-2c§,§_-Lh§,2);
-         §_-1w§[§_-6n§] = new Sampler(§_-6n§,§_-Lh§,0);
-         §_-1w§[§const§] = new Sampler(§const§,§_-Lh§,0);
-         §_-1w§[§_-K2§] = new Sampler(§_-K2§,§_-Il§,0);
-         §_-1w§[§_-Oy§] = new Sampler(§_-Oy§,§_-Il§,1);
-         §_-1w§[§_-EF§] = new Sampler(§_-EF§,§_-4Z§,1);
-         §_-1w§[§_-7M§] = new Sampler(§_-7M§,§_-4Z§,2);
-         §_-1w§[DEPTH] = new Sampler(DEPTH,§_-4Z§,4);
-         §_-1w§[§_-2U§] = new Sampler(§_-2U§,§_-4d§,1);
-         §_-1w§[WRAP] = new Sampler(WRAP,§_-4d§,1);
-         §_-1w§[§_-JV§] = new Sampler(§_-JV§,§_-4d§,0);
+         initialized = true;
+         OPMAP[MOV] = new OpCode(MOV,2,0,0);
+         OPMAP[ADD] = new OpCode(ADD,3,1,0);
+         OPMAP[SUB] = new OpCode(SUB,3,2,0);
+         OPMAP[MUL] = new OpCode(MUL,3,3,0);
+         OPMAP[DIV] = new OpCode(DIV,3,4,0);
+         OPMAP[RCP] = new OpCode(RCP,2,5,0);
+         OPMAP[MIN] = new OpCode(MIN,3,6,0);
+         OPMAP[MAX] = new OpCode(MAX,3,7,0);
+         OPMAP[FRC] = new OpCode(FRC,2,8,0);
+         OPMAP[SQT] = new OpCode(SQT,2,9,0);
+         OPMAP[RSQ] = new OpCode(RSQ,2,10,0);
+         OPMAP[POW] = new OpCode(POW,3,11,0);
+         OPMAP[LOG] = new OpCode(LOG,2,12,0);
+         OPMAP[EXP] = new OpCode(EXP,2,13,0);
+         OPMAP[NRM] = new OpCode(NRM,2,14,0);
+         OPMAP[SIN] = new OpCode(SIN,2,15,0);
+         OPMAP[COS] = new OpCode(COS,2,16,0);
+         OPMAP[CRS] = new OpCode(CRS,3,17,0);
+         OPMAP[DP3] = new OpCode(DP3,3,18,0);
+         OPMAP[DP4] = new OpCode(DP4,3,19,0);
+         OPMAP[ABS] = new OpCode(ABS,2,20,0);
+         OPMAP[NEG] = new OpCode(NEG,2,21,0);
+         OPMAP[SAT] = new OpCode(SAT,2,22,0);
+         OPMAP[M33] = new OpCode(M33,3,23,OP_SPECIAL_MATRIX);
+         OPMAP[M44] = new OpCode(M44,3,24,OP_SPECIAL_MATRIX);
+         OPMAP[M34] = new OpCode(M34,3,25,OP_SPECIAL_MATRIX);
+         OPMAP[IFZ] = new OpCode(IFZ,1,26,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[INZ] = new OpCode(INZ,1,27,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[IFE] = new OpCode(IFE,2,28,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[INE] = new OpCode(INE,2,29,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[IFG] = new OpCode(IFG,2,30,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[IFL] = new OpCode(IFL,2,31,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[IEG] = new OpCode(IEG,2,32,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[IEL] = new OpCode(IEL,2,33,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[ELS] = new OpCode(ELS,0,34,OP_NO_DEST | OP_INC_NEST | OP_DEC_NEST);
+         OPMAP[EIF] = new OpCode(EIF,0,35,OP_NO_DEST | OP_DEC_NEST);
+         OPMAP[REP] = new OpCode(REP,1,36,OP_NO_DEST | OP_INC_NEST | OP_SCALAR);
+         OPMAP[ERP] = new OpCode(ERP,0,37,OP_NO_DEST | OP_DEC_NEST);
+         OPMAP[BRK] = new OpCode(BRK,0,38,OP_NO_DEST);
+         OPMAP[KIL] = new OpCode(KIL,1,39,OP_NO_DEST | OP_FRAG_ONLY);
+         OPMAP[TEX] = new OpCode(TEX,3,40,OP_FRAG_ONLY | OP_SPECIAL_TEX);
+         OPMAP[SGE] = new OpCode(SGE,3,41,0);
+         OPMAP[SLT] = new OpCode(SLT,3,42,0);
+         OPMAP[SGN] = new OpCode(SGN,2,43,0);
+         REGMAP[VA] = new Register(VA,"vertex attribute",0,7,REG_VERT | REG_READ);
+         REGMAP[VC] = new Register(VC,"vertex constant",1,127,REG_VERT | REG_READ);
+         REGMAP[VT] = new Register(VT,"vertex temporary",2,7,REG_VERT | REG_WRITE | REG_READ);
+         REGMAP[OP] = new Register(OP,"vertex output",3,0,REG_VERT | REG_WRITE);
+         REGMAP[V] = new Register(V,"varying",4,7,REG_VERT | REG_FRAG | REG_READ | REG_WRITE);
+         REGMAP[FC] = new Register(FC,"fragment constant",1,27,REG_FRAG | REG_READ);
+         REGMAP[FT] = new Register(FT,"fragment temporary",2,7,REG_FRAG | REG_WRITE | REG_READ);
+         REGMAP[FS] = new Register(FS,"texture sampler",5,7,REG_FRAG | REG_READ);
+         REGMAP[OC] = new Register(OC,"fragment output",3,0,REG_FRAG | REG_WRITE);
+         SAMPLEMAP[D2] = new Sampler(D2,SAMPLER_DIM_SHIFT,0);
+         SAMPLEMAP[D3] = new Sampler(D3,SAMPLER_DIM_SHIFT,2);
+         SAMPLEMAP[CUBE] = new Sampler(CUBE,SAMPLER_DIM_SHIFT,1);
+         SAMPLEMAP[MIPNEAREST] = new Sampler(MIPNEAREST,SAMPLER_MIPMAP_SHIFT,1);
+         SAMPLEMAP[MIPLINEAR] = new Sampler(MIPLINEAR,SAMPLER_MIPMAP_SHIFT,2);
+         SAMPLEMAP[MIPNONE] = new Sampler(MIPNONE,SAMPLER_MIPMAP_SHIFT,0);
+         SAMPLEMAP[NOMIP] = new Sampler(NOMIP,SAMPLER_MIPMAP_SHIFT,0);
+         SAMPLEMAP[NEAREST] = new Sampler(NEAREST,SAMPLER_FILTER_SHIFT,0);
+         SAMPLEMAP[LINEAR] = new Sampler(LINEAR,SAMPLER_FILTER_SHIFT,1);
+         SAMPLEMAP[CENTROID] = new Sampler(CENTROID,SAMPLER_SPECIAL_SHIFT,1);
+         SAMPLEMAP[SINGLE] = new Sampler(SINGLE,SAMPLER_SPECIAL_SHIFT,2);
+         SAMPLEMAP[DEPTH] = new Sampler(DEPTH,SAMPLER_SPECIAL_SHIFT,4);
+         SAMPLEMAP[REPEAT] = new Sampler(REPEAT,SAMPLER_REPEAT_SHIFT,1);
+         SAMPLEMAP[WRAP] = new Sampler(WRAP,SAMPLER_REPEAT_SHIFT,1);
+         SAMPLEMAP[CLAMP] = new Sampler(CLAMP,SAMPLER_REPEAT_SHIFT,0);
       }
       
       public function assemble(param1:String, param2:String, param3:Boolean = false) : ByteArray
@@ -323,8 +323,8 @@ package alternativa.engine3d.materials
          var _loc47_:uint = 0;
          var _loc48_:String = null;
          var _loc4_:uint = uint(getTimer());
-         this.§_-Kd§.length = 0;
-         this.§_-2H§ = "";
+         this.agalcode.length = 0;
+         this._error = "";
          var _loc5_:Boolean = false;
          if(param1 == FRAGMENT)
          {
@@ -332,19 +332,19 @@ package alternativa.engine3d.materials
          }
          else if(param1 != VERTEX)
          {
-            this.§_-2H§ = "ERROR: mode needs to be \"" + FRAGMENT + "\" or \"" + VERTEX + "\" but is \"" + param1 + "\".";
+            this._error = "ERROR: mode needs to be \"" + FRAGMENT + "\" or \"" + VERTEX + "\" but is \"" + param1 + "\".";
          }
-         this.§_-Kd§.endian = Endian.LITTLE_ENDIAN;
-         this.§_-Kd§.writeByte(160);
-         this.§_-Kd§.writeUnsignedInt(1);
-         this.§_-Kd§.writeByte(161);
-         this.§_-Kd§.writeByte(_loc5_ ? 1 : 0);
+         this.agalcode.endian = Endian.LITTLE_ENDIAN;
+         this.agalcode.writeByte(160);
+         this.agalcode.writeUnsignedInt(1);
+         this.agalcode.writeByte(161);
+         this.agalcode.writeByte(_loc5_ ? 1 : 0);
          var _loc6_:Array = param2.replace(/[\f\n\r\v]+/g,"\n").split("\n");
          var _loc7_:int = 0;
          var _loc8_:int = 0;
          var _loc10_:int = int(_loc6_.length);
          _loc9_ = 0;
-         while(_loc9_ < _loc10_ && this.§_-2H§ == "")
+         while(_loc9_ < _loc10_ && this._error == "")
          {
             _loc11_ = new String(_loc6_[_loc9_]);
             _loc12_ = _loc11_.search("//");
@@ -359,8 +359,8 @@ package alternativa.engine3d.materials
                _loc11_ = _loc11_.slice(0,_loc13_);
             }
             _loc15_ = _loc11_.match(/^\w{3}/ig);
-            _loc16_ = §_-5T§[_loc15_[0]];
-            if(this.§_-C§)
+            _loc16_ = OPMAP[_loc15_[0]];
+            if(this.debugEnabled)
             {
                trace(_loc16_);
             }
@@ -374,41 +374,41 @@ package alternativa.engine3d.materials
             else
             {
                _loc11_ = _loc11_.slice(_loc11_.search(_loc16_.name) + _loc16_.name.length);
-               if(_loc16_.flags & §_-Jk§)
+               if(_loc16_.flags & OP_DEC_NEST)
                {
                   if(--_loc7_ < 0)
                   {
-                     this.§_-2H§ = "error: conditional closes without open.";
+                     this._error = "error: conditional closes without open.";
                      break;
                   }
                }
-               if(_loc16_.flags & §_-JW§)
+               if(_loc16_.flags & OP_INC_NEST)
                {
-                  if(++_loc7_ > §_-Ne§)
+                  if(++_loc7_ > MAX_NESTING)
                   {
-                     this.§_-2H§ = "error: nesting to deep, maximum allowed is " + §_-Ne§ + ".";
+                     this._error = "error: nesting to deep, maximum allowed is " + MAX_NESTING + ".";
                      break;
                   }
                }
-               if(Boolean(_loc16_.flags & §_-CU§) && !_loc5_)
+               if(Boolean(_loc16_.flags & OP_FRAG_ONLY) && !_loc5_)
                {
-                  this.§_-2H§ = "error: opcode is only allowed in fragment programs.";
+                  this._error = "error: opcode is only allowed in fragment programs.";
                   break;
                }
                if(param3)
                {
                   trace("emit opcode=" + _loc16_);
                }
-               this.§_-Kd§.writeUnsignedInt(_loc16_.emitCode);
-               if(++_loc8_ > §_-4I§)
+               this.agalcode.writeUnsignedInt(_loc16_.emitCode);
+               if(++_loc8_ > MAX_OPCODES)
                {
-                  this.§_-2H§ = "error: too many opcodes. maximum is " + §_-4I§ + ".";
+                  this._error = "error: too many opcodes. maximum is " + MAX_OPCODES + ".";
                   break;
                }
                _loc17_ = _loc11_.match(/vc\[([vof][actps]?)(\d*)?(\.[xyzw](\+\d{1,3})?)?\](\.[xyzw]{1,4})?|([vof][actps]?)(\d*)?(\.[xyzw]{1,4})?/gi);
                if(_loc17_.length != _loc16_.numRegister)
                {
-                  this.§_-2H§ = "error: wrong number of operands. found " + _loc17_.length + " but expected " + _loc16_.numRegister + ".";
+                  this._error = "error: wrong number of operands. found " + _loc17_.length + " but expected " + _loc16_.numRegister + ".";
                   break;
                }
                _loc18_ = false;
@@ -429,35 +429,35 @@ package alternativa.engine3d.materials
                      _loc22_ = true;
                   }
                   _loc24_ = _loc17_[_loc21_].match(/^\b[A-Za-z]{1,2}/ig);
-                  _loc25_ = §_-5P§[_loc24_[0]];
-                  if(this.§_-C§)
+                  _loc25_ = REGMAP[_loc24_[0]];
+                  if(this.debugEnabled)
                   {
                      trace(_loc25_);
                   }
                   if(_loc25_ == null)
                   {
-                     this.§_-2H§ = "error: could not parse operand " + _loc21_ + " (" + _loc17_[_loc21_] + ").";
+                     this._error = "error: could not parse operand " + _loc21_ + " (" + _loc17_[_loc21_] + ").";
                      _loc18_ = true;
                      break;
                   }
                   if(_loc5_)
                   {
-                     if(!(_loc25_.flags & §_-7q§))
+                     if(!(_loc25_.flags & REG_FRAG))
                      {
-                        this.§_-2H§ = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") only allowed in vertex programs.";
+                        this._error = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") only allowed in vertex programs.";
                         _loc18_ = true;
                         break;
                      }
                      if(_loc22_)
                      {
-                        this.§_-2H§ = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") relative adressing not allowed in fragment programs.";
+                        this._error = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") relative adressing not allowed in fragment programs.";
                         _loc18_ = true;
                         break;
                      }
                   }
-                  else if(!(_loc25_.flags & §_-K§))
+                  else if(!(_loc25_.flags & REG_VERT))
                   {
-                     this.§_-2H§ = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") only allowed in fragment programs.";
+                     this._error = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") only allowed in fragment programs.";
                      _loc18_ = true;
                      break;
                   }
@@ -470,20 +470,20 @@ package alternativa.engine3d.materials
                   }
                   if(_loc25_.range < _loc27_)
                   {
-                     this.§_-2H§ = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") index exceeds limit of " + (_loc25_.range + 1) + ".";
+                     this._error = "error: register operand " + _loc21_ + " (" + _loc17_[_loc21_] + ") index exceeds limit of " + (_loc25_.range + 1) + ".";
                      _loc18_ = true;
                      break;
                   }
                   _loc28_ = 0;
                   _loc29_ = _loc17_[_loc21_].match(/(\.[xyzw]{1,4})/);
-                  _loc30_ = _loc21_ == 0 && !(_loc16_.flags & §_-KX§);
-                  _loc31_ = _loc21_ == 2 && Boolean(_loc16_.flags & §_-2M§);
+                  _loc30_ = _loc21_ == 0 && !(_loc16_.flags & OP_NO_DEST);
+                  _loc31_ = _loc21_ == 2 && Boolean(_loc16_.flags & OP_SPECIAL_TEX);
                   _loc32_ = 0;
                   _loc33_ = 0;
                   _loc34_ = 0;
                   if(_loc30_ && _loc22_)
                   {
-                     this.§_-2H§ = "error: relative can not be destination";
+                     this._error = "error: relative can not be destination";
                      _loc18_ = true;
                      break;
                   }
@@ -525,10 +525,10 @@ package alternativa.engine3d.materials
                   if(_loc22_)
                   {
                      _loc38_ = _loc23_[0].match(/[A-Za-z]{1,2}/ig);
-                     _loc39_ = §_-5P§[_loc38_[0]];
+                     _loc39_ = REGMAP[_loc38_[0]];
                      if(_loc39_ == null)
                      {
-                        this.§_-2H§ = "error: bad index register";
+                        this._error = "error: bad index register";
                         _loc18_ = true;
                         break;
                      }
@@ -536,7 +536,7 @@ package alternativa.engine3d.materials
                      _loc40_ = _loc23_[0].match(/(\.[xyzw]{1,1})/);
                      if(_loc40_.length == 0)
                      {
-                        this.§_-2H§ = "error: bad index register select";
+                        this._error = "error: bad index register select";
                         _loc18_ = true;
                         break;
                      }
@@ -552,7 +552,7 @@ package alternativa.engine3d.materials
                      }
                      if(_loc34_ < 0 || _loc34_ > 255)
                      {
-                        this.§_-2H§ = "error: index offset " + _loc34_ + " out of bounds. [0..255]";
+                        this._error = "error: index offset " + _loc34_ + " out of bounds. [0..255]";
                         _loc18_ = true;
                         break;
                      }
@@ -567,9 +567,9 @@ package alternativa.engine3d.materials
                   }
                   if(_loc30_)
                   {
-                     this.§_-Kd§.writeShort(_loc27_);
-                     this.§_-Kd§.writeByte(_loc28_);
-                     this.§_-Kd§.writeByte(_loc25_.emitCode);
+                     this.agalcode.writeShort(_loc27_);
+                     this.agalcode.writeByte(_loc28_);
+                     this.agalcode.writeByte(_loc25_.emitCode);
                      _loc19_ -= 32;
                   }
                   else if(_loc31_)
@@ -587,14 +587,14 @@ package alternativa.engine3d.materials
                         {
                            trace("    opt: " + _loc14_[_loc37_]);
                         }
-                        _loc44_ = §_-1w§[_loc14_[_loc37_]];
+                        _loc44_ = SAMPLEMAP[_loc14_[_loc37_]];
                         if(_loc44_ == null)
                         {
                            trace("Warning, unknown sampler option: " + _loc14_[_loc37_]);
                         }
                         else
                         {
-                           if(_loc44_.flag != §_-4Z§)
+                           if(_loc44_.flag != SAMPLER_SPECIAL_SHIFT)
                            {
                               _loc42_ &= ~(15 << _loc44_.flag);
                            }
@@ -602,9 +602,9 @@ package alternativa.engine3d.materials
                         }
                         _loc37_++;
                      }
-                     this.§_-Kd§.writeShort(_loc27_);
-                     this.§_-Kd§.writeShort(0);
-                     this.§_-Kd§.writeUnsignedInt(_loc42_);
+                     this.agalcode.writeShort(_loc27_);
+                     this.agalcode.writeShort(0);
+                     this.agalcode.writeUnsignedInt(_loc42_);
                      if(param3)
                      {
                         trace("    bits: " + (_loc42_ - 5));
@@ -615,15 +615,15 @@ package alternativa.engine3d.materials
                   {
                      if(_loc21_ == 0)
                      {
-                        this.§_-Kd§.writeUnsignedInt(0);
+                        this.agalcode.writeUnsignedInt(0);
                         _loc19_ -= 32;
                      }
-                     this.§_-Kd§.writeShort(_loc27_);
-                     this.§_-Kd§.writeByte(_loc34_);
-                     this.§_-Kd§.writeByte(_loc28_);
-                     this.§_-Kd§.writeByte(_loc25_.emitCode);
-                     this.§_-Kd§.writeByte(_loc32_);
-                     this.§_-Kd§.writeShort(_loc22_ ? _loc33_ | 0x8000 : 0);
+                     this.agalcode.writeShort(_loc27_);
+                     this.agalcode.writeByte(_loc34_);
+                     this.agalcode.writeByte(_loc28_);
+                     this.agalcode.writeByte(_loc25_.emitCode);
+                     this.agalcode.writeByte(_loc32_);
+                     this.agalcode.writeShort(_loc22_ ? _loc33_ | 0x8000 : 0);
                      _loc19_ -= 64;
                   }
                   _loc21_++;
@@ -631,7 +631,7 @@ package alternativa.engine3d.materials
                _loc21_ = 0;
                while(_loc21_ < _loc19_)
                {
-                  this.§_-Kd§.writeByte(0);
+                  this.agalcode.writeByte(0);
                   _loc21_ += 8;
                }
                if(_loc18_)
@@ -641,16 +641,16 @@ package alternativa.engine3d.materials
             }
             _loc9_++;
          }
-         if(this.§_-2H§ != "")
+         if(this._error != "")
          {
-            this.§_-2H§ += "\n  at line " + _loc9_ + " " + _loc6_[_loc9_];
-            this.§_-Kd§.length = 0;
-            trace(this.§_-2H§);
+            this._error += "\n  at line " + _loc9_ + " " + _loc6_[_loc9_];
+            this.agalcode.length = 0;
+            trace(this._error);
          }
-         if(this.§_-C§)
+         if(this.debugEnabled)
          {
             _loc45_ = "generated bytecode:";
-            _loc46_ = this.§_-Kd§.length;
+            _loc46_ = this.agalcode.length;
             _loc47_ = 0;
             while(_loc47_ < _loc46_)
             {
@@ -662,7 +662,7 @@ package alternativa.engine3d.materials
                {
                   _loc45_ += " ";
                }
-               _loc48_ = this.§_-Kd§[_loc47_].toString(16);
+               _loc48_ = this.agalcode[_loc47_].toString(16);
                if(_loc48_.length < 2)
                {
                   _loc48_ = "0" + _loc48_;
@@ -676,17 +676,17 @@ package alternativa.engine3d.materials
          {
             trace("AGALMiniAssembler.assemble time: " + (getTimer() - _loc4_) / 1000 + "s");
          }
-         return this.§_-Kd§;
+         return this.agalcode;
       }
       
-      public function get §_-Kd§() : ByteArray
+      public function get agalcode() : ByteArray
       {
-         return this.§_-FE§;
+         return this._agalcode;
       }
       
-      public function get §_-a§() : String
+      public function get error() : String
       {
-         return this.§_-2H§;
+         return this._error;
       }
    }
 }

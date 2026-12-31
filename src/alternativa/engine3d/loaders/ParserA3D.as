@@ -253,14 +253,14 @@ package alternativa.engine3d.loaders
       
       private function §_-EE§(param1:ByteArray, param2:CommonMaterial) : void
       {
-         param2.§_-CB§ = true;
-         param2.§_-FU§ = this.§_-6W§(param1.readUTF());
-         param2.§_-68§ = this.§_-6W§(param1.readUTF());
-         param2.§_-A1§ = this.§_-6W§(param1.readUTF());
-         param2.§_-0m§ = this.§_-6W§(param1.readUTF());
-         param2.§_-9w§ = this.§_-6W§(param1.readUTF());
+         param2.flipY = true;
+         param2.diffuseMapURL = this.§_-6W§(param1.readUTF());
+         param2.opacityMapURL = this.§_-6W§(param1.readUTF());
+         param2.normalMapURL = this.§_-6W§(param1.readUTF());
+         param2.specularMapURL = this.§_-6W§(param1.readUTF());
+         param2.emissionMapURL = this.§_-6W§(param1.readUTF());
          param2.repeat = param1.readBoolean();
-         param2.§_-N4§ = param1.readFloat();
+         param2.glossiness = param1.readFloat();
       }
       
       public function §_-7G§(param1:Vector.<Object3D>, param2:Vector.<AnimationClip>) : ByteArray
@@ -392,13 +392,13 @@ package alternativa.engine3d.loaders
       
       private function §_-Bl§(param1:CommonMaterial, param2:ByteArray) : void
       {
-         this.§_-m§(param1.§_-FU§,param2);
-         this.§_-m§(param1.§_-68§,param2);
-         this.§_-m§(param1.§_-A1§,param2);
-         this.§_-m§(param1.§_-0m§,param2);
-         this.§_-m§(param1.§_-9w§,param2);
+         this.§_-m§(param1.diffuseMapURL,param2);
+         this.§_-m§(param1.opacityMapURL,param2);
+         this.§_-m§(param1.normalMapURL,param2);
+         this.§_-m§(param1.specularMapURL,param2);
+         this.§_-m§(param1.emissionMapURL,param2);
          param2.writeBoolean(param1.repeat);
-         param2.writeFloat(param1.§_-N4§);
+         param2.writeFloat(param1.glossiness);
       }
       
       private function §_-5K§(param1:Geometry, param2:ByteArray) : void

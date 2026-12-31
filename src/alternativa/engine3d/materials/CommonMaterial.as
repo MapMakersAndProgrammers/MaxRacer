@@ -51,43 +51,43 @@ package alternativa.engine3d.materials
       
       private var opacity3D:Texture;
       
-      public var §_-Af§:Boolean = true;
+      public var useTangents:Boolean = true;
       
-      public var §_-7D§:CubeTexture;
+      public var ambientCube:CubeTexture;
       
-      public var §_-6o§:Texture;
+      public var emission3D:Texture;
       
-      public var §_-3y§:Texture;
+      public var specular3D:Texture;
       
-      public var §_-Ox§:Boolean = true;
+      public var useSpecularMap:Boolean = true;
       
-      public var §_-1P§:Texture;
+      public var diffuse3D:Texture;
       
-      public var §_-0m§:String;
+      public var specularMapURL:String;
       
       public var repeat:Boolean = true;
       
-      public var §_-62§:Texture;
+      public var normals3D:Texture;
       
-      public var §_-68§:String;
+      public var opacityMapURL:String;
       
-      public var §_-5Q§:Number = 0;
+      public var ambient:Number = 0;
       
-      public var §_-9w§:String;
+      public var emissionMapURL:String;
       
-      public var §_-JG§:Boolean = false;
+      public var shadows:Boolean = false;
       
-      public var §_-F6§:Boolean = false;
+      public var flipX:Boolean = false;
       
-      public var §_-CB§:Boolean = false;
+      public var flipY:Boolean = false;
       
-      public var §_-FU§:String;
+      public var diffuseMapURL:String;
       
-      public var §_-A1§:String;
+      public var normalMapURL:String;
       
-      public var §_-Lz§:uint = 0;
+      public var emissionChannel:uint = 0;
       
-      public var §_-N4§:Number = 50;
+      public var glossiness:Number = 50;
       
       public function CommonMaterial()
       {
@@ -95,7 +95,7 @@ package alternativa.engine3d.materials
          alternativa3d::§_-CS§ = true;
       }
       
-      public static function §_-2f§(param1:Texture, param2:BitmapData) : void
+      public static function uploadTextureWithMipmaps(param1:Texture, param2:BitmapData) : void
       {
          var _loc3_:int = param2.width;
          var _loc4_:int = param2.height;
@@ -137,12 +137,12 @@ package alternativa.engine3d.materials
          var _loc14_:Vector3D = null;
          var _loc15_:Vector3D = null;
          var _loc16_:Matrix3D = null;
-         if(this.§_-1P§ == null || this.§_-62§ == null)
+         if(this.diffuse3D == null || this.normals3D == null)
          {
             return;
          }
          var _loc9_:Context3D = param2.view._context3d;
-         var _loc10_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.§_-JG§;
+         var _loc10_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.shadows;
          _loc9_.setProgram(this.getMeshProgram(param2,_loc9_,_loc10_));
          if(this.opacity3D != null)
          {
@@ -152,16 +152,16 @@ package alternativa.engine3d.materials
          _loc9_.setVertexBufferAt(0,param6,0,Context3DVertexBufferFormat.FLOAT_3);
          _loc9_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
          _loc9_.setVertexBufferAt(1,param6,3,Context3DVertexBufferFormat.FLOAT_2);
-         if(this.§_-Af§)
+         if(this.useTangents)
          {
             _loc9_.setVertexBufferAt(2,param6,5,Context3DVertexBufferFormat.FLOAT_4);
             _loc9_.setVertexBufferAt(3,param6,9,Context3DVertexBufferFormat.FLOAT_3);
          }
-         if(this.§_-Lz§ > 0)
+         if(this.emissionChannel > 0)
          {
             _loc9_.setVertexBufferAt(4,param1.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
          }
-         _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.§_-N4§,this.§_-5Q§,1]),1);
+         _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.glossiness,this.ambient,1]),1);
          if(_loc10_)
          {
             _loc11_ = param2.shadowCaster;
@@ -175,7 +175,7 @@ package alternativa.engine3d.materials
             _loc13_.invert();
             _loc14_ = _loc13_.deltaTransformVector(Vector3D.Z_AXIS);
             _loc14_.normalize();
-            if(this.§_-Af§)
+            if(this.useTangents)
             {
                _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,5,Vector.<Number>([-_loc14_.x,-_loc14_.y,-_loc14_.z,1]),1);
             }
@@ -199,27 +199,27 @@ package alternativa.engine3d.materials
          {
             param2.fog.evaluateProgramSetup(_loc9_,param1,16,17,4);
          }
-         _loc9_.setTextureAt(0,this.§_-1P§);
-         _loc9_.setTextureAt(1,this.§_-62§);
+         _loc9_.setTextureAt(0,this.diffuse3D);
+         _loc9_.setTextureAt(1,this.normals3D);
          if(this.opacity3D != null)
          {
             _loc9_.setTextureAt(2,this.opacity3D);
          }
-         if(this.§_-6o§ != null)
+         if(this.emission3D != null)
          {
-            _loc9_.setTextureAt(3,this.§_-6o§);
+            _loc9_.setTextureAt(3,this.emission3D);
          }
-         if(this.§_-Ox§ && this.§_-3y§ != null)
+         if(this.useSpecularMap && this.specular3D != null)
          {
-            _loc9_.setTextureAt(4,this.§_-3y§);
+            _loc9_.setTextureAt(4,this.specular3D);
          }
-         if(this.§_-7D§ != null)
+         if(this.ambientCube != null)
          {
             _loc16_ = param1.cameraMatrix.clone();
             _loc16_.append(param2.globalMatrix);
             _loc16_.invert();
             _loc9_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,8,_loc16_);
-            _loc9_.setTextureAt(6,this.§_-7D§);
+            _loc9_.setTextureAt(6,this.ambientCube);
          }
          _loc9_.setCulling(Context3DTriangleFace.FRONT);
          _loc9_.drawTriangles(param7,0,param8);
@@ -228,12 +228,12 @@ package alternativa.engine3d.materials
             _loc11_.attenuateProgramClean(_loc9_,5);
          }
          _loc9_.setVertexBufferAt(1,null);
-         if(this.§_-Af§)
+         if(this.useTangents)
          {
             _loc9_.setVertexBufferAt(2,null);
             _loc9_.setVertexBufferAt(3,null);
          }
-         if(this.§_-Lz§ > 0)
+         if(this.emissionChannel > 0)
          {
             _loc9_.setVertexBufferAt(4,null);
          }
@@ -265,11 +265,11 @@ package alternativa.engine3d.materials
          _loc4_ += "tex ft1, v0, fs1 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n";
          _loc4_ = _loc4_ + "sub ft1, ft1, fc0.xxxx \n";
          _loc4_ = _loc4_ + "add ft1, ft1, ft1 \n";
-         if(this.§_-F6§ || this.§_-CB§)
+         if(this.flipX || this.flipY)
          {
-            _loc4_ += this.§_-F6§ && this.§_-CB§ ? "neg ft1.xy, ft1.xy \n" : (this.§_-F6§ ? "neg ft1.x, ft1.x \n" : "neg ft1.y, ft1.y \n");
+            _loc4_ += this.flipX && this.flipY ? "neg ft1.xy, ft1.xy \n" : (this.flipX ? "neg ft1.x, ft1.x \n" : "neg ft1.y, ft1.y \n");
          }
-         if(this.§_-Af§)
+         if(this.useTangents)
          {
             _loc4_ += "nrm ft4.xyz, v2.xyz \n";
             _loc4_ = _loc4_ + "mov ft4.w, fc0.w \n";
@@ -300,16 +300,16 @@ package alternativa.engine3d.materials
             _loc4_ += "mov ft5, fc0.wwww\n";
             return _loc4_ + "mov oc, ft5";
          }
-         if(this.§_-5Q§ > 0)
+         if(this.ambient > 0)
          {
             _loc4_ += "add ft2.x, ft2.x, fc0.z \n";
          }
-         if(this.§_-6o§ != null)
+         if(this.emission3D != null)
          {
-            _loc4_ += "tex ft3, " + (this.§_-Lz§ > 0 ? "v4" : "v0") + ", fs3 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "add ft3, ft3, ft3 \n" + "add ft2.x, ft2.x, ft3.x \n";
+            _loc4_ += "tex ft3, " + (this.emissionChannel > 0 ? "v4" : "v0") + ", fs3 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "add ft3, ft3, ft3 \n" + "add ft2.x, ft2.x, ft3.x \n";
          }
          _loc4_ += "mul ft2, ft2.xxxx, fc3 \n";
-         if(this.§_-7D§ != null)
+         if(this.ambientCube != null)
          {
             _loc4_ += "tex ft3, v5, fs6 <cube, linear, mipnone>\n";
             if(§_-Cb§ == §_-Jr§)
@@ -326,10 +326,10 @@ package alternativa.engine3d.materials
          {
             return _loc4_ + "mov oc, ft0";
          }
-         if(this.§_-Ox§ && this.§_-3y§ != null)
+         if(this.useSpecularMap && this.specular3D != null)
          {
             _loc4_ += "nrm ft2.xyz, v1.xyz \n";
-            if(this.§_-Af§)
+            if(this.useTangents)
             {
                _loc4_ += "add ft2, ft2, ft4 \n";
             }
@@ -371,30 +371,30 @@ package alternativa.engine3d.materials
          var _loc8_:Vector3D = null;
          var _loc9_:Vector3D = null;
          var _loc10_:Matrix3D = null;
-         if(this.§_-1P§ == null || this.§_-62§ == null)
+         if(this.diffuse3D == null || this.normals3D == null)
          {
             return;
          }
          var _loc3_:Context3D = param2.view._context3d;
-         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.§_-JG§;
+         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.shadows;
          _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
          if(this.opacity3D != null)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
             _loc3_.setDepthTest(false,Context3DCompareMode.LESS);
          }
-         §_-4U§(_loc3_,param1);
+         meshProjectionShaderSetup(_loc3_,param1);
          _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
-         if(this.§_-Af§)
+         if(this.useTangents)
          {
             _loc3_.setVertexBufferAt(2,param1.geometry.vertexBuffer,5,Context3DVertexBufferFormat.FLOAT_4);
             _loc3_.setVertexBufferAt(3,param1.geometry.vertexBuffer,9,Context3DVertexBufferFormat.FLOAT_3);
          }
-         if(this.§_-Lz§ > 0)
+         if(this.emissionChannel > 0)
          {
             _loc3_.setVertexBufferAt(4,param1.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
          }
-         _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.§_-N4§,this.§_-5Q§,1]),1);
+         _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.glossiness,this.ambient,1]),1);
          if(_loc4_)
          {
             _loc5_ = param2.shadowCaster;
@@ -412,7 +412,7 @@ package alternativa.engine3d.materials
             _loc7_.invert();
             _loc8_ = _loc7_.deltaTransformVector(Vector3D.Z_AXIS);
             _loc8_.normalize();
-            if(this.§_-Af§)
+            if(this.useTangents)
             {
                _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,5,Vector.<Number>([-_loc8_.x,-_loc8_.y,-_loc8_.z,1]),1);
             }
@@ -436,31 +436,31 @@ package alternativa.engine3d.materials
          {
             param2.fog.evaluateProgramSetup(_loc3_,param1,16,17,4);
          }
-         _loc3_.setTextureAt(0,this.§_-1P§);
+         _loc3_.setTextureAt(0,this.diffuse3D);
          if(§_-Cb§ != §_-BP§)
          {
-            _loc3_.setTextureAt(1,this.§_-62§);
-            if(this.§_-Ox§)
+            _loc3_.setTextureAt(1,this.normals3D);
+            if(this.useSpecularMap)
             {
-               _loc3_.setTextureAt(4,this.§_-3y§);
+               _loc3_.setTextureAt(4,this.specular3D);
             }
             else
             {
                _loc3_.setTextureAt(4,null);
             }
-            if(this.§_-7D§ != null)
+            if(this.ambientCube != null)
             {
                _loc10_ = param1.cameraMatrix.clone();
                _loc10_.append(param2.globalMatrix);
                _loc10_.invert();
                _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,8,_loc10_);
-               _loc3_.setTextureAt(6,this.§_-7D§);
+               _loc3_.setTextureAt(6,this.ambientCube);
             }
             else
             {
                _loc3_.setTextureAt(6,null);
             }
-            _loc3_.setTextureAt(3,this.§_-6o§);
+            _loc3_.setTextureAt(3,this.emission3D);
          }
          else
          {
@@ -478,12 +478,12 @@ package alternativa.engine3d.materials
          }
          param2.view.§_-2d§(7);
          _loc3_.setVertexBufferAt(1,null);
-         if(this.§_-Af§)
+         if(this.useTangents)
          {
             _loc3_.setVertexBufferAt(2,null);
             _loc3_.setVertexBufferAt(3,null);
          }
-         if(this.§_-Lz§ > 0)
+         if(this.emissionChannel > 0)
          {
             _loc3_.setVertexBufferAt(4,null);
          }
@@ -501,8 +501,8 @@ package alternativa.engine3d.materials
          {
             _loc4_ = param1.shadowCaster;
          }
-         var _loc5_:String = §_-GN§("op") + "mov v0, va1 \n";
-         if(this.§_-Af§)
+         var _loc5_:String = meshProjectionShader("op") + "mov v0, va1 \n";
+         if(this.useTangents)
          {
             _loc5_ += "mov vt2, va3 \ncrs vt0.xyz, vt2, va2 \nmov vt0.w, va2.w \nsub vt1, vc4, va0 \ndp3 v1.x, vt1, va2 \ndp3 v1.y, vt1, vt0 \ndp3 v1.z, vt1, va3 \nmov v1.w, vc5.w \ndp3 v2.x, vc5, va2 \ndp3 v2.y, vc5, vt0 \ndp3 v2.z, vc5, va3 \nmov v2.w, vc5.w \n";
          }
@@ -510,7 +510,7 @@ package alternativa.engine3d.materials
          {
             _loc5_ += "sub v1, vc4, va0 \n";
          }
-         if(this.§_-Lz§ > 0)
+         if(this.emissionChannel > 0)
          {
             _loc5_ += "mov v4, va4 \n";
          }
@@ -518,7 +518,7 @@ package alternativa.engine3d.materials
          {
             _loc5_ += _loc4_.attenuateVertexShader("v3",12);
          }
-         if(this.§_-7D§ != null)
+         if(this.ambientCube != null)
          {
             _loc5_ += "dp3 vt0.x, va3, vc8 \ndp3 vt0.y, va3, vc9 \ndp3 vt0.z, va3, vc10 \ndp3 vt0.w, va3, vc11 \nneg vt0.y, vt0.y\nmov v5, vt0 \n";
          }
@@ -537,7 +537,7 @@ package alternativa.engine3d.materials
       
       private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
-         var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.§_-Af§ ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.§_-6o§ != null ? "E" : "e") + (this.§_-Ox§ && this.§_-3y§ != null ? "S" : "s") + (this.§_-F6§ ? "X" : "x") + (this.§_-CB§ ? "Y" : "y") + (this.§_-Lz§ > 0 ? "E" : "e") + (this.§_-7D§ != null ? "A" : "a") + (param3 ? "1" : "0") + (param1.fog != null ? "F" : "f");
+         var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.useTangents ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.emission3D != null ? "E" : "e") + (this.useSpecularMap && this.specular3D != null ? "S" : "s") + (this.flipX ? "X" : "x") + (this.flipY ? "Y" : "y") + (this.emissionChannel > 0 ? "E" : "e") + (this.ambientCube != null ? "A" : "a") + (param3 ? "1" : "0") + (param1.fog != null ? "F" : "f");
          var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {

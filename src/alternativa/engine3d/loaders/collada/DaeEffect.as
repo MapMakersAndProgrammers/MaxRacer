@@ -184,16 +184,16 @@ package alternativa.engine3d.loaders.collada
             _loc8_ = this.diffuse == null ? null : this.diffuse.getImage(param1);
             if(_loc8_ != null)
             {
-               _loc7_.§_-FU§ = _loc8_.init_from;
+               _loc7_.diffuseMapURL = _loc8_.init_from;
             }
             _loc3_ = this.transparent == null ? null : this.transparent.getImage(param1);
             if(_loc3_ != null)
             {
-               _loc7_.§_-68§ = _loc3_.init_from;
+               _loc7_.opacityMapURL = _loc3_.init_from;
             }
-            _loc7_.§_-A1§ = _loc2_;
-            _loc7_.§_-9w§ = _loc5_;
-            _loc7_.§_-0m§ = _loc6_;
+            _loc7_.normalMapURL = _loc2_;
+            _loc7_.emissionMapURL = _loc5_;
+            _loc7_.specularMapURL = _loc6_;
             return _loc7_;
          }
          if(this.diffuse != null)
@@ -218,11 +218,11 @@ package alternativa.engine3d.loaders.collada
                _loc15_ = this.diffuse.getSampler(param1);
                _loc16_ = new TextureMaterial();
                _loc16_.repeat = _loc15_ == null ? true : _loc15_.wrap_s == null || _loc15_.wrap_s == "WRAP";
-               _loc16_.§_-FU§ = _loc14_.init_from;
+               _loc16_.diffuseMapURL = _loc14_.init_from;
                _loc3_ = this.transparent == null ? null : this.transparent.getImage(param1);
                if(_loc3_ != null)
                {
-                  _loc16_.§_-68§ = _loc3_.init_from;
+                  _loc16_.opacityMapURL = _loc3_.init_from;
                }
                return _loc16_;
             }

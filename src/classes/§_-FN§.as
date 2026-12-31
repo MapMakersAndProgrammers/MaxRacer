@@ -125,33 +125,33 @@ package classes
             if(_loc3_ is CommonMaterial)
             {
                _loc6_ = _loc3_ as CommonMaterial;
-               if(_loc6_.§_-FU§ != null)
+               if(_loc6_.diffuseMapURL != null)
                {
-                  _loc5_ = _loc6_.§_-FU§.substr(_loc6_.§_-FU§.lastIndexOf("/") + 1);
+                  _loc5_ = _loc6_.diffuseMapURL.substr(_loc6_.diffuseMapURL.lastIndexOf("/") + 1);
                   if(_loc5_.indexOf(".png") >= 0)
                   {
-                     _loc6_.§_-FU§ = this.§_-F§ + "add_" + _loc5_.split(".")[0] + ".atf";
-                     _loc6_.§_-68§ = this.§_-F§ + "add_" + _loc5_.split(".")[0] + "_alpha.atf";
-                     this.§_-3p§[_loc6_.§_-FU§] = true;
-                     this.§_-3p§[_loc6_.§_-68§] = true;
+                     _loc6_.diffuseMapURL = this.§_-F§ + "add_" + _loc5_.split(".")[0] + ".atf";
+                     _loc6_.opacityMapURL = this.§_-F§ + "add_" + _loc5_.split(".")[0] + "_alpha.atf";
+                     this.§_-3p§[_loc6_.diffuseMapURL] = true;
+                     this.§_-3p§[_loc6_.opacityMapURL] = true;
                   }
                   else
                   {
-                     _loc6_.§_-FU§ = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
-                     this.§_-3p§[_loc6_.§_-FU§] = true;
+                     _loc6_.diffuseMapURL = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
+                     this.§_-3p§[_loc6_.diffuseMapURL] = true;
                   }
                }
-               if(_loc6_.§_-9w§ != null)
+               if(_loc6_.emissionMapURL != null)
                {
-                  _loc5_ = _loc6_.§_-9w§.substr(_loc6_.§_-9w§.lastIndexOf("/") + 1);
-                  _loc6_.§_-9w§ = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
-                  this.§_-3p§[_loc6_.§_-9w§] = true;
+                  _loc5_ = _loc6_.emissionMapURL.substr(_loc6_.emissionMapURL.lastIndexOf("/") + 1);
+                  _loc6_.emissionMapURL = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
+                  this.§_-3p§[_loc6_.emissionMapURL] = true;
                }
-               if(_loc6_.§_-0m§ != null)
+               if(_loc6_.specularMapURL != null)
                {
-                  _loc5_ = _loc6_.§_-0m§.substr(_loc6_.§_-0m§.lastIndexOf("/") + 1);
-                  _loc6_.§_-0m§ = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
-                  this.§_-3p§[_loc6_.§_-0m§] = true;
+                  _loc5_ = _loc6_.specularMapURL.substr(_loc6_.specularMapURL.lastIndexOf("/") + 1);
+                  _loc6_.specularMapURL = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
+                  this.§_-3p§[_loc6_.specularMapURL] = true;
                }
             }
          }
@@ -429,7 +429,7 @@ package classes
          var _loc1_:Dictionary = new Dictionary();
          for each(_loc4_ in this.§_-KN§.materials)
          {
-            _loc6_ = this.§_-3p§[_loc4_.§_-FU§] as Texture;
+            _loc6_ = this.§_-3p§[_loc4_.diffuseMapURL] as Texture;
             if(_loc6_ == null)
             {
                if(_loc2_ == null)
@@ -438,7 +438,7 @@ package classes
                }
                _loc6_ = _loc2_;
             }
-            _loc7_ = this.§_-3p§[_loc4_.§_-9w§] as Texture;
+            _loc7_ = this.§_-3p§[_loc4_.emissionMapURL] as Texture;
             if(_loc7_ == null)
             {
                if(_loc3_ == null)
@@ -447,8 +447,8 @@ package classes
                }
                _loc7_ = _loc3_;
             }
-            _loc8_ = this.§_-3p§[_loc4_.§_-0m§] as Texture;
-            _loc9_ = this.§_-3p§[_loc4_.§_-68§] as Texture;
+            _loc8_ = this.§_-3p§[_loc4_.specularMapURL] as Texture;
+            _loc9_ = this.§_-3p§[_loc4_.opacityMapURL] as Texture;
             if(_loc9_ != null)
             {
                _loc1_[_loc4_] = new §_-5A§(this.view,_loc6_,_loc9_,_loc7_,false,0.9);

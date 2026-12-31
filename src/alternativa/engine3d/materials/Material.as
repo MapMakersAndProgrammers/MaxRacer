@@ -50,18 +50,18 @@ package alternativa.engine3d.materials
       {
       }
       
-      alternativa3d function §_-Le§(param1:Mesh, param2:Camera3D, param3:DirectionalLight) : void
+      alternativa3d function drawMeshInShadowMap(param1:Mesh, param2:Camera3D, param3:DirectionalLight) : void
       {
          var _loc4_:Context3D = param2.view._context3d;
          var _loc5_:String = "Smesh" + (DirectionalLight.§_-K9§ ? "M" : "m");
          var _loc6_:Program3D = param2.context3dCachedPrograms[_loc5_];
          if(_loc6_ == null)
          {
-            _loc6_ = this.§_-Bj§(_loc4_,param3);
+            _loc6_ = this.initMeshInShadowMapProgram(_loc4_,param3);
             param2.context3dCachedPrograms[_loc5_] = _loc6_;
          }
          _loc4_.setProgram(_loc6_);
-         this.§_-4U§(_loc4_,param1);
+         this.meshProjectionShaderSetup(_loc4_,param1);
          _loc4_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,param3.options,1);
          param2.view.§_-2d§(0);
          _loc4_.setCulling(Context3DTriangleFace.BACK);
@@ -70,7 +70,7 @@ package alternativa.engine3d.materials
          param2.numTriangles += param1.geometry.numTriangles;
       }
       
-      alternativa3d function §_-GN§(param1:String) : String
+      alternativa3d function meshProjectionShader(param1:String) : String
       {
          return "dp4 " + param1 + ".x, va0, vc0 \n" + "dp4 " + param1 + ".y, va0, vc1 \n" + "dp4 " + param1 + ".z, va0, vc2 \n" + "dp4 " + param1 + ".w, va0, vc3 \n";
       }
@@ -79,10 +79,10 @@ package alternativa.engine3d.materials
       {
       }
       
-      private function §_-Bj§(param1:Context3D, param2:DirectionalLight) : Program3D
+      private function initMeshInShadowMapProgram(param1:Context3D, param2:DirectionalLight) : Program3D
       {
          var _loc4_:String = null;
-         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,this.§_-GN§("vt0") + "mov v0, vt0 \n" + "mov op, vt0 \n",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,this.meshProjectionShader("vt0") + "mov v0, vt0 \n" + "mov op, vt0 \n",false);
          if(DirectionalLight.§_-K9§)
          {
             _loc4_ = "mov ft0, v0.z \n";
@@ -98,7 +98,7 @@ package alternativa.engine3d.materials
          return _loc6_;
       }
       
-      alternativa3d function §_-CJ§(param1:Context3D, param2:Vector.<Joint>, param3:uint, param4:VertexBuffer3D) : void
+      alternativa3d function skinProjectionShaderSetup(param1:Context3D, param2:Vector.<Joint>, param3:uint, param4:VertexBuffer3D) : void
       {
          var _loc5_:int = 0;
          var _loc7_:String = null;
@@ -139,7 +139,7 @@ package alternativa.engine3d.materials
       {
       }
       
-      alternativa3d function §_-Eb§(param1:uint, param2:String, param3:String, param4:String) : String
+      alternativa3d function skinProjectionShader(param1:uint, param2:String, param3:String, param4:String) : String
       {
          var _loc9_:int = 0;
          var _loc5_:String = "dp4 " + param3 + ".x, va0, vc0 \n" + "dp4 " + param3 + ".y, va0, vc1 \n" + "dp4 " + param3 + ".z, va0, vc2 \n" + "dp4 " + param3 + ".w, va0, vc3 \n" + "mul " + param4 + ", vt0, va2.x \n";
@@ -181,13 +181,13 @@ package alternativa.engine3d.materials
       {
       }
       
-      alternativa3d function §_-4U§(param1:Context3D, param2:Mesh) : void
+      alternativa3d function meshProjectionShaderSetup(param1:Context3D, param2:Mesh) : void
       {
          param1.setVertexBufferAt(0,param2.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param2.projectionMatrix,true);
       }
       
-      alternativa3d function §_-Im§(param1:Context3D, param2:uint) : void
+      alternativa3d function skinProjectionShaderClean(param1:Context3D, param2:uint) : void
       {
          var _loc3_:int = int(param2 / 4);
          var _loc4_:int = 0;

@@ -23,27 +23,27 @@ package alternativa.engine3d.materials
    public class TextureMaterial extends Material
    {
       
-      public var §_-s§:Boolean = true;
+      public var useMipmapping:Boolean = true;
       
-      alternativa3d var §_-EH§:Texture;
+      alternativa3d var texture3d:Texture;
       
-      public var §_-Kt§:Boolean = true;
+      public var smooth:Boolean = true;
       
       public var transparent:Boolean = false;
       
-      public var §_-FU§:String;
+      public var diffuseMapURL:String;
       
       public var repeat:Boolean = false;
       
-      public var §_-68§:String;
+      public var opacityMapURL:String;
       
       public function TextureMaterial(param1:Texture = null, param2:Boolean = false, param3:Boolean = false, param4:Boolean = true)
       {
          super();
-         this.§_-EH§ = param1;
+         this.texture3d = param1;
          this.transparent = param2;
          this.repeat = param3;
-         this.§_-Kt§ = param4;
+         this.smooth = param4;
       }
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
@@ -54,7 +54,7 @@ package alternativa.engine3d.materials
          var _loc8_:ByteArray = null;
          var _loc9_:ByteArray = null;
          var _loc10_:Program3D = null;
-         if(this.§_-EH§ == null)
+         if(this.texture3d == null)
          {
             return;
          }
@@ -72,7 +72,7 @@ package alternativa.engine3d.materials
          if(param1.§_-JU§ == 0)
          {
             _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
-            §_-4U§(_loc3_,param1);
+            meshProjectionShaderSetup(_loc3_,param1);
             _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
             if(_loc4_)
             {
@@ -102,7 +102,7 @@ package alternativa.engine3d.materials
             _loc10_.upload(_loc8_,_loc9_);
             _loc3_.setProgram(_loc10_);
          }
-         _loc3_.setTextureAt(0,this.§_-EH§);
+         _loc3_.setTextureAt(0,this.texture3d);
          _loc3_.setCulling(Context3DTriangleFace.FRONT);
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
          if(_loc4_)
@@ -120,14 +120,14 @@ package alternativa.engine3d.materials
       
       public function set texture(param1:Texture) : void
       {
-         this.§_-EH§ = param1;
+         this.texture3d = param1;
       }
       
       private function initMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc9_:DirectionalLight = null;
-         var _loc4_:String = §_-GN§("op") + "mov v0, va1 \n";
-         var _loc5_:String = "tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.§_-Kt§ ? "linear" : "nearest") + "," + (this.§_-s§ ? "miplinear" : "mipnone") + "> \n";
+         var _loc4_:String = meshProjectionShader("op") + "mov v0, va1 \n";
+         var _loc5_:String = "tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.smooth ? "linear" : "nearest") + "," + (this.useMipmapping ? "miplinear" : "mipnone") + "> \n";
          if(param3)
          {
             _loc9_ = param1.shadowCaster;
@@ -148,7 +148,7 @@ package alternativa.engine3d.materials
       
       private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
-         var _loc4_:String = "Tmesh" + (this.§_-s§ ? "M" : "m") + (this.repeat ? "R" : "r") + (this.§_-Kt§ ? "S" : "s") + (param3 ? "1" : "0");
+         var _loc4_:String = "Tmesh" + (this.useMipmapping ? "M" : "m") + (this.repeat ? "R" : "r") + (this.smooth ? "S" : "s") + (param3 ? "1" : "0");
          var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
@@ -165,12 +165,12 @@ package alternativa.engine3d.materials
       
       override alternativa3d function drawSkin(param1:Skin, param2:Camera3D, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
       {
-         if(this.§_-EH§ == null || param4 < 1)
+         if(this.texture3d == null || param4 < 1)
          {
             return;
          }
          var _loc9_:Context3D = param2.view._context3d;
-         _loc9_.setProgram(this.§_-JP§(param2,_loc9_,param4));
+         _loc9_.setProgram(this.getSkinProgram(param2,_loc9_,param4));
          if(this.transparent)
          {
             _loc9_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
@@ -180,12 +180,12 @@ package alternativa.engine3d.materials
          {
             _loc9_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          }
-         §_-CJ§(_loc9_,param3,param4,param6);
+         skinProjectionShaderSetup(_loc9_,param3,param4,param6);
          _loc9_.setVertexBufferAt(1,param6,3,Context3DVertexBufferFormat.FLOAT_2);
-         _loc9_.setTextureAt(0,this.§_-EH§);
+         _loc9_.setTextureAt(0,this.texture3d);
          _loc9_.setCulling(Context3DTriangleFace.FRONT);
          _loc9_.drawTriangles(param7,0,param8);
-         §_-Im§(_loc9_,param4);
+         skinProjectionShaderClean(_loc9_,param4);
          _loc9_.setVertexBufferAt(1,null);
          if(this.transparent)
          {
@@ -194,22 +194,22 @@ package alternativa.engine3d.materials
          }
       }
       
-      private function §_-JP§(param1:Camera3D, param2:Context3D, param3:uint) : Program3D
+      private function getSkinProgram(param1:Camera3D, param2:Context3D, param3:uint) : Program3D
       {
-         var _loc4_:String = "Tskin" + (this.repeat ? "R" : "r") + (this.§_-Kt§ ? "S" : "s") + param3.toString();
+         var _loc4_:String = "Tskin" + (this.repeat ? "R" : "r") + (this.smooth ? "S" : "s") + param3.toString();
          var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
-            _loc5_ = this.§_-Cp§(param2,param3);
+            _loc5_ = this.initSkinProgram(param2,param3);
             param1.context3dCachedPrograms[_loc4_] = _loc5_;
          }
          return _loc5_;
       }
       
-      private function §_-Cp§(param1:Context3D, param2:uint) : Program3D
+      private function initSkinProgram(param1:Context3D, param2:uint) : Program3D
       {
-         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,§_-Eb§(param2,"op","vt0","vt1") + "mov v0, va1",false);
-         var _loc4_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.§_-Kt§ ? "linear" : "nearest") + ",miplinear> \n" + "mov oc, ft0",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,skinProjectionShader(param2,"op","vt0","vt1") + "mov v0, va1",false);
+         var _loc4_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.smooth ? "linear" : "nearest") + ",miplinear> \n" + "mov oc, ft0",false);
          var _loc5_:Program3D = param1.createProgram();
          _loc5_.upload(_loc3_,_loc4_);
          return _loc5_;
@@ -217,7 +217,7 @@ package alternativa.engine3d.materials
       
       public function get texture() : Texture
       {
-         return this.§_-EH§;
+         return this.texture3d;
       }
    }
 }

@@ -90,7 +90,7 @@ package alternativa.engine3d.lights
          param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,param3,_loc6_,true);
          if(this.debugShadowMaterial != null)
          {
-            this.debugShadowMaterial.§import§(param1,param5,param4);
+            this.debugShadowMaterial.evaluateProgramSetupSimple(param1,param5,param4);
          }
          else
          {
@@ -108,7 +108,7 @@ package alternativa.engine3d.lights
       {
          if(this.debugShadowMaterial != null)
          {
-            return this.debugShadowMaterial.§_-C8§(param1,param2,param4,param3);
+            return this.debugShadowMaterial.evaluateFragmentShaderSimple(param1,param2,param4,param3);
          }
          if(§_-K9§)
          {
