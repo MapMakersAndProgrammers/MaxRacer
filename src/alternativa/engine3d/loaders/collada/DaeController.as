@@ -98,7 +98,7 @@ package alternativa.engine3d.loaders.collada
             _loc6_ = this.geometry;
             if(_loc6_ != null)
             {
-               _loc6_.§_-JN§();
+               _loc6_.parse();
                _loc7_ = new Geometry();
                _loc8_ = _loc6_.§_-KC§(_loc7_,param1);
                this.§_-D5§(_loc7_);
@@ -134,7 +134,7 @@ package alternativa.engine3d.loaders.collada
             jointsSource = §_-6v§.findSource(jointsXML.@source[0]);
             if(jointsSource != null)
             {
-               if(jointsSource.§_-JN§() && jointsSource.numbers != null && jointsSource.stride >= 16)
+               if(jointsSource.parse() && jointsSource.numbers != null && jointsSource.stride >= 16)
                {
                   stride = jointsSource.stride;
                   count = jointsSource.numbers.length / stride;
@@ -445,7 +445,7 @@ package alternativa.engine3d.loaders.collada
             jointsSource = §_-6v§.findSource(jointsXML.@source[0]);
             if(jointsSource != null)
             {
-               if(jointsSource.§_-JN§() && jointsSource.§_-7g§ != null)
+               if(jointsSource.parse() && jointsSource.§_-7g§ != null)
                {
                   stride = jointsSource.stride;
                   count = jointsSource.§_-7g§.length / stride;

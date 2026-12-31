@@ -23,7 +23,7 @@ package alternativa.engine3d.loaders.collada
          var _loc1_:DaeEffect = §_-6v§.findEffect(this.§_-2Q§);
          if(_loc1_ != null)
          {
-            _loc1_.§_-JN§();
+            _loc1_.parse();
             this.material = _loc1_.§_-GM§(this.§_-7L§());
             this.§_-Ou§ = _loc1_.§_-Ou§;
             if(this.material != null)

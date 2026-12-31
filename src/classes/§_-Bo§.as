@@ -157,14 +157,14 @@ package classes
          {
             §_-Ew§ = §_-86§.§_-M7§(param1,new BitmapData(1,1,false,16777215),true);
          }
-         var _loc6_:Mesh = §_-KN§.§_-Ks§("Body").clone() as Mesh;
+         var _loc6_:Mesh = §_-KN§.getObjectByName("Body").clone() as Mesh;
          this.§_-S§ = new each(param1,§_-AK§,§_-5f§,§_-6d§,true,param2);
          _loc6_.material = this.§_-S§;
          this.skin.addChild(_loc6_);
-         var _loc7_:Mesh = §_-KN§.§_-Ks§("left_window").clone() as Mesh;
-         var _loc8_:Mesh = §_-KN§.§_-Ks§("right_window").clone() as Mesh;
-         var _loc9_:Mesh = §_-KN§.§_-Ks§("back_window").clone() as Mesh;
-         var _loc10_:Mesh = §_-KN§.§_-Ks§("front_window").clone() as Mesh;
+         var _loc7_:Mesh = §_-KN§.getObjectByName("left_window").clone() as Mesh;
+         var _loc8_:Mesh = §_-KN§.getObjectByName("right_window").clone() as Mesh;
+         var _loc9_:Mesh = §_-KN§.getObjectByName("back_window").clone() as Mesh;
+         var _loc10_:Mesh = §_-KN§.getObjectByName("front_window").clone() as Mesh;
          _loc7_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          _loc8_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          _loc9_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
@@ -173,20 +173,20 @@ package classes
          this.skin.addChild(_loc8_);
          this.skin.addChild(_loc9_);
          this.skin.addChild(_loc10_);
-         var _loc11_:Mesh = §_-KN§.§_-Ks§("left_fara").clone() as Mesh;
-         var _loc12_:Mesh = §_-KN§.§_-Ks§("right_fara").clone() as Mesh;
+         var _loc11_:Mesh = §_-KN§.getObjectByName("left_fara").clone() as Mesh;
+         var _loc12_:Mesh = §_-KN§.getObjectByName("right_fara").clone() as Mesh;
          _loc11_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          _loc12_.material = new each(param1,§_-AK§,§_-5f§,§_-6d§,true);
          this.skin.addChild(_loc11_);
          this.skin.addChild(_loc12_);
-         this.§_-9a§ = §_-KN§.§_-Ks§("Taillgts_On").clone() as Mesh;
+         this.§_-9a§ = §_-KN§.getObjectByName("Taillgts_On").clone() as Mesh;
          this.§_-9a§.material = new §_-3k§(param1,§_-AK§,§_-5f§);
          this.§_-9a§.visible = false;
          this.skin.addChild(this.§_-9a§);
-         this.§_-G-§ = §_-KN§.§_-Ks§("Wheel3").clone() as Mesh;
-         this.§_-3U§ = §_-KN§.§_-Ks§("Wheel4").clone() as Mesh;
-         this.§_-IH§ = §_-KN§.§_-Ks§("Wheel2").clone() as Mesh;
-         this.§_-Mc§ = §_-KN§.§_-Ks§("Wheel1").clone() as Mesh;
+         this.§_-G-§ = §_-KN§.getObjectByName("Wheel3").clone() as Mesh;
+         this.§_-3U§ = §_-KN§.getObjectByName("Wheel4").clone() as Mesh;
+         this.§_-IH§ = §_-KN§.getObjectByName("Wheel2").clone() as Mesh;
+         this.§_-Mc§ = §_-KN§.getObjectByName("Wheel1").clone() as Mesh;
          this.§_-G-§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
          this.§_-3U§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
          this.§_-IH§.material = new each(param1,§_-CM§,§_-Ew§,§_-Dp§,false);

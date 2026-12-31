@@ -120,7 +120,7 @@ package classes
          this.§_-3p§[this.§_-F§ + "skybox_front.atf"] = true;
          this.§_-3p§[this.§_-F§ + "skybox_bottom.atf"] = true;
          this.§_-3p§[this.§_-F§ + "skybox_top.atf"] = true;
-         for each(_loc3_ in this.§_-KN§.§_-JH§)
+         for each(_loc3_ in this.§_-KN§.materials)
          {
             if(_loc3_ is CommonMaterial)
             {
@@ -282,7 +282,7 @@ package classes
          if(!(param1 is ErrorEvent))
          {
             _loc3_ = new ParserCollada();
-            _loc3_.§_-JN§(XML(param1.target.data));
+            _loc3_.parse(XML(param1.target.data));
             for each(_loc4_ in _loc3_.objects)
             {
                this.§_-KN§.objects.push(_loc4_);
@@ -427,7 +427,7 @@ package classes
          var _loc11_:§_-5A§ = null;
          var _loc12_:Mesh = null;
          var _loc1_:Dictionary = new Dictionary();
-         for each(_loc4_ in this.§_-KN§.§_-JH§)
+         for each(_loc4_ in this.§_-KN§.materials)
          {
             _loc6_ = this.§_-3p§[_loc4_.§_-FU§] as Texture;
             if(_loc6_ == null)

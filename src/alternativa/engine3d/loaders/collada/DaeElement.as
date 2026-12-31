@@ -87,7 +87,7 @@ package alternativa.engine3d.loaders.collada
          return _loc1_ == null ? null : _loc1_.toString();
       }
       
-      public function §_-JN§() : Boolean
+      public function parse() : Boolean
       {
          if(this.§_-MV§ < 0)
          {

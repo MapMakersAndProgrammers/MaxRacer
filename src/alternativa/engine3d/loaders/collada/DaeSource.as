@@ -159,7 +159,7 @@ package alternativa.engine3d.loaders.collada
                   _loc7_ = _loc1_.@stride[0];
                   _loc8_ = _loc6_ == null ? 0 : int(parseInt(_loc6_.toString(),10));
                   _loc9_ = _loc7_ == null ? 1 : int(parseInt(_loc7_.toString(),10));
-                  _loc3_.§_-JN§();
+                  _loc3_.parse();
                   if(_loc3_.§_-BJ§.length < _loc8_ + _loc5_ * _loc9_)
                   {
                      §_-6v§.logger.logNotEnoughDataError(_loc1_);

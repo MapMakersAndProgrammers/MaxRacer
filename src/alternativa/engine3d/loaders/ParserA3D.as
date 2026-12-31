@@ -29,9 +29,9 @@ package alternativa.engine3d.loaders
       
       public var objects:Vector.<Object3D>;
       
-      public var §_-JH§:Vector.<Material>;
+      public var materials:Vector.<Material>;
       
-      public var §_-7U§:Vector.<AnimationClip>;
+      public var animations:Vector.<AnimationClip>;
       
       public function ParserA3D(param1:Context3D)
       {
@@ -238,7 +238,7 @@ package alternativa.engine3d.loaders
          return _loc3_;
       }
       
-      public function §_-Ks§(param1:String) : Object3D
+      public function getObjectByName(param1:String) : Object3D
       {
          var _loc2_:Object3D = null;
          for each(_loc2_ in this.objects)
@@ -351,7 +351,7 @@ package alternativa.engine3d.loaders
          {
             return;
          }
-         this.§_-7U§ = new Vector.<AnimationClip>(_loc3_);
+         this.animations = new Vector.<AnimationClip>(_loc3_);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
@@ -385,7 +385,7 @@ package alternativa.engine3d.loaders
                _loc10_++;
             }
             _loc5_.objects = _loc9_;
-            this.§_-7U§[_loc4_] = _loc5_;
+            this.animations[_loc4_] = _loc5_;
             _loc4_++;
          }
       }
@@ -508,13 +508,13 @@ package alternativa.engine3d.loaders
          var _loc12_:int = 0;
          var _loc13_:Mesh = null;
          var _loc3_:uint = param1.readUnsignedShort();
-         this.§_-JH§ = new Vector.<Material>(_loc3_);
+         this.materials = new Vector.<Material>(_loc3_);
          _loc2_ = 0;
          while(_loc2_ < _loc3_)
          {
             _loc7_ = new CommonMaterial();
             this.§_-EE§(param1,_loc7_);
-            this.§_-JH§[_loc2_] = _loc7_;
+            this.materials[_loc2_] = _loc7_;
             _loc2_++;
          }
          var _loc4_:uint = param1.readUnsignedShort();
@@ -542,7 +542,7 @@ package alternativa.engine3d.loaders
                _loc13_.geometry = _loc5_[_loc10_];
                if(_loc12_ > -1)
                {
-                  _loc13_.material = this.§_-JH§[_loc12_];
+                  _loc13_.material = this.materials[_loc12_];
                }
                _loc9_ = _loc13_;
             }

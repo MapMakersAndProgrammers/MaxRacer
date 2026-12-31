@@ -92,7 +92,7 @@ package alternativa.engine3d.loaders.collada
          while(_loc2_ < _loc3_)
          {
             _loc4_ = this.§in §[_loc2_];
-            _loc4_.§_-JN§();
+            _loc4_.parse();
             if(_loc4_.§_-Nc§ == param1)
             {
                return _loc4_;
@@ -102,7 +102,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §_-Gz§(param1:Object3D = null) : AnimationClip
+      public function parseAnimation(param1:Object3D = null) : AnimationClip
       {
          if(this.§in § == null || !this.§_-HI§())
          {
@@ -237,7 +237,7 @@ package alternativa.engine3d.loaders.collada
          while(_loc1_ < _loc2_)
          {
             _loc3_ = this.§in §[_loc1_];
-            _loc3_.§_-JN§();
+            _loc3_.parse();
             _loc4_ = _loc3_.§_-Nc§ == DaeChannel.§_-Fw§;
             _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-Os§;
             _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§super§;
@@ -295,7 +295,7 @@ package alternativa.engine3d.loaders.collada
             this.skinOrTopmostJoint = true;
             _loc4_ = _loc1_[_loc2_];
             _loc5_ = new DaeInstanceController(_loc4_,§_-6v§,this);
-            if(_loc5_.§_-JN§())
+            if(_loc5_.parse())
             {
                _loc6_ = _loc5_.§_-3B§;
                _loc7_ = int(_loc6_.length);
@@ -374,7 +374,7 @@ package alternativa.engine3d.loaders.collada
                   _loc7_ = §_-6v§.findGeometry(_loc5_.@url[0]);
                   if(_loc7_ != null)
                   {
-                     _loc7_.§_-JN§();
+                     _loc7_.parse();
                      _loc10_ = _loc7_.§_-LJ§(this.§_-9x§(_loc5_));
                      _loc11_ = 0;
                      while(_loc11_ < _loc10_.length)
@@ -422,7 +422,7 @@ package alternativa.engine3d.loaders.collada
          while(_loc2_ < _loc3_)
          {
             _loc4_ = this.§_-GE§[_loc2_];
-            _loc4_.§_-JN§();
+            _loc4_.parse();
             _loc5_ = _loc4_.§_-Eq§(this.§_-9x§(_loc4_.data));
             if(_loc5_ != null)
             {
@@ -522,7 +522,7 @@ package alternativa.engine3d.loaders.collada
       
       public function §_-Gj§(param1:Object3D) : DaeObject
       {
-         var _loc2_:AnimationClip = this.§_-Gz§(param1);
+         var _loc2_:AnimationClip = this.parseAnimation(param1);
          if(_loc2_ == null)
          {
             return new DaeObject(param1);

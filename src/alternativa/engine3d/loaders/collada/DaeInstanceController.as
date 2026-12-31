@@ -22,7 +22,7 @@ package alternativa.engine3d.loaders.collada
          var _loc2_:DaeController = this.controller;
          if(_loc2_ != null)
          {
-            _loc2_.§_-JN§();
+            _loc2_.parse();
             return _loc2_.§_-Eq§(param1,this.§_-3B§,this.skeletons);
          }
          return null;

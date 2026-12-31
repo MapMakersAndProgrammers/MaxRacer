@@ -15,7 +15,7 @@ package alternativa.engine3d.loaders.collada
          var _loc2_:DaeSource = §_-6v§.findSource(this.source);
          if(_loc2_ != null)
          {
-            _loc2_.§_-JN§();
+            _loc2_.parse();
             if(_loc2_.numbers != null && _loc2_.stride >= param1)
             {
                return _loc2_;

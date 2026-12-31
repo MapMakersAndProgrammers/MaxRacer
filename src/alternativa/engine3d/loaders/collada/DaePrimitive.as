@@ -301,7 +301,7 @@ package alternativa.engine3d.loaders.collada
          if(param4 != null)
          {
             _loc16_ = param4.material;
-            _loc16_.§_-JN§();
+            _loc16_.parse();
             if(_loc16_.§_-Ou§ != null)
             {
                _loc9_ = param4.§_-E8§(_loc16_.§_-Ou§);

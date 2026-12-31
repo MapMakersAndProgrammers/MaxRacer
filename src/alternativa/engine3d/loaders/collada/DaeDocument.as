@@ -17,7 +17,7 @@ package alternativa.engine3d.loaders.collada
       
       internal var §_-G8§:Object;
       
-      internal var §_-25§:Object;
+      internal var lights:Object;
       
       internal var logger:DaeLogger;
       
@@ -25,7 +25,7 @@ package alternativa.engine3d.loaders.collada
       
       internal var §_-8x§:Object;
       
-      public var §_-JH§:Object;
+      public var materials:Object;
       
       internal var nodes:Object;
       
@@ -53,7 +53,7 @@ package alternativa.engine3d.loaders.collada
       
       public function findMaterial(param1:XML) : DaeMaterial
       {
-         return this.§_-JH§[this.§_-92§(param1)];
+         return this.materials[this.§_-92§(param1)];
       }
       
       public function findImageByID(param1:String) : DaeImage
@@ -107,13 +107,13 @@ package alternativa.engine3d.loaders.collada
                this.§_-Fx§[_loc2_.id] = _loc2_;
             }
          }
-         this.§_-25§ = new Object();
+         this.lights = new Object();
          for each(_loc1_ in this.data.library_lights.light)
          {
             _loc3_ = new DaeLight(_loc1_,this);
             if(_loc3_.id != null)
             {
-               this.§_-25§[_loc3_.id] = _loc3_;
+               this.lights[_loc3_.id] = _loc3_;
             }
          }
          this.images = new Object();
@@ -134,13 +134,13 @@ package alternativa.engine3d.loaders.collada
                this.§_-1y§[_loc5_.id] = _loc5_;
             }
          }
-         this.§_-JH§ = new Object();
+         this.materials = new Object();
          for each(_loc1_ in this.data.library_materials.material)
          {
             _loc6_ = new DaeMaterial(_loc1_,this);
             if(_loc6_.id != null)
             {
-               this.§_-JH§[_loc6_.id] = _loc6_;
+               this.materials[_loc6_.id] = _loc6_;
             }
          }
          this.§_-Ik§ = new Object();
@@ -263,7 +263,7 @@ package alternativa.engine3d.loaders.collada
       
       public function findLight(param1:XML) : DaeLight
       {
-         return this.§_-25§[this.§_-92§(param1)];
+         return this.lights[this.§_-92§(param1)];
       }
       
       public function findSource(param1:XML) : DaeSource

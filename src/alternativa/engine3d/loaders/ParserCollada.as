@@ -20,36 +20,36 @@ package alternativa.engine3d.loaders
    public class ParserCollada
    {
       
-      private var §_-1s§:Dictionary;
+      private var layers:Dictionary;
       
-      public var §_-Gh§:Vector.<Object3D>;
+      public var parents:Vector.<Object3D>;
       
       public var objects:Vector.<Object3D>;
       
-      public var §_-Gf§:Vector.<TextureMaterial>;
+      public var textureMaterials:Vector.<TextureMaterial>;
       
-      public var §_-25§:Vector.<Light3D>;
+      public var lights:Vector.<Light3D>;
       
-      public var §_-JH§:Vector.<Material>;
+      public var materials:Vector.<Material>;
       
-      public var §_-7U§:Vector.<AnimationClip>;
+      public var animations:Vector.<AnimationClip>;
       
-      public var §_-Gu§:Vector.<Object3D>;
+      public var hierarchy:Vector.<Object3D>;
       
       public function ParserCollada()
       {
          super();
       }
       
-      public static function §_-Gz§(param1:XML) : AnimationClip
+      public static function parseAnimation(param1:XML) : AnimationClip
       {
          var _loc2_:DaeDocument = new DaeDocument(param1);
          var _loc3_:AnimationClip = new AnimationClip();
-         §_-KH§(_loc3_,_loc2_.scene.nodes);
+         collectAnimation(_loc3_,_loc2_.scene.nodes);
          return _loc3_.numTracks > 0 ? _loc3_ : null;
       }
       
-      private static function §_-KH§(param1:AnimationClip, param2:Vector.<DaeNode>) : void
+      private static function collectAnimation(param1:AnimationClip, param2:Vector.<DaeNode>) : void
       {
          var _loc5_:DaeNode = null;
          var _loc6_:AnimationClip = null;
@@ -61,7 +61,7 @@ package alternativa.engine3d.loaders
          while(_loc3_ < _loc4_)
          {
             _loc5_ = param2[_loc3_];
-            _loc6_ = _loc5_.§_-Gz§();
+            _loc6_ = _loc5_.parseAnimation();
             if(_loc6_ != null)
             {
                _loc7_ = 0;
@@ -77,7 +77,7 @@ package alternativa.engine3d.loaders
             {
                param1.addTrack(_loc5_.§_-24§());
             }
-            §_-KH§(param1,_loc5_.nodes);
+            collectAnimation(param1,_loc5_.nodes);
             _loc3_++;
          }
       }
@@ -86,10 +86,10 @@ package alternativa.engine3d.loaders
       {
          var _loc4_:Object3D = param1.object as Object3D;
          this.objects.push(_loc4_);
-         this.§_-Gh§.push(param2);
+         this.parents.push(param2);
          if(param2 == null)
          {
-            this.§_-Gu§.push(_loc4_);
+            this.hierarchy.push(_loc4_);
          }
          var _loc5_:Object3DContainer = param2 as Object3DContainer;
          if(_loc5_ != null)
@@ -98,20 +98,20 @@ package alternativa.engine3d.loaders
          }
          if(_loc4_ is Light3D)
          {
-            this.§_-25§.push(Light3D(_loc4_));
+            this.lights.push(Light3D(_loc4_));
          }
          if(param1.§_-3§ != null)
          {
-            this.§_-7U§.push(param1.§_-3§);
+            this.animations.push(param1.§_-3§);
          }
          if(param3)
          {
-            this.§_-1s§[_loc4_] = param3;
+            this.layers[_loc4_] = param3;
          }
          return _loc4_;
       }
       
-      private function §_-Ie§(param1:Vector.<DaeObject>, param2:Object3D, param3:String) : Object3D
+      private function addObjects(param1:Vector.<DaeObject>, param2:Object3D, param3:String) : Object3D
       {
          var _loc4_:Object3D = this.addObject(param1[0],param2,param3);
          var _loc5_:int = 1;
@@ -124,16 +124,16 @@ package alternativa.engine3d.loaders
          return _loc4_;
       }
       
-      public function §_-0b§() : void
+      public function clean() : void
       {
          this.objects = null;
-         this.§_-Gh§ = null;
-         this.§_-Gu§ = null;
-         this.§_-25§ = null;
-         this.§_-7U§ = null;
-         this.§_-JH§ = null;
-         this.§_-Gf§ = null;
-         this.§_-1s§ = null;
+         this.parents = null;
+         this.hierarchy = null;
+         this.lights = null;
+         this.animations = null;
+         this.materials = null;
+         this.textureMaterials = null;
+         this.layers = null;
       }
       
       private function §_-Ic§(param1:DaeNode, param2:Boolean) : Boolean
@@ -145,7 +145,7 @@ package alternativa.engine3d.loaders
          while(_loc4_ < _loc5_)
          {
             _loc6_ = _loc3_[_loc4_];
-            _loc6_.§_-JN§();
+            _loc6_.parse();
             if(_loc6_.§_-0l§ != null)
             {
                return true;
@@ -168,19 +168,19 @@ package alternativa.engine3d.loaders
       
       private function init(param1:XML) : DaeDocument
       {
-         this.§_-0b§();
+         this.clean();
          this.objects = new Vector.<Object3D>();
-         this.§_-Gh§ = new Vector.<Object3D>();
-         this.§_-Gu§ = new Vector.<Object3D>();
-         this.§_-25§ = new Vector.<Light3D>();
-         this.§_-7U§ = new Vector.<AnimationClip>();
-         this.§_-JH§ = new Vector.<Material>();
-         this.§_-Gf§ = new Vector.<TextureMaterial>();
-         this.§_-1s§ = new Dictionary();
+         this.parents = new Vector.<Object3D>();
+         this.hierarchy = new Vector.<Object3D>();
+         this.lights = new Vector.<Light3D>();
+         this.animations = new Vector.<AnimationClip>();
+         this.materials = new Vector.<Material>();
+         this.textureMaterials = new Vector.<TextureMaterial>();
+         this.layers = new Dictionary();
          return new DaeDocument(param1);
       }
       
-      private function §_-7T§(param1:String) : String
+      private function fixURL(param1:String) : String
       {
          var _loc2_:int = param1.indexOf("://");
          _loc2_ = _loc2_ < 0 ? 0 : int(_loc2_ + 3);
@@ -200,12 +200,12 @@ package alternativa.engine3d.loaders
          return param1.substring(0,_loc2_) + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
       }
       
-      public function §_-6G§(param1:Object3D) : String
+      public function getObjectLayer(param1:Object3D) : String
       {
-         return this.§_-1s§[param1];
+         return this.layers[param1];
       }
       
-      private function §_-My§(param1:String, param2:String) : String
+      private function resolveURL(param1:String, param2:String) : String
       {
          var _loc5_:int = 0;
          var _loc6_:String = null;
@@ -253,25 +253,25 @@ package alternativa.engine3d.loaders
                   _loc8_ = param2.substring(_loc10_ + 1);
                   if(_loc8_.charAt(0) == "/")
                   {
-                     return _loc12_ + "/" + this.§_-Om§(_loc6_,_loc8_.substring(1),false) + _loc7_;
+                     return _loc12_ + "/" + this.mergePath(_loc6_,_loc8_.substring(1),false) + _loc7_;
                   }
-                  return _loc12_ + this.§_-Om§(_loc6_,_loc8_,false) + _loc7_;
+                  return _loc12_ + this.mergePath(_loc6_,_loc8_,false) + _loc7_;
                }
                if(param2.charAt(0) == "/")
                {
-                  return "/" + this.§_-Om§(_loc6_,param2.substring(1),false) + _loc7_;
+                  return "/" + this.mergePath(_loc6_,param2.substring(1),false) + _loc7_;
                }
-               return this.§_-Om§(_loc6_,param2,true) + _loc7_;
+               return this.mergePath(_loc6_,param2,true) + _loc7_;
             }
             _loc9_ = param2.indexOf("/",_loc11_ + 2);
             if(_loc9_ >= 0)
             {
                _loc13_ = param2.substring(0,_loc9_ + 1);
                _loc8_ = param2.substring(_loc9_ + 1);
-               return _loc13_ + this.§_-Om§(_loc6_,_loc8_,false) + _loc7_;
+               return _loc13_ + this.mergePath(_loc6_,_loc8_,false) + _loc7_;
             }
             _loc13_ = param2;
-            return _loc13_ + "/" + this.§_-Om§(_loc6_,"",false);
+            return _loc13_ + "/" + this.mergePath(_loc6_,"",false);
          }
          var _loc3_:int = param1.indexOf(":");
          var _loc4_:int = param1.indexOf("/");
@@ -282,11 +282,11 @@ package alternativa.engine3d.loaders
          return param2 + "/" + param1;
       }
       
-      public function §_-DU§(param1:Object) : AnimationClip
+      public function getAnimationByObject(param1:Object) : AnimationClip
       {
          var _loc2_:AnimationClip = null;
          var _loc3_:Array = null;
-         for each(_loc2_ in this.§_-7U§)
+         for each(_loc2_ in this.animations)
          {
             _loc3_ = _loc2_._objects;
             if(_loc3_.indexOf(param1) >= 0)
@@ -297,7 +297,7 @@ package alternativa.engine3d.loaders
          return null;
       }
       
-      public function §_-Ks§(param1:String) : Object3D
+      public function getObjectByName(param1:String) : Object3D
       {
          var _loc2_:Object3D = null;
          for each(_loc2_ in this.objects)
@@ -310,23 +310,23 @@ package alternativa.engine3d.loaders
          return null;
       }
       
-      private function §_-A9§(param1:String) : String
+      private function trimPath(param1:String) : String
       {
          var _loc2_:int = param1.lastIndexOf("/");
          return _loc2_ < 0 ? param1 : param1.substr(_loc2_ + 1);
       }
       
-      public function §_-JN§(param1:XML, param2:String = null, param3:Boolean = false) : void
+      public function parse(param1:XML, param2:String = null, param3:Boolean = false) : void
       {
          var _loc4_:DaeDocument = this.init(param1);
          if(_loc4_.scene != null)
          {
-            this.§_-30§(_loc4_.scene.nodes,null,false);
-            this.§_-Ev§(_loc4_.§_-JH§,param2,param3);
+            this.parseNodes(_loc4_.scene.nodes,null,false);
+            this.parseMaterials(_loc4_.materials,param2,param3);
          }
       }
       
-      private function §_-Ev§(param1:Object, param2:String, param3:Boolean) : void
+      private function parseMaterials(param1:Object, param2:String, param3:Boolean) : void
       {
          var _loc4_:TextureMaterial = null;
          var _loc5_:CommonMaterial = null;
@@ -338,144 +338,144 @@ package alternativa.engine3d.loaders
          {
             if(_loc7_.§_-FB§)
             {
-               _loc7_.§_-JN§();
-               this.§_-JH§.push(_loc7_.material);
+               _loc7_.parse();
+               this.materials.push(_loc7_.material);
                _loc4_ = _loc7_.material as TextureMaterial;
                if(_loc4_ != null)
                {
-                  this.§_-Gf§.push(_loc4_);
+                  this.textureMaterials.push(_loc4_);
                }
             }
          }
          if(param3)
          {
-            for each(_loc4_ in this.§_-Gf§)
+            for each(_loc4_ in this.textureMaterials)
             {
                if(_loc4_.§_-FU§ != null)
                {
-                  _loc4_.§_-FU§ = this.§_-A9§(this.§_-7T§(_loc4_.§_-FU§));
+                  _loc4_.§_-FU§ = this.trimPath(this.fixURL(_loc4_.§_-FU§));
                }
                if(_loc4_.§_-68§ != null)
                {
-                  _loc4_.§_-68§ = this.§_-A9§(this.§_-7T§(_loc4_.§_-68§));
+                  _loc4_.§_-68§ = this.trimPath(this.fixURL(_loc4_.§_-68§));
                }
             }
-            for each(_loc6_ in this.§_-JH§)
+            for each(_loc6_ in this.materials)
             {
                _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
                   if(_loc5_.§_-FU§ != null)
                   {
-                     _loc5_.§_-FU§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-FU§));
+                     _loc5_.§_-FU§ = this.trimPath(this.fixURL(_loc5_.§_-FU§));
                   }
                   if(_loc5_.§_-68§ != null)
                   {
-                     _loc5_.§_-68§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-68§));
+                     _loc5_.§_-68§ = this.trimPath(this.fixURL(_loc5_.§_-68§));
                   }
                   if(_loc5_.§_-A1§ != null)
                   {
-                     _loc5_.§_-A1§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-A1§));
+                     _loc5_.§_-A1§ = this.trimPath(this.fixURL(_loc5_.§_-A1§));
                   }
                   if(_loc5_.§_-0m§ != null)
                   {
-                     _loc5_.§_-0m§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-0m§));
+                     _loc5_.§_-0m§ = this.trimPath(this.fixURL(_loc5_.§_-0m§));
                   }
                   if(_loc5_.§_-9w§ != null)
                   {
-                     _loc5_.§_-9w§ = this.§_-A9§(this.§_-7T§(_loc5_.§_-9w§));
+                     _loc5_.§_-9w§ = this.trimPath(this.fixURL(_loc5_.§_-9w§));
                   }
                }
             }
          }
          else
          {
-            for each(_loc4_ in this.§_-Gf§)
+            for each(_loc4_ in this.textureMaterials)
             {
                if(_loc4_.§_-FU§ != null)
                {
-                  _loc4_.§_-FU§ = this.§_-7T§(_loc4_.§_-FU§);
+                  _loc4_.§_-FU§ = this.fixURL(_loc4_.§_-FU§);
                }
                if(_loc4_.§_-68§ != null)
                {
-                  _loc4_.§_-68§ = this.§_-7T§(_loc4_.§_-68§);
+                  _loc4_.§_-68§ = this.fixURL(_loc4_.§_-68§);
                }
             }
-            for each(_loc6_ in this.§_-JH§)
+            for each(_loc6_ in this.materials)
             {
                _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
                   if(_loc5_.§_-FU§ != null)
                   {
-                     _loc5_.§_-FU§ = this.§_-7T§(_loc5_.§_-FU§);
+                     _loc5_.§_-FU§ = this.fixURL(_loc5_.§_-FU§);
                   }
                   if(_loc5_.§_-68§ != null)
                   {
-                     _loc5_.§_-68§ = this.§_-7T§(_loc5_.§_-68§);
+                     _loc5_.§_-68§ = this.fixURL(_loc5_.§_-68§);
                   }
                   if(_loc5_.§_-A1§ != null)
                   {
-                     _loc5_.§_-A1§ = this.§_-7T§(_loc5_.§_-A1§);
+                     _loc5_.§_-A1§ = this.fixURL(_loc5_.§_-A1§);
                   }
                   if(_loc5_.§_-0m§ != null)
                   {
-                     _loc5_.§_-0m§ = this.§_-7T§(_loc5_.§_-0m§);
+                     _loc5_.§_-0m§ = this.fixURL(_loc5_.§_-0m§);
                   }
                   if(_loc5_.§_-9w§ != null)
                   {
-                     _loc5_.§_-9w§ = this.§_-7T§(_loc5_.§_-9w§);
+                     _loc5_.§_-9w§ = this.fixURL(_loc5_.§_-9w§);
                   }
                }
             }
          }
          if(param2 != null)
          {
-            param2 = this.§_-7T§(param2);
+            param2 = this.fixURL(param2);
             _loc9_ = param2.lastIndexOf("/");
             _loc8_ = _loc9_ < 0 ? "" : param2.substr(0,_loc9_);
-            for each(_loc4_ in this.§_-Gf§)
+            for each(_loc4_ in this.textureMaterials)
             {
                if(_loc4_.§_-FU§ != null)
                {
-                  _loc4_.§_-FU§ = this.§_-My§(_loc4_.§_-FU§,_loc8_);
+                  _loc4_.§_-FU§ = this.resolveURL(_loc4_.§_-FU§,_loc8_);
                }
                if(_loc4_.§_-68§ != null)
                {
-                  _loc4_.§_-68§ = this.§_-My§(_loc4_.§_-68§,_loc8_);
+                  _loc4_.§_-68§ = this.resolveURL(_loc4_.§_-68§,_loc8_);
                }
             }
-            for each(_loc6_ in this.§_-JH§)
+            for each(_loc6_ in this.materials)
             {
                _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
                   if(_loc5_.§_-FU§ != null)
                   {
-                     _loc5_.§_-FU§ = this.§_-My§(_loc5_.§_-FU§,_loc8_);
+                     _loc5_.§_-FU§ = this.resolveURL(_loc5_.§_-FU§,_loc8_);
                   }
                   if(_loc5_.§_-68§ != null)
                   {
-                     _loc5_.§_-68§ = this.§_-My§(_loc5_.§_-68§,_loc8_);
+                     _loc5_.§_-68§ = this.resolveURL(_loc5_.§_-68§,_loc8_);
                   }
                   if(_loc5_.§_-A1§ != null)
                   {
-                     _loc5_.§_-A1§ = this.§_-My§(_loc5_.§_-A1§,_loc8_);
+                     _loc5_.§_-A1§ = this.resolveURL(_loc5_.§_-A1§,_loc8_);
                   }
                   if(_loc5_.§_-0m§ != null)
                   {
-                     _loc5_.§_-0m§ = this.§_-My§(_loc5_.§_-0m§,_loc8_);
+                     _loc5_.§_-0m§ = this.resolveURL(_loc5_.§_-0m§,_loc8_);
                   }
                   if(_loc5_.§_-9w§ != null)
                   {
-                     _loc5_.§_-9w§ = this.§_-My§(_loc5_.§_-9w§,_loc8_);
+                     _loc5_.§_-9w§ = this.resolveURL(_loc5_.§_-9w§,_loc8_);
                   }
                }
             }
          }
       }
       
-      private function §_-Om§(param1:String, param2:String, param3:Boolean = false) : String
+      private function mergePath(param1:String, param2:String, param3:Boolean = false) : String
       {
          var _loc8_:String = null;
          var _loc9_:String = null;
@@ -514,7 +514,7 @@ package alternativa.engine3d.loaders
          return _loc4_.join("/");
       }
       
-      private function §_-30§(param1:Vector.<DaeNode>, param2:Object3DContainer, param3:Boolean = false) : void
+      private function parseNodes(param1:Vector.<DaeNode>, param2:Object3DContainer, param3:Boolean = false) : void
       {
          var _loc6_:DaeNode = null;
          var _loc7_:Object3DContainer = null;
@@ -525,18 +525,18 @@ package alternativa.engine3d.loaders
          while(_loc4_ < _loc5_)
          {
             _loc6_ = param1[_loc4_];
-            _loc6_.§_-JN§();
+            _loc6_.parse();
             _loc7_ = null;
             _loc8_ = false;
             if(_loc6_.§_-0l§ != null)
             {
-               this.§_-Ie§(_loc6_.§_-0l§,param2,_loc6_.layer);
+               this.addObjects(_loc6_.§_-0l§,param2,_loc6_.layer);
             }
             else if(param3 == false && _loc6_.skinOrTopmostJoint == false)
             {
                if(_loc6_.objects != null)
                {
-                  _loc7_ = this.§_-Ie§(_loc6_.objects,param2,_loc6_.layer) as Object3DContainer;
+                  _loc7_ = this.addObjects(_loc6_.objects,param2,_loc6_.layer) as Object3DContainer;
                }
                else
                {
@@ -550,7 +550,7 @@ package alternativa.engine3d.loaders
                   _loc7_ = new Object3DContainer();
                   _loc7_.name = _loc6_.name;
                   this.addObject(_loc6_.§_-Gj§(_loc6_.§_-DA§(_loc7_)),param2,_loc6_.layer);
-                  this.§_-30§(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
+                  this.parseNodes(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
                   _loc7_.calculateBounds();
                }
                else if(_loc8_)
@@ -562,7 +562,7 @@ package alternativa.engine3d.loaders
             }
             else
             {
-               this.§_-30§(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
+               this.parseNodes(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
                _loc7_.calculateBounds();
             }
             _loc4_++;

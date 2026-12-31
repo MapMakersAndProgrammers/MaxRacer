@@ -194,7 +194,7 @@ package alternativa.engine3d.loaders.collada
          var _loc1_:DaeSampler = §_-6v§.findSampler(data.@source[0]);
          if(_loc1_ != null)
          {
-            _loc1_.§_-JN§();
+            _loc1_.parse();
             if(this.§_-Nc§ == §_-Fw§)
             {
                this.§_-Ao§ = Vector.<Track>([_loc1_.§_-9c§(this.§_-D7§)]);
