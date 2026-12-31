@@ -1,4 +1,4 @@
-package §_-9S§
+package alternativa.engine3d.materials
 {
    import §_-5k§.§_-9F§;
    import alternativa.engine3d.objects.Skin;
@@ -18,7 +18,7 @@ package §_-9S§
    
    use namespace alternativa3d;
    
-   public class §_-Ip§
+   public class Material
    {
       
       private static var §_-2Y§:Program3D;
@@ -27,15 +27,15 @@ package §_-9S§
       
       public var name:String;
       
-      public function §_-Ip§()
+      public function Material()
       {
          super();
       }
       
       private static function §_-Hn§(param1:Context3D) : Program3D
       {
-         var _loc2_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,"m44 op, va0, vc0 \nm44 vt0, va0, vc4 \nmul vt0, vt0, vc8.x \nmov v0, vt0 \n",false);
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"mov ft0.zw, fc0.z \ndp3 ft1.w, v0.xyz, v0.xyz \nfrc ft0.y, ft1.w \nsub ft0.x, ft1.w, ft0.y \nmul ft0.x, ft0.x, fc0.x \nmov oc, ft0 \n",false);
+         var _loc2_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"m44 op, va0, vc0 \nm44 vt0, va0, vc4 \nmul vt0, vt0, vc8.x \nmov v0, vt0 \n",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"mov ft0.zw, fc0.z \ndp3 ft1.w, v0.xyz, v0.xyz \nfrc ft0.y, ft1.w \nsub ft0.x, ft1.w, ft0.y \nmul ft0.x, ft0.x, fc0.x \nmov oc, ft0 \n",false);
          var _loc4_:Program3D = param1.createProgram();
          _loc4_.upload(_loc2_,_loc3_);
          return _loc4_;
@@ -82,7 +82,7 @@ package §_-9S§
       private function §_-Bj§(param1:Context3D, param2:§_-9F§) : Program3D
       {
          var _loc4_:String = null;
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,this.§_-GN§("vt0") + "mov v0, vt0 \n" + "mov op, vt0 \n",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,this.§_-GN§("vt0") + "mov v0, vt0 \n" + "mov op, vt0 \n",false);
          if(§_-9F§.§_-K9§)
          {
             _loc4_ = "mov ft0, v0.z \n";
@@ -92,7 +92,7 @@ package §_-9S§
             _loc4_ = "mov ft0.x, v0.z \nmul ft0.x, ft0.x, fc0.x \nexp ft0, ft0.x \n";
          }
          _loc4_ += "mov oc, ft0";
-         var _loc5_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc4_,false);
+         var _loc5_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc4_,false);
          var _loc6_:Program3D = param1.createProgram();
          _loc6_.upload(_loc3_,_loc5_);
          return _loc6_;

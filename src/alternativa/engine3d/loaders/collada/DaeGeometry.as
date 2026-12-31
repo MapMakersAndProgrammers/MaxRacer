@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Vertex;
    import alternativa.engine3d.core.Geometry;
@@ -134,7 +134,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §catch§(param1:Object) : §_-Ip§
+      public function §catch§(param1:Object) : Material
       {
          var _loc2_:DaeInstanceMaterial = null;
          var _loc3_:DaeMaterial = null;

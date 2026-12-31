@@ -1,9 +1,9 @@
-package §_-9S§
+package alternativa.engine3d.materials
 {
    import flash.display3D.*;
    import flash.utils.*;
    
-   public class §_-Nx§
+   public class AGALMiniAssembler
    {
       
       private static var §_-DN§:Boolean = false;
@@ -198,7 +198,7 @@ package §_-9S§
       
       private var §_-C§:Boolean = false;
       
-      public function §_-Nx§(param1:Boolean = false)
+      public function AGALMiniAssembler(param1:Boolean = false)
       {
          super();
          this.§_-C§ = param1;

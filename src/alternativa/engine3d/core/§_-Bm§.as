@@ -1,6 +1,6 @@
 package alternativa.engine3d.core
 {
-   import §_-9S§.§_-Nx§;
+   import alternativa.engine3d.materials.AGALMiniAssembler;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
@@ -50,8 +50,8 @@ package alternativa.engine3d.core
       {
          var _loc3_:String = "dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \ndp4 vt0.x, va0, vc4 \nmul vt0.x, vt0.x, vc5.y \nsub v0.x, vc5.w, vt0.x \nmov v0.yzw, vc5.yzw \n";
          var _loc4_:String = "mov ft0, fc0 \nsat ft0.w, v0.x \nmov oc, ft0";
-         var _loc5_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc3_,false);
-         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc4_,false);
+         var _loc5_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc3_,false);
+         var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc4_,false);
          var _loc7_:Program3D = param2.createProgram();
          _loc7_.upload(_loc5_,_loc6_);
          return _loc7_;

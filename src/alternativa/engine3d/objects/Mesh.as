@@ -2,7 +2,7 @@ package alternativa.engine3d.objects
 {
    import §_-5k§.§_-9F§;
    import §_-5k§.§_-I2§;
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.core.Vertex;
    import alternativa.engine3d.core.Wrapper;
@@ -29,7 +29,7 @@ package alternativa.engine3d.objects
       
       alternativa3d var omniLights:Vector.<§_-I2§> = new Vector.<§_-I2§>();
       
-      public var material:§_-Ip§;
+      public var material:Material;
       
       alternativa3d var §_-JU§:int = 0;
       

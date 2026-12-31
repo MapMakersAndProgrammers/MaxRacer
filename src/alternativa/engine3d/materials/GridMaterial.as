@@ -1,4 +1,4 @@
-package §_-9S§
+package alternativa.engine3d.materials
 {
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Camera3D;
@@ -15,7 +15,7 @@ package §_-9S§
    
    use namespace alternativa3d;
    
-   public class §_-77§ extends §_-Ip§
+   public class GridMaterial extends Material
    {
       
       private static var §_-GC§:Vector.<Number> = Vector.<Number>([0,0,0,1]);
@@ -32,7 +32,7 @@ package §_-9S§
       
       private var §_-LH§:uint;
       
-      public function §_-77§(param1:uint = 0, param2:uint = 16777215, param3:Number = 4, param4:Number = 4, param5:Number = 0.1)
+      public function GridMaterial(param1:uint = 0, param2:uint = 16777215, param3:Number = 4, param4:Number = 4, param5:Number = 0.1)
       {
          super();
          this.§_-LH§ = param1;
@@ -137,8 +137,8 @@ package §_-9S§
          {
             _loc5_ += "mov oc, ft0";
          }
-         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc4_,false);
-         var _loc7_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
+         var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc4_,false);
+         var _loc7_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
          var _loc8_:Program3D = param2.createProgram();
          _loc8_.upload(_loc6_,_loc7_);
          return _loc8_;

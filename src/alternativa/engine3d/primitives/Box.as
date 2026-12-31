@@ -1,6 +1,6 @@
 package alternativa.engine3d.primitives
 {
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.core.Vertex;
@@ -14,7 +14,7 @@ package alternativa.engine3d.primitives
    public class Box extends Mesh
    {
       
-      public function Box(param1:Number = 100, param2:Number = 100, param3:Number = 100, param4:uint = 1, param5:uint = 1, param6:uint = 1, param7:Boolean = false, param8:Boolean = false, param9:§_-Ip§ = null)
+      public function Box(param1:Number = 100, param2:Number = 100, param3:Number = 100, param4:uint = 1, param5:uint = 1, param6:uint = 1, param7:Boolean = false, param8:Boolean = false, param9:Material = null)
       {
          var _loc10_:int = 0;
          var _loc11_:int = 0;

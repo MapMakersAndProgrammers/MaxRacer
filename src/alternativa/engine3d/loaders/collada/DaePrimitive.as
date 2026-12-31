@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.core.Vertex;
    import alternativa.engine3d.core.Wrapper;
    import alternativa.engine3d.core.Face;
@@ -90,7 +90,7 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function §_-Hv§(param1:Geometry, param2:§_-Ip§, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function §_-Hv§(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc13_:int = 0;
          var _loc14_:int = 0;
@@ -269,7 +269,7 @@ package alternativa.engine3d.loaders.collada
       public function §_-KC§(param1:Geometry, param2:Vector.<Vertex>, param3:Vector.<DaeVertex>, param4:DaeInstanceMaterial = null) : void
       {
          var _loc7_:Vector.<VertexChannelData> = null;
-         var _loc8_:§_-Ip§ = null;
+         var _loc8_:Material = null;
          var _loc10_:int = 0;
          var _loc14_:XML = null;
          var _loc15_:Array = null;
@@ -458,7 +458,7 @@ package alternativa.engine3d.loaders.collada
          return _loc2_ == param1;
       }
       
-      private function §_-BW§(param1:Geometry, param2:§_-Ip§, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
+      private function §_-BW§(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
       {
          var _loc15_:int = 0;
          var _loc16_:Vector.<Vertex> = null;
@@ -580,7 +580,7 @@ package alternativa.engine3d.loaders.collada
          return _loc1_ == null ? null : _loc1_.toString();
       }
       
-      private function §_-4H§(param1:Geometry, param2:§_-Ip§, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function §_-4H§(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc14_:int = 0;
          var _loc15_:Vertex = null;

@@ -5,8 +5,8 @@ package classes
    import alternativa.engine3d.primitives.Box;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
-   import §_-9S§.§_-E-§;
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.CommonMaterial;
+   import alternativa.engine3d.materials.Material;
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.engine3d.loaders.ParserCollada;
    import alternativa.engine3d.loaders.ParserA3D;
@@ -94,10 +94,10 @@ package classes
       
       private function §_-FI§(param1:Event) : void
       {
-         var _loc3_:§_-Ip§ = null;
+         var _loc3_:Material = null;
          var _loc4_:URLLoader = null;
          var _loc5_:String = null;
-         var _loc6_:§_-E-§ = null;
+         var _loc6_:CommonMaterial = null;
          this.§_-KN§ = new ParserA3D(this.view.§_-2m§);
          var _loc2_:ByteArray = param1.target.data;
          _loc2_.uncompress();
@@ -122,9 +122,9 @@ package classes
          this.§_-3p§[this.§_-F§ + "skybox_top.atf"] = true;
          for each(_loc3_ in this.§_-KN§.§_-JH§)
          {
-            if(_loc3_ is §_-E-§)
+            if(_loc3_ is CommonMaterial)
             {
-               _loc6_ = _loc3_ as §_-E-§;
+               _loc6_ = _loc3_ as CommonMaterial;
                if(_loc6_.§_-FU§ != null)
                {
                   _loc5_ = _loc6_.§_-FU§.substr(_loc6_.§_-FU§.lastIndexOf("/") + 1);
@@ -417,7 +417,7 @@ package classes
       {
          var _loc2_:Texture = null;
          var _loc3_:Texture = null;
-         var _loc4_:§_-E-§ = null;
+         var _loc4_:CommonMaterial = null;
          var _loc5_:Object3D = null;
          var _loc6_:Texture = null;
          var _loc7_:Texture = null;

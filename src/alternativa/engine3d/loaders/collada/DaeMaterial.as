@@ -1,13 +1,13 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    
    use namespace collada;
    
    public class DaeMaterial extends DaeElement
    {
       
-      public var material:§_-Ip§;
+      public var material:Material;
       
       public var §_-Ou§:String;
       

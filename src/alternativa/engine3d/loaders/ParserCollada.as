@@ -5,9 +5,9 @@ package alternativa.engine3d.loaders
    import alternativa.engine3d.loaders.collada.DaeMaterial;
    import alternativa.engine3d.loaders.collada.DaeNode;
    import alternativa.engine3d.loaders.collada.DaeObject;
-   import §_-9S§.§_-Ck§;
-   import §_-9S§.§_-E-§;
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.TextureMaterial;
+   import alternativa.engine3d.materials.CommonMaterial;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.animation.keys.Track;
    import alternativa.engine3d.core.Object3D;
@@ -26,11 +26,11 @@ package alternativa.engine3d.loaders
       
       public var §_-7u§:Vector.<Object3D>;
       
-      public var §_-Gf§:Vector.<§_-Ck§>;
+      public var §_-Gf§:Vector.<TextureMaterial>;
       
       public var §_-25§:Vector.<§_-9f§>;
       
-      public var §_-JH§:Vector.<§_-Ip§>;
+      public var §_-JH§:Vector.<Material>;
       
       public var §_-7U§:Vector.<AnimationClip>;
       
@@ -174,8 +174,8 @@ package alternativa.engine3d.loaders
          this.§_-Gu§ = new Vector.<Object3D>();
          this.§_-25§ = new Vector.<§_-9f§>();
          this.§_-7U§ = new Vector.<AnimationClip>();
-         this.§_-JH§ = new Vector.<§_-Ip§>();
-         this.§_-Gf§ = new Vector.<§_-Ck§>();
+         this.§_-JH§ = new Vector.<Material>();
+         this.§_-Gf§ = new Vector.<TextureMaterial>();
          this.§_-1s§ = new Dictionary();
          return new DaeDocument(param1);
       }
@@ -328,9 +328,9 @@ package alternativa.engine3d.loaders
       
       private function §_-Ev§(param1:Object, param2:String, param3:Boolean) : void
       {
-         var _loc4_:§_-Ck§ = null;
-         var _loc5_:§_-E-§ = null;
-         var _loc6_:§_-Ip§ = null;
+         var _loc4_:TextureMaterial = null;
+         var _loc5_:CommonMaterial = null;
+         var _loc6_:Material = null;
          var _loc7_:DaeMaterial = null;
          var _loc8_:String = null;
          var _loc9_:int = 0;
@@ -340,7 +340,7 @@ package alternativa.engine3d.loaders
             {
                _loc7_.§_-JN§();
                this.§_-JH§.push(_loc7_.material);
-               _loc4_ = _loc7_.material as §_-Ck§;
+               _loc4_ = _loc7_.material as TextureMaterial;
                if(_loc4_ != null)
                {
                   this.§_-Gf§.push(_loc4_);
@@ -362,7 +362,7 @@ package alternativa.engine3d.loaders
             }
             for each(_loc6_ in this.§_-JH§)
             {
-               _loc5_ = _loc6_ as §_-E-§;
+               _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
                   if(_loc5_.§_-FU§ != null)
@@ -403,7 +403,7 @@ package alternativa.engine3d.loaders
             }
             for each(_loc6_ in this.§_-JH§)
             {
-               _loc5_ = _loc6_ as §_-E-§;
+               _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
                   if(_loc5_.§_-FU§ != null)
@@ -447,7 +447,7 @@ package alternativa.engine3d.loaders
             }
             for each(_loc6_ in this.§_-JH§)
             {
-               _loc5_ = _loc6_ as §_-E-§;
+               _loc5_ = _loc6_ as CommonMaterial;
                if(_loc5_ != null)
                {
                   if(_loc5_.§_-FU§ != null)

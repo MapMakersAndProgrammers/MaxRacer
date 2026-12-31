@@ -1,4 +1,4 @@
-package §_-9S§
+package alternativa.engine3d.materials
 {
    import §_-5k§.§_-9F§;
    import alternativa.engine3d.objects.Skin;
@@ -20,7 +20,7 @@ package §_-9S§
    
    use namespace alternativa3d;
    
-   public class §_-Ck§ extends §_-Ip§
+   public class TextureMaterial extends Material
    {
       
       public var §_-s§:Boolean = true;
@@ -37,7 +37,7 @@ package §_-9S§
       
       public var §_-68§:String;
       
-      public function §_-Ck§(param1:Texture = null, param2:Boolean = false, param3:Boolean = false, param4:Boolean = true)
+      public function TextureMaterial(param1:Texture = null, param2:Boolean = false, param3:Boolean = false, param4:Boolean = true)
       {
          super();
          this.§_-EH§ = param1;
@@ -96,8 +96,8 @@ package §_-9S§
                _loc7_++;
             }
             _loc6_ += "add vt3.xyz, vt3.xyz, vt3.xyz \nmov v1, vt3 \nmov v0, va1";
-            _loc8_ = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc6_,false);
-            _loc9_ = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,clamp,linear,miplinear> \nmul ft0.xyz, ft0.xyz, v1.xyz \nmov oc, ft0",false);
+            _loc8_ = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc6_,false);
+            _loc9_ = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,clamp,linear,miplinear> \nmul ft0.xyz, ft0.xyz, v1.xyz \nmov oc, ft0",false);
             _loc10_ = _loc3_.createProgram();
             _loc10_.upload(_loc8_,_loc9_);
             _loc3_.setProgram(_loc10_);
@@ -139,8 +139,8 @@ package §_-9S§
          {
             _loc5_ += "mov oc, ft0";
          }
-         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc4_,false);
-         var _loc7_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
+         var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc4_,false);
+         var _loc7_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
          var _loc8_:Program3D = param2.createProgram();
          _loc8_.upload(_loc6_,_loc7_);
          return _loc8_;
@@ -208,8 +208,8 @@ package §_-9S§
       
       private function §_-Cp§(param1:Context3D, param2:uint) : Program3D
       {
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,§_-Eb§(param2,"op","vt0","vt1") + "mov v0, va1",false);
-         var _loc4_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.§_-Kt§ ? "linear" : "nearest") + ",miplinear> \n" + "mov oc, ft0",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,§_-Eb§(param2,"op","vt0","vt1") + "mov v0, va1",false);
+         var _loc4_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.§_-Kt§ ? "linear" : "nearest") + ",miplinear> \n" + "mov oc, ft0",false);
          var _loc5_:Program3D = param1.createProgram();
          _loc5_.upload(_loc3_,_loc4_);
          return _loc5_;

@@ -1,4 +1,4 @@
-package §_-9S§
+package alternativa.engine3d.materials
 {
    import §_-5k§.§_-9F§;
    import alternativa.engine3d.objects.Skin;
@@ -26,7 +26,7 @@ package §_-9S§
    
    use namespace alternativa3d;
    
-   public class §_-E-§ extends §_-Ip§
+   public class CommonMaterial extends Material
    {
       
       private static const §_-BP§:int = 0;
@@ -89,7 +89,7 @@ package §_-9S§
       
       public var §_-N4§:Number = 50;
       
-      public function §_-E-§()
+      public function CommonMaterial()
       {
          super();
          alternativa3d::§_-CS§ = true;
@@ -528,8 +528,8 @@ package §_-9S§
             _loc5_ += _loc6_.§_-Ih§("v6","vt0",16,17);
          }
          var _loc7_:String = this.§_-JF§(_loc6_,param3,_loc4_);
-         var _loc8_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc5_,false);
-         var _loc9_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc7_,false);
+         var _loc8_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc5_,false);
+         var _loc9_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc7_,false);
          var _loc10_:Program3D = param2.createProgram();
          _loc10_.upload(_loc8_,_loc9_);
          return _loc10_;

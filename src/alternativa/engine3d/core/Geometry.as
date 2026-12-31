@@ -1,6 +1,6 @@
 package alternativa.engine3d.core
 {
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.IndexBuffer3D;
@@ -459,7 +459,7 @@ package alternativa.engine3d.core
          return this._vertices[param1];
       }
       
-      public function §_-KW§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:§_-Ip§ = null, param6:Object = null) : Face
+      public function §_-KW§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Material = null, param6:Object = null) : Face
       {
          if(param6 != null)
          {
@@ -1050,7 +1050,7 @@ package alternativa.engine3d.core
          return param1.geometry == this;
       }
       
-      public function §_-3H§(param1:Vector.<Vertex>, param2:§_-Ip§ = null, param3:Object = null) : Face
+      public function §_-3H§(param1:Vector.<Vertex>, param2:Material = null, param3:Object = null) : Face
       {
          var _loc8_:Wrapper = null;
          var _loc9_:Vertex = null;
@@ -1523,7 +1523,7 @@ package alternativa.engine3d.core
          return this._faces[param1];
       }
       
-      public function §_-b§(param1:Vertex, param2:Vertex, param3:Vertex, param4:§_-Ip§ = null, param5:Object = null) : Face
+      public function §_-b§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Material = null, param5:Object = null) : Face
       {
          if(param5 != null)
          {
@@ -2022,7 +2022,7 @@ package alternativa.engine3d.core
          return _loc6_;
       }
       
-      public function §_-3K§(param1:Array, param2:§_-Ip§ = null, param3:Object = null) : Face
+      public function §_-3K§(param1:Array, param2:Material = null, param3:Object = null) : Face
       {
          var _loc8_:Wrapper = null;
          var _loc9_:Object = null;

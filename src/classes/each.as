@@ -1,7 +1,7 @@
 package classes
 {
-   import §_-9S§.§_-Ip§;
-   import §_-9S§.§_-Nx§;
+   import alternativa.engine3d.materials.Material;
+   import alternativa.engine3d.materials.AGALMiniAssembler;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.core.View;
@@ -20,7 +20,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class each extends §_-Ip§
+   public class each extends Material
    {
       
       private static var §_-Kw§:CubeTexture;
@@ -228,8 +228,8 @@ package classes
       
       private function §_-CT§(param1:Context3D) : Program3D
       {
-         var _loc2_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \ndp4 vt0.x, va0, vc4 \ndp4 vt0.y, va0, vc5 \ndp4 vt0.z, va0, vc6 \ndp4 vt0.w, va0, vc7 \nmov v3, vt0 \ndp3 vt1.x, va2, vc4 \ndp3 vt1.y, va2, vc5 \ndp3 vt1.z, va2, vc6 \ndp3 vt1.w, va2, vc7 \nsub vt2, vt0, vc8 \ndp3 vt0, vt1, vt2 \nadd vt0.x, vt0.x, vt0.x \nmul vt3, vt1, vt0.x \nsub vt3, vt2, vt3 \ndp3 vt0.x, vt3, vt3 \nrsq vt0.x, vt0.x \nmul v1, vt3, vt0.x \ndp3 vt0.x, vt2, vt2 \nrsq vt0.x, vt0.x \nmul vt2, vt2, vt0.x \ndp3 v2, vt2, vt1 \nmov v0, va1",false);
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,repeat,linear,miplinear> \ntex ft1, v0, fs1 <2d,repeat,linear,miplinear> \nmov ft0.w, ft1.x \n" + (this.§_-9J§ ? "mul ft0.xyz, ft0.xyz, ft0.w \nsub ft5.x, fc0.x, ft0.w \nmul ft5.xyz, fc2.xyz, ft5.x \nadd ft0.xyz, ft0.xyz, ft5.xyz \nmov ft0.w, fc0.x \n" : "") + "tex ft1, v0, fs2 <2d,repeat,linear,miplinear> \n" + "tex ft2, v1, fs3 <cube,clamp,linear,nomip> \n" + "tex ft3, v1, fs4 <cube,clamp,linear,nomip> \n" + "tex ft4, v1, fs5 <cube,clamp,linear,miplinear> \n" + "mov ft5, v3 \n" + "sub ft5.x, ft5.x, ft5.z \n" + "add ft5.y, ft5.y, ft5.z \n" + "mul ft5.y, ft5.y, fc1.w \n" + "sub ft5.x, ft5.x, fc1.x \n" + "sub ft5.y, ft5.y, fc1.y \n" + "div ft5.x, ft5.x, fc1.z \n" + "div ft5.y, ft5.y, fc1.z \n" + "tex ft6, ft5, fs6 <2d,clamp,linear,nomip> \n" + "mul ft0.xyz, ft0.xyz, ft6.x \n" + "add ft6.x, ft6.x, ft6.x \n" + "sub ft6.x, ft6.x, fc0.w \n" + "mul ft3.xyz, ft3.xyz, ft6.x \n" + "mul ft5.x, v2.x, fc0.y \n" + "add ft5.x, ft5.x, fc0.x \n" + "mul ft5.x, ft5.x, ft1.x \n" + "mul ft2.xyz, ft2.xyz, ft5.x \n" + "sub ft5.x, fc0.x, ft5.x \n" + "mul ft0.xyz, ft0.xyz, ft5.x \n" + "add ft0.xyz, ft0.xyz, ft2.xyz \n" + (this
+         var _loc2_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \ndp4 vt0.x, va0, vc4 \ndp4 vt0.y, va0, vc5 \ndp4 vt0.z, va0, vc6 \ndp4 vt0.w, va0, vc7 \nmov v3, vt0 \ndp3 vt1.x, va2, vc4 \ndp3 vt1.y, va2, vc5 \ndp3 vt1.z, va2, vc6 \ndp3 vt1.w, va2, vc7 \nsub vt2, vt0, vc8 \ndp3 vt0, vt1, vt2 \nadd vt0.x, vt0.x, vt0.x \nmul vt3, vt1, vt0.x \nsub vt3, vt2, vt3 \ndp3 vt0.x, vt3, vt3 \nrsq vt0.x, vt0.x \nmul v1, vt3, vt0.x \ndp3 vt0.x, vt2, vt2 \nrsq vt0.x, vt0.x \nmul vt2, vt2, vt0.x \ndp3 v2, vt2, vt1 \nmov v0, va1",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,repeat,linear,miplinear> \ntex ft1, v0, fs1 <2d,repeat,linear,miplinear> \nmov ft0.w, ft1.x \n" + (this.§_-9J§ ? "mul ft0.xyz, ft0.xyz, ft0.w \nsub ft5.x, fc0.x, ft0.w \nmul ft5.xyz, fc2.xyz, ft5.x \nadd ft0.xyz, ft0.xyz, ft5.xyz \nmov ft0.w, fc0.x \n" : "") + "tex ft1, v0, fs2 <2d,repeat,linear,miplinear> \n" + "tex ft2, v1, fs3 <cube,clamp,linear,nomip> \n" + "tex ft3, v1, fs4 <cube,clamp,linear,nomip> \n" + "tex ft4, v1, fs5 <cube,clamp,linear,miplinear> \n" + "mov ft5, v3 \n" + "sub ft5.x, ft5.x, ft5.z \n" + "add ft5.y, ft5.y, ft5.z \n" + "mul ft5.y, ft5.y, fc1.w \n" + "sub ft5.x, ft5.x, fc1.x \n" + "sub ft5.y, ft5.y, fc1.y \n" + "div ft5.x, ft5.x, fc1.z \n" + "div ft5.y, ft5.y, fc1.z \n" + "tex ft6, ft5, fs6 <2d,clamp,linear,nomip> \n" + "mul ft0.xyz, ft0.xyz, ft6.x \n" + "add ft6.x, ft6.x, ft6.x \n" + "sub ft6.x, ft6.x, fc0.w \n" + "mul ft3.xyz, ft3.xyz, ft6.x \n" + "mul ft5.x, v2.x, fc0.y \n" + "add ft5.x, ft5.x, fc0.x \n" + "mul ft5.x, ft5.x, ft1.x \n" + "mul ft2.xyz, ft2.xyz, ft5.x \n" + "sub ft5.x, fc0.x, ft5.x \n" + "mul ft0.xyz, ft0.xyz, ft5.x \n" + "add ft0.xyz, ft0.xyz, ft2.xyz \n" + (this
          .transparent ? "sub ft5.x, fc0.x, ft0.w \nmul ft5.x, ft5.x, ft3.x \nmul ft5.x, ft5.x, fc0.z \nadd ft0.w, ft0.w, ft5.x \n" : "") + "add ft5.x, ft3.x, ft3.x \n" + "mul ft5.x, ft5.x, ft1.x \n" + "mul ft3.xyz, ft3.xyz, ft5.x \n" + "sub ft5.x, fc0.x, ft5.x \n" + "mul ft0.xyz, ft0.xyz, ft5.x \n" + "add ft0.xyz, ft0.xyz, ft3.xyz \n" + "mul ft0.xyz, ft0.xyz, ft4.x \n" + "mov oc, ft0",false);
          var _loc4_:Program3D = param1.createProgram();
          _loc4_.upload(_loc2_,_loc3_);

@@ -1,7 +1,7 @@
 package alternativa.engine3d.loaders
 {
-   import §_-9S§.§_-E-§;
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.CommonMaterial;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.animation.keys.TransformKey;
@@ -29,7 +29,7 @@ package alternativa.engine3d.loaders
       
       public var §_-7u§:Vector.<Object3D>;
       
-      public var §_-JH§:Vector.<§_-Ip§>;
+      public var §_-JH§:Vector.<Material>;
       
       public var §_-7U§:Vector.<AnimationClip>;
       
@@ -149,10 +149,10 @@ package alternativa.engine3d.loaders
          return _loc4_;
       }
       
-      private function §_-1b§(param1:Object3D, param2:int, param3:Vector.<§_-E-§>, param4:Vector.<Node>, param5:Vector.<Geometry>) : void
+      private function §_-1b§(param1:Object3D, param2:int, param3:Vector.<CommonMaterial>, param4:Vector.<Node>, param5:Vector.<Geometry>) : void
       {
          var _loc8_:Object3D = null;
-         var _loc9_:§_-E-§ = null;
+         var _loc9_:CommonMaterial = null;
          var _loc6_:Node = new Node(param2,param1);
          var _loc7_:int = int(param4.length);
          param4.push(_loc6_);
@@ -169,7 +169,7 @@ package alternativa.engine3d.loaders
          {
             _loc6_.geometryIndex = param5.length;
             param5.push(Mesh(param1).geometry);
-            _loc9_ = Mesh(param1).material as §_-E-§;
+            _loc9_ = Mesh(param1).material as CommonMaterial;
             if(_loc9_ != null)
             {
                _loc6_.materialIndex = param3.indexOf(_loc9_);
@@ -251,7 +251,7 @@ package alternativa.engine3d.loaders
          return null;
       }
       
-      private function §_-EE§(param1:ByteArray, param2:§_-E-§) : void
+      private function §_-EE§(param1:ByteArray, param2:CommonMaterial) : void
       {
          param2.§_-CB§ = true;
          param2.§_-FU§ = this.§_-6W§(param1.readUTF());
@@ -268,7 +268,7 @@ package alternativa.engine3d.loaders
          var _loc7_:int = 0;
          var _loc8_:AnimationClip = null;
          var _loc9_:Vector.<int> = null;
-         var _loc3_:Vector.<§_-E-§> = new Vector.<§_-E-§>();
+         var _loc3_:Vector.<CommonMaterial> = new Vector.<CommonMaterial>();
          var _loc4_:Vector.<Geometry> = new Vector.<Geometry>();
          var _loc5_:Vector.<Node> = new Vector.<Node>();
          _loc7_ = 0;
@@ -390,7 +390,7 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-Bl§(param1:§_-E-§, param2:ByteArray) : void
+      private function §_-Bl§(param1:CommonMaterial, param2:ByteArray) : void
       {
          this.§_-m§(param1.§_-FU§,param2);
          this.§_-m§(param1.§_-68§,param2);
@@ -500,7 +500,7 @@ package alternativa.engine3d.loaders
       public function §_-0X§(param1:ByteArray) : void
       {
          var _loc2_:int = 0;
-         var _loc7_:§_-E-§ = null;
+         var _loc7_:CommonMaterial = null;
          var _loc8_:Geometry = null;
          var _loc9_:Object3D = null;
          var _loc10_:int = 0;
@@ -508,11 +508,11 @@ package alternativa.engine3d.loaders
          var _loc12_:int = 0;
          var _loc13_:Mesh = null;
          var _loc3_:uint = param1.readUnsignedShort();
-         this.§_-JH§ = new Vector.<§_-Ip§>(_loc3_);
+         this.§_-JH§ = new Vector.<Material>(_loc3_);
          _loc2_ = 0;
          while(_loc2_ < _loc3_)
          {
-            _loc7_ = new §_-E-§();
+            _loc7_ = new CommonMaterial();
             this.§_-EE§(param1,_loc7_);
             this.§_-JH§[_loc2_] = _loc7_;
             _loc2_++;

@@ -1,7 +1,7 @@
 package §_-5k§
 {
-   import §_-9S§.§_-77§;
-   import §_-9S§.§_-Ck§;
+   import alternativa.engine3d.materials.GridMaterial;
+   import alternativa.engine3d.materials.TextureMaterial;
    import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.alternativa3d;
@@ -26,13 +26,13 @@ package §_-5k§
       
       private var §_-6w§:Number;
       
-      public var §_-2W§:§_-77§;
+      public var §_-2W§:GridMaterial;
       
       private var §_-De§:Texture;
       
       public var §_-Fi§:Vector.<Number> = Vector.<Number>([0.007,10000,1,0]);
       
-      public var §_-OC§:§_-Ck§;
+      public var §_-OC§:TextureMaterial;
       
       private var §_-Cc§:Number;
       

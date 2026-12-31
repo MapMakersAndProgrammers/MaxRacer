@@ -1,7 +1,7 @@
 package classes
 {
-   import §_-9S§.§_-Ip§;
-   import §_-9S§.§_-Nx§;
+   import alternativa.engine3d.materials.Material;
+   import alternativa.engine3d.materials.AGALMiniAssembler;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.core.View;
@@ -18,7 +18,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-5A§ extends §_-Ip§
+   public class §_-5A§ extends Material
    {
       
       private static var §_-OS§:Program3D;
@@ -57,8 +57,8 @@ package classes
       
       private static function §_-0u§(param1:Context3D) : Program3D
       {
-         var _loc2_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v1, va2 \nmov v0, va1",false);
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"tex ft1, v0, fs1 <2d,repeat,linear,miplinear> \nsub ft0.w, ft1.x, fc1.x \nmul ft0.w, ft0.w, fc1.z \nkil ft0.w \ntex ft0, v0, fs0 <2d,repeat,linear,miplinear> \nmov ft0.w, ft1.x \ntex ft2, v1, fs2 <2d,clamp,linear,miplinear> \nadd ft2, ft2, ft2 \nmul ft0.xyz, ft0.xyz, ft2.xyz \nmov oc, ft0",false);
+         var _loc2_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v1, va2 \nmov v0, va1",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft1, v0, fs1 <2d,repeat,linear,miplinear> \nsub ft0.w, ft1.x, fc1.x \nmul ft0.w, ft0.w, fc1.z \nkil ft0.w \ntex ft0, v0, fs0 <2d,repeat,linear,miplinear> \nmov ft0.w, ft1.x \ntex ft2, v1, fs2 <2d,clamp,linear,miplinear> \nadd ft2, ft2, ft2 \nmul ft0.xyz, ft0.xyz, ft2.xyz \nmov oc, ft0",false);
          var _loc4_:Program3D = param1.createProgram();
          _loc4_.upload(_loc2_,_loc3_);
          return _loc4_;
@@ -66,8 +66,8 @@ package classes
       
       private static function §_-C1§(param1:Context3D) : Program3D
       {
-         var _loc2_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v1, va2 \nmov v0, va1",false);
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"tex ft1, v0, fs1 <2d,repeat,linear,miplinear> \nsub ft0.w, ft1.x, fc0.x \nkil ft0.w \ntex ft0, v0, fs0 <2d,repeat,linear,miplinear> \ntex ft2, v1, fs2 <2d,clamp,linear,miplinear> \nadd ft2, ft2, ft2 \nmul ft0.xyz, ft0.xyz, ft2.xyz \nmov oc, ft0",false);
+         var _loc2_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v1, va2 \nmov v0, va1",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft1, v0, fs1 <2d,repeat,linear,miplinear> \nsub ft0.w, ft1.x, fc0.x \nkil ft0.w \ntex ft0, v0, fs0 <2d,repeat,linear,miplinear> \ntex ft2, v1, fs2 <2d,clamp,linear,miplinear> \nadd ft2, ft2, ft2 \nmul ft0.xyz, ft0.xyz, ft2.xyz \nmov oc, ft0",false);
          var _loc4_:Program3D = param1.createProgram();
          _loc4_.upload(_loc2_,_loc3_);
          return _loc4_;

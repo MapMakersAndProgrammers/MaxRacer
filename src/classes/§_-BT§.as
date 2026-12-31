@@ -1,7 +1,7 @@
 package classes
 {
-   import §_-9S§.§_-Ip§;
-   import §_-9S§.§_-Nx§;
+   import alternativa.engine3d.materials.Material;
+   import alternativa.engine3d.materials.AGALMiniAssembler;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.core.View;
@@ -18,7 +18,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-BT§ extends §_-Ip§
+   public class §_-BT§ extends Material
    {
       
       private static var §_-FM§:Program3D;
@@ -42,8 +42,8 @@ package classes
       
       private static function §_-CT§(param1:Context3D) : Program3D
       {
-         var _loc2_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,"dp4 vt1.x, va0, vc0 \ndp4 vt1.y, va0, vc1 \ndp4 vt1.z, va0, vc2 \ndp4 vt1.w, va0, vc3 \nmov op, vt1 \nmov v1, vt1 \nmov v0, va1",false);
-         var _loc3_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,repeat,linear,miplinear> \ndiv ft1.x, v1.z, fc0.y \nsat ft1.x, ft1.x \nsub ft1.x, fc0.x, ft1.x \nmul ft2.x, ft1.x, ft1.x \nmul ft2.x, ft2.x, ft1.x \nmul ft0.w, ft0.w, ft2.x \nmov oc, ft0",false);
+         var _loc2_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"dp4 vt1.x, va0, vc0 \ndp4 vt1.y, va0, vc1 \ndp4 vt1.z, va0, vc2 \ndp4 vt1.w, va0, vc3 \nmov op, vt1 \nmov v1, vt1 \nmov v0, va1",false);
+         var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,repeat,linear,miplinear> \ndiv ft1.x, v1.z, fc0.y \nsat ft1.x, ft1.x \nsub ft1.x, fc0.x, ft1.x \nmul ft2.x, ft1.x, ft1.x \nmul ft2.x, ft2.x, ft1.x \nmul ft0.w, ft0.w, ft2.x \nmov oc, ft0",false);
          var _loc4_:Program3D = param1.createProgram();
          _loc4_.upload(_loc2_,_loc3_);
          return _loc4_;

@@ -1,9 +1,9 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-9S§.§_-Ck§;
-   import §_-9S§.§_-E-§;
-   import §_-9S§.§_-Ip§;
-   import §_-9S§.§each §;
+   import alternativa.engine3d.materials.TextureMaterial;
+   import alternativa.engine3d.materials.CommonMaterial;
+   import alternativa.engine3d.materials.Material;
+   import alternativa.engine3d.materials.FillMaterial;
    
    use namespace collada;
    
@@ -138,22 +138,22 @@ package alternativa.engine3d.loaders.collada
          return this.§use §[param1];
       }
       
-      public function §_-GM§(param1:Object) : §_-Ip§
+      public function §_-GM§(param1:Object) : Material
       {
          var _loc3_:DaeImage = null;
          var _loc4_:DaeImage = null;
          var _loc5_:String = null;
          var _loc6_:String = null;
-         var _loc7_:§_-E-§ = null;
+         var _loc7_:CommonMaterial = null;
          var _loc8_:DaeImage = null;
          var _loc9_:DaeImage = null;
          var _loc10_:DaeImage = null;
          var _loc11_:Array = null;
-         var _loc12_:§each § = null;
+         var _loc12_:FillMaterial = null;
          var _loc13_:Number = NaN;
          var _loc14_:DaeImage = null;
          var _loc15_:DaeParam = null;
-         var _loc16_:§_-Ck§ = null;
+         var _loc16_:TextureMaterial = null;
          var _loc2_:String = null;
          if(this.bump != null || §_-H-§)
          {
@@ -180,7 +180,7 @@ package alternativa.engine3d.loaders.collada
                   _loc6_ = _loc10_.init_from;
                }
             }
-            _loc7_ = new §_-E-§();
+            _loc7_ = new CommonMaterial();
             _loc8_ = this.diffuse == null ? null : this.diffuse.§_-4m§(param1);
             if(_loc8_ != null)
             {
@@ -201,7 +201,7 @@ package alternativa.engine3d.loaders.collada
             _loc11_ = this.diffuse.§_-Kh§(param1);
             if(_loc11_ != null)
             {
-               _loc12_ = new §each §(this.§_-9p§(_loc11_,false),_loc11_[3]);
+               _loc12_ = new FillMaterial(this.§_-9p§(_loc11_,false),_loc11_[3]);
                if(this.transparency != null)
                {
                   _loc13_ = this.transparency.§_-HW§(param1);
@@ -216,7 +216,7 @@ package alternativa.engine3d.loaders.collada
             if(_loc14_ != null)
             {
                _loc15_ = this.diffuse.§_-g§(param1);
-               _loc16_ = new §_-Ck§();
+               _loc16_ = new TextureMaterial();
                _loc16_.repeat = _loc15_ == null ? true : _loc15_.wrap_s == null || _loc15_.wrap_s == "WRAP";
                _loc16_.§_-FU§ = _loc14_.init_from;
                _loc3_ = this.transparent == null ? null : this.transparent.§_-4m§(param1);

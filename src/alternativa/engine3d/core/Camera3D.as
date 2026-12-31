@@ -2,7 +2,7 @@ package alternativa.engine3d.core
 {
    import §_-5k§.§_-9F§;
    import §_-5k§.§_-I2§;
-   import §_-9S§.§_-Ip§;
+   import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.alternativa3d;
    import flash.display.Bitmap;
@@ -400,7 +400,7 @@ package alternativa.engine3d.core
          return int(param1 / 1000000) + " " + _loc3_;
       }
       
-      alternativa3d function drawMaterial(param1:§_-Ip§) : void
+      alternativa3d function drawMaterial(param1:Material) : void
       {
          planeMesh.geometry.update(this.view.§_-OJ§);
          param1.update(this.view.§_-OJ§);

@@ -1,4 +1,4 @@
-package §_-9S§
+package alternativa.engine3d.materials
 {
    import §_-5k§.§_-9F§;
    import alternativa.engine3d.objects.Skin;
@@ -18,14 +18,14 @@ package §_-9S§
    
    use namespace alternativa3d;
    
-   public class §each § extends §_-Ip§
+   public class FillMaterial extends Material
    {
       
       private var §_-Hh§:int;
       
       private var §_-6Y§:Vector.<Number> = new Vector.<Number>(4);
       
-      public function §each §(param1:int = 8355711, param2:Number = 1, param3:Number = -1, param4:int = 16777215)
+      public function FillMaterial(param1:int = 8355711, param2:Number = 1, param3:Number = -1, param4:int = 16777215)
       {
          super();
          this.§_-Hh§ = param1;
@@ -130,8 +130,8 @@ package §_-9S§
          {
             _loc5_ = "mov oc, fc0";
          }
-         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc4_,false);
-         var _loc7_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
+         var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc4_,false);
+         var _loc7_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
          var _loc8_:Program3D = param2.createProgram();
          _loc8_.upload(_loc6_,_loc7_);
          return _loc8_;
@@ -142,8 +142,8 @@ package §_-9S§
          var _loc5_:String = null;
          var _loc4_:String = §_-Eb§(param3,"op","vt0","vt1");
          _loc5_ = "mov oc, fc0";
-         var _loc6_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.VERTEX,_loc4_,false);
-         var _loc7_:ByteArray = new §_-Nx§().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
+         var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc4_,false);
+         var _loc7_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
          var _loc8_:Program3D = param2.createProgram();
          _loc8_.upload(_loc6_,_loc7_);
          return _loc8_;
