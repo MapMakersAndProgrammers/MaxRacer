@@ -159,7 +159,7 @@ package alternativa.physics
             }
             _loc2_ = _loc2_.next;
          }
-         this.borderContact = this.collisionDetector.§_-E6§(this.contacts);
+         this.borderContact = this.collisionDetector.getAllContacts(this.contacts);
          var _loc3_:Contact = this.contacts;
          while(_loc3_ != this.borderContact)
          {

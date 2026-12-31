@@ -8,25 +8,25 @@ package alternativa.physics.collision
    public class CollisionPrimitive
    {
       
-      public static const §_-9U§:int = 1;
+      public static const BOX:int = 1;
       
-      public static const §_-98§:int = 2;
+      public static const PLANE:int = 2;
       
-      public static const §_-J4§:int = 3;
+      public static const SPHERE:int = 3;
       
-      public static const §_-4v§:int = 4;
+      public static const RECT:int = 4;
       
-      public static const §_-Cj§:int = 5;
+      public static const TRIANGLE:int = 5;
       
       public var type:int;
       
-      public var §_-5J§:int;
+      public var collisionGroup:int;
       
       public var postCollisionPredicate:ICollisionPredicate;
       
       public var body:Body;
       
-      public var §_-9q§:Matrix4;
+      public var localTransform:Matrix4;
       
       public var transform:Matrix4 = new Matrix4();
       
@@ -36,10 +36,10 @@ package alternativa.physics.collision
       {
          super();
          this.type = param1;
-         this.§_-5J§ = param2;
+         this.collisionGroup = param2;
       }
       
-      public function §_-Ca§(param1:Body, param2:Matrix4 = null) : void
+      public function setBody(param1:Body, param2:Matrix4 = null) : void
       {
          if(this.body == param1)
          {
@@ -50,15 +50,15 @@ package alternativa.physics.collision
          {
             if(param2 != null)
             {
-               if(this.§_-9q§ == null)
+               if(this.localTransform == null)
                {
-                  this.§_-9q§ = new Matrix4();
+                  this.localTransform = new Matrix4();
                }
-               this.§_-9q§.copy(param2);
+               this.localTransform.copy(param2);
             }
             else
             {
-               this.§_-9q§ = null;
+               this.localTransform = null;
             }
          }
       }
@@ -87,8 +87,8 @@ package alternativa.physics.collision
          }
          this.type = param1.type;
          this.transform.copy(param1.transform);
-         this.§_-5J§ = param1.§_-5J§;
-         this.§_-Ca§(param1.body,param1.§_-9q§);
+         this.collisionGroup = param1.collisionGroup;
+         this.setBody(param1.body,param1.localTransform);
          this.aabb.copyFrom(param1.aabb);
          return this;
       }
@@ -100,7 +100,7 @@ package alternativa.physics.collision
       
       protected function createPrimitive() : CollisionPrimitive
       {
-         return new CollisionPrimitive(this.type,this.§_-5J§);
+         return new CollisionPrimitive(this.type,this.collisionGroup);
       }
    }
 }

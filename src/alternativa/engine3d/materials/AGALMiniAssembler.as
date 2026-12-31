@@ -204,11 +204,11 @@ package alternativa.engine3d.materials
          this.§_-C§ = param1;
          if(!§_-DN§)
          {
-            §_-3Y§();
+            init();
          }
       }
       
-      private static function §_-3Y§() : void
+      private static function init() : void
       {
          §_-DN§ = true;
          §_-5T§[§_-8g§] = new OpCode(§_-8g§,2,0,0);

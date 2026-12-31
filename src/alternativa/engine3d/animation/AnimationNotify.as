@@ -16,7 +16,7 @@ package alternativa.engine3d.animation
       
       alternativa3d var §_-IL§:Number;
       
-      alternativa3d var §_-MD§:Number = 0;
+      alternativa3d var _time:Number = 0;
       
       public function AnimationNotify(param1:String)
       {
@@ -26,7 +26,7 @@ package alternativa.engine3d.animation
       
       public function get time() : Number
       {
-         return this.§_-MD§;
+         return this._time;
       }
    }
 }

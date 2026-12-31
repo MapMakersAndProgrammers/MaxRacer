@@ -7,7 +7,7 @@ package alternativa.engine3d.animation.keys
    public class Keyframe
    {
       
-      alternativa3d var §_-MD§:Number = 0;
+      alternativa3d var _time:Number = 0;
       
       public function Keyframe()
       {
@@ -34,12 +34,12 @@ package alternativa.engine3d.animation.keys
       
       public function toString() : String
       {
-         return "[Keyframe time = " + this.§_-MD§.toFixed(2) + " value = " + this.value + "]";
+         return "[Keyframe time = " + this._time.toFixed(2) + " value = " + this.value + "]";
       }
       
       public function get time() : Number
       {
-         return this.§_-MD§;
+         return this._time;
       }
    }
 }

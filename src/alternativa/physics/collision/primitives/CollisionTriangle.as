@@ -21,7 +21,7 @@ package alternativa.physics.collision.primitives
       
       public function CollisionTriangle(param1:Vector3, param2:Vector3, param3:Vector3, param4:int)
       {
-         super(§_-Cj§,param4);
+         super(TRIANGLE,param4);
          this.§_-01§(param1,param2,param3);
       }
       
@@ -249,7 +249,7 @@ package alternativa.physics.collision.primitives
       
       override protected function createPrimitive() : CollisionPrimitive
       {
-         return new CollisionTriangle(this.v0,this.v1,this.v2,§_-5J§);
+         return new CollisionTriangle(this.v0,this.v1,this.v2,collisionGroup);
       }
       
       private function §_-01§(param1:Vector3, param2:Vector3, param3:Vector3) : void

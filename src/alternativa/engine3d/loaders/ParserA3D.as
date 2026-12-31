@@ -131,7 +131,7 @@ package alternativa.engine3d.loaders
          while(_loc8_ < _loc5_)
          {
             _loc9_ = new NumberKey();
-            _loc9_.§_-MD§ = param1.readFloat();
+            _loc9_._time = param1.readFloat();
             _loc9_.§_-L7§ = param1.readFloat();
             if(_loc7_ == null)
             {
@@ -142,7 +142,7 @@ package alternativa.engine3d.loaders
                _loc7_.next = _loc9_;
             }
             _loc7_ = _loc9_;
-            _loc6_ = _loc9_.§_-MD§ > _loc6_ ? _loc9_.§_-MD§ : _loc6_;
+            _loc6_ = _loc9_._time > _loc6_ ? _loc9_._time : _loc6_;
             _loc8_++;
          }
          _loc4_.§_-EU§ = _loc6_;
@@ -451,7 +451,7 @@ package alternativa.engine3d.loaders
          while(_loc6_ < _loc3_)
          {
             _loc7_ = new TransformKey();
-            _loc7_.§_-MD§ = param1.readFloat();
+            _loc7_._time = param1.readFloat();
             _loc7_.x = param1.readFloat();
             _loc7_.y = param1.readFloat();
             _loc7_.z = param1.readFloat();
@@ -471,7 +471,7 @@ package alternativa.engine3d.loaders
                _loc5_.next = _loc7_;
             }
             _loc5_ = _loc7_;
-            _loc4_ = _loc7_.§_-MD§ > _loc4_ ? _loc7_.§_-MD§ : _loc4_;
+            _loc4_ = _loc7_._time > _loc4_ ? _loc7_._time : _loc4_;
             _loc6_++;
          }
          _loc2_.§_-EU§ = _loc4_;

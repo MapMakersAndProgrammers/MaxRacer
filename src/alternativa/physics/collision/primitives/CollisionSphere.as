@@ -11,7 +11,7 @@ package alternativa.physics.collision.primitives
       
       public function CollisionSphere(param1:Number, param2:int)
       {
-         super(§_-J4§,param2);
+         super(SPHERE,param2);
          this.r = param1;
       }
       
@@ -59,7 +59,7 @@ package alternativa.physics.collision.primitives
       
       override protected function createPrimitive() : CollisionPrimitive
       {
-         return new CollisionSphere(this.r,§_-5J§);
+         return new CollisionSphere(this.r,collisionGroup);
       }
    }
 }

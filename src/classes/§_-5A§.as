@@ -29,7 +29,7 @@ package classes
       
       public var §_-D§:Texture;
       
-      public var §_-O5§:Number;
+      public var threshold:Number;
       
       public var transparent:Boolean;
       
@@ -52,7 +52,7 @@ package classes
          this.§_-D§ = param3;
          this.§_-6P§ = param4;
          this.transparent = param5;
-         this.§_-O5§ = param6;
+         this.threshold = param6;
       }
       
       private static function §_-0u§(param1:Context3D) : Program3D
@@ -95,7 +95,7 @@ package classes
          _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
          _loc3_.setVertexBufferAt(2,param1.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
          _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
-         constant[0] = this.§_-O5§;
+         constant[0] = this.threshold;
          _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,constant,1);
          _loc3_.setTextureAt(0,this.§ in§);
          _loc3_.setTextureAt(1,this.§_-D§);

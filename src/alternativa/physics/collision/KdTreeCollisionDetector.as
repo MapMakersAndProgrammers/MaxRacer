@@ -14,61 +14,61 @@ package alternativa.physics.collision
    public class KdTreeCollisionDetector implements ICollisionDetector
    {
       
-      private static var §_-Hs§:BoundBox = new BoundBox();
+      private static var _rayAABB:BoundBox = new BoundBox();
       
-      public var §_-r§:CollisionKdTree;
+      public var tree:CollisionKdTree;
       
-      public var §_-Ki§:Vector.<CollisionPrimitive>;
+      public var dynamicPrimitives:Vector.<CollisionPrimitive>;
       
-      public var §_-4u§:int;
+      public var dynamicPrimitivesNum:int;
       
-      public var §_-O5§:Number = 0.0001;
+      public var threshold:Number = 0.0001;
       
-      private var §_-3b§:Object = {};
+      private var colliders:Object = {};
       
-      private var §_-MD§:MinMax = new MinMax();
+      private var _time:MinMax = new MinMax();
       
-      private var §_-88§:Vector3 = new Vector3();
+      private var _n:Vector3 = new Vector3();
       
-      private var §_-La§:Vector3 = new Vector3();
+      private var _o:Vector3 = new Vector3();
       
-      private var §_-Ja§:RayHit = new RayHit();
+      private var _dynamicIntersection:RayHit = new RayHit();
       
       public function KdTreeCollisionDetector()
       {
          super();
-         this.§_-r§ = new CollisionKdTree();
-         this.§_-Ki§ = new Vector.<CollisionPrimitive>();
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new BoxBoxCollider());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new BoxSphereCollider());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new BoxRectCollider());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new BoxTriangleCollider());
-         this.§_-Ag§(CollisionPrimitive.§_-J4§,CollisionPrimitive.§_-J4§,new SphereSphereCollider());
+         this.tree = new CollisionKdTree();
+         this.dynamicPrimitives = new Vector.<CollisionPrimitive>();
+         this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.BOX,new BoxBoxCollider());
+         this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.SPHERE,new BoxSphereCollider());
+         this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.RECT,new BoxRectCollider());
+         this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.TRIANGLE,new BoxTriangleCollider());
+         this.addCollider(CollisionPrimitive.SPHERE,CollisionPrimitive.SPHERE,new SphereSphereCollider());
       }
       
-      public function §_-HU§(param1:CollisionPrimitive, param2:Boolean = true) : Boolean
+      public function addPrimitive(param1:CollisionPrimitive, param2:Boolean = true) : Boolean
       {
          return true;
       }
       
-      public function §_-IX§(param1:CollisionPrimitive, param2:Boolean = true) : Boolean
+      public function removePrimitive(param1:CollisionPrimitive, param2:Boolean = true) : Boolean
       {
          return true;
       }
       
-      public function §_-3Y§(param1:Vector.<CollisionPrimitive>) : void
+      public function init(param1:Vector.<CollisionPrimitive>) : void
       {
-         this.§_-r§.§_-5U§(param1);
+         this.tree.createTree(param1);
       }
       
-      public function §_-E6§(param1:Contact) : Contact
+      public function getAllContacts(param1:Contact) : Contact
       {
          return param1;
       }
       
       public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
-         if((param1.§_-5J§ & param2.§_-5J§) == 0)
+         if((param1.collisionGroup & param2.collisionGroup) == 0)
          {
             return false;
          }
@@ -80,14 +80,14 @@ package alternativa.physics.collision
          {
             return false;
          }
-         var _loc4_:ICollider = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
+         var _loc4_:ICollider = this.colliders[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
          if(_loc4_ != null && _loc4_.getContact(param1,param2,param3))
          {
-            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.§_-Ix§(param2))
+            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.considerCollision(param2))
             {
                return false;
             }
-            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.§_-Ix§(param1))
+            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.considerCollision(param1))
             {
                return false;
             }
@@ -96,9 +96,9 @@ package alternativa.physics.collision
          return false;
       }
       
-      public function §_-2J§(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
+      public function testCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
       {
-         if((param1.§_-5J§ & param2.§_-5J§) == 0)
+         if((param1.collisionGroup & param2.collisionGroup) == 0)
          {
             return false;
          }
@@ -110,14 +110,14 @@ package alternativa.physics.collision
          {
             return false;
          }
-         var _loc3_:ICollider = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
+         var _loc3_:ICollider = this.colliders[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
          if(_loc3_ != null && _loc3_.haveCollision(param1,param2))
          {
-            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.§_-Ix§(param2))
+            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.considerCollision(param2))
             {
                return false;
             }
-            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.§_-Ix§(param1))
+            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.considerCollision(param1))
             {
                return false;
             }
@@ -128,17 +128,17 @@ package alternativa.physics.collision
       
       public function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
       {
-         var _loc7_:Boolean = this.§_-IW§(param1,param2,param3,param4,param5,param6);
-         var _loc8_:Boolean = this.§_-Ch§(param1,param2,param3,param4,param5,this.§_-Ja§);
+         var _loc7_:Boolean = this.raycastStatic(param1,param2,param3,param4,param5,param6);
+         var _loc8_:Boolean = this.intersectRayWithDynamic(param1,param2,param3,param4,param5,this._dynamicIntersection);
          if(!((_loc8_) || _loc7_))
          {
             return false;
          }
          if(_loc8_ && _loc7_)
          {
-            if(param6.t > this.§_-Ja§.t)
+            if(param6.t > this._dynamicIntersection.t)
             {
-               param6.copy(this.§_-Ja§);
+               param6.copy(this._dynamicIntersection);
             }
             return true;
          }
@@ -146,57 +146,57 @@ package alternativa.physics.collision
          {
             return true;
          }
-         param6.copy(this.§_-Ja§);
+         param6.copy(this._dynamicIntersection);
          return true;
       }
       
-      public function §_-IW§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
+      public function raycastStatic(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
       {
-         if(!this.§_-8f§(param1,param2,this.§_-r§.§_-2T§.§_-96§,this.§_-MD§))
+         if(!this.getRayBoundBoxIntersection(param1,param2,this.tree.rootNode.boundBox,this._time))
          {
             return false;
          }
-         if(this.§_-MD§.max < 0 || this.§_-MD§.min > param4)
+         if(this._time.max < 0 || this._time.min > param4)
          {
             return false;
          }
-         if(this.§_-MD§.min <= 0)
+         if(this._time.min <= 0)
          {
-            this.§_-MD§.min = 0;
-            this.§_-La§.x = param1.x;
-            this.§_-La§.y = param1.y;
-            this.§_-La§.z = param1.z;
+            this._time.min = 0;
+            this._o.x = param1.x;
+            this._o.y = param1.y;
+            this._o.z = param1.z;
          }
          else
          {
-            this.§_-La§.x = param1.x + this.§_-MD§.min * param2.x;
-            this.§_-La§.y = param1.y + this.§_-MD§.min * param2.y;
-            this.§_-La§.z = param1.z + this.§_-MD§.min * param2.z;
+            this._o.x = param1.x + this._time.min * param2.x;
+            this._o.y = param1.y + this._time.min * param2.y;
+            this._o.z = param1.z + this._time.min * param2.z;
          }
-         if(this.§_-MD§.max > param4)
+         if(this._time.max > param4)
          {
-            this.§_-MD§.max = param4;
+            this._time.max = param4;
          }
-         var _loc7_:Boolean = this.§var §(this.§_-r§.§_-2T§,param1,this.§_-La§,param2,param3,this.§_-MD§.min,this.§_-MD§.max,param5,param6);
+         var _loc7_:Boolean = this.testRayAgainstNode(this.tree.rootNode,param1,this._o,param2,param3,this._time.min,this._time.max,param5,param6);
          return _loc7_ ? param6.t <= param4 : false;
       }
       
-      public function §_-Jh§(param1:Body, param2:CollisionPrimitive) : Boolean
+      public function testBodyPrimitiveCollision(param1:Body, param2:CollisionPrimitive) : Boolean
       {
          return false;
       }
       
-      private function §_-Ag§(param1:int, param2:int, param3:ICollider) : void
+      private function addCollider(param1:int, param2:int, param3:ICollider) : void
       {
-         this.§_-3b§[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
+         this.colliders[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
       }
       
-      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:Contact) : Contact
+      private function getPrimitiveNodeCollisions(param1:CollisionKdNode, param2:CollisionPrimitive, param3:Contact) : Contact
       {
          return null;
       }
       
-      private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
+      private function intersectRayWithDynamic(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
       {
          var _loc10_:Number = NaN;
          var _loc12_:CollisionPrimitive = null;
@@ -207,54 +207,54 @@ package alternativa.physics.collision
          var _loc9_:Number = param1.z + param2.z * param4;
          if(_loc7_ < param1.x)
          {
-            §_-Hs§.minX = _loc7_;
-            §_-Hs§.maxX = param1.x;
+            _rayAABB.minX = _loc7_;
+            _rayAABB.maxX = param1.x;
          }
          else
          {
-            §_-Hs§.minX = param1.x;
-            §_-Hs§.maxX = _loc7_;
+            _rayAABB.minX = param1.x;
+            _rayAABB.maxX = _loc7_;
          }
          if(_loc8_ < param1.y)
          {
-            §_-Hs§.minY = _loc8_;
-            §_-Hs§.maxY = param1.y;
+            _rayAABB.minY = _loc8_;
+            _rayAABB.maxY = param1.y;
          }
          else
          {
-            §_-Hs§.minY = param1.y;
-            §_-Hs§.maxY = _loc8_;
+            _rayAABB.minY = param1.y;
+            _rayAABB.maxY = _loc8_;
          }
          if(_loc9_ < param1.z)
          {
-            §_-Hs§.minZ = _loc9_;
-            §_-Hs§.maxZ = param1.z;
+            _rayAABB.minZ = _loc9_;
+            _rayAABB.maxZ = param1.z;
          }
          else
          {
-            §_-Hs§.minZ = param1.z;
-            §_-Hs§.maxZ = _loc9_;
+            _rayAABB.minZ = param1.z;
+            _rayAABB.maxZ = _loc9_;
          }
          _loc10_ = param4 + 1;
          var _loc11_:int = 0;
-         while(_loc11_ < this.§_-4u§)
+         while(_loc11_ < this.dynamicPrimitivesNum)
          {
-            _loc12_ = this.§_-Ki§[_loc11_];
-            if((_loc12_.§_-5J§ & param3) != 0)
+            _loc12_ = this.dynamicPrimitives[_loc11_];
+            if((_loc12_.collisionGroup & param3) != 0)
             {
                _loc13_ = _loc12_.aabb;
-               if(!(§_-Hs§.maxX < _loc13_.minX || §_-Hs§.minX > _loc13_.maxX || §_-Hs§.maxY < _loc13_.minY || §_-Hs§.minY > _loc13_.maxY || §_-Hs§.maxZ < _loc13_.minZ || §_-Hs§.minZ > _loc13_.maxZ))
+               if(!(_rayAABB.maxX < _loc13_.minX || _rayAABB.minX > _loc13_.maxX || _rayAABB.maxY < _loc13_.minY || _rayAABB.minY > _loc13_.maxY || _rayAABB.maxZ < _loc13_.minZ || _rayAABB.minZ > _loc13_.maxZ))
                {
                   if(!(param5 != null && _loc12_.body != null && !param5.considerBody(_loc12_.body)))
                   {
-                     _loc14_ = _loc12_.raycast(param1,param2,this.§_-O5§,this.§_-88§);
+                     _loc14_ = _loc12_.raycast(param1,param2,this.threshold,this._n);
                      if(_loc14_ > 0 && _loc14_ < _loc10_)
                      {
                         _loc10_ = _loc14_;
                         param6.primitive = _loc12_;
-                        param6.normal.x = this.§_-88§.x;
-                        param6.normal.y = this.§_-88§.y;
-                        param6.normal.z = this.§_-88§.z;
+                        param6.normal.x = this._n.x;
+                        param6.normal.y = this._n.y;
+                        param6.normal.z = this._n.z;
                      }
                   }
                }
@@ -272,7 +272,7 @@ package alternativa.physics.collision
          return true;
       }
       
-      private function §_-8f§(param1:Vector3, param2:Vector3, param3:BoundBox, param4:MinMax) : Boolean
+      private function getRayBoundBoxIntersection(param1:Vector3, param2:Vector3, param3:BoundBox, param4:MinMax) : Boolean
       {
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
@@ -284,7 +284,7 @@ package alternativa.physics.collision
             switch(_loc7_)
             {
                case 0:
-                  if(!(param2.x < this.§_-O5§ && param2.x > -this.§_-O5§))
+                  if(!(param2.x < this.threshold && param2.x > -this.threshold))
                   {
                      _loc5_ = (param3.minX - param1.x) / param2.x;
                      _loc6_ = (param3.maxX - param1.x) / param2.x;
@@ -296,7 +296,7 @@ package alternativa.physics.collision
                   }
                   continue;
                case 1:
-                  if(!(param2.y < this.§_-O5§ && param2.y > -this.§_-O5§))
+                  if(!(param2.y < this.threshold && param2.y > -this.threshold))
                   {
                      _loc5_ = (param3.minY - param1.y) / param2.y;
                      _loc6_ = (param3.maxY - param1.y) / param2.y;
@@ -308,7 +308,7 @@ package alternativa.physics.collision
                   }
                   continue;
                case 2:
-                  if(!(param2.z < this.§_-O5§ && param2.z > -this.§_-O5§))
+                  if(!(param2.z < this.threshold && param2.z > -this.threshold))
                   {
                      _loc5_ = (param3.minZ - param1.z) / param2.z;
                      _loc6_ = (param3.maxZ - param1.z) / param2.z;
@@ -350,70 +350,70 @@ package alternativa.physics.collision
          return true;
       }
       
-      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:IRayCollisionPredicate, param9:RayHit) : Boolean
+      private function testRayAgainstNode(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:IRayCollisionPredicate, param9:RayHit) : Boolean
       {
          var _loc10_:Number = NaN;
          var _loc11_:CollisionKdNode = null;
          var _loc12_:Boolean = false;
-         if(param1.indices != null && this.§_-CE§(param2,param4,param5,this.§_-r§.§_-Gx§,param1.indices,param8,param9))
+         if(param1.indices != null && this.getRayNodeIntersection(param2,param4,param5,this.tree.staticChildren,param1.indices,param8,param9))
          {
             return true;
          }
-         if(param1.§finally§ == -1)
+         if(param1.axis == -1)
          {
             return false;
          }
-         switch(param1.§finally§)
+         switch(param1.axis)
          {
             case 0:
-               if(param4.x > -this.§_-O5§ && param4.x < this.§_-O5§)
+               if(param4.x > -this.threshold && param4.x < this.threshold)
                {
                   _loc10_ = param7 + 1;
                }
                else
                {
-                  _loc10_ = (param1.§_-Mo§ - param2.x) / param4.x;
+                  _loc10_ = (param1.coord - param2.x) / param4.x;
                }
-               _loc11_ = param3.x < param1.§_-Mo§ ? param1.§_-Ov§ : param1.§_-8P§;
+               _loc11_ = param3.x < param1.coord ? param1.negativeNode : param1.positiveNode;
                break;
             case 1:
-               if(param4.y > -this.§_-O5§ && param4.y < this.§_-O5§)
+               if(param4.y > -this.threshold && param4.y < this.threshold)
                {
                   _loc10_ = param7 + 1;
                }
                else
                {
-                  _loc10_ = (param1.§_-Mo§ - param2.y) / param4.y;
+                  _loc10_ = (param1.coord - param2.y) / param4.y;
                }
-               _loc11_ = param3.y < param1.§_-Mo§ ? param1.§_-Ov§ : param1.§_-8P§;
+               _loc11_ = param3.y < param1.coord ? param1.negativeNode : param1.positiveNode;
                break;
             case 2:
-               if(param4.z > -this.§_-O5§ && param4.z < this.§_-O5§)
+               if(param4.z > -this.threshold && param4.z < this.threshold)
                {
                   _loc10_ = param7 + 1;
                }
                else
                {
-                  _loc10_ = (param1.§_-Mo§ - param2.z) / param4.z;
+                  _loc10_ = (param1.coord - param2.z) / param4.z;
                }
-               _loc11_ = param3.z < param1.§_-Mo§ ? param1.§_-Ov§ : param1.§_-8P§;
+               _loc11_ = param3.z < param1.coord ? param1.negativeNode : param1.positiveNode;
          }
          if(_loc10_ < param6 || _loc10_ > param7)
          {
-            return this.§var §(_loc11_,param2,param3,param4,param5,param6,param7,param8,param9);
+            return this.testRayAgainstNode(_loc11_,param2,param3,param4,param5,param6,param7,param8,param9);
          }
-         _loc12_ = this.§var §(_loc11_,param2,param3,param4,param5,param6,_loc10_,param8,param9);
+         _loc12_ = this.testRayAgainstNode(_loc11_,param2,param3,param4,param5,param6,_loc10_,param8,param9);
          if(_loc12_)
          {
             return true;
          }
-         this.§_-La§.x = param2.x + _loc10_ * param4.x;
-         this.§_-La§.y = param2.y + _loc10_ * param4.y;
-         this.§_-La§.z = param2.z + _loc10_ * param4.z;
-         return this.§var §(_loc11_ == param1.§_-Ov§ ? param1.§_-8P§ : param1.§_-Ov§,param2,this.§_-La§,param4,param5,_loc10_,param7,param8,param9);
+         this._o.x = param2.x + _loc10_ * param4.x;
+         this._o.y = param2.y + _loc10_ * param4.y;
+         this._o.z = param2.z + _loc10_ * param4.z;
+         return this.testRayAgainstNode(_loc11_ == param1.negativeNode ? param1.positiveNode : param1.negativeNode,param2,this._o,param4,param5,_loc10_,param7,param8,param9);
       }
       
-      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:IRayCollisionPredicate, param7:RayHit) : Boolean
+      private function getRayNodeIntersection(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:IRayCollisionPredicate, param7:RayHit) : Boolean
       {
          var _loc11_:CollisionPrimitive = null;
          var _loc12_:Number = NaN;
@@ -423,18 +423,18 @@ package alternativa.physics.collision
          while(_loc10_ < _loc8_)
          {
             _loc11_ = param4[param5[_loc10_]];
-            if((_loc11_.§_-5J§ & param3) != 0)
+            if((_loc11_.collisionGroup & param3) != 0)
             {
                if(!(param6 != null && _loc11_.body != null && !param6.considerBody(_loc11_.body)))
                {
-                  _loc12_ = _loc11_.raycast(param1,param2,this.§_-O5§,this.§_-88§);
+                  _loc12_ = _loc11_.raycast(param1,param2,this.threshold,this._n);
                   if(_loc12_ > 0 && _loc12_ < _loc9_)
                   {
                      _loc9_ = _loc12_;
                      param7.primitive = _loc11_;
-                     param7.normal.x = this.§_-88§.x;
-                     param7.normal.y = this.§_-88§.y;
-                     param7.normal.z = this.§_-88§.z;
+                     param7.normal.x = this._n.x;
+                     param7.normal.y = this._n.y;
+                     param7.normal.z = this._n.z;
                   }
                }
             }

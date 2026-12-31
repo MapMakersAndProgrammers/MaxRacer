@@ -5,65 +5,65 @@ package alternativa.physics.collision
    public class CollisionKdTree
    {
       
-      private static const §_-IB§:BoundBox = new BoundBox();
+      private static const nodeBoundBoxThreshold:BoundBox = new BoundBox();
       
-      private static const §_-Ii§:Vector.<Number> = new Vector.<Number>();
+      private static const splitCoordsX:Vector.<Number> = new Vector.<Number>();
       
-      private static const §_-2q§:Vector.<Number> = new Vector.<Number>();
+      private static const splitCoordsY:Vector.<Number> = new Vector.<Number>();
       
-      private static const §_-Du§:Vector.<Number> = new Vector.<Number>();
+      private static const splitCoordsZ:Vector.<Number> = new Vector.<Number>();
       
-      private static const §_-DD§:Vector.<Number> = new Vector.<Number>(6);
+      private static const _nodeBB:Vector.<Number> = new Vector.<Number>(6);
       
-      private static const §_-8W§:Vector.<Number> = new Vector.<Number>(6);
+      private static const _bb:Vector.<Number> = new Vector.<Number>(6);
       
-      public var §_-O5§:Number = 0.1;
+      public var threshold:Number = 0.1;
       
-      public var §_-Ge§:int = 1;
+      public var minPrimitivesPerNode:int = 1;
       
-      public var §_-2T§:CollisionKdNode;
+      public var rootNode:CollisionKdNode;
       
-      public var §_-Gx§:Vector.<CollisionPrimitive>;
+      public var staticChildren:Vector.<CollisionPrimitive>;
       
-      public var §_-G9§:int;
+      public var numStaticChildren:int;
       
-      public var §_-35§:Vector.<BoundBox> = new Vector.<BoundBox>();
+      public var staticBoundBoxes:Vector.<BoundBox> = new Vector.<BoundBox>();
       
-      private var §_-17§:int;
+      private var splitAxis:int;
       
-      private var §_-6I§:Number;
+      private var splitCoord:Number;
       
-      private var §_-2V§:Number;
+      private var splitCost:Number;
       
       public function CollisionKdTree()
       {
          super();
       }
       
-      public function §_-5U§(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
+      public function createTree(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
       {
          var _loc5_:CollisionPrimitive = null;
          var _loc6_:BoundBox = null;
-         this.§_-Gx§ = param1.concat();
-         this.§_-G9§ = this.§_-Gx§.length;
-         this.§_-2T§ = new CollisionKdNode();
-         this.§_-2T§.indices = new Vector.<int>();
-         var _loc3_:BoundBox = this.§_-2T§.§_-96§ = param2 != null ? param2 : new BoundBox();
+         this.staticChildren = param1.concat();
+         this.numStaticChildren = this.staticChildren.length;
+         this.rootNode = new CollisionKdNode();
+         this.rootNode.indices = new Vector.<int>();
+         var _loc3_:BoundBox = this.rootNode.boundBox = param2 != null ? param2 : new BoundBox();
          var _loc4_:int = 0;
-         while(_loc4_ < this.§_-G9§)
+         while(_loc4_ < this.numStaticChildren)
          {
-            _loc5_ = this.§_-Gx§[_loc4_];
-            _loc6_ = this.§_-35§[_loc4_] = _loc5_.calculateAABB();
+            _loc5_ = this.staticChildren[_loc4_];
+            _loc6_ = this.staticBoundBoxes[_loc4_] = _loc5_.calculateAABB();
             _loc3_.§_-BG§(_loc6_);
-            this.§_-2T§.indices[_loc4_] = _loc4_;
+            this.rootNode.indices[_loc4_] = _loc4_;
             _loc4_++;
          }
-         this.§_-35§.length = this.§_-G9§;
-         this.§_-47§(this.§_-2T§);
-         §_-Ii§.length = §_-2q§.length = §_-Du§.length = 0;
+         this.staticBoundBoxes.length = this.numStaticChildren;
+         this.splitNode(this.rootNode);
+         splitCoordsX.length = splitCoordsY.length = splitCoordsZ.length = 0;
       }
       
-      private function §_-47§(param1:CollisionKdNode) : void
+      private function splitNode(param1:CollisionKdNode) : void
       {
          var _loc4_:BoundBox = null;
          var _loc6_:int = 0;
@@ -73,179 +73,179 @@ package alternativa.physics.collision
          var _loc17_:Number = NaN;
          var _loc2_:Vector.<int> = param1.indices;
          var _loc3_:int = int(_loc2_.length);
-         if(_loc3_ <= this.§_-Ge§)
+         if(_loc3_ <= this.minPrimitivesPerNode)
          {
             return;
          }
-         _loc4_ = param1.§_-96§;
-         §_-IB§.minX = _loc4_.minX + this.§_-O5§;
-         §_-IB§.minY = _loc4_.minY + this.§_-O5§;
-         §_-IB§.minZ = _loc4_.minZ + this.§_-O5§;
-         §_-IB§.maxX = _loc4_.maxX - this.§_-O5§;
-         §_-IB§.maxY = _loc4_.maxY - this.§_-O5§;
-         §_-IB§.maxZ = _loc4_.maxZ - this.§_-O5§;
-         var _loc5_:Number = this.§_-O5§ * 2;
+         _loc4_ = param1.boundBox;
+         nodeBoundBoxThreshold.minX = _loc4_.minX + this.threshold;
+         nodeBoundBoxThreshold.minY = _loc4_.minY + this.threshold;
+         nodeBoundBoxThreshold.minZ = _loc4_.minZ + this.threshold;
+         nodeBoundBoxThreshold.maxX = _loc4_.maxX - this.threshold;
+         nodeBoundBoxThreshold.maxY = _loc4_.maxY - this.threshold;
+         nodeBoundBoxThreshold.maxZ = _loc4_.maxZ - this.threshold;
+         var _loc5_:Number = this.threshold * 2;
          var _loc8_:* = 0;
          var _loc9_:* = 0;
          var _loc10_:* = 0;
          _loc6_ = 0;
          while(_loc6_ < _loc3_)
          {
-            _loc15_ = this.§_-35§[_loc2_[_loc6_]];
+            _loc15_ = this.staticBoundBoxes[_loc2_[_loc6_]];
             if(_loc15_.maxX - _loc15_.minX <= _loc5_)
             {
-               if(_loc15_.minX <= §_-IB§.minX)
+               if(_loc15_.minX <= nodeBoundBoxThreshold.minX)
                {
                   var _loc18_:Number;
-                  §_-Ii§[_loc18_ = _loc8_++] = _loc4_.minX;
+                  splitCoordsX[_loc18_ = _loc8_++] = _loc4_.minX;
                }
-               else if(_loc15_.maxX >= §_-IB§.maxX)
+               else if(_loc15_.maxX >= nodeBoundBoxThreshold.maxX)
                {
-                  §_-Ii§[_loc18_ = _loc8_++] = _loc4_.maxX;
+                  splitCoordsX[_loc18_ = _loc8_++] = _loc4_.maxX;
                }
                else
                {
-                  §_-Ii§[_loc18_ = _loc8_++] = (_loc15_.minX + _loc15_.maxX) * 0.5;
+                  splitCoordsX[_loc18_ = _loc8_++] = (_loc15_.minX + _loc15_.maxX) * 0.5;
                }
             }
             else
             {
-               if(_loc15_.minX > §_-IB§.minX)
+               if(_loc15_.minX > nodeBoundBoxThreshold.minX)
                {
-                  §_-Ii§[_loc18_ = _loc8_++] = _loc15_.minX;
+                  splitCoordsX[_loc18_ = _loc8_++] = _loc15_.minX;
                }
-               if(_loc15_.maxX < §_-IB§.maxX)
+               if(_loc15_.maxX < nodeBoundBoxThreshold.maxX)
                {
-                  §_-Ii§[_loc18_ = _loc8_++] = _loc15_.maxX;
+                  splitCoordsX[_loc18_ = _loc8_++] = _loc15_.maxX;
                }
             }
             if(_loc15_.maxY - _loc15_.minY <= _loc5_)
             {
-               if(_loc15_.minY <= §_-IB§.minY)
+               if(_loc15_.minY <= nodeBoundBoxThreshold.minY)
                {
-                  §_-2q§[_loc18_ = _loc9_++] = _loc4_.minY;
+                  splitCoordsY[_loc18_ = _loc9_++] = _loc4_.minY;
                }
-               else if(_loc15_.maxY >= §_-IB§.maxY)
+               else if(_loc15_.maxY >= nodeBoundBoxThreshold.maxY)
                {
-                  §_-2q§[_loc18_ = _loc9_++] = _loc4_.maxY;
+                  splitCoordsY[_loc18_ = _loc9_++] = _loc4_.maxY;
                }
                else
                {
-                  §_-2q§[_loc18_ = _loc9_++] = (_loc15_.minY + _loc15_.maxY) * 0.5;
+                  splitCoordsY[_loc18_ = _loc9_++] = (_loc15_.minY + _loc15_.maxY) * 0.5;
                }
             }
             else
             {
-               if(_loc15_.minY > §_-IB§.minY)
+               if(_loc15_.minY > nodeBoundBoxThreshold.minY)
                {
-                  §_-2q§[_loc18_ = _loc9_++] = _loc15_.minY;
+                  splitCoordsY[_loc18_ = _loc9_++] = _loc15_.minY;
                }
-               if(_loc15_.maxY < §_-IB§.maxY)
+               if(_loc15_.maxY < nodeBoundBoxThreshold.maxY)
                {
-                  §_-2q§[_loc18_ = _loc9_++] = _loc15_.maxY;
+                  splitCoordsY[_loc18_ = _loc9_++] = _loc15_.maxY;
                }
             }
             if(_loc15_.maxZ - _loc15_.minZ <= _loc5_)
             {
-               if(_loc15_.minZ <= §_-IB§.minZ)
+               if(_loc15_.minZ <= nodeBoundBoxThreshold.minZ)
                {
-                  §_-Du§[_loc18_ = _loc10_++] = _loc4_.minZ;
+                  splitCoordsZ[_loc18_ = _loc10_++] = _loc4_.minZ;
                }
-               else if(_loc15_.maxZ >= §_-IB§.maxZ)
+               else if(_loc15_.maxZ >= nodeBoundBoxThreshold.maxZ)
                {
-                  §_-Du§[_loc18_ = _loc10_++] = _loc4_.maxZ;
+                  splitCoordsZ[_loc18_ = _loc10_++] = _loc4_.maxZ;
                }
                else
                {
-                  §_-Du§[_loc18_ = _loc10_++] = (_loc15_.minZ + _loc15_.maxZ) * 0.5;
+                  splitCoordsZ[_loc18_ = _loc10_++] = (_loc15_.minZ + _loc15_.maxZ) * 0.5;
                }
             }
             else
             {
-               if(_loc15_.minZ > §_-IB§.minZ)
+               if(_loc15_.minZ > nodeBoundBoxThreshold.minZ)
                {
-                  §_-Du§[_loc18_ = _loc10_++] = _loc15_.minZ;
+                  splitCoordsZ[_loc18_ = _loc10_++] = _loc15_.minZ;
                }
-               if(_loc15_.maxZ < §_-IB§.maxZ)
+               if(_loc15_.maxZ < nodeBoundBoxThreshold.maxZ)
                {
-                  §_-Du§[_loc18_ = _loc10_++] = _loc15_.maxZ;
+                  splitCoordsZ[_loc18_ = _loc10_++] = _loc15_.maxZ;
                }
             }
             _loc6_++;
          }
-         this.§_-17§ = -1;
-         this.§_-2V§ = 1e+308;
-         §_-DD§[0] = _loc4_.minX;
-         §_-DD§[1] = _loc4_.minY;
-         §_-DD§[2] = _loc4_.minZ;
-         §_-DD§[3] = _loc4_.maxX;
-         §_-DD§[4] = _loc4_.maxY;
-         §_-DD§[5] = _loc4_.maxZ;
-         this.§_-Ai§(param1,0,_loc8_,§_-Ii§,§_-DD§);
-         this.§_-Ai§(param1,1,_loc9_,§_-2q§,§_-DD§);
-         this.§_-Ai§(param1,2,_loc10_,§_-Du§,§_-DD§);
-         if(this.§_-17§ < 0)
+         this.splitAxis = -1;
+         this.splitCost = 1e+308;
+         _nodeBB[0] = _loc4_.minX;
+         _nodeBB[1] = _loc4_.minY;
+         _nodeBB[2] = _loc4_.minZ;
+         _nodeBB[3] = _loc4_.maxX;
+         _nodeBB[4] = _loc4_.maxY;
+         _nodeBB[5] = _loc4_.maxZ;
+         this.checkNodeAxis(param1,0,_loc8_,splitCoordsX,_nodeBB);
+         this.checkNodeAxis(param1,1,_loc9_,splitCoordsY,_nodeBB);
+         this.checkNodeAxis(param1,2,_loc10_,splitCoordsZ,_nodeBB);
+         if(this.splitAxis < 0)
          {
             return;
          }
-         var _loc11_:Boolean = this.§_-17§ == 0;
-         var _loc12_:Boolean = this.§_-17§ == 1;
-         param1.§finally§ = this.§_-17§;
-         param1.§_-Mo§ = this.§_-6I§;
-         param1.§_-Ov§ = new CollisionKdNode();
-         param1.§_-Ov§.parent = param1;
-         param1.§_-Ov§.§_-96§ = _loc4_.clone();
-         param1.§_-8P§ = new CollisionKdNode();
-         param1.§_-8P§.parent = param1;
-         param1.§_-8P§.§_-96§ = _loc4_.clone();
+         var _loc11_:Boolean = this.splitAxis == 0;
+         var _loc12_:Boolean = this.splitAxis == 1;
+         param1.axis = this.splitAxis;
+         param1.coord = this.splitCoord;
+         param1.negativeNode = new CollisionKdNode();
+         param1.negativeNode.parent = param1;
+         param1.negativeNode.boundBox = _loc4_.clone();
+         param1.positiveNode = new CollisionKdNode();
+         param1.positiveNode.parent = param1;
+         param1.positiveNode.boundBox = _loc4_.clone();
          if(_loc11_)
          {
-            param1.§_-Ov§.§_-96§.maxX = param1.§_-8P§.§_-96§.minX = this.§_-6I§;
+            param1.negativeNode.boundBox.maxX = param1.positiveNode.boundBox.minX = this.splitCoord;
          }
          else if(_loc12_)
          {
-            param1.§_-Ov§.§_-96§.maxY = param1.§_-8P§.§_-96§.minY = this.§_-6I§;
+            param1.negativeNode.boundBox.maxY = param1.positiveNode.boundBox.minY = this.splitCoord;
          }
          else
          {
-            param1.§_-Ov§.§_-96§.maxZ = param1.§_-8P§.§_-96§.minZ = this.§_-6I§;
+            param1.negativeNode.boundBox.maxZ = param1.positiveNode.boundBox.minZ = this.splitCoord;
          }
-         var _loc13_:Number = this.§_-6I§ - this.§_-O5§;
-         var _loc14_:Number = this.§_-6I§ + this.§_-O5§;
+         var _loc13_:Number = this.splitCoord - this.threshold;
+         var _loc14_:Number = this.splitCoord + this.threshold;
          _loc6_ = 0;
          while(_loc6_ < _loc3_)
          {
-            _loc15_ = this.§_-35§[_loc2_[_loc6_]];
+            _loc15_ = this.staticBoundBoxes[_loc2_[_loc6_]];
             _loc16_ = _loc11_ ? _loc15_.minX : (_loc12_ ? _loc15_.minY : _loc15_.minZ);
             _loc17_ = _loc11_ ? _loc15_.maxX : (_loc12_ ? _loc15_.maxY : _loc15_.maxZ);
             if(_loc17_ <= _loc14_)
             {
                if(_loc16_ < _loc13_)
                {
-                  if(param1.§_-Ov§.indices == null)
+                  if(param1.negativeNode.indices == null)
                   {
-                     param1.§_-Ov§.indices = new Vector.<int>();
+                     param1.negativeNode.indices = new Vector.<int>();
                   }
-                  param1.§_-Ov§.indices.push(_loc2_[_loc6_]);
+                  param1.negativeNode.indices.push(_loc2_[_loc6_]);
                   _loc2_[_loc6_] = -1;
                }
                else
                {
-                  if(param1.§_-HM§ == null)
+                  if(param1.splitIndices == null)
                   {
-                     param1.§_-HM§ = new Vector.<int>();
+                     param1.splitIndices = new Vector.<int>();
                   }
-                  param1.§_-HM§.push(_loc2_[_loc6_]);
+                  param1.splitIndices.push(_loc2_[_loc6_]);
                   _loc2_[_loc6_] = -1;
                }
             }
             else if(_loc16_ >= _loc13_)
             {
-               if(param1.§_-8P§.indices == null)
+               if(param1.positiveNode.indices == null)
                {
-                  param1.§_-8P§.indices = new Vector.<int>();
+                  param1.positiveNode.indices = new Vector.<int>();
                }
-               param1.§_-8P§.indices.push(_loc2_[_loc6_]);
+               param1.positiveNode.indices.push(_loc2_[_loc6_]);
                _loc2_[_loc6_] = -1;
             }
             _loc6_++;
@@ -268,22 +268,22 @@ package alternativa.physics.collision
          {
             param1.indices = null;
          }
-         if(param1.§_-HM§ != null)
+         if(param1.splitIndices != null)
          {
-            param1.§_-Ah§ = new CollisionKdTree2D(this,param1);
-            param1.§_-Ah§.§_-5U§();
+            param1.splitTree = new CollisionKdTree2D(this,param1);
+            param1.splitTree.createTree();
          }
-         if(param1.§_-Ov§.indices != null)
+         if(param1.negativeNode.indices != null)
          {
-            this.§_-47§(param1.§_-Ov§);
+            this.splitNode(param1.negativeNode);
          }
-         if(param1.§_-8P§.indices != null)
+         if(param1.positiveNode.indices != null)
          {
-            this.§_-47§(param1.§_-8P§);
+            this.splitNode(param1.positiveNode);
          }
       }
       
-      private function §_-Ai§(param1:CollisionKdNode, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
+      private function checkNodeAxis(param1:CollisionKdNode, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
       {
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
@@ -306,8 +306,8 @@ package alternativa.physics.collision
             _loc10_ = param4[_loc9_];
             if(!isNaN(_loc10_))
             {
-               _loc11_ = _loc10_ - this.§_-O5§;
-               _loc12_ = _loc10_ + this.§_-O5§;
+               _loc11_ = _loc10_ - this.threshold;
+               _loc12_ = _loc10_ + this.threshold;
                _loc13_ = _loc8_ * (_loc10_ - param5[param2]);
                _loc14_ = _loc8_ * (param5[int(param2 + 3)] - _loc10_);
                _loc15_ = 0;
@@ -317,23 +317,23 @@ package alternativa.physics.collision
                _loc19_ = 0;
                while(_loc19_ < _loc18_)
                {
-                  _loc21_ = this.§_-35§[param1.indices[_loc19_]];
-                  §_-8W§[0] = _loc21_.minX;
-                  §_-8W§[1] = _loc21_.minY;
-                  §_-8W§[2] = _loc21_.minZ;
-                  §_-8W§[3] = _loc21_.maxX;
-                  §_-8W§[4] = _loc21_.maxY;
-                  §_-8W§[5] = _loc21_.maxZ;
-                  if(§_-8W§[param2 + 3] <= _loc12_)
+                  _loc21_ = this.staticBoundBoxes[param1.indices[_loc19_]];
+                  _bb[0] = _loc21_.minX;
+                  _bb[1] = _loc21_.minY;
+                  _bb[2] = _loc21_.minZ;
+                  _bb[3] = _loc21_.maxX;
+                  _bb[4] = _loc21_.maxY;
+                  _bb[5] = _loc21_.maxZ;
+                  if(_bb[param2 + 3] <= _loc12_)
                   {
-                     if(§_-8W§[param2] < _loc11_)
+                     if(_bb[param2] < _loc11_)
                      {
                         _loc15_++;
                      }
                   }
                   else
                   {
-                     if(§_-8W§[param2] < _loc11_)
+                     if(_bb[param2] < _loc11_)
                      {
                         _loc17_ = true;
                         break;
@@ -345,17 +345,17 @@ package alternativa.physics.collision
                _loc20_ = _loc13_ * _loc15_ + _loc14_ * _loc16_;
                if(!_loc17_)
                {
-                  if(_loc20_ < this.§_-2V§)
+                  if(_loc20_ < this.splitCost)
                   {
-                     this.§_-17§ = param2;
-                     this.§_-2V§ = _loc20_;
-                     this.§_-6I§ = _loc10_;
+                     this.splitAxis = param2;
+                     this.splitCost = _loc20_;
+                     this.splitCoord = _loc10_;
                   }
                }
                _loc19_ = _loc9_ + 1;
                while(_loc19_ < param3)
                {
-                  if(param4[_loc19_] >= _loc10_ - this.§_-O5§ && param4[_loc19_] <= _loc10_ + this.§_-O5§)
+                  if(param4[_loc19_] >= _loc10_ - this.threshold && param4[_loc19_] <= _loc10_ + this.threshold)
                   {
                      param4[_loc19_] = NaN;
                   }
@@ -366,20 +366,20 @@ package alternativa.physics.collision
          }
       }
       
-      public function §_-MZ§() : void
+      public function traceTree() : void
       {
-         this.§_-Ep§("",this.§_-2T§);
+         this.traceNode("",this.rootNode);
       }
       
-      private function §_-Ep§(param1:String, param2:CollisionKdNode) : void
+      private function traceNode(param1:String, param2:CollisionKdNode) : void
       {
          if(param2 == null)
          {
             return;
          }
-         trace(param1,param2.§finally§ == -1 ? "end" : (param2.§finally§ == 0 ? "X" : (param2.§finally§ == 1 ? "Y" : "Z")),"splitCoord=" + this.§_-6I§,"bound",param2.§_-96§,"objs:",param2.indices);
-         this.§_-Ep§(param1 + "-",param2.§_-Ov§);
-         this.§_-Ep§(param1 + "+",param2.§_-8P§);
+         trace(param1,param2.axis == -1 ? "end" : (param2.axis == 0 ? "X" : (param2.axis == 1 ? "Y" : "Z")),"splitCoord=" + this.splitCoord,"bound",param2.boundBox,"objs:",param2.indices);
+         this.traceNode(param1 + "-",param2.negativeNode);
+         this.traceNode(param1 + "+",param2.positiveNode);
       }
    }
 }

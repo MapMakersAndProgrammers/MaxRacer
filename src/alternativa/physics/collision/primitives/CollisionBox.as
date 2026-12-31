@@ -14,7 +14,7 @@ package alternativa.physics.collision.primitives
       
       public function CollisionBox(param1:Vector3, param2:int)
       {
-         super(§_-9U§,param2);
+         super(BOX,param2);
          this.§_-3D§.copy(param1);
       }
       
@@ -63,7 +63,7 @@ package alternativa.physics.collision.primitives
       
       override protected function createPrimitive() : CollisionPrimitive
       {
-         return new CollisionBox(this.§_-3D§,§_-5J§);
+         return new CollisionBox(this.§_-3D§,collisionGroup);
       }
       
       override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number

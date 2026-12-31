@@ -46,7 +46,7 @@ package alternativa.engine3d.animation.keys
             return;
          }
          var _loc5_:NumberKey = this.§_-K5§;
-         while(_loc5_ != null && _loc5_.§_-MD§ < param1)
+         while(_loc5_ != null && _loc5_._time < param1)
          {
             _loc4_ = _loc5_;
             _loc5_ = _loc5_.next;
@@ -55,7 +55,7 @@ package alternativa.engine3d.animation.keys
          {
             if(_loc5_ != null)
             {
-               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
+               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_._time) / (_loc5_._time - _loc4_._time));
                param3.§_-H2§(this.§_-1W§,§_-8d§.§_-L7§,param2);
             }
             else
@@ -77,7 +77,7 @@ package alternativa.engine3d.animation.keys
       public function §else §(param1:Number, param2:Number = 0) : Keyframe
       {
          var _loc3_:NumberKey = new NumberKey();
-         _loc3_.§_-MD§ = param1;
+         _loc3_._time = param1;
          _loc3_.value = param2;
          §_-52§(_loc3_);
          return _loc3_;

@@ -174,9 +174,9 @@ package
          }
       }
       
-      private function §_-3Y§(param1:Event) : void
+      private function init(param1:Event) : void
       {
-         stage.removeEventListener(Event.ENTER_FRAME,this.§_-3Y§);
+         stage.removeEventListener(Event.ENTER_FRAME,this.init);
          if(this.§_-EG§)
          {
             stage.scaleMode = StageScaleMode.NO_SCALE;
@@ -364,7 +364,7 @@ package
             if(_loc1_ != this.§_-LG§)
             {
                _loc1_.calcDerivedData();
-               if(this.collisionDetector.§_-2J§(_loc1_.collisionPrimitives.head.primitive,this.§_-LG§.collisionPrimitives.head.primitive))
+               if(this.collisionDetector.testCollision(_loc1_.collisionPrimitives.head.primitive,this.§_-LG§.collisionPrimitives.head.primitive))
                {
                   return false;
                }
@@ -504,7 +504,7 @@ package
       private function §_-MO§(param1:Event = null) : void
       {
          this.§_-Lq§ = stage.stage3Ds[0];
-         this.§_-Lq§.addEventListener(Event.CONTEXT3D_CREATE,this.§_-3Y§);
+         this.§_-Lq§.addEventListener(Event.CONTEXT3D_CREATE,this.init);
          this.§_-Lq§.requestContext3D(Context3DRenderMode.AUTO);
       }
       

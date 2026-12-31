@@ -99,7 +99,7 @@ package alternativa.engine3d.animation.keys
       public function §_-Oq§(param1:Number, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 0, param6:Number = 0, param7:Number = 0, param8:Number = 1, param9:Number = 1, param10:Number = 1) : TransformKey
       {
          var _loc11_:TransformKey = new TransformKey();
-         _loc11_.§_-MD§ = param1;
+         _loc11_._time = param1;
          _loc11_.x = param2;
          _loc11_.y = param3;
          _loc11_.z = param4;
@@ -120,7 +120,7 @@ package alternativa.engine3d.animation.keys
       {
          var _loc4_:TransformKey = null;
          var _loc5_:TransformKey = this.§_-K5§;
-         while(_loc5_ != null && _loc5_.§_-MD§ < param1)
+         while(_loc5_ != null && _loc5_._time < param1)
          {
             _loc4_ = _loc5_;
             _loc5_ = _loc5_.next;
@@ -129,7 +129,7 @@ package alternativa.engine3d.animation.keys
          {
             if(_loc5_ != null)
             {
-               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
+               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_._time) / (_loc5_._time - _loc4_._time));
                param3.§_-6z§(§_-8d§,param2);
             }
             else
@@ -147,7 +147,7 @@ package alternativa.engine3d.animation.keys
       {
          var _loc3_:TransformKey = null;
          _loc3_ = new TransformKey();
-         _loc3_.§_-MD§ = param1;
+         _loc3_._time = param1;
          var _loc4_:Vector.<Vector3D> = param2.decompose(Orientation3D.QUATERNION);
          _loc3_.x = _loc4_[0].x;
          _loc3_.y = _loc4_[0].y;

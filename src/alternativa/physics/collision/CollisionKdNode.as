@@ -7,21 +7,21 @@ package alternativa.physics.collision
       
       public var indices:Vector.<int>;
       
-      public var §_-HM§:Vector.<int>;
+      public var splitIndices:Vector.<int>;
       
-      public var §_-96§:BoundBox;
+      public var boundBox:BoundBox;
       
       public var parent:CollisionKdNode;
       
-      public var §_-Ah§:CollisionKdTree2D;
+      public var splitTree:CollisionKdTree2D;
       
-      public var §finally§:int = -1;
+      public var axis:int = -1;
       
-      public var §_-Mo§:Number;
+      public var coord:Number;
       
-      public var §_-8P§:CollisionKdNode;
+      public var positiveNode:CollisionKdNode;
       
-      public var §_-Ov§:CollisionKdNode;
+      public var negativeNode:CollisionKdNode;
       
       public function CollisionKdNode()
       {

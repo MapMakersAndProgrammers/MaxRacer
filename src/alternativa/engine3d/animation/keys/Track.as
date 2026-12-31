@@ -29,7 +29,7 @@ package alternativa.engine3d.animation.keys
          var _loc4_:Number = param2 > 0 ? param2 : 0;
          var _loc6_:Keyframe = this.keyFramesList;
          var _loc7_:Keyframe = this.createKeyFrame();
-         while(_loc6_ != null && _loc6_.§_-MD§ <= param2)
+         while(_loc6_ != null && _loc6_._time <= param2)
          {
             _loc5_ = _loc6_;
             _loc6_ = _loc6_.nextKeyFrame;
@@ -38,8 +38,8 @@ package alternativa.engine3d.animation.keys
          {
             if(_loc6_ != null)
             {
-               this.interpolateKeyFrame(_loc7_,_loc5_,_loc6_,(param2 - _loc5_.§_-MD§) / (_loc6_.§_-MD§ - _loc5_.§_-MD§));
-               _loc7_.§_-MD§ = param2 - _loc4_;
+               this.interpolateKeyFrame(_loc7_,_loc5_,_loc6_,(param2 - _loc5_._time) / (_loc6_._time - _loc5_._time));
+               _loc7_._time = param2 - _loc4_;
             }
             else
             {
@@ -53,21 +53,21 @@ package alternativa.engine3d.animation.keys
                return;
             }
             this.interpolateKeyFrame(_loc7_,_loc7_,_loc6_,1);
-            _loc7_.§_-MD§ = _loc6_.§_-MD§ - _loc4_;
+            _loc7_._time = _loc6_._time - _loc4_;
             _loc5_ = _loc6_;
             _loc6_ = _loc6_.nextKeyFrame;
          }
          param1.keyFramesList = _loc7_;
          if(_loc6_ == null || param3 <= param2)
          {
-            param1.§_-EU§ = _loc7_.§_-MD§ <= 0 ? 0 : _loc7_.§_-MD§;
+            param1.§_-EU§ = _loc7_._time <= 0 ? 0 : _loc7_._time;
             return;
          }
-         while(_loc6_ != null && _loc6_.§_-MD§ <= param3)
+         while(_loc6_ != null && _loc6_._time <= param3)
          {
             _loc8_ = this.createKeyFrame();
             this.interpolateKeyFrame(_loc8_,_loc8_,_loc6_,1);
-            _loc8_.§_-MD§ = _loc6_.§_-MD§ - _loc4_;
+            _loc8_._time = _loc6_._time - _loc4_;
             _loc7_.nextKeyFrame = _loc8_;
             _loc7_ = _loc8_;
             _loc5_ = _loc6_;
@@ -76,13 +76,13 @@ package alternativa.engine3d.animation.keys
          if(_loc6_ != null)
          {
             _loc8_ = this.createKeyFrame();
-            this.interpolateKeyFrame(_loc8_,_loc5_,_loc6_,(param3 - _loc5_.§_-MD§) / (_loc6_.§_-MD§ - _loc5_.§_-MD§));
-            _loc8_.§_-MD§ = param3 - _loc4_;
+            this.interpolateKeyFrame(_loc8_,_loc5_,_loc6_,(param3 - _loc5_._time) / (_loc6_._time - _loc5_._time));
+            _loc8_._time = param3 - _loc4_;
             _loc7_.nextKeyFrame = _loc8_;
          }
          if(_loc8_ != null)
          {
-            param1.§_-EU§ = _loc8_.§_-MD§ <= 0 ? 0 : _loc8_.§_-MD§;
+            param1.§_-EU§ = _loc8_._time <= 0 ? 0 : _loc8_._time;
          }
       }
       
@@ -125,21 +125,21 @@ package alternativa.engine3d.animation.keys
       alternativa3d function §_-52§(param1:Keyframe) : void
       {
          var _loc3_:Keyframe = null;
-         var _loc2_:Number = param1.§_-MD§;
+         var _loc2_:Number = param1._time;
          if(this.keyFramesList == null)
          {
             this.keyFramesList = param1;
             this.§_-EU§ = _loc2_ <= 0 ? 0 : _loc2_;
             return;
          }
-         if(this.keyFramesList.§_-MD§ > _loc2_)
+         if(this.keyFramesList._time > _loc2_)
          {
             param1.nextKeyFrame = this.keyFramesList;
             this.keyFramesList = param1;
             return;
          }
          _loc3_ = this.keyFramesList;
-         while(_loc3_.nextKeyFrame != null && _loc3_.nextKeyFrame.§_-MD§ <= _loc2_)
+         while(_loc3_.nextKeyFrame != null && _loc3_.nextKeyFrame._time <= _loc2_)
          {
             _loc3_ = _loc3_.nextKeyFrame;
          }
@@ -183,7 +183,7 @@ package alternativa.engine3d.animation.keys
             {
                if(param1.nextKeyFrame == null)
                {
-                  this.§_-EU§ = _loc2_.§_-MD§ <= 0 ? 0 : _loc2_.§_-MD§;
+                  this.§_-EU§ = _loc2_._time <= 0 ? 0 : _loc2_._time;
                }
                _loc2_.nextKeyFrame = param1.nextKeyFrame;
                return param1;

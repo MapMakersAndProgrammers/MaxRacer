@@ -25,7 +25,7 @@ package alternativa.engine3d.animation
       
       private var §_-1h§:Vector.<Track> = new Vector.<Track>();
       
-      private var §_-MD§:Number = 0;
+      private var _time:Number = 0;
       
       private var §_-OT§:int = 0;
       
@@ -56,9 +56,9 @@ package alternativa.engine3d.animation
          var _loc3_:AnimationNotify = this.§_-IC§;
          while(_loc3_ != null)
          {
-            if(_loc3_.§_-MD§ > param1)
+            if(_loc3_._time > param1)
             {
-               if(_loc3_.§_-MD§ > param2)
+               if(_loc3_._time > param2)
                {
                   return;
                }
@@ -99,38 +99,38 @@ package alternativa.engine3d.animation
          var _loc4_:int = 0;
          var _loc5_:Track = null;
          var _loc6_:AnimationState = null;
-         var _loc3_:Number = this.§_-MD§;
+         var _loc3_:Number = this._time;
          if(this.§_-6a§)
          {
-            this.§_-MD§ += param1 * §_-9I§;
+            this._time += param1 * §_-9I§;
             if(this.§_-Lo§)
             {
-               if(this.§_-MD§ < 0)
+               if(this._time < 0)
                {
-                  this.§_-MD§ = 0;
+                  this._time = 0;
                }
-               else if(this.§_-MD§ >= this.length)
+               else if(this._time >= this.length)
                {
                   this.§_-LQ§(_loc3_,this.length);
-                  this.§_-MD§ = this.length <= 0 ? 0 : this.§_-MD§ % this.length;
-                  this.§_-LQ§(0,this.§_-MD§);
+                  this._time = this.length <= 0 ? 0 : this._time % this.length;
+                  this.§_-LQ§(0,this._time);
                }
                else
                {
-                  this.§_-LQ§(_loc3_,this.§_-MD§);
+                  this.§_-LQ§(_loc3_,this._time);
                }
             }
             else
             {
-               if(this.§_-MD§ < 0)
+               if(this._time < 0)
                {
-                  this.§_-MD§ = 0;
+                  this._time = 0;
                }
-               else if(this.§_-MD§ >= this.length)
+               else if(this._time >= this.length)
                {
-                  this.§_-MD§ = this.length;
+                  this._time = this.length;
                }
-               this.§_-LQ§(_loc3_,this.§_-MD§);
+               this.§_-LQ§(_loc3_,this._time);
             }
          }
          if(param2 > 0)
@@ -144,7 +144,7 @@ package alternativa.engine3d.animation
                   _loc6_ = controller.getState(_loc5_.object);
                   if(_loc6_ != null)
                   {
-                     _loc5_.blend(this.§_-MD§,param2,_loc6_);
+                     _loc5_.blend(this._time,param2,_loc6_);
                   }
                }
                _loc4_++;
@@ -157,20 +157,20 @@ package alternativa.engine3d.animation
          var _loc4_:AnimationNotify = null;
          param1 = param1 <= 0 ? 0 : (param1 >= this.length ? this.length : param1);
          var _loc3_:AnimationNotify = new AnimationNotify(param2);
-         _loc3_.§_-MD§ = param1;
+         _loc3_._time = param1;
          if(this.§_-IC§ == null)
          {
             this.§_-IC§ = _loc3_;
             return _loc3_;
          }
-         if(this.§_-IC§.§_-MD§ > param1)
+         if(this.§_-IC§._time > param1)
          {
             _loc3_.next = this.§_-IC§;
             this.§_-IC§ = _loc3_;
             return _loc3_;
          }
          _loc4_ = this.§_-IC§;
-         while(_loc4_.next != null && _loc4_.next.§_-MD§ <= param1)
+         while(_loc4_.next != null && _loc4_.next._time <= param1)
          {
             _loc4_ = _loc4_.next;
          }
@@ -188,7 +188,7 @@ package alternativa.engine3d.animation
       
       public function get time() : Number
       {
-         return this.§_-MD§;
+         return this._time;
       }
       
       public function §package§() : void
@@ -241,7 +241,7 @@ package alternativa.engine3d.animation
       
       public function set §_-32§(param1:Number) : void
       {
-         this.§_-MD§ = param1 * this.length;
+         this._time = param1 * this.length;
       }
       
       public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : AnimationClip
@@ -259,7 +259,7 @@ package alternativa.engine3d.animation
       
       public function set time(param1:Number) : void
       {
-         this.§_-MD§ = param1;
+         this._time = param1;
       }
       
       public function get §_-7e§() : Vector.<AnimationNotify>
@@ -304,7 +304,7 @@ package alternativa.engine3d.animation
       
       public function get §_-32§() : Number
       {
-         return this.length == 0 ? 0 : this.§_-MD§ / this.length;
+         return this.length == 0 ? 0 : this._time / this.length;
       }
       
       public function §_-4P§(param1:AnimationNotify) : AnimationNotify

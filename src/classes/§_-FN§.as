@@ -484,7 +484,7 @@ package classes
                   {
                      _loc11_ = _loc10_.material as §_-5A§;
                      _loc12_ = _loc10_.clone() as Mesh;
-                     _loc12_.material = new §_-5A§(this.view,_loc11_.§ in§,_loc11_.§_-D§,_loc11_.§_-6P§,!_loc11_.transparent,_loc11_.§_-O5§);
+                     _loc12_.material = new §_-5A§(this.view,_loc11_.§ in§,_loc11_.§_-D§,_loc11_.§_-6P§,!_loc11_.transparent,_loc11_.threshold);
                      this.§_-06§.addChild(_loc12_);
                   }
                }

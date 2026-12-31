@@ -89,7 +89,7 @@ package alternativa.physics
             this.collisionPrimitives = new CollisionPrimitiveList();
          }
          this.collisionPrimitives.append(param1);
-         param1.§_-Ca§(this,param2);
+         param1.setBody(this,param2);
       }
       
       public function removeCollisionPrimitive(param1:CollisionPrimitive) : void
@@ -98,7 +98,7 @@ package alternativa.physics
          {
             return;
          }
-         param1.§_-Ca§(null);
+         param1.setBody(null);
          this.collisionPrimitives.remove(param1);
          if(this.collisionPrimitives.size == 0)
          {
@@ -300,9 +300,9 @@ package alternativa.physics
             {
                _loc2_ = _loc1_.primitive;
                _loc2_.transform.setFromMatrix3(this.baseMatrix,this.state.pos);
-               if(_loc2_.§_-9q§ != null)
+               if(_loc2_.localTransform != null)
                {
-                  _loc2_.transform.prepend(_loc2_.§_-9q§);
+                  _loc2_.transform.prepend(_loc2_.localTransform);
                }
                _loc2_.calculateAABB();
                this.aabb.§_-BG§(_loc2_.aabb);

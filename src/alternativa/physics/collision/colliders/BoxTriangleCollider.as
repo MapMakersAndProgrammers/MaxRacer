@@ -19,7 +19,7 @@ package alternativa.physics.collision.colliders
       
       private var §_-Li§:Vector3 = new Vector3();
       
-      private var §finally§:Vector3 = new Vector3();
+      private var axis:Vector3 = new Vector3();
       
       private var §_-12§:Vector3 = new Vector3();
       
@@ -122,10 +122,10 @@ package alternativa.physics.collision.colliders
          this.§_-Li§.y = _loc5_.h - _loc6_.h;
          this.§_-Li§.z = _loc5_.l - _loc6_.l;
          this.§_-II§ = 1e+308;
-         this.§finally§.x = _loc6_.c;
-         this.§finally§.y = _loc6_.g;
-         this.§finally§.z = _loc6_.k;
-         if(!this.§_-7j§(_loc4_,_loc3_,this.§finally§,0,this.§_-Li§))
+         this.axis.x = _loc6_.c;
+         this.axis.y = _loc6_.g;
+         this.axis.z = _loc6_.k;
+         if(!this.§_-7j§(_loc4_,_loc3_,this.axis,0,this.§_-Li§))
          {
             return false;
          }
@@ -218,19 +218,19 @@ package alternativa.physics.collision.colliders
       
       private function §_-4M§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
       {
-         this.§finally§.x = param3.y * param4.z - param3.z * param4.y;
-         this.§finally§.y = param3.z * param4.x - param3.x * param4.z;
-         this.§finally§.z = param3.x * param4.y - param3.y * param4.x;
-         var _loc7_:Number = this.§finally§.x * this.§finally§.x + this.§finally§.y * this.§finally§.y + this.§finally§.z * this.§finally§.z;
+         this.axis.x = param3.y * param4.z - param3.z * param4.y;
+         this.axis.y = param3.z * param4.x - param3.x * param4.z;
+         this.axis.z = param3.x * param4.y - param3.y * param4.x;
+         var _loc7_:Number = this.axis.x * this.axis.x + this.axis.y * this.axis.y + this.axis.z * this.axis.z;
          if(_loc7_ < 0.0001)
          {
             return true;
          }
          var _loc8_:Number = 1 / Math.sqrt(_loc7_);
-         this.§finally§.x *= _loc8_;
-         this.§finally§.y *= _loc8_;
-         this.§finally§.z *= _loc8_;
-         var _loc9_:Number = this.§_-NR§(param1,param2,this.§finally§,param6);
+         this.axis.x *= _loc8_;
+         this.axis.y *= _loc8_;
+         this.axis.z *= _loc8_;
+         var _loc9_:Number = this.§_-NR§(param1,param2,this.axis,param6);
          if(_loc9_ < -this.§_-CV§)
          {
             return false;
@@ -337,8 +337,8 @@ package alternativa.physics.collision.colliders
          var _loc11_:int = 0;
          while(_loc11_ < 3)
          {
-            _loc5_.getAxis(_loc11_,this.§finally§);
-            _loc17_ = this.§finally§.x * this.§_-12§.x + this.§finally§.y * this.§_-12§.y + this.§finally§.z * this.§_-12§.z;
+            _loc5_.getAxis(_loc11_,this.axis);
+            _loc17_ = this.axis.x * this.§_-12§.x + this.axis.y * this.§_-12§.y + this.axis.z * this.§_-12§.z;
             _loc18_ = _loc17_ < 0 ? -_loc17_ : _loc17_;
             if(_loc18_ > _loc10_)
             {

@@ -166,7 +166,7 @@ package alternativa.engine3d.loaders
          return false;
       }
       
-      private function §_-3Y§(param1:XML) : DaeDocument
+      private function init(param1:XML) : DaeDocument
       {
          this.§_-0b§();
          this.§_-7u§ = new Vector.<Object3D>();
@@ -318,7 +318,7 @@ package alternativa.engine3d.loaders
       
       public function §_-JN§(param1:XML, param2:String = null, param3:Boolean = false) : void
       {
-         var _loc4_:DaeDocument = this.§_-3Y§(param1);
+         var _loc4_:DaeDocument = this.init(param1);
          if(_loc4_.scene != null)
          {
             this.§_-30§(_loc4_.scene.nodes,null,false);

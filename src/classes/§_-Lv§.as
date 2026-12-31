@@ -42,7 +42,7 @@ package classes
       
       private var §_-Lt§:Number = 1000;
       
-      public var §_-5J§:int = 1;
+      public var collisionGroup:int = 1;
       
       private var §_-8B§:Number = 0;
       
@@ -268,7 +268,7 @@ package classes
          {
             this.§_-Lt§ = param1 - this.§_-MT§.t;
          }
-         this.§_-IY§ = this.§_-6e§.world.collisionDetector.raycast(this.§_-GV§,this.§_-2n§,this.§_-5J§,param1,this.§_-BC§,this.§_-MT§);
+         this.§_-IY§ = this.§_-6e§.world.collisionDetector.raycast(this.§_-GV§,this.§_-2n§,this.collisionGroup,param1,this.§_-BC§,this.§_-MT§);
          return this.§_-IY§;
       }
    }

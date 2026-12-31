@@ -14,7 +14,7 @@ package alternativa.physics.collision.colliders
       
       private var §_-Kn§:Vector3 = new Vector3();
       
-      private var §finally§:Vector3 = new Vector3();
+      private var axis:Vector3 = new Vector3();
       
       private var axis10:Vector3 = new Vector3();
       
@@ -241,8 +241,8 @@ package alternativa.physics.collision.colliders
          var _loc15_:int = 0;
          while(_loc15_ < 3)
          {
-            _loc8_.getAxis(_loc15_,this.§finally§);
-            _loc20_ = this.§finally§.x * _loc9_.x + this.§finally§.y * _loc9_.y + this.§finally§.z * _loc9_.z;
+            _loc8_.getAxis(_loc15_,this.axis);
+            _loc20_ = this.axis.x * _loc9_.x + this.axis.y * _loc9_.y + this.axis.z * _loc9_.z;
             _loc21_ = _loc20_ < 0 ? -_loc20_ : _loc20_;
             if(_loc21_ > _loc14_)
             {
@@ -252,7 +252,7 @@ package alternativa.physics.collision.colliders
             }
             _loc15_++;
          }
-         _loc8_.getAxis(_loc12_,this.§finally§);
+         _loc8_.getAxis(_loc12_,this.axis);
          §_-L6§(param2.§_-3D§,_loc12_,_loc13_ < 0,this.points1);
          _loc8_.transformPointsN(this.points1,this.points2,4);
          _loc7_.transformPointsTransposedN(this.points2,this.points1,4);
@@ -588,19 +588,19 @@ package alternativa.physics.collision.colliders
       
       private function §_-4M§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
       {
-         this.§finally§.x = param3.y * param4.z - param3.z * param4.y;
-         this.§finally§.y = param3.z * param4.x - param3.x * param4.z;
-         this.§finally§.z = param3.x * param4.y - param3.y * param4.x;
-         var _loc7_:Number = this.§finally§.x * this.§finally§.x + this.§finally§.y * this.§finally§.y + this.§finally§.z * this.§finally§.z;
+         this.axis.x = param3.y * param4.z - param3.z * param4.y;
+         this.axis.y = param3.z * param4.x - param3.x * param4.z;
+         this.axis.z = param3.x * param4.y - param3.y * param4.x;
+         var _loc7_:Number = this.axis.x * this.axis.x + this.axis.y * this.axis.y + this.axis.z * this.axis.z;
          if(_loc7_ < 0.0001)
          {
             return true;
          }
          var _loc8_:Number = 1 / Math.sqrt(_loc7_);
-         this.§finally§.x *= _loc8_;
-         this.§finally§.y *= _loc8_;
-         this.§finally§.z *= _loc8_;
-         var _loc9_:Number = this.§_-NR§(param1,param2,this.§finally§,param6);
+         this.axis.x *= _loc8_;
+         this.axis.y *= _loc8_;
+         this.axis.z *= _loc8_;
+         var _loc9_:Number = this.§_-NR§(param1,param2,this.axis,param6);
          if(_loc9_ < -this.§_-CV§)
          {
             return false;

@@ -427,7 +427,7 @@ package classes
          }
       }
       
-      public function §_-BZ§(param1:Body, param2:Body) : Boolean
+      public function considerBodies(param1:Body, param2:Body) : Boolean
       {
          ++this.§_-6-§;
          return false;

@@ -5,7 +5,7 @@ package alternativa.physics.collision
    public interface IBodyCollisionPredicate
    {
       
-      function §_-BZ§(param1:Body, param2:Body) : Boolean;
+      function considerBodies(param1:Body, param2:Body) : Boolean;
    }
 }
 
