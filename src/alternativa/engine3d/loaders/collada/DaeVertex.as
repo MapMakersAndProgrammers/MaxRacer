@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   public class §_-BN§
+   public class DaeVertex
    {
       
       public var §_-5R§:Vector.<int> = new Vector.<int>();
@@ -11,7 +11,7 @@ package alternativa.engine3d.loaders.collada
       
       public var §_-HN§:int;
       
-      public function §_-BN§()
+      public function DaeVertex()
       {
          super();
       }
