@@ -46,7 +46,7 @@ package
       
       private var §_-EK§:String;
       
-      private var §_-16§:Vector3D = new Vector3D();
+      private var displacement:Vector3D = new Vector3D();
       
       public var §_-15§:Object = new Object();
       
@@ -194,10 +194,10 @@ package
          this.§_-Gk§ = new Camera3D(1,1000000);
          this.§_-Gk§.matrix = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
          this.§_-9j§ = new SimpleObjectController(stage,this.§_-Gk§,60,3);
-         this.§_-9j§.§_-Ci§(37);
-         this.§_-9j§.§_-Ci§(38);
-         this.§_-9j§.§_-Ci§(39);
-         this.§_-9j§.§_-Ci§(40);
+         this.§_-9j§.unbindKey(37);
+         this.§_-9j§.unbindKey(38);
+         this.§_-9j§.unbindKey(39);
+         this.§_-9j§.unbindKey(40);
          this.scene.addChild(this.§_-Gk§);
          if(this.§_-EG§)
          {
@@ -271,8 +271,8 @@ package
          {
             removeChild(this.§_-6A§);
          }
-         this.§_-6A§.removeEventListener(MouseEvent.MOUSE_DOWN,this.§_-P-§);
-         stage.removeEventListener(MouseEvent.MOUSE_UP,this.§_-Jj§);
+         this.§_-6A§.removeEventListener(MouseEvent.MOUSE_DOWN,this.onMouseDown);
+         stage.removeEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
          this.§_-J§.sortTransparentObjects = true;
          if(this.§_-43§.parent != null)
          {
@@ -315,7 +315,7 @@ package
          }
       }
       
-      private function §_-Jj§(param1:MouseEvent) : void
+      private function onMouseUp(param1:MouseEvent) : void
       {
          if(this.§_-OM§)
          {
@@ -476,8 +476,8 @@ package
          this.§throw§ = 0.005;
          this.speed = this.§throw§;
          addChildAt(this.§_-6A§,0);
-         this.§_-6A§.addEventListener(MouseEvent.MOUSE_DOWN,this.§_-P-§);
-         stage.addEventListener(MouseEvent.MOUSE_UP,this.§_-Jj§);
+         this.§_-6A§.addEventListener(MouseEvent.MOUSE_DOWN,this.onMouseDown);
+         stage.addEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
          this.§_-J§.sortTransparentObjects = false;
          if(this.§_-Gk§.view != null)
          {
@@ -577,14 +577,14 @@ package
                }
                _loc7_ = Math.abs(this.§_-LG§.§_-G6§);
                _loc6_ = this.§_-6X§ * _loc7_ * _loc7_;
-               this.§_-16§.x = this.§_-LG§.skin.x - this.§_-1I§.x;
-               this.§_-16§.y = this.§_-LG§.skin.y - this.§_-1I§.y;
-               this.§_-16§.z = this.§_-LG§.skin.z - this.§_-1I§.z;
-               this.§_-16§.normalize();
-               this.§_-16§.scaleBy(_loc6_);
-               this.§_-1I§.x = this.§_-LG§.skin.x - this.§_-16§.x;
-               this.§_-1I§.y = this.§_-LG§.skin.y - this.§_-16§.y;
-               this.§_-1I§.z = this.§_-LG§.skin.z - this.§_-16§.z;
+               this.displacement.x = this.§_-LG§.skin.x - this.§_-1I§.x;
+               this.displacement.y = this.§_-LG§.skin.y - this.§_-1I§.y;
+               this.displacement.z = this.§_-LG§.skin.z - this.§_-1I§.z;
+               this.displacement.normalize();
+               this.displacement.scaleBy(_loc6_);
+               this.§_-1I§.x = this.§_-LG§.skin.x - this.displacement.x;
+               this.§_-1I§.y = this.§_-LG§.skin.y - this.displacement.y;
+               this.§_-1I§.z = this.§_-LG§.skin.z - this.displacement.z;
                _loc6_ = this.§_-05§ * _loc3_;
                if(_loc6_ > 1)
                {
@@ -707,7 +707,7 @@ package
          }
       }
       
-      private function §_-P-§(param1:MouseEvent) : void
+      private function onMouseDown(param1:MouseEvent) : void
       {
          this.§_-FV§ = mouseX;
          this.§_-N5§ = mouseY;

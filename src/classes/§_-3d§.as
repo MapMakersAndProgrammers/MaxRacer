@@ -297,7 +297,7 @@ package classes
       
       private function §_-MO§(param1:Event) : void
       {
-         stage.addEventListener(MouseEvent.MOUSE_UP,this.§_-Jj§);
+         stage.addEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
          stage.addEventListener(Event.RESIZE,this.§_-5n§);
          this.§_-5n§();
       }
@@ -444,7 +444,7 @@ package classes
          addChild(this.§_-6A§);
       }
       
-      private function §_-Jj§(param1:MouseEvent) : void
+      private function onMouseUp(param1:MouseEvent) : void
       {
          stage.removeEventListener(MouseEvent.MOUSE_MOVE,this.§_-18§);
       }
@@ -538,7 +538,7 @@ package classes
       
       private function §_-Aq§(param1:Event) : void
       {
-         stage.removeEventListener(MouseEvent.MOUSE_UP,this.§_-Jj§);
+         stage.removeEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
          stage.removeEventListener(Event.RESIZE,this.§_-5n§);
       }
       
