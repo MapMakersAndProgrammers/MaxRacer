@@ -11,7 +11,7 @@ package classes
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.CollisionKdTree;
    import alternativa.physics.collision.ICollider;
-   import alternativa.physics.collision.§_-7c§;
+   import alternativa.physics.collision.IRayCollisionPredicate;
    import alternativa.physics.collision.ICollisionDetector;
    import alternativa.physics.collision.CollisionKdNode;
    import alternativa.physics.collision.colliders.BoxBoxCollider;
@@ -239,7 +239,7 @@ package classes
          this.§_-H1§.append(param1);
       }
       
-      private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:RayHit) : Boolean
+      private function §_-Ch§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
       {
          var _loc12_:Body = null;
          var _loc13_:BoundBox = null;
@@ -402,7 +402,7 @@ package classes
          return false;
       }
       
-      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:§_-7c§, param7:RayHit) : Boolean
+      private function §_-CE§(param1:Vector3, param2:Vector3, param3:int, param4:Vector.<CollisionPrimitive>, param5:Vector.<int>, param6:IRayCollisionPredicate, param7:RayHit) : Boolean
       {
          var _loc11_:CollisionPrimitive = null;
          var _loc12_:Number = NaN;
@@ -440,7 +440,7 @@ package classes
          return true;
       }
       
-      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:§_-7c§, param9:RayHit) : Boolean
+      private function §var §(param1:CollisionKdNode, param2:Vector3, param3:Vector3, param4:Vector3, param5:int, param6:Number, param7:Number, param8:IRayCollisionPredicate, param9:RayHit) : Boolean
       {
          var _loc10_:Number = NaN;
          var _loc11_:CollisionKdNode = null;
@@ -635,7 +635,7 @@ package classes
          this.§_-3b§[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
       }
       
-      public function §_-IW§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:RayHit) : Boolean
+      public function §_-IW§(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
       {
          if(!this.§_-8f§(param1,param2,this.§_-r§.§_-2T§.§_-96§,this.§_-MD§))
          {
@@ -666,7 +666,7 @@ package classes
          return _loc7_ ? param6.t <= param4 : false;
       }
       
-      public function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:§_-7c§, param6:RayHit) : Boolean
+      public function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
       {
          var _loc7_:Boolean = this.§_-IW§(param1,param2,param3,param4,param5,param6);
          var _loc8_:Boolean = this.§_-Ch§(param1,param2,param3,param4,param5,this.§_-Ja§);

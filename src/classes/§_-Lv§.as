@@ -275,9 +275,9 @@ package classes
 }
 
 import alternativa.physics.Body;
-import alternativa.physics.collision.§_-7c§;
+import alternativa.physics.collision.IRayCollisionPredicate;
 
-class RayPredicate implements §_-7c§
+class RayPredicate implements IRayCollisionPredicate
 {
    
    private var body:Body;
