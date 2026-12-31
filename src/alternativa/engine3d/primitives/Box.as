@@ -47,7 +47,7 @@ package alternativa.engine3d.primitives
             while(_loc11_ < _loc14_)
             {
                var _loc28_:Number;
-               _loc25_[_loc28_ = _loc26_++] = this.§_-26§(_loc10_ * _loc22_ - _loc16_,_loc11_ * _loc23_ - _loc17_,-_loc18_,(param4 - _loc10_) * _loc19_,(param5 - _loc11_) * _loc20_);
+               _loc25_[_loc28_ = _loc26_++] = this.createVertex(_loc10_ * _loc22_ - _loc16_,_loc11_ * _loc23_ - _loc17_,-_loc18_,(param4 - _loc10_) * _loc19_,(param5 - _loc11_) * _loc20_);
                _loc11_++;
             }
             _loc10_++;
@@ -60,7 +60,7 @@ package alternativa.engine3d.primitives
             {
                if(_loc10_ < param4 && _loc11_ < param5)
                {
-                  this.§_-Cv§(_loc25_[(_loc10_ + 1) * _loc14_ + _loc11_ + 1],_loc25_[(_loc10_ + 1) * _loc14_ + _loc11_],_loc25_[_loc10_ * _loc14_ + _loc11_],_loc25_[_loc10_ * _loc14_ + _loc11_ + 1],0,0,-1,_loc18_,param7,param8);
+                  this.createFace(_loc25_[(_loc10_ + 1) * _loc14_ + _loc11_ + 1],_loc25_[(_loc10_ + 1) * _loc14_ + _loc11_],_loc25_[_loc10_ * _loc14_ + _loc11_],_loc25_[_loc10_ * _loc14_ + _loc11_ + 1],0,0,-1,_loc18_,param7,param8);
                }
                _loc11_++;
             }
@@ -73,7 +73,7 @@ package alternativa.engine3d.primitives
             _loc11_ = 0;
             while(_loc11_ < _loc14_)
             {
-               _loc25_[_loc28_ = _loc26_++] = this.§_-26§(_loc10_ * _loc22_ - _loc16_,_loc11_ * _loc23_ - _loc17_,_loc18_,_loc10_ * _loc19_,(param5 - _loc11_) * _loc20_);
+               _loc25_[_loc28_ = _loc26_++] = this.createVertex(_loc10_ * _loc22_ - _loc16_,_loc11_ * _loc23_ - _loc17_,_loc18_,_loc10_ * _loc19_,(param5 - _loc11_) * _loc20_);
                _loc11_++;
             }
             _loc10_++;
@@ -86,7 +86,7 @@ package alternativa.engine3d.primitives
             {
                if(_loc10_ < param4 && _loc11_ < param5)
                {
-                  this.§_-Cv§(_loc25_[_loc27_ + _loc10_ * _loc14_ + _loc11_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc14_ + _loc11_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc14_ + _loc11_ + 1],_loc25_[_loc27_ + _loc10_ * _loc14_ + _loc11_ + 1],0,0,1,_loc18_,param7,param8);
+                  this.createFace(_loc25_[_loc27_ + _loc10_ * _loc14_ + _loc11_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc14_ + _loc11_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc14_ + _loc11_ + 1],_loc25_[_loc27_ + _loc10_ * _loc14_ + _loc11_ + 1],0,0,1,_loc18_,param7,param8);
                }
                _loc11_++;
             }
@@ -99,7 +99,7 @@ package alternativa.engine3d.primitives
             _loc12_ = 0;
             while(_loc12_ < _loc15_)
             {
-               _loc25_[_loc28_ = _loc26_++] = this.§_-26§(_loc10_ * _loc22_ - _loc16_,-_loc17_,_loc12_ * _loc24_ - _loc18_,_loc10_ * _loc19_,(param6 - _loc12_) * _loc21_);
+               _loc25_[_loc28_ = _loc26_++] = this.createVertex(_loc10_ * _loc22_ - _loc16_,-_loc17_,_loc12_ * _loc24_ - _loc18_,_loc10_ * _loc19_,(param6 - _loc12_) * _loc21_);
                _loc12_++;
             }
             _loc10_++;
@@ -112,7 +112,7 @@ package alternativa.engine3d.primitives
             {
                if(_loc10_ < param4 && _loc12_ < param6)
                {
-                  this.§_-Cv§(_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_ + 1],0,-1,0,_loc17_,param7,param8);
+                  this.createFace(_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_ + 1],0,-1,0,_loc17_,param7,param8);
                }
                _loc12_++;
             }
@@ -125,7 +125,7 @@ package alternativa.engine3d.primitives
             _loc12_ = 0;
             while(_loc12_ < _loc15_)
             {
-               _loc25_[_loc28_ = _loc26_++] = this.§_-26§(_loc10_ * _loc22_ - _loc16_,_loc17_,_loc12_ * _loc24_ - _loc18_,(param4 - _loc10_) * _loc19_,(param6 - _loc12_) * _loc21_);
+               _loc25_[_loc28_ = _loc26_++] = this.createVertex(_loc10_ * _loc22_ - _loc16_,_loc17_,_loc12_ * _loc24_ - _loc18_,(param4 - _loc10_) * _loc19_,(param6 - _loc12_) * _loc21_);
                _loc12_++;
             }
             _loc10_++;
@@ -138,7 +138,7 @@ package alternativa.engine3d.primitives
             {
                if(_loc10_ < param4 && _loc12_ < param6)
                {
-                  this.§_-Cv§(_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_],_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_],0,1,0,_loc17_,param7,param8);
+                  this.createFace(_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_],_loc25_[_loc27_ + _loc10_ * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc10_ + 1) * _loc15_ + _loc12_],0,1,0,_loc17_,param7,param8);
                }
                _loc12_++;
             }
@@ -151,7 +151,7 @@ package alternativa.engine3d.primitives
             _loc12_ = 0;
             while(_loc12_ < _loc15_)
             {
-               _loc25_[_loc28_ = _loc26_++] = this.§_-26§(-_loc16_,_loc11_ * _loc23_ - _loc17_,_loc12_ * _loc24_ - _loc18_,(param5 - _loc11_) * _loc20_,(param6 - _loc12_) * _loc21_);
+               _loc25_[_loc28_ = _loc26_++] = this.createVertex(-_loc16_,_loc11_ * _loc23_ - _loc17_,_loc12_ * _loc24_ - _loc18_,(param5 - _loc11_) * _loc20_,(param6 - _loc12_) * _loc21_);
                _loc12_++;
             }
             _loc11_++;
@@ -164,7 +164,7 @@ package alternativa.engine3d.primitives
             {
                if(_loc11_ < param5 && _loc12_ < param6)
                {
-                  this.§_-Cv§(_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_],_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_],-1,0,0,_loc16_,param7,param8);
+                  this.createFace(_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_],_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_],-1,0,0,_loc16_,param7,param8);
                }
                _loc12_++;
             }
@@ -177,7 +177,7 @@ package alternativa.engine3d.primitives
             _loc12_ = 0;
             while(_loc12_ < _loc15_)
             {
-               _loc25_[_loc28_ = _loc26_++] = this.§_-26§(_loc16_,_loc11_ * _loc23_ - _loc17_,_loc12_ * _loc24_ - _loc18_,_loc11_ * _loc20_,(param6 - _loc12_) * _loc21_);
+               _loc25_[_loc28_ = _loc26_++] = this.createVertex(_loc16_,_loc11_ * _loc23_ - _loc17_,_loc12_ * _loc24_ - _loc18_,_loc11_ * _loc20_,(param6 - _loc12_) * _loc21_);
                _loc12_++;
             }
             _loc11_++;
@@ -190,7 +190,7 @@ package alternativa.engine3d.primitives
             {
                if(_loc11_ < param5 && _loc12_ < param6)
                {
-                  this.§_-Cv§(_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_ + 1],1,0,0,_loc16_,param7,param8);
+                  this.createFace(_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_],_loc25_[_loc27_ + (_loc11_ + 1) * _loc15_ + _loc12_ + 1],_loc25_[_loc27_ + _loc11_ * _loc15_ + _loc12_ + 1],1,0,0,_loc16_,param7,param8);
                }
                _loc12_++;
             }
@@ -204,7 +204,7 @@ package alternativa.engine3d.primitives
          boundMaxZ = _loc18_;
       }
       
-      private function §_-26§(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number) : Vertex
+      private function createVertex(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number) : Vertex
       {
          var _loc6_:Vertex = new Vertex();
          _loc6_._x = param1;
@@ -218,7 +218,7 @@ package alternativa.engine3d.primitives
          return _loc6_;
       }
       
-      private function §_-Cv§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Number, param6:Number, param7:Number, param8:Number, param9:Boolean, param10:Boolean) : void
+      private function createFace(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Number, param6:Number, param7:Number, param8:Number, param9:Boolean, param10:Boolean) : void
       {
          var _loc11_:Vertex = null;
          var _loc12_:Face = null;
