@@ -66,7 +66,7 @@ package alternativa.engine3d.loaders
       {
          var _loc4_:TransformKey = null;
          this.§_-m§(param1.object,param2);
-         var _loc3_:Vector.<Keyframe> = param1.§_-Hp§;
+         var _loc3_:Vector.<Keyframe> = param1.keys;
          if(_loc3_ == null)
          {
             param2.writeShort(0);
@@ -132,7 +132,7 @@ package alternativa.engine3d.loaders
          {
             _loc9_ = new NumberKey();
             _loc9_._time = param1.readFloat();
-            _loc9_.§_-L7§ = param1.readFloat();
+            _loc9_._value = param1.readFloat();
             if(_loc7_ == null)
             {
                _loc4_.keyFramesList = _loc9_;
@@ -145,7 +145,7 @@ package alternativa.engine3d.loaders
             _loc6_ = _loc9_._time > _loc6_ ? _loc9_._time : _loc6_;
             _loc8_++;
          }
-         _loc4_.§_-EU§ = _loc6_;
+         _loc4_._length = _loc6_;
          return _loc4_;
       }
       
@@ -319,8 +319,8 @@ package alternativa.engine3d.loaders
       {
          var _loc4_:NumberKey = null;
          this.§_-m§(param1.object,param2);
-         this.§_-m§(param1.§_-1W§,param2);
-         var _loc3_:Vector.<Keyframe> = param1.§_-Hp§;
+         this.§_-m§(param1.property,param2);
+         var _loc3_:Vector.<Keyframe> = param1.keys;
          if(_loc3_ == null)
          {
             param2.writeShort(0);
@@ -331,7 +331,7 @@ package alternativa.engine3d.loaders
             for each(_loc4_ in _loc3_)
             {
                param2.writeFloat(_loc4_.time);
-               param2.writeFloat(_loc4_.§_-L7§);
+               param2.writeFloat(_loc4_._value);
             }
          }
       }
@@ -474,7 +474,7 @@ package alternativa.engine3d.loaders
             _loc4_ = _loc7_._time > _loc4_ ? _loc7_._time : _loc4_;
             _loc6_++;
          }
-         _loc2_.§_-EU§ = _loc4_;
+         _loc2_._length = _loc4_;
          return _loc2_;
       }
       

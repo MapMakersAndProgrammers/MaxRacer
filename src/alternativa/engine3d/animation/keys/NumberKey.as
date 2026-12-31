@@ -7,7 +7,7 @@ package alternativa.engine3d.animation.keys
    public class NumberKey extends Keyframe
    {
       
-      alternativa3d var §_-L7§:Number = 0;
+      alternativa3d var _value:Number = 0;
       
       alternativa3d var next:NumberKey;
       
@@ -23,17 +23,17 @@ package alternativa.engine3d.animation.keys
       
       public function interpolate(param1:NumberKey, param2:NumberKey, param3:Number) : void
       {
-         this.§_-L7§ = (1 - param3) * param1.§_-L7§ + param3 * param2.§_-L7§;
+         this._value = (1 - param3) * param1._value + param3 * param2._value;
       }
       
       override public function get value() : Object
       {
-         return this.§_-L7§;
+         return this._value;
       }
       
       override public function set value(param1:Object) : void
       {
-         this.§_-L7§ = Number(param1);
+         this._value = Number(param1);
       }
       
       override alternativa3d function set nextKeyFrame(param1:Keyframe) : void

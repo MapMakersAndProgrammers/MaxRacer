@@ -11,11 +11,11 @@ package alternativa.engine3d.animation.keys
    public class TransformTrack extends Track
    {
       
-      private static var §_-3E§:Vector3D = new Vector3D();
+      private static var tempQuat:Vector3D = new Vector3D();
       
-      private static var §_-8d§:TransformKey = new TransformKey();
+      private static var temp:TransformKey = new TransformKey();
       
-      private var §_-K5§:TransformKey;
+      private var keyList:TransformKey;
       
       public function TransformTrack(param1:String)
       {
@@ -25,10 +25,10 @@ package alternativa.engine3d.animation.keys
       
       override alternativa3d function get keyFramesList() : Keyframe
       {
-         return this.§_-K5§;
+         return this.keyList;
       }
       
-      private function §_-IV§(param1:Vector3D) : void
+      private function normalizeQuat(param1:Vector3D) : void
       {
          var _loc2_:Number = param1.w * param1.w + param1.x * param1.x + param1.y * param1.y + param1.z * param1.z;
          if(_loc2_ == 0)
@@ -47,7 +47,7 @@ package alternativa.engine3d.animation.keys
       
       override alternativa3d function set keyFramesList(param1:Keyframe) : void
       {
-         this.§_-K5§ = TransformKey(param1);
+         this.keyList = TransformKey(param1);
       }
       
       override alternativa3d function createKeyFrame() : Keyframe
@@ -55,20 +55,20 @@ package alternativa.engine3d.animation.keys
          return new TransformKey();
       }
       
-      private function §_-5c§(param1:Number, param2:Number, param3:Number) : Vector3D
+      private function createQuatFromEuler(param1:Number, param2:Number, param3:Number) : Vector3D
       {
          var _loc4_:Vector3D = new Vector3D();
-         this.§_-0T§(_loc4_,1,0,0,param1);
-         this.§_-0T§(§_-3E§,0,1,0,param2);
-         this.§_-LF§(_loc4_,§_-3E§);
-         this.§_-IV§(_loc4_);
-         this.§_-0T§(§_-3E§,0,0,1,param3);
-         this.§_-LF§(_loc4_,§_-3E§);
-         this.§_-IV§(_loc4_);
+         this.setQuatFromAxisAngle(_loc4_,1,0,0,param1);
+         this.setQuatFromAxisAngle(tempQuat,0,1,0,param2);
+         this.appendQuat(_loc4_,tempQuat);
+         this.normalizeQuat(_loc4_);
+         this.setQuatFromAxisAngle(tempQuat,0,0,1,param3);
+         this.appendQuat(_loc4_,tempQuat);
+         this.normalizeQuat(_loc4_);
          return _loc4_;
       }
       
-      private function §_-0T§(param1:Vector3D, param2:Number, param3:Number, param4:Number, param5:Number) : void
+      private function setQuatFromAxisAngle(param1:Vector3D, param2:Number, param3:Number, param4:Number, param5:Number) : void
       {
          param1.w = Math.cos(0.5 * param5);
          var _loc6_:Number = Math.sin(0.5 * param5) / Math.sqrt(param2 * param2 + param3 * param3 + param4 * param4);
@@ -77,7 +77,7 @@ package alternativa.engine3d.animation.keys
          param1.z = param4 * _loc6_;
       }
       
-      private function §_-LF§(param1:Vector3D, param2:Vector3D) : void
+      private function appendQuat(param1:Vector3D, param2:Vector3D) : void
       {
          var _loc3_:Number = param2.w * param1.w - param2.x * param1.x - param2.y * param1.y - param2.z * param1.z;
          var _loc4_:Number = param2.w * param1.x + param2.x * param1.w + param2.y * param1.z - param2.z * param1.y;
@@ -92,22 +92,22 @@ package alternativa.engine3d.animation.keys
       override public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : Track
       {
          var _loc3_:TransformTrack = new TransformTrack(object);
-         §_-E3§(_loc3_,param1,param2);
+         sliceImplementation(_loc3_,param1,param2);
          return _loc3_;
       }
       
-      public function §_-Oq§(param1:Number, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 0, param6:Number = 0, param7:Number = 0, param8:Number = 1, param9:Number = 1, param10:Number = 1) : TransformKey
+      public function addKeyComponents(param1:Number, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 0, param6:Number = 0, param7:Number = 0, param8:Number = 1, param9:Number = 1, param10:Number = 1) : TransformKey
       {
          var _loc11_:TransformKey = new TransformKey();
          _loc11_._time = param1;
          _loc11_.x = param2;
          _loc11_.y = param3;
          _loc11_.z = param4;
-         _loc11_.rotation = this.§_-5c§(param5,param6,param7);
+         _loc11_.rotation = this.createQuatFromEuler(param5,param6,param7);
          _loc11_.scaleX = param8;
          _loc11_.scaleY = param9;
          _loc11_.scaleZ = param10;
-         §_-52§(_loc11_);
+         addKeyToList(_loc11_);
          return _loc11_;
       }
       
@@ -119,7 +119,7 @@ package alternativa.engine3d.animation.keys
       override alternativa3d function blend(param1:Number, param2:Number, param3:AnimationState) : void
       {
          var _loc4_:TransformKey = null;
-         var _loc5_:TransformKey = this.§_-K5§;
+         var _loc5_:TransformKey = this.keyList;
          while(_loc5_ != null && _loc5_._time < param1)
          {
             _loc4_ = _loc5_;
@@ -129,8 +129,8 @@ package alternativa.engine3d.animation.keys
          {
             if(_loc5_ != null)
             {
-               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_._time) / (_loc5_._time - _loc4_._time));
-               param3.addWeightedTransform(§_-8d§,param2);
+               temp.interpolate(_loc4_,_loc5_,(param1 - _loc4_._time) / (_loc5_._time - _loc4_._time));
+               param3.addWeightedTransform(temp,param2);
             }
             else
             {
@@ -143,7 +143,7 @@ package alternativa.engine3d.animation.keys
          }
       }
       
-      public function §else §(param1:Number, param2:Matrix3D) : TransformKey
+      public function addKey(param1:Number, param2:Matrix3D) : TransformKey
       {
          var _loc3_:TransformKey = null;
          _loc3_ = new TransformKey();
@@ -156,7 +156,7 @@ package alternativa.engine3d.animation.keys
          _loc3_.scaleX = _loc4_[2].x;
          _loc3_.scaleY = _loc4_[2].y;
          _loc3_.scaleZ = _loc4_[2].z;
-         §_-52§(_loc3_);
+         addKeyToList(_loc3_);
          return _loc3_;
       }
    }

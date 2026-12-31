@@ -214,10 +214,10 @@ package alternativa.engine3d.loaders.collada
             {
                _loc2_ = _loc1_.§_-C6§(this.§_-D7§,this.§_-Nc§);
                _loc3_ = Math.PI / 180;
-               _loc4_ = _loc2_.§_-K5§;
+               _loc4_ = _loc2_.keyList;
                while(_loc4_ != null)
                {
-                  _loc4_.§_-L7§ *= _loc3_;
+                  _loc4_._value *= _loc3_;
                   _loc4_ = _loc4_.next;
                }
                this.§_-Ao§ = Vector.<Track>([_loc2_]);

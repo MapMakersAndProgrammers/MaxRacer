@@ -8,7 +8,7 @@ package alternativa.engine3d.animation.keys
    public class Track
    {
       
-      alternativa3d var §_-EU§:Number = 0;
+      alternativa3d var _length:Number = 0;
       
       public var object:String;
       
@@ -22,7 +22,7 @@ package alternativa.engine3d.animation.keys
          return null;
       }
       
-      alternativa3d function §_-E3§(param1:Track, param2:Number, param3:Number) : void
+      alternativa3d function sliceImplementation(param1:Track, param2:Number, param3:Number) : void
       {
          var _loc5_:Keyframe = null;
          var _loc8_:Keyframe = null;
@@ -60,7 +60,7 @@ package alternativa.engine3d.animation.keys
          param1.keyFramesList = _loc7_;
          if(_loc6_ == null || param3 <= param2)
          {
-            param1.§_-EU§ = _loc7_._time <= 0 ? 0 : _loc7_._time;
+            param1._length = _loc7_._time <= 0 ? 0 : _loc7_._time;
             return;
          }
          while(_loc6_ != null && _loc6_._time <= param3)
@@ -82,13 +82,13 @@ package alternativa.engine3d.animation.keys
          }
          if(_loc8_ != null)
          {
-            param1.§_-EU§ = _loc8_._time <= 0 ? 0 : _loc8_._time;
+            param1._length = _loc8_._time <= 0 ? 0 : _loc8_._time;
          }
       }
       
       public function get length() : Number
       {
-         return this.§_-EU§;
+         return this._length;
       }
       
       alternativa3d function set keyFramesList(param1:Keyframe) : void
@@ -108,7 +108,7 @@ package alternativa.engine3d.animation.keys
          return null;
       }
       
-      public function get §_-Hp§() : Vector.<Keyframe>
+      public function get keys() : Vector.<Keyframe>
       {
          var _loc1_:Vector.<Keyframe> = new Vector.<Keyframe>();
          var _loc2_:int = 0;
@@ -122,14 +122,14 @@ package alternativa.engine3d.animation.keys
          return _loc1_;
       }
       
-      alternativa3d function §_-52§(param1:Keyframe) : void
+      alternativa3d function addKeyToList(param1:Keyframe) : void
       {
          var _loc3_:Keyframe = null;
          var _loc2_:Number = param1._time;
          if(this.keyFramesList == null)
          {
             this.keyFramesList = param1;
-            this.§_-EU§ = _loc2_ <= 0 ? 0 : _loc2_;
+            this._length = _loc2_ <= 0 ? 0 : _loc2_;
             return;
          }
          if(this.keyFramesList._time > _loc2_)
@@ -146,7 +146,7 @@ package alternativa.engine3d.animation.keys
          if(_loc3_.nextKeyFrame == null)
          {
             _loc3_.nextKeyFrame = param1;
-            this.§_-EU§ = _loc2_ <= 0 ? 0 : _loc2_;
+            this._length = _loc2_ <= 0 ? 0 : _loc2_;
          }
          else
          {
@@ -160,7 +160,7 @@ package alternativa.engine3d.animation.keys
          return null;
       }
       
-      public function §_-DG§(param1:Keyframe) : Keyframe
+      public function removeKey(param1:Keyframe) : Keyframe
       {
          var _loc2_:Keyframe = null;
          if(this.keyFramesList != null)
@@ -170,7 +170,7 @@ package alternativa.engine3d.animation.keys
                this.keyFramesList = this.keyFramesList.nextKeyFrame;
                if(this.keyFramesList == null)
                {
-                  this.§_-EU§ = 0;
+                  this._length = 0;
                }
                return param1;
             }
@@ -183,7 +183,7 @@ package alternativa.engine3d.animation.keys
             {
                if(param1.nextKeyFrame == null)
                {
-                  this.§_-EU§ = _loc2_._time <= 0 ? 0 : _loc2_._time;
+                  this._length = _loc2_._time <= 0 ? 0 : _loc2_._time;
                }
                _loc2_.nextKeyFrame = param1.nextKeyFrame;
                return param1;

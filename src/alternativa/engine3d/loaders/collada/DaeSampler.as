@@ -85,9 +85,9 @@ package alternativa.engine3d.loaders.collada
             {
                _loc10_ = _loc9_ * this.§_-46§;
                _loc11_ = this.§_-v§[_loc9_ * this.§_-6B§];
-               _loc5_.§else §(_loc11_,this.values[_loc10_]);
-               _loc6_.§else §(_loc11_,this.values[_loc10_ + 1]);
-               _loc7_.§else §(_loc11_,this.values[_loc10_ + 2]);
+               _loc5_.addKey(_loc11_,this.values[_loc10_]);
+               _loc6_.addKey(_loc11_,this.values[_loc10_ + 1]);
+               _loc7_.addKey(_loc11_,this.values[_loc10_ + 2]);
                _loc9_++;
             }
             return Vector.<Track>([_loc5_,_loc6_,_loc7_]);
@@ -111,7 +111,7 @@ package alternativa.engine3d.loaders.collada
             {
                _loc5_ = this.§_-46§ * _loc4_;
                _loc6_ = new Matrix3D(Vector.<Number>([this.values[_loc5_],this.values[_loc5_ + 4],this.values[_loc5_ + 8],this.values[_loc5_ + 12],this.values[_loc5_ + 1],this.values[_loc5_ + 5],this.values[_loc5_ + 9],this.values[_loc5_ + 13],this.values[_loc5_ + 2],this.values[_loc5_ + 6],this.values[_loc5_ + 10],this.values[_loc5_ + 14],this.values[_loc5_ + 3],this.values[_loc5_ + 7],this.values[_loc5_ + 11],this.values[_loc5_ + 15]]));
-               _loc2_.§else §(this.§_-v§[_loc4_ * this.§_-6B§],_loc6_);
+               _loc2_.addKey(this.§_-v§[_loc4_ * this.§_-6B§],_loc6_);
                _loc4_++;
             }
             return _loc2_;
@@ -131,7 +131,7 @@ package alternativa.engine3d.loaders.collada
             _loc5_ = 0;
             while(_loc5_ < _loc4_)
             {
-               _loc3_.§else §(this.§_-v§[int(this.§_-6B§ * _loc5_)],this.values[int(this.§_-46§ * _loc5_)]);
+               _loc3_.addKey(this.§_-v§[int(this.§_-6B§ * _loc5_)],this.values[int(this.§_-46§ * _loc5_)]);
                _loc5_++;
             }
             return _loc3_;

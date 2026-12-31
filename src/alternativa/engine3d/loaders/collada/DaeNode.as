@@ -509,14 +509,14 @@ package alternativa.engine3d.loaders.collada
       private function §_-7§(param1:String, param2:Number) : Track
       {
          var _loc3_:NumberTrack = new NumberTrack(this.§_-D7§,param1);
-         _loc3_.§else §(0,param2);
+         _loc3_.addKey(0,param2);
          return _loc3_;
       }
       
       public function §_-24§() : TransformTrack
       {
          var _loc1_:TransformTrack = new TransformTrack(this.§_-D7§);
-         _loc1_.§else §(0,this.§_-AP§());
+         _loc1_.addKey(0,this.§_-AP§());
          return _loc1_;
       }
       
