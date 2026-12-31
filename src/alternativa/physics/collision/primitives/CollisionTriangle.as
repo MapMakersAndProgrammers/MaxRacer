@@ -22,7 +22,7 @@ package alternativa.physics.collision.primitives
       public function CollisionTriangle(param1:Vector3, param2:Vector3, param3:Vector3, param4:int)
       {
          super(TRIANGLE,param4);
-         this.§_-01§(param1,param2,param3);
+         this.initVertices(param1,param2,param3);
       }
       
       override public function calculateAABB() : BoundBox
@@ -252,7 +252,7 @@ package alternativa.physics.collision.primitives
          return new CollisionTriangle(this.v0,this.v1,this.v2,collisionGroup);
       }
       
-      private function §_-01§(param1:Vector3, param2:Vector3, param3:Vector3) : void
+      private function initVertices(param1:Vector3, param2:Vector3, param3:Vector3) : void
       {
          this.v0.copy(param1);
          this.v1.copy(param2);

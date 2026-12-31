@@ -246,14 +246,14 @@ package alternativa.physics.collision.colliders
       private function §_-NR§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:Vector3) : Number
       {
          var _loc5_:Matrix4 = param1.transform;
-         var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.§_-3D§.x;
+         var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.hs.x;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
-         var _loc7_:Number = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param1.§_-3D§.y;
+         var _loc7_:Number = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param1.hs.y;
          _loc6_ += _loc7_ < 0 ? -_loc7_ : _loc7_;
-         _loc7_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param1.§_-3D§.z;
+         _loc7_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param1.hs.z;
          _loc6_ += _loc7_ < 0 ? -_loc7_ : _loc7_;
          var _loc8_:Number = param4.x * param3.x + param4.y * param3.y + param4.z * param3.z;
          _loc5_ = param2.transform;
@@ -354,11 +354,11 @@ package alternativa.physics.collision.colliders
          {
             _loc13_ <<= 1;
          }
-         if((_loc13_ & param1.§_-N-§) != 0)
+         if((_loc13_ & param1.excludedFaces) != 0)
          {
             return false;
          }
-         §_-L6§(param1.§_-3D§,_loc8_,_loc12_,this.points1);
+         §_-L6§(param1.hs,_loc8_,_loc12_,this.points1);
          _loc5_.transformPointsN(this.points1,this.points2,4);
          _loc6_.transformPointsTransposedN(this.points2,this.points1,4);
          var _loc14_:int = this.§_-L4§(param2);
@@ -408,7 +408,7 @@ package alternativa.physics.collision.colliders
          {
             _loc9_ <<= 1;
          }
-         if((_loc9_ & param1.§_-N-§) != 0)
+         if((_loc9_ & param1.excludedFaces) != 0)
          {
             return false;
          }
@@ -432,13 +432,13 @@ package alternativa.physics.collision.colliders
          _loc10_.z = param2.v2.z;
          _loc7_.transformPointsN(this.points1,this.points2,3);
          _loc6_.transformPointsTransposedN(this.points2,this.points1,3);
-         var _loc11_:int = this.§_-L2§(param1.§_-3D§,param4);
+         var _loc11_:int = this.§_-L2§(param1.hs,param4);
          param5.pcount = 0;
          var _loc13_:int = 0;
          while(_loc13_ < _loc11_)
          {
             _loc10_ = this.points1[_loc13_];
-            _loc12_ = this.§_-9Y§(param1.§_-3D§,_loc10_,param4,_loc8_);
+            _loc12_ = this.§_-9Y§(param1.hs,_loc10_,param4,_loc8_);
             if(_loc12_ > -this.§_-CV§)
             {
                _loc14_ = param5.points[param5.pcount++];
@@ -686,57 +686,57 @@ package alternativa.physics.collision.colliders
             _loc18_.y = -_loc18_.y;
             _loc18_.z = -_loc18_.z;
          }
-         _loc7_ = param1.§_-3D§.x;
-         _loc8_ = param1.§_-3D§.y;
-         _loc9_ = param1.§_-3D§.z;
+         _loc7_ = param1.hs.x;
+         _loc8_ = param1.hs.y;
+         _loc9_ = param1.hs.z;
          if(param4 == 0)
          {
             _loc7_ = 0;
-            _loc19_ = param1.§_-3D§.x;
+            _loc19_ = param1.hs.x;
          }
          else if(_loc17_.a * _loc18_.x + _loc17_.e * _loc18_.y + _loc17_.i * _loc18_.z > 0)
          {
             _loc7_ = -_loc7_;
-            if((param1.§_-N-§ & 2) != 0)
+            if((param1.excludedFaces & 2) != 0)
             {
                return false;
             }
          }
-         else if((param1.§_-N-§ & 1) != 0)
+         else if((param1.excludedFaces & 1) != 0)
          {
             return false;
          }
          if(param4 == 1)
          {
             _loc8_ = 0;
-            _loc19_ = param1.§_-3D§.y;
+            _loc19_ = param1.hs.y;
          }
          else if(_loc17_.b * _loc18_.x + _loc17_.f * _loc18_.y + _loc17_.j * _loc18_.z > 0)
          {
             _loc8_ = -_loc8_;
-            if((param1.§_-N-§ & 8) != 0)
+            if((param1.excludedFaces & 8) != 0)
             {
                return false;
             }
          }
-         else if((param1.§_-N-§ & 4) != 0)
+         else if((param1.excludedFaces & 4) != 0)
          {
             return false;
          }
          if(param4 == 2)
          {
             _loc9_ = 0;
-            _loc19_ = param1.§_-3D§.z;
+            _loc19_ = param1.hs.z;
          }
          else if(_loc17_.c * _loc18_.x + _loc17_.g * _loc18_.y + _loc17_.k * _loc18_.z > 0)
          {
             _loc9_ = -_loc9_;
-            if((param1.§_-N-§ & 0x20) != 0)
+            if((param1.excludedFaces & 0x20) != 0)
             {
                return false;
             }
          }
-         else if((param1.§_-N-§ & 0x10) != 0)
+         else if((param1.excludedFaces & 0x10) != 0)
          {
             return false;
          }

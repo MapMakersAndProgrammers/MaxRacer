@@ -8,16 +8,16 @@ package alternativa.physics.collision.primitives
    public class CollisionRect extends CollisionPrimitive
    {
       
-      private static const §_-KT§:Number = 0.005;
+      private static const EPSILON:Number = 0.005;
       
-      public var §_-3D§:Vector3 = new Vector3();
+      public var hs:Vector3 = new Vector3();
       
-      public var §_-0D§:Boolean = true;
+      public var twoSided:Boolean = true;
       
       public function CollisionRect(param1:Vector3, param2:int)
       {
          super(RECT,param2);
-         this.§_-3D§.copy(param1);
+         this.hs.copy(param1);
       }
       
       override public function calculateAABB() : BoundBox
@@ -27,17 +27,17 @@ package alternativa.physics.collision.primitives
          var _loc2_:Number = _loc1_.a < 0 ? -_loc1_.a : _loc1_.a;
          var _loc3_:Number = _loc1_.b < 0 ? -_loc1_.b : _loc1_.b;
          var _loc4_:Number = _loc1_.c < 0 ? -_loc1_.c : _loc1_.c;
-         aabb.maxX = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         aabb.maxX = this.hs.x * _loc2_ + this.hs.y * _loc3_ + EPSILON * _loc4_;
          aabb.minX = -aabb.maxX;
          _loc2_ = _loc1_.e < 0 ? -_loc1_.e : _loc1_.e;
          _loc3_ = _loc1_.f < 0 ? -_loc1_.f : _loc1_.f;
          _loc4_ = _loc1_.g < 0 ? -_loc1_.g : _loc1_.g;
-         aabb.maxY = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         aabb.maxY = this.hs.x * _loc2_ + this.hs.y * _loc3_ + EPSILON * _loc4_;
          aabb.minY = -aabb.maxY;
          _loc2_ = _loc1_.i < 0 ? -_loc1_.i : _loc1_.i;
          _loc3_ = _loc1_.j < 0 ? -_loc1_.j : _loc1_.j;
          _loc4_ = _loc1_.k < 0 ? -_loc1_.k : _loc1_.k;
-         aabb.maxZ = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         aabb.maxZ = this.hs.x * _loc2_ + this.hs.y * _loc3_ + EPSILON * _loc4_;
          aabb.minZ = -aabb.maxZ;
          aabb.minX += _loc1_.d;
          aabb.maxX += _loc1_.d;
@@ -56,18 +56,18 @@ package alternativa.physics.collision.primitives
             return this;
          }
          super.copyFrom(_loc2_);
-         this.§_-3D§.copy(_loc2_.§_-3D§);
+         this.hs.copy(_loc2_.hs);
          return this;
       }
       
       override public function toString() : String
       {
-         return "[CollisionRect hs=" + this.§_-3D§ + "]";
+         return "[CollisionRect hs=" + this.hs + "]";
       }
       
       override protected function createPrimitive() : CollisionPrimitive
       {
-         return new CollisionRect(this.§_-3D§,collisionGroup);
+         return new CollisionRect(this.hs,collisionGroup);
       }
       
       override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
@@ -94,7 +94,7 @@ package alternativa.physics.collision.primitives
          _loc8_ += _loc5_ * _loc11_;
          _loc9_ += _loc6_ * _loc11_;
          _loc10_ = 0;
-         if(_loc8_ < -this.§_-3D§.x - param3 || _loc8_ > this.§_-3D§.x + param3 || _loc9_ < -this.§_-3D§.y - param3 || _loc9_ > this.§_-3D§.y + param3)
+         if(_loc8_ < -this.hs.x - param3 || _loc8_ > this.hs.x + param3 || _loc9_ < -this.hs.y - param3 || _loc9_ > this.hs.y + param3)
          {
             return -1;
          }

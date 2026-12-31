@@ -226,7 +226,7 @@ package alternativa.physics.collision.colliders
          {
             _loc11_ <<= 1;
          }
-         if((_loc11_ & param1.§_-N-§) != 0)
+         if((_loc11_ & param1.excludedFaces) != 0)
          {
             return false;
          }
@@ -253,16 +253,16 @@ package alternativa.physics.collision.colliders
             _loc15_++;
          }
          _loc8_.getAxis(_loc12_,this.axis);
-         §_-L6§(param2.§_-3D§,_loc12_,_loc13_ < 0,this.points1);
+         §_-L6§(param2.hs,_loc12_,_loc13_ < 0,this.points1);
          _loc8_.transformPointsN(this.points1,this.points2,4);
          _loc7_.transformPointsTransposedN(this.points2,this.points1,4);
-         var _loc16_:int = this.§_-5j§(param1.§_-3D§,param4);
+         var _loc16_:int = this.§_-5j§(param1.hs,param4);
          this.pcount = 0;
          var _loc18_:int = 0;
          while(_loc18_ < _loc16_)
          {
             _loc22_ = this.points1[_loc18_];
-            _loc17_ = this.§_-9Y§(param1.§_-3D§,_loc22_,param4,_loc10_);
+            _loc17_ = this.§_-9Y§(param1.hs,_loc22_,param4,_loc10_);
             if(_loc17_ > -this.§_-CV§)
             {
                _loc23_ = this.§_-z§[this.pcount++];
@@ -476,16 +476,16 @@ package alternativa.physics.collision.colliders
             _loc9_.y = -_loc9_.y;
             _loc9_.z = -_loc9_.z;
          }
-         var _loc13_:Number = param1.§_-3D§.x;
-         var _loc14_:Number = param1.§_-3D§.y;
-         var _loc15_:Number = param1.§_-3D§.z;
-         var _loc16_:Number = param2.§_-3D§.x;
-         var _loc17_:Number = param2.§_-3D§.y;
-         var _loc18_:Number = param2.§_-3D§.z;
+         var _loc13_:Number = param1.hs.x;
+         var _loc14_:Number = param1.hs.y;
+         var _loc15_:Number = param1.hs.z;
+         var _loc16_:Number = param2.hs.x;
+         var _loc17_:Number = param2.hs.y;
+         var _loc18_:Number = param2.hs.z;
          if(param4 == 0)
          {
             _loc13_ = 0;
-            _loc11_ = param1.§_-3D§.x;
+            _loc11_ = param1.hs.x;
          }
          else if(_loc9_.x * _loc7_.a + _loc9_.y * _loc7_.e + _loc9_.z * _loc7_.i > 0)
          {
@@ -494,7 +494,7 @@ package alternativa.physics.collision.colliders
          if(param5 == 0)
          {
             _loc16_ = 0;
-            _loc12_ = param2.§_-3D§.x;
+            _loc12_ = param2.hs.x;
          }
          else if(_loc9_.x * _loc8_.a + _loc9_.y * _loc8_.e + _loc9_.z * _loc8_.i < 0)
          {
@@ -503,7 +503,7 @@ package alternativa.physics.collision.colliders
          if(param4 == 1)
          {
             _loc14_ = 0;
-            _loc11_ = param1.§_-3D§.y;
+            _loc11_ = param1.hs.y;
          }
          else if(_loc9_.x * _loc7_.b + _loc9_.y * _loc7_.f + _loc9_.z * _loc7_.j > 0)
          {
@@ -512,7 +512,7 @@ package alternativa.physics.collision.colliders
          if(param5 == 1)
          {
             _loc17_ = 0;
-            _loc12_ = param2.§_-3D§.y;
+            _loc12_ = param2.hs.y;
          }
          else if(_loc9_.x * _loc8_.b + _loc9_.y * _loc8_.f + _loc9_.z * _loc8_.j < 0)
          {
@@ -521,7 +521,7 @@ package alternativa.physics.collision.colliders
          if(param4 == 2)
          {
             _loc15_ = 0;
-            _loc11_ = param1.§_-3D§.z;
+            _loc11_ = param1.hs.z;
          }
          else if(_loc9_.x * _loc7_.c + _loc9_.y * _loc7_.g + _loc9_.z * _loc7_.k > 0)
          {
@@ -530,7 +530,7 @@ package alternativa.physics.collision.colliders
          if(param5 == 2)
          {
             _loc18_ = 0;
-            _loc12_ = param2.§_-3D§.z;
+            _loc12_ = param2.hs.z;
          }
          else if(_loc9_.x * _loc8_.c + _loc9_.y * _loc8_.g + _loc9_.z * _loc8_.k < 0)
          {
@@ -616,38 +616,38 @@ package alternativa.physics.collision.colliders
       public function §_-NR§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:Vector3) : Number
       {
          var _loc5_:Matrix4 = param1.transform;
-         var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.§_-3D§.x;
+         var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.hs.x;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          var _loc7_:Number = _loc6_;
-         _loc6_ = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param1.§_-3D§.y;
+         _loc6_ = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param1.hs.y;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc6_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param1.§_-3D§.z;
+         _loc6_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param1.hs.z;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
          _loc5_ = param2.transform;
-         _loc6_ = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param2.§_-3D§.x;
+         _loc6_ = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param2.hs.x;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc6_ = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param2.§_-3D§.y;
+         _loc6_ = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param2.hs.y;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc6_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param2.§_-3D§.z;
+         _loc6_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param2.hs.z;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;

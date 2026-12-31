@@ -8,14 +8,14 @@ package alternativa.physics.collision.primitives
    public class CollisionBox extends CollisionPrimitive
    {
       
-      public var §_-3D§:Vector3 = new Vector3();
+      public var hs:Vector3 = new Vector3();
       
-      public var §_-N-§:int;
+      public var excludedFaces:int;
       
       public function CollisionBox(param1:Vector3, param2:int)
       {
          super(BOX,param2);
-         this.§_-3D§.copy(param1);
+         this.hs.copy(param1);
       }
       
       override public function calculateAABB() : BoundBox
@@ -28,17 +28,17 @@ package alternativa.physics.collision.primitives
          _loc2_ = _loc1_.a < 0 ? -_loc1_.a : _loc1_.a;
          _loc3_ = _loc1_.b < 0 ? -_loc1_.b : _loc1_.b;
          _loc4_ = _loc1_.c < 0 ? -_loc1_.c : _loc1_.c;
-         aabb.maxX = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + this.§_-3D§.z * _loc4_;
+         aabb.maxX = this.hs.x * _loc2_ + this.hs.y * _loc3_ + this.hs.z * _loc4_;
          aabb.minX = -aabb.maxX;
          _loc2_ = _loc1_.e < 0 ? -_loc1_.e : _loc1_.e;
          _loc3_ = _loc1_.f < 0 ? -_loc1_.f : _loc1_.f;
          _loc4_ = _loc1_.g < 0 ? -_loc1_.g : _loc1_.g;
-         aabb.maxY = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + this.§_-3D§.z * _loc4_;
+         aabb.maxY = this.hs.x * _loc2_ + this.hs.y * _loc3_ + this.hs.z * _loc4_;
          aabb.minY = -aabb.maxY;
          _loc2_ = _loc1_.i < 0 ? -_loc1_.i : _loc1_.i;
          _loc3_ = _loc1_.j < 0 ? -_loc1_.j : _loc1_.j;
          _loc4_ = _loc1_.k < 0 ? -_loc1_.k : _loc1_.k;
-         aabb.maxZ = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + this.§_-3D§.z * _loc4_;
+         aabb.maxZ = this.hs.x * _loc2_ + this.hs.y * _loc3_ + this.hs.z * _loc4_;
          aabb.minZ = -aabb.maxZ;
          aabb.minX += _loc1_.d;
          aabb.maxX += _loc1_.d;
@@ -57,13 +57,13 @@ package alternativa.physics.collision.primitives
             return this;
          }
          super.copyFrom(_loc2_);
-         this.§_-3D§.copy(_loc2_.§_-3D§);
+         this.hs.copy(_loc2_.hs);
          return this;
       }
       
       override protected function createPrimitive() : CollisionPrimitive
       {
-         return new CollisionBox(this.§_-3D§,collisionGroup);
+         return new CollisionBox(this.hs,collisionGroup);
       }
       
       override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
@@ -84,15 +84,15 @@ package alternativa.physics.collision.primitives
          _loc11_ = transform.c * param2.x + transform.g * param2.y + transform.k * param2.z;
          if(_loc9_ < param3 && _loc9_ > -param3)
          {
-            if(_loc12_ < -this.§_-3D§.x || _loc12_ > this.§_-3D§.x)
+            if(_loc12_ < -this.hs.x || _loc12_ > this.hs.x)
             {
                return -1;
             }
          }
          else
          {
-            _loc7_ = (-this.§_-3D§.x - _loc12_) / _loc9_;
-            _loc8_ = (this.§_-3D§.x - _loc12_) / _loc9_;
+            _loc7_ = (-this.hs.x - _loc12_) / _loc9_;
+            _loc8_ = (this.hs.x - _loc12_) / _loc9_;
             if(_loc7_ < _loc8_)
             {
                if(_loc7_ > _loc5_)
@@ -126,15 +126,15 @@ package alternativa.physics.collision.primitives
          }
          if(_loc10_ < param3 && _loc10_ > -param3)
          {
-            if(_loc13_ < -this.§_-3D§.y || _loc13_ > this.§_-3D§.y)
+            if(_loc13_ < -this.hs.y || _loc13_ > this.hs.y)
             {
                return -1;
             }
          }
          else
          {
-            _loc7_ = (-this.§_-3D§.y - _loc13_) / _loc10_;
-            _loc8_ = (this.§_-3D§.y - _loc13_) / _loc10_;
+            _loc7_ = (-this.hs.y - _loc13_) / _loc10_;
+            _loc8_ = (this.hs.y - _loc13_) / _loc10_;
             if(_loc7_ < _loc8_)
             {
                if(_loc7_ > _loc5_)
@@ -168,15 +168,15 @@ package alternativa.physics.collision.primitives
          }
          if(_loc11_ < param3 && _loc11_ > -param3)
          {
-            if(_loc14_ < -this.§_-3D§.z || _loc14_ > this.§_-3D§.z)
+            if(_loc14_ < -this.hs.z || _loc14_ > this.hs.z)
             {
                return -1;
             }
          }
          else
          {
-            _loc7_ = (-this.§_-3D§.z - _loc14_) / _loc11_;
-            _loc8_ = (this.§_-3D§.z - _loc14_) / _loc11_;
+            _loc7_ = (-this.hs.z - _loc14_) / _loc11_;
+            _loc8_ = (this.hs.z - _loc14_) / _loc11_;
             if(_loc7_ < _loc8_)
             {
                if(_loc7_ > _loc5_)
@@ -219,7 +219,7 @@ package alternativa.physics.collision.primitives
       
       override public function toString() : String
       {
-         return "[CollisionBox hs=" + this.§_-3D§ + "]";
+         return "[CollisionBox hs=" + this.hs + "]";
       }
    }
 }

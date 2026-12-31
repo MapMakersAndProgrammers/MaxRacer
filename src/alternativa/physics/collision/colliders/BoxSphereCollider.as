@@ -40,7 +40,7 @@ package alternativa.physics.collision.colliders
          _loc4_.transform.getAxis(3,this.§_-2r§);
          _loc5_.transform.getAxis(3,this.§_-JT§);
          _loc5_.transform.transformPointTransposed(this.§_-2r§,this.§_-70§);
-         var _loc6_:Vector3 = _loc5_.§_-3D§;
+         var _loc6_:Vector3 = _loc5_.hs;
          var _loc7_:Number = _loc6_.x + _loc4_.r;
          var _loc8_:Number = _loc6_.y + _loc4_.r;
          var _loc9_:Number = _loc6_.z + _loc4_.r;
@@ -117,7 +117,7 @@ package alternativa.physics.collision.colliders
          _loc3_.transform.getAxis(3,this.§_-2r§);
          _loc4_.transform.getAxis(3,this.§_-JT§);
          _loc4_.transform.transformPointTransposed(this.§_-2r§,this.§_-70§);
-         var _loc5_:Vector3 = _loc4_.§_-3D§;
+         var _loc5_:Vector3 = _loc4_.hs;
          var _loc6_:Number = _loc5_.x + _loc3_.r;
          var _loc7_:Number = _loc5_.y + _loc3_.r;
          var _loc8_:Number = _loc5_.z + _loc3_.r;
