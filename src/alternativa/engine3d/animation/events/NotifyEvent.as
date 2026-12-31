@@ -6,11 +6,11 @@ package alternativa.engine3d.animation.events
    public class NotifyEvent extends Event
    {
       
-      public static const §_-7P§:String = "notify";
+      public static const NOTIFY:String = "notify";
       
       public function NotifyEvent(param1:AnimationNotify)
       {
-         super(§_-7P§);
+         super(NOTIFY);
       }
       
       public function get notify() : AnimationNotify

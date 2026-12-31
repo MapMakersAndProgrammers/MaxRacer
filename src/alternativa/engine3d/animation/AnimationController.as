@@ -104,7 +104,7 @@ package alternativa.engine3d.animation
          var _loc5_:AnimationNotify = this.nearestNotifyers;
          while(_loc5_ != null)
          {
-            if(_loc5_.willTrigger(NotifyEvent.§_-7P§))
+            if(_loc5_.willTrigger(NotifyEvent.NOTIFY))
             {
                _loc5_.dispatchEvent(new NotifyEvent(_loc5_));
             }
