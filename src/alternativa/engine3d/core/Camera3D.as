@@ -472,7 +472,7 @@ package alternativa.engine3d.core
                   {
                      if(_loc8_ != this.shadowCaster)
                      {
-                        _loc8_.§_-NY§(this,_loc3_);
+                        _loc8_.calcLightMatrix(this,_loc3_);
                      }
                   }
                }
@@ -496,24 +496,24 @@ package alternativa.engine3d.core
                      _loc9_.§_-LT§[2] = 0;
                      _loc9_.cameraMatrix.transformVectors(_loc9_.§_-LT§,_loc9_.§_-LT§);
                      _loc9_.cameraMatrix.append(cameraMatrix);
-                     _loc9_.§_-Au§[0] = 0;
-                     _loc9_.§_-Au§[1] = 0;
-                     _loc9_.§_-Au§[2] = 0;
-                     _loc9_.cameraMatrix.transformVectors(_loc9_.§_-Au§,_loc9_.§_-Au§);
+                     _loc9_.cameraCoords[0] = 0;
+                     _loc9_.cameraCoords[1] = 0;
+                     _loc9_.cameraCoords[2] = 0;
+                     _loc9_.cameraMatrix.transformVectors(_loc9_.cameraCoords,_loc9_.cameraCoords);
                   }
                }
                if(this.shadowCaster != null)
                {
-                  _loc10_ = int(this.shadowCaster.§_-B1§ - 1);
+                  _loc10_ = int(this.shadowCaster.numSplits - 1);
                   while(_loc10_ >= 0)
                   {
                      this.shadowCaster.update(this,_loc3_,this.view._context3d,_loc10_);
-                     if(_loc10_ < this.shadowCaster.§_-B1§ - 1)
+                     if(_loc10_ < this.shadowCaster.numSplits - 1)
                      {
                         this.view._context3d.clear(0,0,0,1,1,0,Context3DClearMask.DEPTH);
                      }
-                     this.currentNearClipping = this.shadowCaster.§_-GG§;
-                     this.currentFarClipping = this.shadowCaster.§_-2S§;
+                     this.currentNearClipping = this.shadowCaster.currentSplitNear;
+                     this.currentFarClipping = this.shadowCaster.currentSplitFar;
                      this.projectionMatrixData[10] = this.currentFarClipping / (this.currentFarClipping - this.currentNearClipping);
                      this.projectionMatrixData[14] = -this.currentNearClipping * this.currentFarClipping / (this.currentFarClipping - this.currentNearClipping);
                      projectionMatrix.rawData = this.projectionMatrixData;

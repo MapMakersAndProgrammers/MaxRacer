@@ -601,7 +601,7 @@ package alternativa.engine3d.core
                _loc5_ = false;
                while(_loc3_ <= 23)
                {
-                  if(boundVertices[_loc3_] > param1.§_-Hd§)
+                  if(boundVertices[_loc3_] > param1.frustumMinZ)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -638,7 +638,7 @@ package alternativa.engine3d.core
                _loc5_ = false;
                while(_loc3_ <= 23)
                {
-                  if(boundVertices[_loc3_] < param1.§_-IG§)
+                  if(boundVertices[_loc3_] < param1.frustumMaxZ)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -675,7 +675,7 @@ package alternativa.engine3d.core
                _loc5_ = false;
                while(_loc3_ <= 21)
                {
-                  if(boundVertices[_loc3_] > param1.§_-Cu§)
+                  if(boundVertices[_loc3_] > param1.frustumMinX)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -712,7 +712,7 @@ package alternativa.engine3d.core
                _loc5_ = false;
                while(_loc3_ <= 21)
                {
-                  if(boundVertices[_loc3_] < param1.§_-3f§)
+                  if(boundVertices[_loc3_] < param1.frustumMaxX)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -749,7 +749,7 @@ package alternativa.engine3d.core
                _loc5_ = false;
                while(_loc3_ <= 22)
                {
-                  if(boundVertices[_loc3_] > param1.§for§)
+                  if(boundVertices[_loc3_] > param1.frustumMinY)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -786,7 +786,7 @@ package alternativa.engine3d.core
                _loc5_ = false;
                while(_loc3_ <= 22)
                {
-                  if(boundVertices[_loc3_] < param1.§_-AU§)
+                  if(boundVertices[_loc3_] < param1.frustumMaxY)
                   {
                      _loc4_ = true;
                      if(_loc5_)

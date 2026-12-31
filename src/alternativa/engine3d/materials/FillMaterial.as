@@ -87,7 +87,7 @@ package alternativa.engine3d.materials
          var _loc4_:String = null;
          if(param3)
          {
-            _loc4_ = "Fmesh" + param1.shadowCaster.§_-Bs§();
+            _loc4_ = "Fmesh" + param1.shadowCaster.getKey();
          }
          else
          {
@@ -122,8 +122,8 @@ package alternativa.engine3d.materials
          if(param3)
          {
             _loc9_ = param1.shadowCaster;
-            _loc4_ += _loc9_.§_-Ms§("v0",4);
-            _loc5_ = _loc9_.§_-Jt§("ft0","v0",0,1);
+            _loc4_ += _loc9_.attenuateVertexShader("v0",4);
+            _loc5_ = _loc9_.attenuateFragmentShader("ft0","v0",0,1);
             _loc5_ = _loc5_ + "mul ft0, ft0, fc0 \nmov oc, ft0";
          }
          else
@@ -153,7 +153,7 @@ package alternativa.engine3d.materials
       {
          var _loc5_:DirectionalLight = null;
          var _loc3_:Context3D = param2.view._context3d;
-         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§;
+         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow;
          _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
          if(this.§_-6Y§[3] < 1)
          {
@@ -168,14 +168,14 @@ package alternativa.engine3d.materials
          if(_loc4_)
          {
             _loc5_ = param2.shadowCaster;
-            _loc5_.§_-Jn§(_loc3_,param1,4,0,1);
+            _loc5_.attenuateProgramSetup(_loc3_,param1,4,0,1);
          }
          _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,this.§_-6Y§,1);
          _loc3_.setCulling(Context3DTriangleFace.FRONT);
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
          if(_loc4_)
          {
-            _loc5_.§_-FY§(_loc3_,0);
+            _loc5_.attenuateProgramClean(_loc3_,0);
          }
          if(this.§_-6Y§[3] < 1)
          {

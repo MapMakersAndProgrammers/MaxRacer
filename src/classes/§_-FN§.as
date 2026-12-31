@@ -36,7 +36,7 @@ package classes
    public class §_-FN§ extends EventDispatcher
    {
       
-      private static var §_-OC§:§_-3k§;
+      private static var debugMaterial:§_-3k§;
       
       private static var debugMaterial2:§_-3k§;
       
@@ -85,9 +85,9 @@ package classes
          super();
          this.view = param1;
          this.info = param2;
-         if(§_-OC§ == null)
+         if(debugMaterial == null)
          {
-            §_-OC§ = new §_-3k§(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
+            debugMaterial = new §_-3k§(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
             debugMaterial2 = new §_-3k§(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,65535),true));
          }
       }
@@ -254,7 +254,7 @@ package classes
          _loc6_.k = _loc5_[10];
          _loc6_.l = _loc5_[14];
          _loc3_.transform.copy(_loc6_);
-         var _loc7_:Mesh = new Box(_loc2_.x * 2,_loc2_.y * 2,_loc2_.z * 2,1,1,1,false,false,§_-OC§);
+         var _loc7_:Mesh = new Box(_loc2_.x * 2,_loc2_.y * 2,_loc2_.z * 2,1,1,1,false,false,debugMaterial);
          _loc7_.matrix = _loc4_;
          this.§_-NK§.addChild(_loc7_);
          return _loc3_;

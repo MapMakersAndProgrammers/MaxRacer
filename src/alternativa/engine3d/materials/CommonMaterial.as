@@ -142,7 +142,7 @@ package alternativa.engine3d.materials
             return;
          }
          var _loc9_:Context3D = param2.view._context3d;
-         var _loc10_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§ && this.§_-JG§;
+         var _loc10_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.§_-JG§;
          _loc9_.setProgram(this.getMeshProgram(param2,_loc9_,_loc10_));
          if(this.opacity3D != null)
          {
@@ -165,13 +165,13 @@ package alternativa.engine3d.materials
          if(_loc10_)
          {
             _loc11_ = param2.shadowCaster;
-            _loc11_.§_-Jn§(_loc9_,param1,12,5,2);
+            _loc11_.attenuateProgramSetup(_loc9_,param1,12,5,2);
          }
          if(param2.numDirectionalLights > 0)
          {
             _loc12_ = param2.directionalLights[0];
             _loc13_ = param1.cameraMatrix.clone();
-            _loc13_.append(_loc12_.§_-3I§);
+            _loc13_.append(_loc12_.lightMatrix);
             _loc13_.invert();
             _loc14_ = _loc13_.deltaTransformVector(Vector3D.Z_AXIS);
             _loc14_.normalize();
@@ -225,7 +225,7 @@ package alternativa.engine3d.materials
          _loc9_.drawTriangles(param7,0,param8);
          if(_loc10_)
          {
-            _loc11_.§_-FY§(_loc9_,5);
+            _loc11_.attenuateProgramClean(_loc9_,5);
          }
          _loc9_.setVertexBufferAt(1,null);
          if(this.§_-Af§)
@@ -288,7 +288,7 @@ package alternativa.engine3d.materials
          }
          if(param2)
          {
-            _loc4_ += param3.§_-Jt§("ft5","v3",5,2);
+            _loc4_ += param3.attenuateFragmentShader("ft5","v3",5,2);
             if(§_-Cb§ == §_-Fh§)
             {
                return _loc4_ + "mov oc, ft5";
@@ -376,7 +376,7 @@ package alternativa.engine3d.materials
             return;
          }
          var _loc3_:Context3D = param2.view._context3d;
-         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§ && this.§_-JG§;
+         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.§_-JG§;
          _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
          if(this.opacity3D != null)
          {
@@ -398,7 +398,7 @@ package alternativa.engine3d.materials
          if(_loc4_)
          {
             _loc5_ = param2.shadowCaster;
-            _loc5_.§_-Jn§(_loc3_,param1,12,5,2);
+            _loc5_.attenuateProgramSetup(_loc3_,param1,12,5,2);
          }
          else
          {
@@ -408,7 +408,7 @@ package alternativa.engine3d.materials
          {
             _loc6_ = param2.directionalLights[0];
             _loc7_ = param1.cameraMatrix.clone();
-            _loc7_.append(_loc6_.§_-3I§);
+            _loc7_.append(_loc6_.lightMatrix);
             _loc7_.invert();
             _loc8_ = _loc7_.deltaTransformVector(Vector3D.Z_AXIS);
             _loc8_.normalize();
@@ -474,7 +474,7 @@ package alternativa.engine3d.materials
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
          if(_loc4_)
          {
-            _loc5_.§_-FY§(_loc3_,5);
+            _loc5_.attenuateProgramClean(_loc3_,5);
          }
          param2.view.§_-2d§(7);
          _loc3_.setVertexBufferAt(1,null);
@@ -516,7 +516,7 @@ package alternativa.engine3d.materials
          }
          if(param3)
          {
-            _loc5_ += _loc4_.§_-Ms§("v3",12);
+            _loc5_ += _loc4_.attenuateVertexShader("v3",12);
          }
          if(this.§_-7D§ != null)
          {

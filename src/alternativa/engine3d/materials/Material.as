@@ -62,7 +62,7 @@ package alternativa.engine3d.materials
          }
          _loc4_.setProgram(_loc6_);
          this.§_-4U§(_loc4_,param1);
-         _loc4_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,param3.§_-Fi§,1);
+         _loc4_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,param3.options,1);
          param2.view.§_-2d§(0);
          _loc4_.setCulling(Context3DTriangleFace.BACK);
          _loc4_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);

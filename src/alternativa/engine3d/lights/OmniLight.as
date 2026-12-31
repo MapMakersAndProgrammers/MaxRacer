@@ -12,19 +12,19 @@ package alternativa.engine3d.lights
    public class OmniLight extends Light3D
    {
       
-      public var §_-23§:Number;
+      public var strength:Number;
       
       public var color:int;
       
       alternativa3d var §_-LT§:Vector.<Number> = new Vector.<Number>(3);
       
-      alternativa3d var §_-Au§:Vector.<Number> = new Vector.<Number>(3);
+      alternativa3d var cameraCoords:Vector.<Number> = new Vector.<Number>(3);
       
-      alternativa3d var §_-De§:CubeTexture;
+      alternativa3d var shadowMap:CubeTexture;
       
       alternativa3d var §_-Md§:Vector.<Camera3D> = new Vector.<Camera3D>();
       
-      public var §_-JX§:Number;
+      public var radius:Number;
       
       alternativa3d var §_-Gb§:int;
       
@@ -32,19 +32,19 @@ package alternativa.engine3d.lights
       {
          super();
          this.color = param1;
-         this.§_-JX§ = param2;
-         this.§_-23§ = param3;
+         this.radius = param2;
+         this.strength = param3;
       }
       
       public function §_-Mq§(param1:Context3D, param2:int) : void
       {
          var _loc4_:Camera3D = null;
          this.§_-Gb§ = param2;
-         this.§_-De§ = param1.createCubeTexture(param2,Context3DTextureFormat.BGRA,true);
+         this.shadowMap = param1.createCubeTexture(param2,Context3DTextureFormat.BGRA,true);
          var _loc3_:int = 0;
          while(_loc3_ < 6)
          {
-            _loc4_ = new Camera3D(1,this.§_-JX§);
+            _loc4_ = new Camera3D(1,this.radius);
             _loc4_.fov = 1.910633237;
             _loc4_.view = new View(param1,param2,param2);
             this.§_-Md§[_loc3_] = _loc4_;
@@ -68,7 +68,7 @@ package alternativa.engine3d.lights
       
       override public function toString() : String
       {
-         return "[OmniLight radius:" + this.§_-JX§ + "]";
+         return "[OmniLight radius:" + this.radius + "]";
       }
       
       public function render(param1:Context3D) : void
@@ -76,7 +76,7 @@ package alternativa.engine3d.lights
          var _loc2_:int = 0;
          while(_loc2_ < 6)
          {
-            param1.setRenderToTexture(this.§_-De§,true,0,_loc2_);
+            param1.setRenderToTexture(this.shadowMap,true,0,_loc2_);
             this.§_-Md§[_loc2_].renderToOmniShadowMap();
             _loc2_++;
          }

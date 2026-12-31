@@ -59,7 +59,7 @@ package alternativa.engine3d.materials
             return;
          }
          var _loc3_:Context3D = param2.view._context3d;
-         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§;
+         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow;
          if(this.transparent)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
@@ -77,7 +77,7 @@ package alternativa.engine3d.materials
             if(_loc4_)
             {
                _loc5_ = param2.shadowCaster;
-               _loc5_.§_-Jn§(_loc3_,param1,4,1,0);
+               _loc5_.attenuateProgramSetup(_loc3_,param1,4,1,0);
             }
          }
          else
@@ -107,7 +107,7 @@ package alternativa.engine3d.materials
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
          if(_loc4_)
          {
-            _loc5_.§_-FY§(_loc3_,1);
+            _loc5_.attenuateProgramClean(_loc3_,1);
          }
          _loc3_.setVertexBufferAt(1,null);
          _loc3_.setTextureAt(0,null);
@@ -131,8 +131,8 @@ package alternativa.engine3d.materials
          if(param3)
          {
             _loc9_ = param1.shadowCaster;
-            _loc4_ += _loc9_.§_-Ms§("v1",4);
-            _loc5_ += _loc9_.§_-Jt§("ft1","v1",1,0);
+            _loc4_ += _loc9_.attenuateVertexShader("v1",4);
+            _loc5_ += _loc9_.attenuateFragmentShader("ft1","v1",1,0);
             _loc5_ = _loc5_ + "mul ft0, ft1, ft0 \nmov oc, ft0";
          }
          else

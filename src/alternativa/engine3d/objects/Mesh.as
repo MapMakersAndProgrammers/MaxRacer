@@ -222,7 +222,7 @@ package alternativa.engine3d.objects
             return;
          }
          this.material.update(_loc3_);
-         param2.§_-6N§(_loc3_);
+         param2.predraw(_loc3_);
          this.material.§_-Le§(this,param1,param2);
       }
       
@@ -244,11 +244,11 @@ package alternativa.engine3d.objects
          var _loc6_:int = 0;
          for each(_loc7_ in param1.omniLights)
          {
-            inverseCameraMatrix.transformVectors(_loc7_.§_-Au§,§_-0S§);
+            inverseCameraMatrix.transformVectors(_loc7_.cameraCoords,§_-0S§);
             _loc8_ = §_-0S§[0];
             _loc9_ = §_-0S§[1];
             _loc10_ = §_-0S§[2];
-            if(_loc8_ + _loc7_.§_-JX§ > boundMinX && _loc8_ - _loc7_.§_-JX§ < boundMaxX && _loc9_ + _loc7_.§_-JX§ > boundMinY && _loc9_ - _loc7_.§_-JX§ < boundMaxY && _loc10_ + _loc7_.§_-JX§ > boundMinZ && _loc10_ - _loc7_.§_-JX§ < boundMaxZ)
+            if(_loc8_ + _loc7_.radius > boundMinX && _loc8_ - _loc7_.radius < boundMaxX && _loc9_ + _loc7_.radius > boundMinY && _loc9_ - _loc7_.radius < boundMaxY && _loc10_ + _loc7_.radius > boundMinZ && _loc10_ - _loc7_.radius < boundMaxZ)
             {
                var _loc13_:Number;
                this.§_-KL§[_loc13_ = this.§_-JU§++] = _loc8_;
@@ -257,7 +257,7 @@ package alternativa.engine3d.objects
                var _loc15_:Number;
                this.§_-KL§[_loc15_ = this.§_-JU§++] = _loc10_;
                var _loc16_:Number;
-               this.§_-KL§[_loc16_ = this.§_-JU§++] = 1 / _loc7_.§_-JX§ / _loc5_;
+               this.§_-KL§[_loc16_ = this.§_-JU§++] = 1 / _loc7_.radius / _loc5_;
                var _loc17_:Number;
                this.§_-KL§[_loc17_ = this.§_-JU§++] = (_loc7_.color >> 16 & 0xFF) / 255;
                var _loc18_:Number;
@@ -265,7 +265,7 @@ package alternativa.engine3d.objects
                var _loc19_:Number;
                this.§_-KL§[_loc19_ = this.§_-JU§++] = (_loc7_.color & 0xFF) / 255;
                var _loc20_:Number;
-               this.§_-KL§[_loc20_ = this.§_-JU§++] = _loc7_.§_-23§;
+               this.§_-KL§[_loc20_ = this.§_-JU§++] = _loc7_.strength;
                var _loc21_:Number;
                this.§_-KL§[_loc21_ = this.§_-JU§++] = _loc7_.§_-LT§[0];
                var _loc22_:Number;
@@ -273,7 +273,7 @@ package alternativa.engine3d.objects
                var _loc23_:Number;
                this.§_-KL§[_loc23_ = this.§_-JU§++] = _loc7_.§_-LT§[2];
                var _loc24_:Number;
-               this.§_-KL§[_loc24_ = this.§_-JU§++] = 255 / _loc7_.§_-JX§ / _loc7_.§_-JX§;
+               this.§_-KL§[_loc24_ = this.§_-JU§++] = 255 / _loc7_.radius / _loc7_.radius;
                this.omniLights[_loc6_] = _loc7_;
                if(++_loc6_ >= 7)
                {

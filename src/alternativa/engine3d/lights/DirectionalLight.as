@@ -18,59 +18,59 @@ package alternativa.engine3d.lights
    public class DirectionalLight extends Light3D
    {
       
-      private static var §_-Of§:Texture;
+      private static var dummy:Texture;
       
       public static var §_-K9§:Boolean = false;
       
-      public var §_-4h§:Number = 1;
+      public var shadowLambda:Number = 1;
       
       private var far:Number;
       
-      public var §_-2W§:GridMaterial;
+      public var debugShadowMaterial:GridMaterial;
       
-      private var §_-De§:Texture;
+      private var shadowMap:Texture;
       
-      public var §_-Fi§:Vector.<Number> = Vector.<Number>([0.007,10000,1,0]);
+      public var options:Vector.<Number> = Vector.<Number>([0.007,10000,1,0]);
       
-      public var §_-OC§:TextureMaterial;
+      public var debugMaterial:TextureMaterial;
       
       private var near:Number;
       
-      alternativa3d var § for§:Boolean = false;
+      alternativa3d var currentSplitHaveShadow:Boolean = false;
       
-      public var §_-4b§:Boolean = false;
+      public var useSingle:Boolean = false;
       
-      alternativa3d var §_-2S§:Number;
+      alternativa3d var currentSplitFar:Number;
       
-      public var §_-B1§:uint;
+      public var numSplits:uint;
       
-      alternativa3d var §_-Bt§:Matrix3D = new Matrix3D();
+      alternativa3d var uvMatrix:Matrix3D = new Matrix3D();
       
       private var _width:uint;
       
-      alternativa3d var §_-Cu§:Number;
+      alternativa3d var frustumMinX:Number;
       
-      alternativa3d var §for§:Number;
+      alternativa3d var frustumMinY:Number;
       
-      alternativa3d var §_-Hd§:Number;
+      alternativa3d var frustumMinZ:Number;
       
       private var _height:uint;
       
-      public var §_-1r§:Boolean = false;
+      public var createTextures:Boolean = false;
       
-      alternativa3d var §_-BB§:Vector3D;
+      alternativa3d var globalVector:Vector3D;
       
       public var color:Vector.<Number> = Vector.<Number>([1,1,1,1]);
       
-      alternativa3d var §_-GG§:Number;
+      alternativa3d var currentSplitNear:Number;
       
-      alternativa3d var §_-3f§:Number;
+      alternativa3d var frustumMaxX:Number;
       
-      alternativa3d var §_-AU§:Number;
+      alternativa3d var frustumMaxY:Number;
       
-      alternativa3d var §_-IG§:Number;
+      alternativa3d var frustumMaxZ:Number;
       
-      alternativa3d var §_-3I§:Matrix3D = new Matrix3D();
+      alternativa3d var lightMatrix:Matrix3D = new Matrix3D();
       
       public function DirectionalLight(param1:uint, param2:uint, param3:Number, param4:Number, param5:uint = 4)
       {
@@ -79,49 +79,49 @@ package alternativa.engine3d.lights
          this._height = param2;
          this.near = param3;
          this.far = param4;
-         this.§_-B1§ = param5;
+         this.numSplits = param5;
       }
       
-      alternativa3d function §_-Jn§(param1:Context3D, param2:Object3D, param3:uint, param4:uint, param5:uint) : void
+      alternativa3d function attenuateProgramSetup(param1:Context3D, param2:Object3D, param3:uint, param4:uint, param5:uint) : void
       {
          var _loc6_:Matrix3D = param2.cameraMatrix.clone();
-         _loc6_.append(this.§_-3I§);
-         param1.setTextureAt(param4,this.§_-De§);
+         _loc6_.append(this.lightMatrix);
+         param1.setTextureAt(param4,this.shadowMap);
          param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,param3,_loc6_,true);
-         if(this.§_-2W§ != null)
+         if(this.debugShadowMaterial != null)
          {
-            this.§_-2W§.§import§(param1,param5,param4);
+            this.debugShadowMaterial.§import§(param1,param5,param4);
          }
          else
          {
-            this.§_-Fi§[1] = -this.§_-Fi§[0];
-            param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param5,this.§_-Fi§,1);
+            this.options[1] = -this.options[0];
+            param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param5,this.options,1);
          }
       }
       
-      alternativa3d function §_-Bs§() : String
+      alternativa3d function getKey() : String
       {
-         return this.§_-2W§ != null ? "D" : "d" + (§_-K9§ ? "S" : "s");
+         return this.debugShadowMaterial != null ? "D" : "d" + (§_-K9§ ? "S" : "s");
       }
       
-      alternativa3d function §_-Jt§(param1:String, param2:String, param3:uint, param4:uint) : String
+      alternativa3d function attenuateFragmentShader(param1:String, param2:String, param3:uint, param4:uint) : String
       {
-         if(this.§_-2W§ != null)
+         if(this.debugShadowMaterial != null)
          {
-            return this.§_-2W§.§_-C8§(param1,param2,param4,param3);
+            return this.debugShadowMaterial.§_-C8§(param1,param2,param4,param3);
          }
          if(§_-K9§)
          {
-            return "tex " + param1 + ", " + param2 + ", fs" + param3.toString() + " <2d," + (this.§_-4b§ ? "single," : "") + "clamp, nearest> \n";
+            return "tex " + param1 + ", " + param2 + ", fs" + param3.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp, nearest> \n";
          }
-         return "tex " + param1 + ", " + param2 + ", fs" + param3.toString() + " <2d," + (this.§_-4b§ ? "single," : "") + "clamp,linear> \n" + "mul " + param1 + ".z, " + param2 + ".z, fc" + param4.toString() + ".y \n" + "exp " + param1 + ".z, " + param1 + ".z \n" + "mul " + param1 + ".z, " + param1 + ".x, " + param1 + ".z \n" + "sat " + param1 + ".z, " + param1 + ".z \n" + "mov " + param1 + ", " + param1 + ".zzzz \n";
+         return "tex " + param1 + ", " + param2 + ", fs" + param3.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp,linear> \n" + "mul " + param1 + ".z, " + param2 + ".z, fc" + param4.toString() + ".y \n" + "exp " + param1 + ".z, " + param1 + ".z \n" + "mul " + param1 + ".z, " + param1 + ".x, " + param1 + ".z \n" + "sat " + param1 + ".z, " + param1 + ".z \n" + "mov " + param1 + ", " + param1 + ".zzzz \n";
       }
       
-      alternativa3d function §_-FY§(param1:Context3D, param2:uint) : void
+      alternativa3d function attenuateProgramClean(param1:Context3D, param2:uint) : void
       {
       }
       
-      alternativa3d function §_-Ms§(param1:String, param2:uint, param3:String = "va0") : String
+      alternativa3d function attenuateVertexShader(param1:String, param2:uint, param3:String = "va0") : String
       {
          return "dp4 " + param1 + ".x, " + param3 + ", vc" + param2 + " \n" + "dp4 " + param1 + ".y, " + param3 + ", vc" + (param2 + 1) + " \n" + "dp4 " + param1 + ".z, " + param3 + ", vc" + (param2 + 2) + " \n" + "dp4 " + param1 + ".w, " + param3 + ", vc" + (param2 + 3) + " \n";
       }
@@ -137,7 +137,7 @@ package alternativa.engine3d.lights
             _loc5_.composeMatrix();
             cameraMatrix.append(_loc5_.cameraMatrix);
          }
-         this.§_-BB§ = cameraMatrix.deltaTransformVector(Vector3D.Z_AXIS);
+         this.globalVector = cameraMatrix.deltaTransformVector(Vector3D.Z_AXIS);
          cameraMatrix.invert();
          var _loc6_:Number = param1.view._width / 2 / param1.focalLength;
          var _loc7_:Number = param1.view._height / 2 / param1.focalLength;
@@ -149,18 +149,18 @@ package alternativa.engine3d.lights
          var _loc10_:Vector3D = new Vector3D();
          var _loc11_:Number = param1.nearClipping < this.near ? this.near : param1.nearClipping;
          var _loc12_:Number = param1.farClipping < this.far ? param1.farClipping : this.far;
-         this.§_-Cu§ = Number.MAX_VALUE;
-         this.§for§ = Number.MAX_VALUE;
-         this.§_-Hd§ = Number.MAX_VALUE;
-         this.§_-3f§ = -Number.MAX_VALUE;
-         this.§_-AU§ = -Number.MAX_VALUE;
-         this.§_-IG§ = -Number.MAX_VALUE;
-         var _loc13_:Number = param4 / this.§_-B1§;
-         var _loc14_:Number = this.§_-4h§ * _loc11_ * Math.pow(_loc12_ / _loc11_,_loc13_) + (1 - this.§_-4h§) * (_loc11_ + _loc13_ * (_loc12_ - _loc11_));
-         var _loc15_:Number = (param4 + 1) / this.§_-B1§;
-         var _loc16_:Number = this.§_-4h§ * _loc11_ * Math.pow(_loc12_ / _loc11_,_loc15_) + (1 - this.§_-4h§) * (_loc11_ + _loc15_ * (_loc12_ - _loc11_));
-         this.§_-GG§ = _loc14_;
-         this.§_-2S§ = _loc16_;
+         this.frustumMinX = Number.MAX_VALUE;
+         this.frustumMinY = Number.MAX_VALUE;
+         this.frustumMinZ = Number.MAX_VALUE;
+         this.frustumMaxX = -Number.MAX_VALUE;
+         this.frustumMaxY = -Number.MAX_VALUE;
+         this.frustumMaxZ = -Number.MAX_VALUE;
+         var _loc13_:Number = param4 / this.numSplits;
+         var _loc14_:Number = this.shadowLambda * _loc11_ * Math.pow(_loc12_ / _loc11_,_loc13_) + (1 - this.shadowLambda) * (_loc11_ + _loc13_ * (_loc12_ - _loc11_));
+         var _loc15_:Number = (param4 + 1) / this.numSplits;
+         var _loc16_:Number = this.shadowLambda * _loc11_ * Math.pow(_loc12_ / _loc11_,_loc15_) + (1 - this.shadowLambda) * (_loc11_ + _loc15_ * (_loc12_ - _loc11_));
+         this.currentSplitNear = _loc14_;
+         this.currentSplitFar = _loc16_;
          projectionMatrix.identity();
          projectionMatrix.append(param1.globalMatrix);
          projectionMatrix.append(cameraMatrix);
@@ -182,60 +182,60 @@ package alternativa.engine3d.lights
                _loc10_.z = _loc16_;
             }
             _loc9_ = projectionMatrix.transformVector(_loc10_);
-            if(_loc9_.x < this.§_-Cu§)
+            if(_loc9_.x < this.frustumMinX)
             {
-               this.§_-Cu§ = _loc9_.x;
+               this.frustumMinX = _loc9_.x;
             }
-            else if(_loc9_.x > this.§_-3f§)
+            else if(_loc9_.x > this.frustumMaxX)
             {
-               this.§_-3f§ = _loc9_.x;
+               this.frustumMaxX = _loc9_.x;
             }
-            if(_loc9_.y < this.§for§)
+            if(_loc9_.y < this.frustumMinY)
             {
-               this.§for§ = _loc9_.y;
+               this.frustumMinY = _loc9_.y;
             }
-            else if(_loc9_.y > this.§_-AU§)
+            else if(_loc9_.y > this.frustumMaxY)
             {
-               this.§_-AU§ = _loc9_.y;
+               this.frustumMaxY = _loc9_.y;
             }
-            if(_loc9_.z > this.§_-IG§)
+            if(_loc9_.z > this.frustumMaxZ)
             {
-               this.§_-IG§ = _loc9_.z;
+               this.frustumMaxZ = _loc9_.z;
             }
             _loc17_++;
          }
-         this.§_-Hd§ = 0;
+         this.frustumMinZ = 0;
          var _loc18_:Number = 1 / this._width;
          var _loc19_:Vector.<Number> = new Vector.<Number>(16);
-         _loc19_[0] = 2 / (this.§_-3f§ - this.§_-Cu§);
-         _loc19_[5] = 2 / (this.§_-AU§ - this.§for§);
-         _loc19_[10] = 1 / (this.§_-IG§ - this.§_-Hd§);
-         _loc19_[12] = -0.5 * (this.§_-3f§ + this.§_-Cu§) * _loc19_[0];
-         _loc19_[13] = -0.5 * (this.§_-AU§ + this.§for§) * _loc19_[5];
-         _loc19_[14] = -this.§_-Hd§ / (this.§_-IG§ - this.§_-Hd§);
+         _loc19_[0] = 2 / (this.frustumMaxX - this.frustumMinX);
+         _loc19_[5] = 2 / (this.frustumMaxY - this.frustumMinY);
+         _loc19_[10] = 1 / (this.frustumMaxZ - this.frustumMinZ);
+         _loc19_[12] = -0.5 * (this.frustumMaxX + this.frustumMinX) * _loc19_[0];
+         _loc19_[13] = -0.5 * (this.frustumMaxY + this.frustumMinY) * _loc19_[5];
+         _loc19_[14] = -this.frustumMinZ / (this.frustumMaxZ - this.frustumMinZ);
          _loc19_[15] = 1;
          projectionMatrix.rawData = _loc19_;
-         _loc19_[0] = 1 / (this.§_-3f§ - this.§_-Cu§);
-         if(this.§_-4b§)
+         _loc19_[0] = 1 / (this.frustumMaxX - this.frustumMinX);
+         if(this.useSingle)
          {
-            _loc19_[5] = 1 / (this.§_-AU§ - this.§for§);
+            _loc19_[5] = 1 / (this.frustumMaxY - this.frustumMinY);
          }
          else
          {
-            _loc19_[5] = -1 / (this.§_-AU§ - this.§for§);
+            _loc19_[5] = -1 / (this.frustumMaxY - this.frustumMinY);
          }
-         _loc19_[12] = 0.5 - 0.5 * (this.§_-3f§ + this.§_-Cu§) * _loc19_[0];
-         _loc19_[13] = 0.5 - 0.5 * (this.§_-AU§ + this.§for§) * _loc19_[5];
-         this.§_-Bt§ = new Matrix3D(_loc19_);
-         this.§_-3I§.identity();
-         this.§_-3I§.append(param1.globalMatrix);
-         this.§_-3I§.append(cameraMatrix);
-         this.§_-3I§.append(this.§_-Bt§);
-         if(this.§_-2W§ != null)
+         _loc19_[12] = 0.5 - 0.5 * (this.frustumMaxX + this.frustumMinX) * _loc19_[0];
+         _loc19_[13] = 0.5 - 0.5 * (this.frustumMaxY + this.frustumMinY) * _loc19_[5];
+         this.uvMatrix = new Matrix3D(_loc19_);
+         this.lightMatrix.identity();
+         this.lightMatrix.append(param1.globalMatrix);
+         this.lightMatrix.append(cameraMatrix);
+         this.lightMatrix.append(this.uvMatrix);
+         if(this.debugShadowMaterial != null)
          {
-            this.§_-2W§.update(param3);
+            this.debugShadowMaterial.update(param3);
          }
-         this.§ for§ = false;
+         this.currentSplitHaveShadow = false;
          var _loc20_:int = getTimer();
          if(_loc5_ != this && _loc5_.visible && _loc5_.useShadows)
          {
@@ -246,13 +246,13 @@ package alternativa.engine3d.lights
                _loc5_.drawInShadowMap(param1,this);
             }
          }
-         if(this.§ for§)
+         if(this.currentSplitHaveShadow)
          {
             param3.setRenderToBackBuffer();
          }
       }
       
-      alternativa3d function §_-NY§(param1:Camera3D, param2:Object3D) : void
+      alternativa3d function calcLightMatrix(param1:Camera3D, param2:Object3D) : void
       {
          composeMatrix();
          var _loc3_:Object3D = this;
@@ -262,40 +262,40 @@ package alternativa.engine3d.lights
             _loc3_.composeMatrix();
             cameraMatrix.append(_loc3_.cameraMatrix);
          }
-         this.§_-BB§ = cameraMatrix.deltaTransformVector(Vector3D.Z_AXIS);
+         this.globalVector = cameraMatrix.deltaTransformVector(Vector3D.Z_AXIS);
          cameraMatrix.invert();
-         this.§_-3I§.identity();
-         this.§_-3I§.append(param1.globalMatrix);
-         this.§_-3I§.append(cameraMatrix);
+         this.lightMatrix.identity();
+         this.lightMatrix.append(param1.globalMatrix);
+         this.lightMatrix.append(cameraMatrix);
       }
       
-      alternativa3d function §_-6N§(param1:Context3D) : void
+      alternativa3d function predraw(param1:Context3D) : void
       {
          var _loc2_:Number = NaN;
-         if(!this.§ for§)
+         if(!this.currentSplitHaveShadow)
          {
-            if(this.§_-1r§ || this.§_-De§ == null)
+            if(this.createTextures || this.shadowMap == null)
             {
-               if(this.§_-4b§)
+               if(this.useSingle)
                {
-                  this.§_-De§ = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
+                  this.shadowMap = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
                }
                else
                {
-                  this.§_-De§ = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
+                  this.shadowMap = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
                }
             }
-            param1.setRenderToTexture(this.§_-De§,true);
+            param1.setRenderToTexture(this.shadowMap,true);
             if(§_-K9§)
             {
                param1.clear(1,1,1);
             }
             else
             {
-               _loc2_ = Math.pow(2,this.§_-Fi§[0]);
+               _loc2_ = Math.pow(2,this.options[0]);
                param1.clear(_loc2_,_loc2_,_loc2_,1,1);
             }
-            this.§ for§ = true;
+            this.currentSplitHaveShadow = true;
          }
       }
    }

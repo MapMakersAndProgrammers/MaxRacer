@@ -66,7 +66,7 @@ package alternativa.engine3d.loaders.collada
                   oLight = new OmniLight(color,attenuationEnd);
                   if(extra != null)
                   {
-                     oLight.§_-23§ = §_-L§(extra.multiplier[0]);
+                     oLight.strength = §_-L§(extra.multiplier[0]);
                   }
                   light = oLight;
             }
