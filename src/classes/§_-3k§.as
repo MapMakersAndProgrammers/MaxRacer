@@ -38,7 +38,7 @@ package classes
          {
             if(§_-73§ == null)
             {
-               §_-73§ = §_-CT§(param1.§_-2m§,true);
+               §_-73§ = §_-CT§(param1.context3d,true);
             }
             this.transparent = true;
          }
@@ -46,7 +46,7 @@ package classes
          {
             if(§_-FM§ == null)
             {
-               §_-FM§ = §_-CT§(param1.§_-2m§,false);
+               §_-FM§ = §_-CT§(param1.context3d,false);
             }
             this.transparent = false;
          }
@@ -65,7 +65,7 @@ package classes
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc3_:Context3D = param2.view.§_-2m§;
+         var _loc3_:Context3D = param2.view.context3d;
          if(this.transparent)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);

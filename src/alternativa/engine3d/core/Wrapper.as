@@ -7,9 +7,9 @@ package alternativa.engine3d.core
    public class Wrapper
    {
       
-      alternativa3d static var §_-Cr§:Wrapper;
+      alternativa3d static var collector:Wrapper;
       
-      alternativa3d var §_-CC§:Vertex;
+      alternativa3d var vertex:Vertex;
       
       alternativa3d var next:Wrapper;
       
@@ -21,10 +21,10 @@ package alternativa.engine3d.core
       alternativa3d static function create() : Wrapper
       {
          var _loc1_:Wrapper = null;
-         if(alternativa3d::§_-Cr§ != null)
+         if(alternativa3d::collector != null)
          {
-            _loc1_ = alternativa3d::§_-Cr§;
-            §_-Cr§ = alternativa3d::§_-Cr§.next;
+            _loc1_ = alternativa3d::collector;
+            collector = alternativa3d::collector.next;
             _loc1_.next = null;
             return _loc1_;
          }
@@ -34,10 +34,10 @@ package alternativa.engine3d.core
       alternativa3d function create() : Wrapper
       {
          var _loc1_:Wrapper = null;
-         if(alternativa3d::§_-Cr§ != null)
+         if(alternativa3d::collector != null)
          {
-            _loc1_ = alternativa3d::§_-Cr§;
-            §_-Cr§ = alternativa3d::§_-Cr§.next;
+            _loc1_ = alternativa3d::collector;
+            collector = alternativa3d::collector.next;
             _loc1_.next = null;
             return _loc1_;
          }

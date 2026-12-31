@@ -46,7 +46,7 @@ package alternativa.engine3d.loaders.collada
          for each(_loc2_ in param1._vertices)
          {
             _loc2_.index = 0;
-            _loc2_.§_-H0§ = null;
+            _loc2_._attributes = null;
             _loc2_.value = null;
          }
       }

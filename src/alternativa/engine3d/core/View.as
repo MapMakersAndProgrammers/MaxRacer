@@ -9,40 +9,40 @@ package alternativa.engine3d.core
    public class View
    {
       
-      alternativa3d var §_-OJ§:Context3D;
+      alternativa3d var _context3d:Context3D;
       
       private var §_-CA§:int = 0;
       
-      alternativa3d var §_-Jx§:int;
+      alternativa3d var _height:int;
       
-      alternativa3d var §_-0V§:int;
+      alternativa3d var _width:int;
       
       alternativa3d var §_-Ba§:int;
       
-      public var §_-LK§:Number = 1;
+      public var backgroundAlpha:Number = 1;
       
-      public var §_-Mx§:int = 0;
+      public var backgroundColor:int = 0;
       
-      public var §_-DO§:uint = Context3DClearMask.ALL;
+      public var clearMask:uint = Context3DClearMask.ALL;
       
-      alternativa3d var §_-7w§:Object = new Object();
+      alternativa3d var cachedPrograms:Object = new Object();
       
       public function View(param1:Context3D, param2:int, param3:int, param4:int = 0, param5:Boolean = true)
       {
          super();
-         this.§_-OJ§ = param1;
+         this._context3d = param1;
          this.configureBackBuffer(param2,param3,param4,param5);
       }
       
-      public function get §_-2m§() : Context3D
+      public function get context3d() : Context3D
       {
-         return this.§_-OJ§;
+         return this._context3d;
       }
       
       public function configureBackBuffer(param1:int, param2:int, param3:int, param4:Boolean = true) : void
       {
-         this.§_-0V§ = param1;
-         this.§_-Jx§ = param2;
+         this._width = param1;
+         this._height = param2;
          if(param1 < 50)
          {
             param1 = 50;
@@ -51,7 +51,7 @@ package alternativa.engine3d.core
          {
             param2 = 50;
          }
-         this.§_-OJ§.configureBackBuffer(param1,param2,param3,param4);
+         this._context3d.configureBackBuffer(param1,param2,param3,param4);
          this.§_-Ba§ = param3;
       }
       
@@ -62,12 +62,12 @@ package alternativa.engine3d.core
       
       public function get width() : int
       {
-         return this.§_-0V§;
+         return this._width;
       }
       
       public function get height() : int
       {
-         return this.§_-Jx§;
+         return this._height;
       }
       
       public function §_-2d§(param1:int) : void
@@ -75,7 +75,7 @@ package alternativa.engine3d.core
          var _loc2_:int = param1;
          while(_loc2_ < this.§_-CA§)
          {
-            this.§_-OJ§.setTextureAt(_loc2_,null);
+            this._context3d.setTextureAt(_loc2_,null);
             _loc2_++;
          }
          this.§_-CA§ = param1;

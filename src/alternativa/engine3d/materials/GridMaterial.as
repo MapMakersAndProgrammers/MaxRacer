@@ -42,12 +42,12 @@ package alternativa.engine3d.materials
          this.§_-EL§ = param5;
       }
       
-      private function §_-8k§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc5_:Program3D = param1.context3dCachedPrograms["Gmesh"];
          if(_loc5_ == null)
          {
-            _loc5_ = this.§_-4S§(param1,param2,param3);
+            _loc5_ = this.initMeshProgram(param1,param2,param3);
             param1.context3dCachedPrograms["Gmesh"] = _loc5_;
          }
          return _loc5_;
@@ -85,24 +85,24 @@ package alternativa.engine3d.materials
       
       alternativa3d function §_-C8§(param1:String, param2:String, param3:uint, param4:uint) : String
       {
-         return this.§_-ME§(param1,param2,param3,param3,param3,param4);
+         return this.evaluateFragmentShader(param1,param2,param3,param3,param3,param4);
       }
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc3_:Context3D = param2.view.§_-OJ§;
+         var _loc3_:Context3D = param2.view._context3d;
          var _loc4_:Boolean = param1.useShadows && param2.numDirectionalLights > 0;
-         _loc3_.setProgram(this.§_-8k§(param2,_loc3_,_loc4_));
+         _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
          _loc3_.setVertexBufferAt(0,param1.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
          _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
-         this.§_-5-§(_loc3_,0,1,2,0);
+         this.evaluateProgramSetup(_loc3_,0,1,2,0);
          _loc3_.setCulling(Context3DTriangleFace.NONE);
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
          _loc3_.setVertexBufferAt(1,null);
       }
       
-      alternativa3d function §_-5-§(param1:Context3D, param2:uint, param3:uint, param4:uint, param5:uint) : void
+      alternativa3d function evaluateProgramSetup(param1:Context3D, param2:uint, param3:uint, param4:uint, param5:uint) : void
       {
          var _loc6_:Number = this.§_-EL§ * this.§_-8C§;
          var _loc7_:Number = this.§_-EL§ * this.§_-Nv§;
@@ -119,16 +119,16 @@ package alternativa.engine3d.materials
          param1.setTextureAt(param5,this.§_-K0§);
       }
       
-      alternativa3d function §_-ME§(param1:String, param2:String, param3:uint, param4:uint, param5:uint, param6:uint) : String
+      alternativa3d function evaluateFragmentShader(param1:String, param2:String, param3:uint, param4:uint, param5:uint, param6:uint) : String
       {
          return "mul " + param1 + ".x, " + param2 + ".x, fc" + param3.toString() + ".x \n" + "frc " + param1 + ".x, " + param1 + ".x \n" + "add " + param1 + ".x, " + param1 + ".x, fc" + param3.toString() + ".y \n" + "mul " + param1 + ".x, " + param1 + ".x, fc" + param3.toString() + ".z \n" + "mul " + param1 + ".y, " + param2 + ".y, fc" + param4.toString() + ".x \n" + "frc " + param1 + ".y, " + param1 + ".y \n" + "add " + param1 + ".y, " + param1 + ".y, fc" + param4.toString() + ".y \n" + "mul " + param1 + ".y, " + param1 + ".y, fc" + param4.toString() + ".z \n" + "mov " + param1 + ".zw, fc" + param5.toString() + ".zw \n" + "tex " + param1 + ", " + param1 + ", fs" + param6.toString() + " <2d, clamp, nearest, mipnone> \n";
       }
       
-      private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function initMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc5_:String = null;
          var _loc4_:String = "dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v0, va1 \n";
-         _loc5_ = this.§_-ME§("ft0","v0",0,1,2,0);
+         _loc5_ = this.evaluateFragmentShader("ft0","v0",0,1,2,0);
          if(param3)
          {
             _loc5_ += "mov oc, ft0";

@@ -57,11 +57,11 @@ package classes
          super();
          if(§_-Fe§ == null)
          {
-            §_-Fe§ = §_-o§(param1.§_-2m§);
+            §_-Fe§ = §_-o§(param1.context3d);
          }
          if(§_-7K§ == null)
          {
-            §_-7K§ = §_-BE§(param1.§_-2m§);
+            §_-7K§ = §_-BE§(param1.context3d);
          }
          this.§ in§ = param2;
          this.§_-6P§ = param3;
@@ -92,7 +92,7 @@ package classes
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc3_:Context3D = param2.view.§_-2m§;
+         var _loc3_:Context3D = param2.view.context3d;
          _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          if(this.§_-5x§ == null)
          {

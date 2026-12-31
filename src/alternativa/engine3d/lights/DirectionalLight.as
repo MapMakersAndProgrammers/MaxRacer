@@ -24,7 +24,7 @@ package alternativa.engine3d.lights
       
       public var §_-4h§:Number = 1;
       
-      private var §_-6w§:Number;
+      private var far:Number;
       
       public var §_-2W§:GridMaterial;
       
@@ -34,7 +34,7 @@ package alternativa.engine3d.lights
       
       public var §_-OC§:TextureMaterial;
       
-      private var §_-Cc§:Number;
+      private var near:Number;
       
       alternativa3d var § for§:Boolean = false;
       
@@ -46,7 +46,7 @@ package alternativa.engine3d.lights
       
       alternativa3d var §_-Bt§:Matrix3D = new Matrix3D();
       
-      private var §_-0V§:uint;
+      private var _width:uint;
       
       alternativa3d var §_-Cu§:Number;
       
@@ -54,7 +54,7 @@ package alternativa.engine3d.lights
       
       alternativa3d var §_-Hd§:Number;
       
-      private var §_-Jx§:uint;
+      private var _height:uint;
       
       public var §_-1r§:Boolean = false;
       
@@ -75,10 +75,10 @@ package alternativa.engine3d.lights
       public function DirectionalLight(param1:uint, param2:uint, param3:Number, param4:Number, param5:uint = 4)
       {
          super();
-         this.§_-0V§ = param1;
-         this.§_-Jx§ = param2;
-         this.§_-Cc§ = param3;
-         this.§_-6w§ = param4;
+         this._width = param1;
+         this._height = param2;
+         this.near = param3;
+         this.far = param4;
          this.§_-B1§ = param5;
       }
       
@@ -139,16 +139,16 @@ package alternativa.engine3d.lights
          }
          this.§_-BB§ = cameraMatrix.deltaTransformVector(Vector3D.Z_AXIS);
          cameraMatrix.invert();
-         var _loc6_:Number = param1.view.§_-0V§ / 2 / param1.focalLength;
-         var _loc7_:Number = param1.view.§_-Jx§ / 2 / param1.focalLength;
+         var _loc6_:Number = param1.view._width / 2 / param1.focalLength;
+         var _loc7_:Number = param1.view._height / 2 / param1.focalLength;
          var _loc8_:Vector.<Vector3D> = new Vector.<Vector3D>();
          _loc8_[0] = new Vector3D(-_loc6_,-_loc7_,0);
          _loc8_[1] = new Vector3D(_loc6_,-_loc7_,0);
          _loc8_[2] = new Vector3D(_loc6_,_loc7_,0);
          _loc8_[3] = new Vector3D(-_loc6_,_loc7_,0);
          var _loc10_:Vector3D = new Vector3D();
-         var _loc11_:Number = param1.nearClipping < this.§_-Cc§ ? this.§_-Cc§ : param1.nearClipping;
-         var _loc12_:Number = param1.farClipping < this.§_-6w§ ? param1.farClipping : this.§_-6w§;
+         var _loc11_:Number = param1.nearClipping < this.near ? this.near : param1.nearClipping;
+         var _loc12_:Number = param1.farClipping < this.far ? param1.farClipping : this.far;
          this.§_-Cu§ = Number.MAX_VALUE;
          this.§for§ = Number.MAX_VALUE;
          this.§_-Hd§ = Number.MAX_VALUE;
@@ -205,7 +205,7 @@ package alternativa.engine3d.lights
             _loc17_++;
          }
          this.§_-Hd§ = 0;
-         var _loc18_:Number = 1 / this.§_-0V§;
+         var _loc18_:Number = 1 / this._width;
          var _loc19_:Vector.<Number> = new Vector.<Number>(16);
          _loc19_[0] = 2 / (this.§_-3f§ - this.§_-Cu§);
          _loc19_[5] = 2 / (this.§_-AU§ - this.§for§);
@@ -278,11 +278,11 @@ package alternativa.engine3d.lights
             {
                if(this.§_-4b§)
                {
-                  this.§_-De§ = param1.createTexture(this.§_-0V§,this.§_-Jx§,Context3DTextureFormat.BGRA,true);
+                  this.§_-De§ = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
                }
                else
                {
-                  this.§_-De§ = param1.createTexture(this.§_-0V§,this.§_-Jx§,Context3DTextureFormat.BGRA,true);
+                  this.§_-De§ = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
                }
             }
             param1.setRenderToTexture(this.§_-De§,true);

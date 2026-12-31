@@ -127,7 +127,7 @@ package alternativa.engine3d.core
       {
          var _loc1_:Mesh = new Mesh();
          var _loc2_:Geometry = new Geometry();
-         _loc2_.§_-KW§(_loc2_.§_-1a§(-1,1,0,0,1),_loc2_.§_-1a§(1,1,0,1,1),_loc2_.§_-1a§(1,-1,0,1,0),_loc2_.§_-1a§(-1,-1,0,0,0));
+         _loc2_.addQuadFace(_loc2_.addVertex(-1,1,0,0,1),_loc2_.addVertex(1,1,0,1,1),_loc2_.addVertex(1,-1,0,1,0),_loc2_.addVertex(-1,-1,0,0,0));
          _loc1_.geometry = _loc2_;
          return _loc1_;
       }
@@ -153,8 +153,8 @@ package alternativa.engine3d.core
          }
          cameraMatrix.invert();
          var _loc3_:Vector3D = cameraMatrix.transformVector(param1);
-         var _loc4_:Number = this.view.§_-0V§ * 0.5;
-         var _loc5_:Number = this.view.§_-Jx§ * 0.5;
+         var _loc4_:Number = this.view._width * 0.5;
+         var _loc5_:Number = this.view._height * 0.5;
          this.focalLength = Math.sqrt(_loc4_ * _loc4_ + _loc5_ * _loc5_) / Math.tan(this.fov * 0.5);
          _loc3_.x = _loc3_.x * this.focalLength / _loc3_.z + _loc4_;
          _loc3_.y = _loc3_.y * this.focalLength / _loc3_.z + _loc5_;
@@ -402,8 +402,8 @@ package alternativa.engine3d.core
       
       alternativa3d function drawMaterial(param1:Material) : void
       {
-         planeMesh.geometry.update(this.view.§_-OJ§);
-         param1.update(this.view.§_-OJ§);
+         planeMesh.geometry.update(this.view._context3d);
+         param1.update(this.view._context3d);
          param1.drawMesh(planeMesh,this);
       }
       
@@ -421,24 +421,24 @@ package alternativa.engine3d.core
          var _loc10_:* = 0;
          this.numDraws = 0;
          this.numTriangles = 0;
-         if(this.view != null && this.view.§_-OJ§ != null)
+         if(this.view != null && this.view._context3d != null)
          {
-            this.context3dCachedPrograms = cachedContext3dCachedPrograms[this.view.§_-OJ§];
+            this.context3dCachedPrograms = cachedContext3dCachedPrograms[this.view._context3d];
             if(this.context3dCachedPrograms == null)
             {
                this.context3dCachedPrograms = new Object();
-               cachedContext3dCachedPrograms[this.view.§_-OJ§] = this.context3dCachedPrograms;
+               cachedContext3dCachedPrograms[this.view._context3d] = this.context3dCachedPrograms;
             }
-            _loc1_ = this.view.§_-0V§ * 0.5;
-            _loc2_ = this.view.§_-Jx§ * 0.5;
+            _loc1_ = this.view._width * 0.5;
+            _loc2_ = this.view._height * 0.5;
             if(this.window != null)
             {
             }
             this.focalLength = Math.sqrt(_loc1_ * _loc1_ + _loc2_ * _loc2_) / Math.tan(this.fov * 0.5);
             if(this.window)
             {
-               this.projectionMatrixData[0] = this.focalLength / _loc1_ * this.window.width / this.view.§_-0V§;
-               this.projectionMatrixData[5] = -this.focalLength / _loc2_ * this.window.height / this.view.§_-Jx§;
+               this.projectionMatrixData[0] = this.focalLength / _loc1_ * this.window.width / this.view._width;
+               this.projectionMatrixData[5] = -this.focalLength / _loc2_ * this.window.height / this.view._height;
             }
             else
             {
@@ -459,10 +459,10 @@ package alternativa.engine3d.core
                _loc3_.composeMatrix();
                this.globalMatrix.append(_loc3_.cameraMatrix);
             }
-            _loc5_ = (this.view.§_-Mx§ >> 16) / 255;
-            _loc6_ = (this.view.§_-Mx§ >> 8 & 0xFF) / 255;
-            _loc7_ = (this.view.§_-Mx§ & 0xFF) / 255;
-            this.view.§_-OJ§.clear(_loc5_,_loc6_,_loc7_,this.view.§_-LK§,1,0,this.view.§_-DO§);
+            _loc5_ = (this.view.backgroundColor >> 16) / 255;
+            _loc6_ = (this.view.backgroundColor >> 8 & 0xFF) / 255;
+            _loc7_ = (this.view.backgroundColor & 0xFF) / 255;
+            this.view._context3d.clear(_loc5_,_loc6_,_loc7_,this.view.backgroundAlpha,1,0,this.view.clearMask);
             if(_loc3_ != this && _loc3_.visible)
             {
                this.numDirectionalLights = this.directionalLights == null ? 0 : int(this.directionalLights.length);
@@ -507,10 +507,10 @@ package alternativa.engine3d.core
                   _loc10_ = int(this.shadowCaster.§_-B1§ - 1);
                   while(_loc10_ >= 0)
                   {
-                     this.shadowCaster.update(this,_loc3_,this.view.§_-OJ§,_loc10_);
+                     this.shadowCaster.update(this,_loc3_,this.view._context3d,_loc10_);
                      if(_loc10_ < this.shadowCaster.§_-B1§ - 1)
                      {
-                        this.view.§_-OJ§.clear(0,0,0,1,1,0,Context3DClearMask.DEPTH);
+                        this.view._context3d.clear(0,0,0,1,1,0,Context3DClearMask.DEPTH);
                      }
                      this.currentNearClipping = this.shadowCaster.§_-GG§;
                      this.currentFarClipping = this.shadowCaster.§_-2S§;
@@ -568,7 +568,7 @@ package alternativa.engine3d.core
                   }
                }
             }
-            this.view.§_-OJ§.present();
+            this.view._context3d.present();
          }
       }
       
@@ -658,12 +658,12 @@ package alternativa.engine3d.core
          var _loc1_:Number = NaN;
          var _loc2_:Number = NaN;
          var _loc3_:Object3D = null;
-         if(this.view != null && this.view.§_-OJ§ != null)
+         if(this.view != null && this.view._context3d != null)
          {
             this.currentNearClipping = this.nearClipping;
             this.currentFarClipping = this.farClipping;
-            _loc1_ = this.view.§_-0V§ * 0.5;
-            _loc2_ = this.view.§_-Jx§ * 0.5;
+            _loc1_ = this.view._width * 0.5;
+            _loc2_ = this.view._height * 0.5;
             this.focalLength = Math.sqrt(_loc1_ * _loc1_ + _loc2_ * _loc2_) / Math.tan(this.fov * 0.5);
             this.projectionMatrixData[0] = this.focalLength / _loc1_;
             this.projectionMatrixData[5] = -this.focalLength / _loc2_;
@@ -681,7 +681,7 @@ package alternativa.engine3d.core
                _loc3_.composeMatrix();
                this.globalMatrix.append(_loc3_.cameraMatrix);
             }
-            this.view.§_-OJ§.clear(1,0,0);
+            this.view._context3d.clear(1,0,0);
             if(_loc3_ != this && _loc3_.visible)
             {
                cameraMatrix.identity();
@@ -786,8 +786,8 @@ package alternativa.engine3d.core
          {
             throw new Error("It is necessary to have view set.");
          }
-         var _loc5_:Number = this.view.§_-0V§ * 0.5;
-         var _loc6_:Number = this.view.§_-Jx§ * 0.5;
+         var _loc5_:Number = this.view._width * 0.5;
+         var _loc6_:Number = this.view._height * 0.5;
          this.focalLength = Math.sqrt(_loc5_ * _loc5_ + _loc6_ * _loc6_) / Math.tan(this.fov * 0.5);
          param2.x = param3 - _loc5_;
          param2.y = param4 - _loc6_;

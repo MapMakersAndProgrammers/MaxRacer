@@ -106,7 +106,7 @@ package classes
          this.transparent = param5 && param6 < 0;
          this.color = param6;
          this.§_-9J§ = param5 && param6 >= 0;
-         this.§_-FM§ = this.§_-CT§(param1.§_-2m§);
+         this.§_-FM§ = this.§_-CT§(param1.context3d);
          if(§_-EY§ == null)
          {
             §_-EY§ = §_-86§.§_-38§(param1,new §_-Eu§().bitmapData,new §_-DY§().bitmapData,new §_-Mg§().bitmapData,new §_-8F§().bitmapData,new §_-44§().bitmapData,new §_-ML§().bitmapData,true);
@@ -128,7 +128,7 @@ package classes
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc3_:Context3D = param2.view.§_-2m§;
+         var _loc3_:Context3D = param2.view.context3d;
          if(this.transparent)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);

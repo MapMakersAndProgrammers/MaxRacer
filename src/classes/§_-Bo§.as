@@ -138,7 +138,7 @@ package classes
          {
             _loc15_ = new §_-Dy§();
             _loc15_.uncompress();
-            §_-KN§ = new ParserA3D(param1.§_-2m§);
+            §_-KN§ = new ParserA3D(param1.context3d);
             §_-KN§.§_-0X§(_loc15_);
             for each(_loc16_ in §_-KN§.objects)
             {
@@ -199,7 +199,7 @@ package classes
          this.§_-2E§ = new Mesh();
          this.§_-2E§.material = new §_-3h§(param1);
          this.§_-2E§.geometry = new Geometry();
-         this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
+         this.§_-2E§.geometry.addVerticesAndFaces(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
          this.§_-2E§.z = -4;
          PhysicsUtils.getBoxInvInertia(param4,§_-Eg§,invInertia);
          addCollisionPrimitive(new CollisionBox(§_-Eg§,1));

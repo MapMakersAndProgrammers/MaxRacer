@@ -9,11 +9,11 @@ package alternativa.engine3d.core
       
       public var numJointsInGeometry:int;
       
-      public var §_-81§:int;
+      public var numAdditionalUVChannels:int;
       
       public var §_-HF§:Vector.<Number>;
       
-      public var §_-AC§:Vector.<uint>;
+      public var faces:Vector.<uint>;
       
       public var vertices:Vector.<Number>;
       

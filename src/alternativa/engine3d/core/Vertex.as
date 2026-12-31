@@ -8,19 +8,19 @@ package alternativa.engine3d.core
    public class Vertex
    {
       
-      alternativa3d static var §_-Cr§:Vertex;
+      alternativa3d static var collector:Vertex;
       
       alternativa3d var geometry:Geometry;
       
-      public var §_-Di§:Number = 0;
+      public var _z:Number = 0;
       
-      public var §_-75§:Vector3D;
+      public var tangent:Vector3D;
       
       alternativa3d var index:int;
       
-      public var §_-5F§:Vector.<Number>;
+      public var _jointsWeights:Vector.<Number>;
       
-      public var §_-Br§:Number = 0;
+      public var _u:Number = 0;
       
       alternativa3d var offset:Number;
       
@@ -32,23 +32,23 @@ package alternativa.engine3d.core
       
       public var _v:Number = 0;
       
-      public var §_-JQ§:Number = 0;
+      public var _x:Number = 0;
       
-      public var §with§:Number = 0;
+      public var _y:Number = 0;
       
-      public var §_-H0§:Vector.<Number>;
+      public var _attributes:Vector.<Number>;
       
-      public var §_-1u§:Vector.<uint>;
+      public var _jointsIndices:Vector.<uint>;
       
       public function Vertex()
       {
          super();
       }
       
-      alternativa3d static function §_-OF§(param1:int) : Vertex
+      alternativa3d static function createList(param1:int) : Vertex
       {
          var _loc3_:Vertex = null;
-         var _loc2_:Vertex = alternativa3d::§_-Cr§;
+         var _loc2_:Vertex = alternativa3d::collector;
          if(_loc2_ != null)
          {
             _loc3_ = _loc2_;
@@ -67,7 +67,7 @@ package alternativa.engine3d.core
                _loc3_ = _loc3_.next;
                param1--;
             }
-            §_-Cr§ = _loc3_.next;
+            collector = _loc3_.next;
             _loc3_.next = null;
          }
          else
@@ -86,12 +86,12 @@ package alternativa.engine3d.core
       
       public function get y() : Number
       {
-         return this.§with§;
+         return this._y;
       }
       
       public function set z(param1:Number) : void
       {
-         this.§_-Di§ = param1;
+         this._z = param1;
          this.geometry.reset();
       }
       
@@ -101,48 +101,48 @@ package alternativa.engine3d.core
          this.geometry.reset();
       }
       
-      public function set §_-DZ§(param1:Vector.<Number>) : void
+      public function set jointsWeights(param1:Vector.<Number>) : void
       {
-         this.§_-5F§ = param1;
+         this._jointsWeights = param1;
          this.geometry.reset();
       }
       
       public function get z() : Number
       {
-         return this.§_-Di§;
+         return this._z;
       }
       
-      public function set §_-0i§(param1:Vector.<uint>) : void
+      public function set jointsIndices(param1:Vector.<uint>) : void
       {
-         this.§_-1u§ = param1;
+         this._jointsIndices = param1;
          this.geometry.reset();
       }
       
-      public function get §_-0i§() : Vector.<uint>
+      public function get jointsIndices() : Vector.<uint>
       {
-         return this.§_-1u§;
+         return this._jointsIndices;
       }
       
-      public function set §_-5u§(param1:Vector.<Number>) : void
+      public function set attributes(param1:Vector.<Number>) : void
       {
-         this.§_-H0§ = param1;
+         this._attributes = param1;
          this.geometry.reset();
       }
       
       public function set y(param1:Number) : void
       {
-         this.§with§ = param1;
+         this._y = param1;
          this.geometry.reset();
       }
       
-      public function get §_-5u§() : Vector.<Number>
+      public function get attributes() : Vector.<Number>
       {
-         return this.§_-H0§;
+         return this._attributes;
       }
       
-      public function get §_-DZ§() : Vector.<Number>
+      public function get jointsWeights() : Vector.<Number>
       {
-         return this.§_-5F§;
+         return this._jointsWeights;
       }
       
       alternativa3d function clone() : Vertex
@@ -150,41 +150,41 @@ package alternativa.engine3d.core
          var _loc2_:int = 0;
          var _loc3_:int = 0;
          var _loc1_:Vertex = new Vertex();
-         _loc1_.§_-JQ§ = this.§_-JQ§;
-         _loc1_.§with§ = this.§with§;
-         _loc1_.§_-Di§ = this.§_-Di§;
-         _loc1_.§_-Br§ = this.§_-Br§;
+         _loc1_._x = this._x;
+         _loc1_._y = this._y;
+         _loc1_._z = this._z;
+         _loc1_._u = this._u;
          _loc1_._v = this._v;
-         if(this.§_-H0§ != null)
+         if(this._attributes != null)
          {
-            _loc3_ = int(this.§_-H0§.length);
-            _loc1_.§_-H0§ = new Vector.<Number>(_loc3_);
+            _loc3_ = int(this._attributes.length);
+            _loc1_._attributes = new Vector.<Number>(_loc3_);
             _loc2_ = 0;
             while(_loc2_ < _loc3_)
             {
-               _loc1_.§_-H0§[_loc2_] = this.§_-H0§[_loc2_];
+               _loc1_._attributes[_loc2_] = this._attributes[_loc2_];
                _loc2_++;
             }
          }
-         if(this.§_-1u§ != null)
+         if(this._jointsIndices != null)
          {
-            _loc3_ = int(this.§_-1u§.length);
-            _loc1_.§_-1u§ = new Vector.<uint>(_loc3_);
+            _loc3_ = int(this._jointsIndices.length);
+            _loc1_._jointsIndices = new Vector.<uint>(_loc3_);
             _loc2_ = 0;
             while(_loc2_ < _loc3_)
             {
-               _loc1_.§_-1u§[_loc2_] = this.§_-1u§[_loc2_];
+               _loc1_._jointsIndices[_loc2_] = this._jointsIndices[_loc2_];
                _loc2_++;
             }
          }
-         if(this.§_-5F§ != null)
+         if(this._jointsWeights != null)
          {
-            _loc3_ = int(this.§_-5F§.length);
-            _loc1_.§_-5F§ = new Vector.<Number>(_loc3_);
+            _loc3_ = int(this._jointsWeights.length);
+            _loc1_._jointsWeights = new Vector.<Number>(_loc3_);
             _loc2_ = 0;
             while(_loc2_ < _loc3_)
             {
-               _loc1_.§_-5F§[_loc2_] = this.§_-5F§[_loc2_];
+               _loc1_._jointsWeights[_loc2_] = this._jointsWeights[_loc2_];
                _loc2_++;
             }
          }
@@ -194,10 +194,10 @@ package alternativa.engine3d.core
       alternativa3d function create() : Vertex
       {
          var _loc1_:Vertex = null;
-         if(alternativa3d::§_-Cr§ != null)
+         if(alternativa3d::collector != null)
          {
-            _loc1_ = alternativa3d::§_-Cr§;
-            §_-Cr§ = _loc1_.next;
+            _loc1_ = alternativa3d::collector;
+            collector = _loc1_.next;
             _loc1_.next = null;
             return _loc1_;
          }
@@ -209,26 +209,26 @@ package alternativa.engine3d.core
          return this._v;
       }
       
-      public function set §_-71§(param1:Number) : void
+      public function set u(param1:Number) : void
       {
-         this.§_-Br§ = param1;
+         this._u = param1;
          this.geometry.reset();
       }
       
       public function set x(param1:Number) : void
       {
-         this.§_-JQ§ = param1;
+         this._x = param1;
          this.geometry.reset();
       }
       
       public function get x() : Number
       {
-         return this.§_-JQ§;
+         return this._x;
       }
       
-      public function get §_-71§() : Number
+      public function get u() : Number
       {
-         return this.§_-Br§;
+         return this._u;
       }
    }
 }

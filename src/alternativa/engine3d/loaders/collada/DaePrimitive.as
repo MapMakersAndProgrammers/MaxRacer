@@ -176,7 +176,7 @@ package alternativa.engine3d.loaders.collada
          if(param2 != null)
          {
             _loc6_ = int(param2.length);
-            _loc7_ = param1.§_-5R§;
+            _loc7_ = param1.uvChannels;
             _loc8_ = 0;
             while(_loc8_ < _loc6_)
             {
@@ -224,7 +224,7 @@ package alternativa.engine3d.loaders.collada
          if(param4 != null)
          {
             _loc11_ = int(param4.length);
-            _loc12_ = _loc8_.§_-5R§;
+            _loc12_ = _loc8_.uvChannels;
             _loc13_ = 0;
             while(_loc13_ < _loc11_)
             {
@@ -240,7 +240,7 @@ package alternativa.engine3d.loaders.collada
                }
                else
                {
-                  param3.§_-Br§ = _loc15_;
+                  param3._u = _loc15_;
                   param3._v = _loc16_;
                }
                _loc13_++;
@@ -258,10 +258,10 @@ package alternativa.engine3d.loaders.collada
                _loc8_.§_-4p§ = param7.index;
                _loc9_ = param6.stride * param6.index;
                _loc10_ = param6.values;
-               param3.§_-75§ = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+               param3.tangent = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
                _loc9_ = param7.stride * param7.index;
                _loc10_ = param7.values;
-               this.§_-Jw§(param3.normal,param3.§_-75§,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+               this.§_-Jw§(param3.normal,param3.tangent,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
             }
          }
       }
@@ -320,20 +320,20 @@ package alternativa.engine3d.loaders.collada
             }
             if(_loc17_ > 1)
             {
-               if(param1.§_-5R§ == null)
+               if(param1.uvChannels == null)
                {
-                  param1.§_-5R§ = [];
+                  param1.uvChannels = [];
                }
                _loc10_ = 1;
                while(_loc10_ < _loc17_)
                {
                   _loc18_ = _loc7_[_loc10_];
-                  _loc19_ = param1.§_-5R§[int(_loc10_ - 1)];
+                  _loc19_ = param1.uvChannels[int(_loc10_ - 1)];
                   if(_loc19_ == null)
                   {
                      _loc19_ = new Vector.<Point>(param1.vertexIdCounter + 1);
-                     param1.§_-5R§[int(_loc10_ - 1)] = _loc19_;
-                     ++param1.§_-81§;
+                     param1.uvChannels[int(_loc10_ - 1)] = _loc19_;
+                     ++param1.numAdditionalUVChannels;
                   }
                   _loc18_.channel = _loc19_;
                   _loc10_++;
@@ -347,7 +347,7 @@ package alternativa.engine3d.loaders.collada
             if(_loc20_ != null)
             {
                _loc11_ = new VertexChannelData(_loc20_.numbers,_loc20_.stride,this.§_-1S§.offset);
-               param1.§_-Bd§ = true;
+               param1.hasNormals = true;
             }
          }
          var _loc12_:VertexChannelData = null;
@@ -368,7 +368,7 @@ package alternativa.engine3d.loaders.collada
             {
                _loc12_ = new VertexChannelData(_loc24_.numbers,_loc24_.stride,_loc22_.offset);
                _loc13_ = new VertexChannelData(_loc25_.numbers,_loc25_.stride,_loc23_.offset);
-               param1.§_-AR§ = true;
+               param1.hasTangents = true;
             }
          }
          if(_loc7_ != null || _loc11_ != null)
@@ -385,7 +385,7 @@ package alternativa.engine3d.loaders.collada
                      _loc10_ = 0;
                      while(_loc10_ < _loc26_)
                      {
-                        _loc28_.§_-5R§[_loc10_] = -1;
+                        _loc28_.uvChannels[_loc10_] = -1;
                         _loc10_++;
                      }
                      _loc28_.§_-9z§ = -1;
@@ -567,7 +567,7 @@ package alternativa.engine3d.loaders.collada
                return param3;
             }
          }
-         var _loc9_:Vertex = param1.§_-1a§(param3.§_-JQ§,param3.§with§,param3.§_-Di§);
+         var _loc9_:Vertex = param1.addVertex(param3._x,param3._y,param3._z);
          param3.value = _loc9_;
          _loc9_.index = param1.vertexIdCounter;
          this.§_-07§(param1,param2,_loc9_,param4,param5,param6,param7);
@@ -629,14 +629,14 @@ package alternativa.engine3d.loaders.collada
          while(_loc5_ < _loc6_)
          {
             _loc7_ = new Wrapper();
-            _loc7_.§_-CC§ = param2[_loc5_];
+            _loc7_.vertex = param2[_loc5_];
             if(_loc4_ != null)
             {
                _loc4_.next = _loc7_;
             }
             else
             {
-               _loc3_.§_-NT§ = _loc7_;
+               _loc3_.wrapper = _loc7_;
             }
             _loc4_ = _loc7_;
             _loc5_++;
@@ -649,15 +649,15 @@ package alternativa.engine3d.loaders.collada
       {
          var _loc5_:Face = new Face();
          var _loc6_:Wrapper = new Wrapper();
-         _loc6_.§_-CC§ = param2;
+         _loc6_.vertex = param2;
          var _loc7_:Wrapper = new Wrapper();
-         _loc7_.§_-CC§ = param3;
+         _loc7_.vertex = param3;
          var _loc8_:Wrapper = new Wrapper();
-         _loc8_.§_-CC§ = param4;
+         _loc8_.vertex = param4;
          _loc6_.next = _loc7_;
          _loc7_.next = _loc8_;
          _loc8_.next = null;
-         _loc5_.§_-NT§ = _loc6_;
+         _loc5_.wrapper = _loc6_;
          _loc5_.geometry = param1;
          param1._faces[int(param1.faceIdCounter++)] = _loc5_;
       }

@@ -52,7 +52,7 @@ package alternativa.engine3d.materials
       
       alternativa3d function §_-Le§(param1:Mesh, param2:Camera3D, param3:DirectionalLight) : void
       {
-         var _loc4_:Context3D = param2.view.§_-OJ§;
+         var _loc4_:Context3D = param2.view._context3d;
          var _loc5_:String = "Smesh" + (DirectionalLight.§_-K9§ ? "M" : "m");
          var _loc6_:Program3D = param2.context3dCachedPrograms[_loc5_];
          if(_loc6_ == null)
@@ -161,7 +161,7 @@ package alternativa.engine3d.materials
       
       alternativa3d function §_-B5§(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc3_:Context3D = param2.view.§_-OJ§;
+         var _loc3_:Context3D = param2.view._context3d;
          if(§_-2Y§ == null)
          {
             §_-2Y§ = §_-Hn§(_loc3_);

@@ -3,7 +3,7 @@ package alternativa.engine3d.loaders.collada
    public class DaeVertex
    {
       
-      public var §_-5R§:Vector.<int> = new Vector.<int>();
+      public var uvChannels:Vector.<int> = new Vector.<int>();
       
       public var §_-4p§:int;
       

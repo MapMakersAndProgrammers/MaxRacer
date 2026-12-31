@@ -98,7 +98,7 @@ package classes
          var _loc4_:URLLoader = null;
          var _loc5_:String = null;
          var _loc6_:CommonMaterial = null;
-         this.§_-KN§ = new ParserA3D(this.view.§_-2m§);
+         this.§_-KN§ = new ParserA3D(this.view.context3d);
          var _loc2_:ByteArray = param1.target.data;
          _loc2_.uncompress();
          this.§_-KN§.§_-0X§(_loc2_);
@@ -179,9 +179,9 @@ package classes
          var _loc13_:Matrix4 = null;
          var _loc14_:Mesh = null;
          var _loc15_:Vector3 = null;
-         param1.geometry.§_-DI§(0.1,Number.MAX_VALUE);
-         param1.geometry.§continue§(0.1,Number.MAX_VALUE,0.1);
-         for each(_loc3_ in param1.geometry.§_-AC§)
+         param1.geometry.weldVertices(0.1,Number.MAX_VALUE);
+         param1.geometry.weldFaces(0.1,Number.MAX_VALUE,0.1);
+         for each(_loc3_ in param1.geometry.faces)
          {
             if(_loc3_.vertices.length != 4)
             {
@@ -214,7 +214,7 @@ package classes
                _loc14_ = new Mesh();
                _loc14_.material = debugMaterial2;
                _loc14_.geometry = new Geometry();
-               _loc14_.geometry.§_-Fy§(Vector.<Number>([-_loc10_.x,_loc10_.y,0,-_loc10_.x,-_loc10_.y,0,_loc10_.x,-_loc10_.y,0,_loc10_.x,_loc10_.y,0]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
+               _loc14_.geometry.addVerticesAndFaces(Vector.<Number>([-_loc10_.x,_loc10_.y,0,-_loc10_.x,-_loc10_.y,0,_loc10_.x,-_loc10_.y,0,_loc10_.x,_loc10_.y,0]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
                _loc15_ = new Vector3();
                _loc12_.getEulerAngles(_loc15_);
                _loc14_.rotationX = _loc15_.x;

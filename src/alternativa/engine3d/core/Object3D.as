@@ -106,8 +106,8 @@ package alternativa.engine3d.core
             boundVertices[22] = this.boundMaxY;
             boundVertices[23] = this.boundMaxZ;
             this.cameraMatrix.transformVectors(boundVertices,boundVertices);
-            _loc6_ = param1.focalLength * 2 / param1.view.§_-0V§;
-            _loc7_ = param1.focalLength * 2 / param1.view.§_-Jx§;
+            _loc6_ = param1.focalLength * 2 / param1.view._width;
+            _loc7_ = param1.focalLength * 2 / param1.view._height;
             _loc3_ = 0;
             while(_loc3_ < 24)
             {

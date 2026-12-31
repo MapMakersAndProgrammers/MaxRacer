@@ -45,7 +45,7 @@ package alternativa.engine3d.loaders.collada
          while(_loc6_ < _loc4_)
          {
             _loc7_ = _loc2_ * _loc6_;
-            _loc8_ = param1.§_-1a§(_loc3_[_loc7_],_loc3_[int(_loc7_ + 1)],_loc3_[int(_loc7_ + 2)],0,0,_loc6_);
+            _loc8_ = param1.addVertex(_loc3_[_loc7_],_loc3_[int(_loc7_ + 1)],_loc3_[int(_loc7_ + 2)],0,0,_loc6_);
             _loc8_.index = _loc6_;
             _loc5_[_loc6_] = _loc8_;
             _loc6_++;

@@ -52,7 +52,7 @@ package alternativa.engine3d.objects
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
          projectionMatrix.append(param1.projectionMatrix);
-         material.update(param1.view.§_-OJ§);
+         material.update(param1.view._context3d);
          this.§_-MJ§.projectionMatrix.identity();
          this.§_-MJ§.projectionMatrix.append(projectionMatrix);
          this.§_-MJ§.§_-DQ§.identity();
@@ -60,7 +60,7 @@ package alternativa.engine3d.objects
          var _loc2_:uint = this.§_-3u§.length;
          if(this.§_-3X§ == null)
          {
-            this.§_-NL§(param1.view.§_-OJ§,this.§_-LZ§);
+            this.§_-NL§(param1.view._context3d,this.§_-LZ§);
          }
          if(this.§_-3X§ != null)
          {
@@ -76,7 +76,7 @@ package alternativa.engine3d.objects
          }
          else
          {
-            geometry.update(param1.view.§_-OJ§);
+            geometry.update(param1.view._context3d);
             _loc2_ = _loc2_ <= geometry.numJointsInGeometry ? _loc2_ : geometry.numJointsInGeometry;
             material.drawSkin(this,param1,this.§_-3u§,_loc2_,0,geometry.vertexBuffer,geometry.indexBuffer,geometry.numTriangles);
             ++param1.numDraws;
@@ -142,21 +142,21 @@ package alternativa.engine3d.objects
             _loc8_[0] = _loc6_.x;
             _loc8_[1] = _loc6_.y;
             _loc8_[2] = _loc6_.z;
-            _loc21_ = int(_loc6_.§_-1u§.length);
+            _loc21_ = int(_loc6_._jointsIndices.length);
             _loc22_ = 0;
             _loc5_ = 0;
             while(_loc5_ < _loc21_)
             {
-               _loc22_ += _loc6_.§_-5F§[_loc5_];
+               _loc22_ += _loc6_._jointsWeights[_loc5_];
                _loc5_++;
             }
             _loc5_ = 0;
             while(_loc5_ < _loc21_)
             {
-               _loc23_ = int(_loc6_.§_-1u§[_loc5_]);
+               _loc23_ = int(_loc6_._jointsIndices[_loc5_]);
                _loc24_ = this.§_-3u§[_loc23_];
                _loc24_.cameraMatrix.transformVectors(_loc8_,_loc9_);
-               _loc25_ = _loc6_.§_-5F§[_loc5_] / _loc22_;
+               _loc25_ = _loc6_._jointsWeights[_loc5_] / _loc22_;
                _loc20_.x += _loc9_[0] * _loc25_;
                _loc20_.y += _loc9_[1] * _loc25_;
                _loc20_.z += _loc9_[2] * _loc25_;
@@ -172,12 +172,12 @@ package alternativa.engine3d.objects
          _loc18_ = 1e+22;
          for each(_loc19_ in geometry._faces)
          {
-            _loc26_ = _loc19_.§_-NT§;
-            _loc27_ = _loc7_[_loc26_.§_-CC§];
+            _loc26_ = _loc19_.wrapper;
+            _loc27_ = _loc7_[_loc26_.vertex];
             _loc26_ = _loc26_.next;
-            _loc28_ = _loc7_[_loc26_.§_-CC§];
+            _loc28_ = _loc7_[_loc26_.vertex];
             _loc26_ = _loc26_.next;
-            _loc29_ = _loc7_[_loc26_.§_-CC§];
+            _loc29_ = _loc7_[_loc26_.vertex];
             _loc30_ = _loc28_.x - _loc27_.x;
             _loc31_ = _loc28_.y - _loc27_.y;
             _loc32_ = _loc28_.z - _loc27_.z;
@@ -207,11 +207,11 @@ package alternativa.engine3d.objects
                      _loc43_ = _loc10_ + _loc13_ * _loc42_;
                      _loc44_ = _loc11_ + _loc14_ * _loc42_;
                      _loc45_ = _loc12_ + _loc15_ * _loc42_;
-                     _loc46_ = _loc19_.§_-NT§;
+                     _loc46_ = _loc19_.wrapper;
                      while(_loc46_ != null)
                      {
-                        _loc27_ = _loc7_[_loc46_.§_-CC§];
-                        _loc28_ = _loc46_.next != null ? _loc7_[_loc46_.next.§_-CC§] : _loc7_[_loc19_.§_-NT§.§_-CC§];
+                        _loc27_ = _loc7_[_loc46_.vertex];
+                        _loc28_ = _loc46_.next != null ? _loc7_[_loc46_.next.vertex] : _loc7_[_loc19_.wrapper.vertex];
                         _loc30_ = _loc28_.x - _loc27_.x;
                         _loc31_ = _loc28_.y - _loc27_.y;
                         _loc32_ = _loc28_.z - _loc27_.z;
@@ -247,7 +247,7 @@ package alternativa.engine3d.objects
          {
             _loc47_ = new RayIntersectionData();
             _loc47_.object = this;
-            _loc47_.§_-0U§ = _loc17_;
+            _loc47_.face = _loc17_;
             _loc47_.point = _loc16_;
             _loc47_.time = _loc18_;
             return _loc47_;
@@ -299,21 +299,21 @@ package alternativa.engine3d.objects
                _loc4_[0] = _loc6_.x;
                _loc4_[1] = _loc6_.y;
                _loc4_[2] = _loc6_.z;
-               _loc10_ = int(_loc6_.§_-1u§.length);
+               _loc10_ = int(_loc6_._jointsIndices.length);
                _loc11_ = 0;
                _loc3_ = 0;
                while(_loc3_ < _loc10_)
                {
-                  _loc11_ += _loc6_.§_-5F§[_loc3_];
+                  _loc11_ += _loc6_._jointsWeights[_loc3_];
                   _loc3_++;
                }
                _loc3_ = 0;
                while(_loc3_ < _loc10_)
                {
-                  _loc12_ = int(_loc6_.§_-1u§[_loc3_]);
+                  _loc12_ = int(_loc6_._jointsIndices[_loc3_]);
                   _loc13_ = this.§_-3u§[_loc12_];
                   _loc13_.cameraMatrix.transformVectors(_loc4_,_loc5_);
-                  _loc14_ = _loc6_.§_-5F§[_loc3_] / _loc11_;
+                  _loc14_ = _loc6_._jointsWeights[_loc3_] / _loc11_;
                   _loc7_ += _loc5_[0] * _loc14_;
                   _loc8_ += _loc5_[1] * _loc14_;
                   _loc9_ += _loc5_[2] * _loc14_;
@@ -452,18 +452,18 @@ package alternativa.engine3d.objects
          }
          for each(_loc10_ in geometry._faces)
          {
-            _loc11_ = _loc10_.§_-NT§;
+            _loc11_ = _loc10_.wrapper;
             while(_loc11_ != null)
             {
-               for each(_loc9_ in _loc11_.§_-CC§.§_-1u§)
+               for each(_loc9_ in _loc11_.vertex._jointsIndices)
                {
                   _loc7_ = this.§_-3u§[_loc9_];
                   _loc13_[_loc7_][_loc10_] = true;
                   _loc19_ = _loc12_[_loc7_];
-                  _loc20_ = _loc10_.§_-NT§;
+                  _loc20_ = _loc10_.wrapper;
                   while(_loc20_ != null)
                   {
-                     for each(_loc21_ in _loc20_.§_-CC§.§_-1u§)
+                     for each(_loc21_ in _loc20_.vertex._jointsIndices)
                      {
                         _loc19_[this.§_-3u§[_loc21_]] = true;
                      }
@@ -586,10 +586,10 @@ package alternativa.engine3d.objects
             for(_loc5_ in _loc28_)
             {
                _loc10_ = _loc5_;
-               _loc11_ = _loc10_.§_-NT§;
+               _loc11_ = _loc10_.wrapper;
                while(_loc11_ != null)
                {
-                  _loc27_[_loc11_.§_-CC§] = true;
+                  _loc27_[_loc11_.vertex] = true;
                   _loc11_ = _loc11_.next;
                }
             }
@@ -601,7 +601,7 @@ package alternativa.engine3d.objects
             {
                _loc30_ = _loc5_;
                _loc32_++;
-               _loc40_ = int(_loc30_.§_-1u§.length);
+               _loc40_ = int(_loc30_._jointsIndices.length);
                if(_loc40_ > _loc34_)
                {
                   _loc34_ = _loc40_;
@@ -609,7 +609,7 @@ package alternativa.engine3d.objects
                _loc4_ = 0;
                while(_loc4_ < _loc40_)
                {
-                  _loc33_[this.§_-3u§[_loc30_.§_-1u§[_loc4_]]] = true;
+                  _loc33_[this.§_-3u§[_loc30_._jointsIndices[_loc4_]]] = true;
                   _loc4_++;
                }
             }
@@ -632,10 +632,10 @@ package alternativa.engine3d.objects
             {
                _loc30_ = _loc5_;
                _loc9_ = int(_loc31_ * _loc37_);
-               _loc36_[int(_loc9_++)] = _loc30_.§_-JQ§;
-               _loc36_[int(_loc9_++)] = _loc30_.§with§;
-               _loc36_[int(_loc9_++)] = _loc30_.§_-Di§;
-               _loc36_[int(_loc9_++)] = _loc30_.§_-Br§;
+               _loc36_[int(_loc9_++)] = _loc30_._x;
+               _loc36_[int(_loc9_++)] = _loc30_._y;
+               _loc36_[int(_loc9_++)] = _loc30_._z;
+               _loc36_[int(_loc9_++)] = _loc30_._u;
                _loc36_[int(_loc9_++)] = _loc30_._v;
                if(_loc30_.normal == null)
                {
@@ -649,7 +649,7 @@ package alternativa.engine3d.objects
                   _loc36_[int(_loc9_++)] = _loc30_.normal.y;
                   _loc36_[int(_loc9_++)] = _loc30_.normal.z;
                }
-               if(_loc30_.§_-75§ == null)
+               if(_loc30_.tangent == null)
                {
                   _loc36_[int(_loc9_++)] = 0;
                   _loc36_[int(_loc9_++)] = 1;
@@ -658,17 +658,17 @@ package alternativa.engine3d.objects
                }
                else
                {
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.x;
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.y;
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.z;
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-75§.w;
+                  _loc36_[int(_loc9_++)] = _loc30_.tangent.x;
+                  _loc36_[int(_loc9_++)] = _loc30_.tangent.y;
+                  _loc36_[int(_loc9_++)] = _loc30_.tangent.z;
+                  _loc36_[int(_loc9_++)] = _loc30_.tangent.w;
                }
                _loc41_ = 0;
-               _loc42_ = int(_loc30_.§_-1u§.length);
+               _loc42_ = int(_loc30_._jointsIndices.length);
                _loc4_ = 0;
                while(_loc4_ < _loc42_)
                {
-                  _loc41_ += _loc30_.§_-5F§[_loc4_];
+                  _loc41_ += _loc30_._jointsWeights[_loc4_];
                   _loc4_++;
                }
                if(_loc41_ > 0)
@@ -676,8 +676,8 @@ package alternativa.engine3d.objects
                   _loc4_ = 0;
                   while(_loc4_ < _loc42_)
                   {
-                     _loc36_[int(_loc9_++)] = this.§_-3u§[_loc30_.§_-1u§[_loc4_]].index * 4;
-                     _loc36_[int(_loc9_++)] = _loc30_.§_-5F§[_loc4_] / _loc41_;
+                     _loc36_[int(_loc9_++)] = this.§_-3u§[_loc30_._jointsIndices[_loc4_]].index * 4;
+                     _loc36_[int(_loc9_++)] = _loc30_._jointsWeights[_loc4_] / _loc41_;
                      _loc4_++;
                   }
                }
@@ -696,14 +696,14 @@ package alternativa.engine3d.objects
             for(_loc5_ in _loc28_)
             {
                _loc10_ = _loc5_;
-               _loc43_ = _loc10_.§_-NT§;
+               _loc43_ = _loc10_.wrapper;
                _loc44_ = _loc43_.next;
                _loc45_ = _loc44_.next;
                while(_loc45_ != null)
                {
-                  _loc38_.push(_loc43_.§_-CC§.index);
-                  _loc38_.push(_loc44_.§_-CC§.index);
-                  _loc38_.push(_loc45_.§_-CC§.index);
+                  _loc38_.push(_loc43_.vertex.index);
+                  _loc38_.push(_loc44_.vertex.index);
+                  _loc38_.push(_loc45_.vertex.index);
                   _loc44_ = _loc45_;
                   _loc39_++;
                   _loc45_ = _loc45_.next;

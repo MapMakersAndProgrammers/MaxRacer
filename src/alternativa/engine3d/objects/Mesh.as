@@ -94,18 +94,18 @@ package alternativa.engine3d.objects
          var _loc13_:Number = 1e+22;
          for each(_loc14_ in this.geometry._faces)
          {
-            _loc15_ = _loc14_.§_-NT§;
-            _loc16_ = _loc15_.§_-CC§;
+            _loc15_ = _loc14_.wrapper;
+            _loc16_ = _loc15_.vertex;
             _loc15_ = _loc15_.next;
-            _loc17_ = _loc15_.§_-CC§;
+            _loc17_ = _loc15_.vertex;
             _loc15_ = _loc15_.next;
-            _loc18_ = _loc15_.§_-CC§;
-            _loc19_ = _loc17_.§_-JQ§ - _loc16_.§_-JQ§;
-            _loc20_ = _loc17_.§with§ - _loc16_.§with§;
-            _loc21_ = _loc17_.§_-Di§ - _loc16_.§_-Di§;
-            _loc22_ = _loc18_.§_-JQ§ - _loc16_.§_-JQ§;
-            _loc23_ = _loc18_.§with§ - _loc16_.§with§;
-            _loc24_ = _loc18_.§_-Di§ - _loc16_.§_-Di§;
+            _loc18_ = _loc15_.vertex;
+            _loc19_ = _loc17_._x - _loc16_._x;
+            _loc20_ = _loc17_._y - _loc16_._y;
+            _loc21_ = _loc17_._z - _loc16_._z;
+            _loc22_ = _loc18_._x - _loc16_._x;
+            _loc23_ = _loc18_._y - _loc16_._y;
+            _loc24_ = _loc18_._z - _loc16_._z;
             _loc25_ = _loc24_ * _loc20_ - _loc23_ * _loc21_;
             _loc26_ = _loc22_ * _loc21_ - _loc24_ * _loc19_;
             _loc27_ = _loc23_ * _loc19_ - _loc22_ * _loc20_;
@@ -120,7 +120,7 @@ package alternativa.engine3d.objects
             _loc29_ = _loc8_ * _loc25_ + _loc9_ * _loc26_ + _loc10_ * _loc27_;
             if(_loc29_ < 0)
             {
-               _loc30_ = _loc5_ * _loc25_ + _loc6_ * _loc26_ + _loc7_ * _loc27_ - (_loc16_.§_-JQ§ * _loc25_ + _loc16_.§with§ * _loc26_ + _loc16_.§_-Di§ * _loc27_);
+               _loc30_ = _loc5_ * _loc25_ + _loc6_ * _loc26_ + _loc7_ * _loc27_ - (_loc16_._x * _loc25_ + _loc16_._y * _loc26_ + _loc16_._z * _loc27_);
                if(_loc30_ > 0)
                {
                   _loc31_ = -_loc30_ / _loc29_;
@@ -129,17 +129,17 @@ package alternativa.engine3d.objects
                      _loc32_ = _loc5_ + _loc8_ * _loc31_;
                      _loc33_ = _loc6_ + _loc9_ * _loc31_;
                      _loc34_ = _loc7_ + _loc10_ * _loc31_;
-                     _loc35_ = _loc14_.§_-NT§;
+                     _loc35_ = _loc14_.wrapper;
                      while(_loc35_ != null)
                      {
-                        _loc16_ = _loc35_.§_-CC§;
-                        _loc17_ = _loc35_.next != null ? _loc35_.next.§_-CC§ : _loc14_.§_-NT§.§_-CC§;
-                        _loc19_ = _loc17_.§_-JQ§ - _loc16_.§_-JQ§;
-                        _loc20_ = _loc17_.§with§ - _loc16_.§with§;
-                        _loc21_ = _loc17_.§_-Di§ - _loc16_.§_-Di§;
-                        _loc22_ = _loc32_ - _loc16_.§_-JQ§;
-                        _loc23_ = _loc33_ - _loc16_.§with§;
-                        _loc24_ = _loc34_ - _loc16_.§_-Di§;
+                        _loc16_ = _loc35_.vertex;
+                        _loc17_ = _loc35_.next != null ? _loc35_.next.vertex : _loc14_.wrapper.vertex;
+                        _loc19_ = _loc17_._x - _loc16_._x;
+                        _loc20_ = _loc17_._y - _loc16_._y;
+                        _loc21_ = _loc17_._z - _loc16_._z;
+                        _loc22_ = _loc32_ - _loc16_._x;
+                        _loc23_ = _loc33_ - _loc16_._y;
+                        _loc24_ = _loc34_ - _loc16_._z;
                         if((_loc24_ * _loc20_ - _loc23_ * _loc21_) * _loc25_ + (_loc22_ * _loc21_ - _loc24_ * _loc19_) * _loc26_ + (_loc23_ * _loc19_ - _loc22_ * _loc20_) * _loc27_ < 0)
                         {
                            break;
@@ -169,7 +169,7 @@ package alternativa.engine3d.objects
          {
             _loc36_ = new RayIntersectionData();
             _loc36_.object = this;
-            _loc36_.§_-0U§ = _loc12_;
+            _loc36_.face = _loc12_;
             _loc36_.point = _loc11_;
             _loc36_.time = _loc13_;
             return _loc36_;
@@ -195,12 +195,12 @@ package alternativa.engine3d.objects
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
          projectionMatrix.append(param1.projectionMatrix);
-         this.geometry.update(param1.view.§_-OJ§);
+         this.geometry.update(param1.view._context3d);
          if(this.geometry.numTriangles == 0)
          {
             return;
          }
-         this.material.update(param1.view.§_-OJ§);
+         this.material.update(param1.view._context3d);
          this.material.drawMesh(this,param1);
          ++param1.numDraws;
          param1.numTriangles += this.geometry.numTriangles;
@@ -215,7 +215,7 @@ package alternativa.engine3d.objects
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
          projectionMatrix.append(param2.projectionMatrix);
-         var _loc3_:Context3D = param1.view.§_-OJ§;
+         var _loc3_:Context3D = param1.view._context3d;
          this.geometry.update(_loc3_);
          if(this.geometry.numTriangles == 0)
          {
@@ -292,12 +292,12 @@ package alternativa.engine3d.objects
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
          projectionMatrix.append(param1.projectionMatrix);
-         this.geometry.update(param1.view.§_-OJ§);
+         this.geometry.update(param1.view._context3d);
          if(this.geometry.numTriangles == 0)
          {
             return;
          }
-         this.material.update(param1.view.§_-OJ§);
+         this.material.update(param1.view._context3d);
          this.material.§_-B5§(this,param1);
       }
       

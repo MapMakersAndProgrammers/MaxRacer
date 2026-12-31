@@ -40,7 +40,7 @@ package classes
       
       public static function §_-38§(param1:View, param2:BitmapData, param3:BitmapData, param4:BitmapData, param5:BitmapData, param6:BitmapData, param7:BitmapData, param8:Boolean = false) : CubeTexture
       {
-         var _loc9_:CubeTexture = param1.§_-OJ§.createCubeTexture(param2.width,Context3DTextureFormat.BGRA,false);
+         var _loc9_:CubeTexture = param1._context3d.createCubeTexture(param2.width,Context3DTextureFormat.BGRA,false);
          §_-Oh§.preserveAlpha = !param2.transparent;
          var _loc10_:BitmapData = §_-Nd§ != null ? §_-Nd§ : new BitmapData(param2.width,param2.height,param2.transparent);
          var _loc11_:* = 0;
@@ -232,9 +232,9 @@ package classes
          param1.boundMaxZ -= _loc4_;
          for each(_loc5_ in param1.geometry._vertices)
          {
-            _loc5_.§_-JQ§ -= _loc2_;
-            _loc5_.§with§ -= _loc3_;
-            _loc5_.§_-Di§ -= _loc4_;
+            _loc5_._x -= _loc2_;
+            _loc5_._y -= _loc3_;
+            _loc5_._z -= _loc4_;
          }
       }
       
@@ -259,7 +259,7 @@ package classes
                _loc11_++;
             }
             param1.group(_loc10_,0,_loc11_,0,0.001,100,new Vector.<int>());
-            for each(_loc4_ in param1.§_-AC§)
+            for each(_loc4_ in param1.faces)
             {
                _loc5_ = _loc4_.normal;
                for each(_loc3_ in _loc4_.vertices)
@@ -268,74 +268,74 @@ package classes
                   {
                      _loc3_ = _loc3_.value;
                   }
-                  if(_loc3_.§_-5u§ == null)
+                  if(_loc3_.attributes == null)
                   {
-                     _loc3_.§_-5u§ = Vector.<Number>([_loc5_.x,_loc5_.y,_loc5_.z]);
+                     _loc3_.attributes = Vector.<Number>([_loc5_.x,_loc5_.y,_loc5_.z]);
                   }
                   else
                   {
-                     _loc3_.§_-5u§[0] += _loc5_.x;
-                     _loc3_.§_-5u§[1] += _loc5_.y;
-                     _loc3_.§_-5u§[2] += _loc5_.z;
+                     _loc3_.attributes[0] += _loc5_.x;
+                     _loc3_.attributes[1] += _loc5_.y;
+                     _loc3_.attributes[2] += _loc5_.z;
                   }
                }
             }
             for each(_loc3_ in param1.vertices)
             {
-               if(_loc3_.value == null && _loc3_.§_-5u§ != null)
+               if(_loc3_.value == null && _loc3_.attributes != null)
                {
-                  _loc6_ = _loc3_.§_-5u§[0];
-                  _loc7_ = _loc3_.§_-5u§[1];
-                  _loc8_ = _loc3_.§_-5u§[2];
+                  _loc6_ = _loc3_.attributes[0];
+                  _loc7_ = _loc3_.attributes[1];
+                  _loc8_ = _loc3_.attributes[2];
                   _loc9_ = 1 / Math.sqrt(_loc6_ * _loc6_ + _loc7_ * _loc7_ + _loc8_ * _loc8_);
-                  _loc3_.§_-5u§[0] = _loc6_ * _loc9_;
-                  _loc3_.§_-5u§[1] = _loc7_ * _loc9_;
-                  _loc3_.§_-5u§[2] = _loc8_ * _loc9_;
-                  _loc3_.§_-5F§ = null;
-                  _loc3_.§_-1u§ = null;
+                  _loc3_.attributes[0] = _loc6_ * _loc9_;
+                  _loc3_.attributes[1] = _loc7_ * _loc9_;
+                  _loc3_.attributes[2] = _loc8_ * _loc9_;
+                  _loc3_._jointsWeights = null;
+                  _loc3_._jointsIndices = null;
                }
             }
             for each(_loc3_ in param1.vertices)
             {
                if(_loc3_.value != null)
                {
-                  _loc3_.§_-5u§ = _loc3_.value.§_-5u§;
+                  _loc3_.attributes = _loc3_.value.attributes;
                   _loc3_.value = null;
                }
             }
          }
          else
          {
-            for each(_loc4_ in param1.§_-AC§)
+            for each(_loc4_ in param1.faces)
             {
                _loc5_ = _loc4_.normal;
                for each(_loc3_ in _loc4_.vertices)
                {
-                  if(_loc3_.§_-5u§ == null)
+                  if(_loc3_.attributes == null)
                   {
-                     _loc3_.§_-5u§ = Vector.<Number>([_loc5_.x,_loc5_.y,_loc5_.z]);
+                     _loc3_.attributes = Vector.<Number>([_loc5_.x,_loc5_.y,_loc5_.z]);
                   }
                   else
                   {
-                     _loc3_.§_-5u§[0] += _loc5_.x;
-                     _loc3_.§_-5u§[1] += _loc5_.y;
-                     _loc3_.§_-5u§[2] += _loc5_.z;
+                     _loc3_.attributes[0] += _loc5_.x;
+                     _loc3_.attributes[1] += _loc5_.y;
+                     _loc3_.attributes[2] += _loc5_.z;
                   }
                }
             }
             for each(_loc3_ in param1.vertices)
             {
-               if(_loc3_.§_-5u§ != null)
+               if(_loc3_.attributes != null)
                {
-                  _loc6_ = _loc3_.§_-5u§[0];
-                  _loc7_ = _loc3_.§_-5u§[1];
-                  _loc8_ = _loc3_.§_-5u§[2];
+                  _loc6_ = _loc3_.attributes[0];
+                  _loc7_ = _loc3_.attributes[1];
+                  _loc8_ = _loc3_.attributes[2];
                   _loc9_ = 1 / Math.sqrt(_loc6_ * _loc6_ + _loc7_ * _loc7_ + _loc8_ * _loc8_);
-                  _loc3_.§_-5u§[0] = _loc6_ * _loc9_;
-                  _loc3_.§_-5u§[1] = _loc7_ * _loc9_;
-                  _loc3_.§_-5u§[2] = _loc8_ * _loc9_;
-                  _loc3_.§_-5F§ = null;
-                  _loc3_.§_-1u§ = null;
+                  _loc3_.attributes[0] = _loc6_ * _loc9_;
+                  _loc3_.attributes[1] = _loc7_ * _loc9_;
+                  _loc3_.attributes[2] = _loc8_ * _loc9_;
+                  _loc3_._jointsWeights = null;
+                  _loc3_._jointsIndices = null;
                }
             }
          }
@@ -343,12 +343,12 @@ package classes
       
       public static function §_-AQ§(param1:View, param2:Geometry, param3:Boolean = false) : void
       {
-         param2.update(param1.§_-2m§);
+         param2.update(param1.context3d);
          if(param3)
          {
             param2._vertices = null;
             param2._faces = null;
-            param2.§_-5R§ = null;
+            param2.uvChannels = null;
          }
       }
       
@@ -394,7 +394,7 @@ package classes
          var _loc5_:int = 1 << param2.readByte();
          var _loc6_:int = 1 << param2.readByte();
          param2.position = 0;
-         _loc4_ = param1.§_-OJ§.createTexture(_loc5_,_loc6_,"compressed",false);
+         _loc4_ = param1._context3d.createTexture(_loc5_,_loc6_,"compressed",false);
          _loc4_.uploadCompressedTextureFromByteArray(param2,0);
          if(param3)
          {
@@ -407,7 +407,7 @@ package classes
       {
          var _loc7_:BitmapData = null;
          var _loc8_:BitmapData = null;
-         var _loc5_:Texture = param1.§_-OJ§.createTexture(param2.width,param2.height,Context3DTextureFormat.BGRA,false);
+         var _loc5_:Texture = param1._context3d.createTexture(param2.width,param2.height,Context3DTextureFormat.BGRA,false);
          §_-Oh§.preserveAlpha = !param2.transparent;
          var _loc6_:* = 0;
          _loc5_.uploadFromBitmapData(param2,_loc6_++);

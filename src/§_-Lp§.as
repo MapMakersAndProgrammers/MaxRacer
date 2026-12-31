@@ -183,7 +183,7 @@ package
             stage.align = StageAlign.TOP_LEFT;
          }
          this.view = new View(this.§_-Lq§.context3D,stage.stageWidth,stage.stageHeight,this.§_-B§ ? 4 : 0,true);
-         this.view.§_-2m§.enableErrorChecking = false;
+         this.view.context3d.enableErrorChecking = false;
          this.§_-J§ = new Camera3D(1,1000000);
          this.§_-J§.view = this.view;
          this.§_-J§.sortTransparentObjects = false;
@@ -210,7 +210,7 @@ package
          this.info = new §_-Ky§();
          this.info.x = 3;
          this.info.y = 3;
-         this.info.§_-A2§("Racing Demo, " + Capabilities.version + " " + this.§_-J§.view.§_-2m§.driverInfo);
+         this.info.§_-A2§("Racing Demo, " + Capabilities.version + " " + this.§_-J§.view.context3d.driverInfo);
          this.info.§_-A2§("Arrows — car control");
          this.info.§_-A2§("Space — hand brake");
          this.info.§_-A2§("R — reset car");

@@ -41,7 +41,7 @@ package alternativa.engine3d.materials
          {
             return;
          }
-         var _loc9_:Context3D = param2.view.§_-OJ§;
+         var _loc9_:Context3D = param2.view._context3d;
          _loc9_.setProgram(this.§_-JP§(param2,_loc9_,param4));
          if(this.§_-6Y§[3] < 1)
          {
@@ -82,7 +82,7 @@ package alternativa.engine3d.materials
          return this.§_-6Y§[3] < 1;
       }
       
-      private function §_-8k§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc4_:String = null;
          if(param3)
@@ -96,7 +96,7 @@ package alternativa.engine3d.materials
          var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
-            _loc5_ = this.§_-4S§(param1,param2,param3);
+            _loc5_ = this.initMeshProgram(param1,param2,param3);
             param1.context3dCachedPrograms[_loc4_] = _loc5_;
          }
          return _loc5_;
@@ -114,7 +114,7 @@ package alternativa.engine3d.materials
          return _loc5_;
       }
       
-      private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function initMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc5_:String = null;
          var _loc9_:DirectionalLight = null;
@@ -152,9 +152,9 @@ package alternativa.engine3d.materials
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
          var _loc5_:DirectionalLight = null;
-         var _loc3_:Context3D = param2.view.§_-OJ§;
+         var _loc3_:Context3D = param2.view._context3d;
          var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§;
-         _loc3_.setProgram(this.§_-8k§(param2,_loc3_,_loc4_));
+         _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
          if(this.§_-6Y§[3] < 1)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);

@@ -23,7 +23,7 @@ package alternativa.engine3d.loaders
    public class ParserA3D
    {
       
-      public var §_-2m§:Context3D;
+      public var context3d:Context3D;
       
       public var §_-2u§:Vector.<Object3D>;
       
@@ -36,7 +36,7 @@ package alternativa.engine3d.loaders
       public function ParserA3D(param1:Context3D)
       {
          super();
-         this.§_-2m§ = param1;
+         this.context3d = param1;
       }
       
       private function §_-LM§(param1:Node, param2:ByteArray) : void
@@ -111,7 +111,7 @@ package alternativa.engine3d.loaders
             _loc9_ = new ByteArray();
             param1.readBytes(_loc9_,0,8 * _loc8_ * _loc3_);
          }
-         param2.§_-5a§(this.§_-2m§,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
+         param2.§_-5a§(this.context3d,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
       }
       
       private function §_-B0§(param1:ByteArray) : Track
@@ -158,7 +158,7 @@ package alternativa.engine3d.loaders
          param4.push(_loc6_);
          if(param1 is Object3DContainer)
          {
-            _loc8_ = Object3DContainer(param1).§_-LW§;
+            _loc8_ = Object3DContainer(param1).childrenList;
             while(_loc8_ != null)
             {
                this.§_-1b§(_loc8_,_loc7_,param3,param4,param5);
@@ -420,13 +420,13 @@ package alternativa.engine3d.loaders
             {
                param2.writeFloat(_loc7_);
             }
-            param2.writeInt(_loc3_.§_-AC§.length / 3);
-            for each(_loc8_ in _loc3_.§_-AC§)
+            param2.writeInt(_loc3_.faces.length / 3);
+            for each(_loc8_ in _loc3_.faces)
             {
                param2.writeShort(_loc8_);
             }
-            param2.writeByte(_loc3_.§_-81§);
-            if(_loc3_.§_-81§ > 0)
+            param2.writeByte(_loc3_.numAdditionalUVChannels);
+            if(_loc3_.numAdditionalUVChannels > 0)
             {
                for each(_loc9_ in _loc3_.§_-HF§)
                {

@@ -141,9 +141,9 @@ package alternativa.engine3d.materials
          {
             return;
          }
-         var _loc9_:Context3D = param2.view.§_-OJ§;
+         var _loc9_:Context3D = param2.view._context3d;
          var _loc10_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§ && this.§_-JG§;
-         _loc9_.setProgram(this.§_-8k§(param2,_loc9_,_loc10_));
+         _loc9_.setProgram(this.getMeshProgram(param2,_loc9_,_loc10_));
          if(this.opacity3D != null)
          {
             _loc9_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
@@ -197,7 +197,7 @@ package alternativa.engine3d.materials
          }
          if(param2.fog != null)
          {
-            param2.fog.§_-5-§(_loc9_,param1,16,17,4);
+            param2.fog.evaluateProgramSetup(_loc9_,param1,16,17,4);
          }
          _loc9_.setTextureAt(0,this.§_-1P§);
          _loc9_.setTextureAt(1,this.§_-62§);
@@ -358,7 +358,7 @@ package alternativa.engine3d.materials
          }
          if(param1 != null)
          {
-            _loc4_ += param1.§_-ME§("v6","ft0","ft1","ft2",4);
+            _loc4_ += param1.evaluateFragmentShader("v6","ft0","ft1","ft2",4);
          }
          return _loc4_ + "mov oc, ft0";
       }
@@ -375,9 +375,9 @@ package alternativa.engine3d.materials
          {
             return;
          }
-         var _loc3_:Context3D = param2.view.§_-OJ§;
+         var _loc3_:Context3D = param2.view._context3d;
          var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.§ for§ && this.§_-JG§;
-         _loc3_.setProgram(this.§_-8k§(param2,_loc3_,_loc4_));
+         _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
          if(this.opacity3D != null)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
@@ -434,7 +434,7 @@ package alternativa.engine3d.materials
          }
          if(param2.fog != null)
          {
-            param2.fog.§_-5-§(_loc3_,param1,16,17,4);
+            param2.fog.evaluateProgramSetup(_loc3_,param1,16,17,4);
          }
          _loc3_.setTextureAt(0,this.§_-1P§);
          if(§_-Cb§ != §_-BP§)
@@ -494,7 +494,7 @@ package alternativa.engine3d.materials
          }
       }
       
-      private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function initMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc4_:DirectionalLight = null;
          if(param3)
@@ -535,13 +535,13 @@ package alternativa.engine3d.materials
          return _loc10_;
       }
       
-      private function §_-8k§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.§_-Af§ ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.§_-6o§ != null ? "E" : "e") + (this.§_-Ox§ && this.§_-3y§ != null ? "S" : "s") + (this.§_-F6§ ? "X" : "x") + (this.§_-CB§ ? "Y" : "y") + (this.§_-Lz§ > 0 ? "E" : "e") + (this.§_-7D§ != null ? "A" : "a") + (param3 ? "1" : "0") + (param1.fog != null ? "F" : "f");
          var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
-            _loc5_ = this.§_-4S§(param1,param2,param3);
+            _loc5_ = this.initMeshProgram(param1,param2,param3);
             param1.context3dCachedPrograms[_loc4_] = _loc5_;
          }
          return _loc5_;

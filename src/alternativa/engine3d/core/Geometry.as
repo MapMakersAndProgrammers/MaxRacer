@@ -20,15 +20,15 @@ package alternativa.engine3d.core
       
       alternativa3d var numTriangles:int;
       
-      public var §_-AR§:Boolean = false;
+      public var hasTangents:Boolean = false;
       
       alternativa3d var vertexBuffer:VertexBuffer3D;
       
-      alternativa3d var §_-5R§:Array;
+      alternativa3d var uvChannels:Array;
       
       alternativa3d var vertexIdCounter:uint = 0;
       
-      alternativa3d var §_-81§:int = 0;
+      alternativa3d var numAdditionalUVChannels:int = 0;
       
       alternativa3d var _faces:Dictionary = new Dictionary();
       
@@ -40,7 +40,7 @@ package alternativa.engine3d.core
       
       alternativa3d var numJointsInGeometry:uint;
       
-      public var §_-Bd§:Boolean = false;
+      public var hasNormals:Boolean = false;
       
       alternativa3d var additionalUVChannels:VertexBuffer3D;
       
@@ -69,10 +69,10 @@ package alternativa.engine3d.core
          var _loc18_:Face = null;
          var _loc19_:Wrapper = null;
          param1 = param1.clone();
-         param1.§_-DI§(0.01,1000);
+         param1.weldVertices(0.01,1000);
          for each(_loc3_ in param1._faces)
          {
-            _loc3_.§_-5Z§();
+            _loc3_.calculateBestSequenceAndNormal();
          }
          _loc5_ = new Vector.<Number>();
          _loc6_ = 0;
@@ -83,10 +83,10 @@ package alternativa.engine3d.core
          _loc11_ = 0;
          for each(_loc3_ in param1._faces)
          {
-            _loc13_ = _loc3_.§_-NT§.§_-CC§;
-            _loc14_ = _loc3_.§_-NT§.next.§_-CC§;
-            _loc15_ = _loc3_.§_-NT§.next.next.§_-CC§;
-            if(_loc3_.§_-NT§.next.next.next != null)
+            _loc13_ = _loc3_.wrapper.vertex;
+            _loc14_ = _loc3_.wrapper.next.vertex;
+            _loc15_ = _loc3_.wrapper.next.next.vertex;
+            if(_loc3_.wrapper.next.next.next != null)
             {
                trace("Method works with triangles geometry only!!!");
             }
@@ -96,84 +96,84 @@ package alternativa.engine3d.core
             _loc11_++;
             _loc10_[_loc11_] = _loc9_ + 2;
             _loc11_++;
-            _loc5_[_loc6_] = _loc13_.§_-JQ§;
+            _loc5_[_loc6_] = _loc13_._x;
             _loc6_++;
-            _loc5_[_loc6_] = _loc13_.§with§;
+            _loc5_[_loc6_] = _loc13_._y;
             _loc6_++;
-            _loc5_[_loc6_] = _loc13_.§_-Di§;
-            _loc6_++;
-            _loc5_[_loc6_] = 1;
-            _loc6_++;
-            _loc7_[_loc8_] = _loc3_.§_-Kv§;
-            _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Gn§;
-            _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Go§;
-            _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Kv§;
-            _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Gn§;
-            _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Go§;
-            _loc8_++;
-            _loc9_++;
-            _loc5_[_loc6_] = _loc14_.§_-JQ§;
-            _loc6_++;
-            _loc5_[_loc6_] = _loc14_.§with§;
-            _loc6_++;
-            _loc5_[_loc6_] = _loc14_.§_-Di§;
+            _loc5_[_loc6_] = _loc13_._z;
             _loc6_++;
             _loc5_[_loc6_] = 1;
             _loc6_++;
-            _loc7_[_loc8_] = _loc3_.§_-Kv§;
+            _loc7_[_loc8_] = _loc3_.normalX;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Gn§;
+            _loc7_[_loc8_] = _loc3_.normalY;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Go§;
+            _loc7_[_loc8_] = _loc3_.normalZ;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Kv§;
+            _loc7_[_loc8_] = _loc3_.normalX;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Gn§;
+            _loc7_[_loc8_] = _loc3_.normalY;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Go§;
+            _loc7_[_loc8_] = _loc3_.normalZ;
             _loc8_++;
             _loc9_++;
-            _loc5_[_loc6_] = _loc15_.§_-JQ§;
+            _loc5_[_loc6_] = _loc14_._x;
             _loc6_++;
-            _loc5_[_loc6_] = _loc15_.§with§;
+            _loc5_[_loc6_] = _loc14_._y;
             _loc6_++;
-            _loc5_[_loc6_] = _loc15_.§_-Di§;
+            _loc5_[_loc6_] = _loc14_._z;
             _loc6_++;
             _loc5_[_loc6_] = 1;
             _loc6_++;
-            _loc7_[_loc8_] = _loc3_.§_-Kv§;
+            _loc7_[_loc8_] = _loc3_.normalX;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Gn§;
+            _loc7_[_loc8_] = _loc3_.normalY;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Go§;
+            _loc7_[_loc8_] = _loc3_.normalZ;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Kv§;
+            _loc7_[_loc8_] = _loc3_.normalX;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Gn§;
+            _loc7_[_loc8_] = _loc3_.normalY;
             _loc8_++;
-            _loc7_[_loc8_] = _loc3_.§_-Go§;
+            _loc7_[_loc8_] = _loc3_.normalZ;
             _loc8_++;
             _loc9_++;
-            _loc17_ = _loc3_.§_-NT§;
+            _loc5_[_loc6_] = _loc15_._x;
+            _loc6_++;
+            _loc5_[_loc6_] = _loc15_._y;
+            _loc6_++;
+            _loc5_[_loc6_] = _loc15_._z;
+            _loc6_++;
+            _loc5_[_loc6_] = 1;
+            _loc6_++;
+            _loc7_[_loc8_] = _loc3_.normalX;
+            _loc8_++;
+            _loc7_[_loc8_] = _loc3_.normalY;
+            _loc8_++;
+            _loc7_[_loc8_] = _loc3_.normalZ;
+            _loc8_++;
+            _loc7_[_loc8_] = _loc3_.normalX;
+            _loc8_++;
+            _loc7_[_loc8_] = _loc3_.normalY;
+            _loc8_++;
+            _loc7_[_loc8_] = _loc3_.normalZ;
+            _loc8_++;
+            _loc9_++;
+            _loc17_ = _loc3_.wrapper;
             while(_loc17_ != null)
             {
-               _loc13_ = _loc17_.§_-CC§;
-               _loc14_ = _loc17_.next != null ? _loc17_.next.§_-CC§ : _loc3_.§_-NT§.§_-CC§;
+               _loc13_ = _loc17_.vertex;
+               _loc14_ = _loc17_.next != null ? _loc17_.next.vertex : _loc3_.wrapper.vertex;
                _loc4_ = null;
                for each(_loc18_ in param1._faces)
                {
                   if(_loc18_ != _loc3_)
                   {
-                     _loc19_ = _loc18_.§_-NT§;
+                     _loc19_ = _loc18_.wrapper;
                      while(_loc19_ != null)
                      {
-                        _loc15_ = _loc19_.§_-CC§;
-                        _loc16_ = _loc19_.next != null ? _loc19_.next.§_-CC§ : _loc18_.§_-NT§.§_-CC§;
+                        _loc15_ = _loc19_.vertex;
+                        _loc16_ = _loc19_.next != null ? _loc19_.next.vertex : _loc18_.wrapper.vertex;
                         if(_loc13_ == _loc16_ && _loc14_ == _loc15_)
                         {
                            break;
@@ -202,88 +202,88 @@ package alternativa.engine3d.core
                   _loc11_++;
                   _loc10_[_loc11_] = _loc9_ + 3;
                   _loc11_++;
-                  _loc5_[_loc6_] = _loc13_.§_-JQ§;
+                  _loc5_[_loc6_] = _loc13_._x;
                   _loc6_++;
-                  _loc5_[_loc6_] = _loc13_.§with§;
+                  _loc5_[_loc6_] = _loc13_._y;
                   _loc6_++;
-                  _loc5_[_loc6_] = _loc13_.§_-Di§;
-                  _loc6_++;
-                  _loc5_[_loc6_] = 0;
-                  _loc6_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Kv§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Gn§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Go§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Kv§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Gn§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Go§;
-                  _loc8_++;
-                  _loc9_++;
-                  _loc5_[_loc6_] = _loc13_.§_-JQ§;
-                  _loc6_++;
-                  _loc5_[_loc6_] = _loc13_.§with§;
-                  _loc6_++;
-                  _loc5_[_loc6_] = _loc13_.§_-Di§;
-                  _loc6_++;
-                  _loc5_[_loc6_] = 1;
-                  _loc6_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Kv§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Gn§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Go§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Kv§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Gn§;
-                  _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Go§;
-                  _loc8_++;
-                  _loc9_++;
-                  _loc5_[_loc6_] = _loc14_.§_-JQ§;
-                  _loc6_++;
-                  _loc5_[_loc6_] = _loc14_.§with§;
-                  _loc6_++;
-                  _loc5_[_loc6_] = _loc14_.§_-Di§;
+                  _loc5_[_loc6_] = _loc13_._z;
                   _loc6_++;
                   _loc5_[_loc6_] = 0;
                   _loc6_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Kv§;
+                  _loc7_[_loc8_] = -_loc3_.normalX;
                   _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Gn§;
+                  _loc7_[_loc8_] = -_loc3_.normalY;
                   _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Go§;
+                  _loc7_[_loc8_] = -_loc3_.normalZ;
                   _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Kv§;
+                  _loc7_[_loc8_] = _loc4_.normalX;
                   _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Gn§;
+                  _loc7_[_loc8_] = _loc4_.normalY;
                   _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Go§;
+                  _loc7_[_loc8_] = _loc4_.normalZ;
                   _loc8_++;
                   _loc9_++;
-                  _loc5_[_loc6_] = _loc14_.§_-JQ§;
+                  _loc5_[_loc6_] = _loc13_._x;
                   _loc6_++;
-                  _loc5_[_loc6_] = _loc14_.§with§;
+                  _loc5_[_loc6_] = _loc13_._y;
                   _loc6_++;
-                  _loc5_[_loc6_] = _loc14_.§_-Di§;
+                  _loc5_[_loc6_] = _loc13_._z;
                   _loc6_++;
                   _loc5_[_loc6_] = 1;
                   _loc6_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Kv§;
+                  _loc7_[_loc8_] = -_loc3_.normalX;
                   _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Gn§;
+                  _loc7_[_loc8_] = -_loc3_.normalY;
                   _loc8_++;
-                  _loc7_[_loc8_] = -_loc3_.§_-Go§;
+                  _loc7_[_loc8_] = -_loc3_.normalZ;
                   _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Kv§;
+                  _loc7_[_loc8_] = _loc4_.normalX;
                   _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Gn§;
+                  _loc7_[_loc8_] = _loc4_.normalY;
                   _loc8_++;
-                  _loc7_[_loc8_] = _loc4_.§_-Go§;
+                  _loc7_[_loc8_] = _loc4_.normalZ;
+                  _loc8_++;
+                  _loc9_++;
+                  _loc5_[_loc6_] = _loc14_._x;
+                  _loc6_++;
+                  _loc5_[_loc6_] = _loc14_._y;
+                  _loc6_++;
+                  _loc5_[_loc6_] = _loc14_._z;
+                  _loc6_++;
+                  _loc5_[_loc6_] = 0;
+                  _loc6_++;
+                  _loc7_[_loc8_] = -_loc3_.normalX;
+                  _loc8_++;
+                  _loc7_[_loc8_] = -_loc3_.normalY;
+                  _loc8_++;
+                  _loc7_[_loc8_] = -_loc3_.normalZ;
+                  _loc8_++;
+                  _loc7_[_loc8_] = _loc4_.normalX;
+                  _loc8_++;
+                  _loc7_[_loc8_] = _loc4_.normalY;
+                  _loc8_++;
+                  _loc7_[_loc8_] = _loc4_.normalZ;
+                  _loc8_++;
+                  _loc9_++;
+                  _loc5_[_loc6_] = _loc14_._x;
+                  _loc6_++;
+                  _loc5_[_loc6_] = _loc14_._y;
+                  _loc6_++;
+                  _loc5_[_loc6_] = _loc14_._z;
+                  _loc6_++;
+                  _loc5_[_loc6_] = 1;
+                  _loc6_++;
+                  _loc7_[_loc8_] = -_loc3_.normalX;
+                  _loc8_++;
+                  _loc7_[_loc8_] = -_loc3_.normalY;
+                  _loc8_++;
+                  _loc7_[_loc8_] = -_loc3_.normalZ;
+                  _loc8_++;
+                  _loc7_[_loc8_] = _loc4_.normalX;
+                  _loc8_++;
+                  _loc7_[_loc8_] = _loc4_.normalY;
+                  _loc8_++;
+                  _loc7_[_loc8_] = _loc4_.normalZ;
                   _loc8_++;
                   _loc9_++;
                }
@@ -306,7 +306,7 @@ package alternativa.engine3d.core
          return _loc12_;
       }
       
-      public function §_-3m§(param1:uint, param2:Vector.<Point>) : void
+      public function setUVChannel(param1:uint, param2:Vector.<Point>) : void
       {
          var _loc3_:Vector.<Vertex> = null;
          var _loc4_:int = 0;
@@ -316,7 +316,7 @@ package alternativa.engine3d.core
          var _loc8_:Point = null;
          if(param1 == 0)
          {
-            _loc3_ = this.§_-3w§;
+            _loc3_ = this.orderedVertices;
             _loc4_ = int(_loc3_.length);
             _loc5_ = int(param2.length);
             _loc6_ = 0;
@@ -326,12 +326,12 @@ package alternativa.engine3d.core
                if(_loc6_ < _loc5_)
                {
                   _loc8_ = param2[_loc6_];
-                  _loc7_.§_-Br§ = _loc8_.x;
+                  _loc7_._u = _loc8_.x;
                   _loc7_._v = _loc8_.y;
                }
                else
                {
-                  _loc7_.§_-Br§ = 0;
+                  _loc7_._u = 0;
                   _loc7_._v = 0;
                }
                _loc6_++;
@@ -340,36 +340,36 @@ package alternativa.engine3d.core
          }
          else
          {
-            if(this.§_-5R§ == null)
+            if(this.uvChannels == null)
             {
-               this.§_-5R§ = [];
+               this.uvChannels = [];
             }
-            if(this.§_-5R§[int(param1 - 1)] == null)
+            if(this.uvChannels[int(param1 - 1)] == null)
             {
-               ++this.§_-81§;
+               ++this.numAdditionalUVChannels;
             }
-            this.§_-5R§[int(param1 - 1)] = new Vector.<Point>().concat(param2);
+            this.uvChannels[int(param1 - 1)] = new Vector.<Point>().concat(param2);
             this.additionalUVChannels = null;
          }
       }
       
-      public function §_-G5§(param1:Face) : Face
+      public function removeFace(param1:Face) : Face
       {
          if(param1 == null)
          {
             throw new TypeError("Parameter face must be non-null.");
          }
-         if(!this.§_-Bw§(param1))
+         if(!this.hasFace(param1))
          {
             throw new ArgumentError("Face not found.");
          }
          param1.geometry = null;
-         delete this._faces[this.§_-Cq§(param1)];
+         delete this._faces[this.getFaceId(param1)];
          this.reset();
          return param1;
       }
       
-      public function get §_-3w§() : Vector.<Vertex>
+      public function get orderedVertices() : Vector.<Vertex>
       {
          var _loc5_:* = undefined;
          var _loc8_:* = 0;
@@ -413,7 +413,7 @@ package alternativa.engine3d.core
          return _loc6_;
       }
       
-      public function §_-Cy§(param1:Object) : Boolean
+      public function hasFaceById(param1:Object) : Boolean
       {
          if(param1 == null)
          {
@@ -422,7 +422,7 @@ package alternativa.engine3d.core
          return this._faces[param1] is Face;
       }
       
-      public function §_-DB§(param1:uint) : Vector.<Point>
+      public function getUVChannel(param1:uint) : Vector.<Point>
       {
          var _loc2_:Vector.<Vertex> = null;
          var _loc3_:int = 0;
@@ -431,22 +431,22 @@ package alternativa.engine3d.core
          var _loc6_:Vertex = null;
          if(param1 == 0)
          {
-            _loc2_ = this.§_-3w§;
+            _loc2_ = this.orderedVertices;
             _loc3_ = int(_loc2_.length);
             _loc4_ = new Vector.<Point>(_loc3_);
             _loc5_ = 0;
             while(_loc5_ < _loc3_)
             {
                _loc6_ = _loc2_[_loc5_];
-               _loc4_[_loc5_] = new Point(_loc6_.§_-Br§,_loc6_._v);
+               _loc4_[_loc5_] = new Point(_loc6_._u,_loc6_._v);
                _loc5_++;
             }
             return _loc4_;
          }
-         return this.§_-5R§ != null ? this.§_-5R§[int(param1 - 1)] : null;
+         return this.uvChannels != null ? this.uvChannels[int(param1 - 1)] : null;
       }
       
-      public function §_-D0§(param1:Object) : Vertex
+      public function getVertexById(param1:Object) : Vertex
       {
          if(param1 == null)
          {
@@ -459,7 +459,7 @@ package alternativa.engine3d.core
          return this._vertices[param1];
       }
       
-      public function §_-KW§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Material = null, param6:Object = null) : Face
+      public function addQuadFace(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Material = null, param6:Object = null) : Face
       {
          if(param6 != null)
          {
@@ -496,32 +496,32 @@ package alternativa.engine3d.core
          {
             throw new TypeError("Parameter v4 must be non-null.");
          }
-         if(!this.§_-GJ§(param1))
+         if(!this.hasVertex(param1))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.§_-GJ§(param2))
+         if(!this.hasVertex(param2))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.§_-GJ§(param3))
+         if(!this.hasVertex(param3))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.§_-GJ§(param4))
+         if(!this.hasVertex(param4))
          {
             throw new ArgumentError("Vertex not found.");
          }
          var _loc7_:Face = new Face();
          _loc7_.geometry = this;
-         _loc7_.§_-NT§ = new Wrapper();
-         _loc7_.§_-NT§.§_-CC§ = param1;
-         _loc7_.§_-NT§.next = new Wrapper();
-         _loc7_.§_-NT§.next.§_-CC§ = param2;
-         _loc7_.§_-NT§.next.next = new Wrapper();
-         _loc7_.§_-NT§.next.next.§_-CC§ = param3;
-         _loc7_.§_-NT§.next.next.next = new Wrapper();
-         _loc7_.§_-NT§.next.next.next.§_-CC§ = param4;
+         _loc7_.wrapper = new Wrapper();
+         _loc7_.wrapper.vertex = param1;
+         _loc7_.wrapper.next = new Wrapper();
+         _loc7_.wrapper.next.vertex = param2;
+         _loc7_.wrapper.next.next = new Wrapper();
+         _loc7_.wrapper.next.next.vertex = param3;
+         _loc7_.wrapper.next.next.next = new Wrapper();
+         _loc7_.wrapper.next.next.next.vertex = param4;
          this._faces[param6] = _loc7_;
          this.reset();
          return _loc7_;
@@ -538,7 +538,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function §continue§(param1:Number = 0, param2:Number = 0, param3:Number = 0, param4:Boolean = false) : void
+      public function weldFaces(param1:Number = 0, param2:Number = 0, param3:Number = 0, param4:Boolean = false) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
@@ -612,15 +612,15 @@ package alternativa.engine3d.core
          _loc39_ = new Dictionary();
          for each(_loc9_ in this._faces)
          {
-            _loc19_ = _loc9_.§_-NT§.§_-CC§;
-            _loc20_ = _loc9_.§_-NT§.next.§_-CC§;
-            _loc21_ = _loc9_.§_-NT§.next.next.§_-CC§;
-            _loc22_ = _loc20_.§_-JQ§ - _loc19_.§_-JQ§;
-            _loc23_ = _loc20_.§with§ - _loc19_.§with§;
-            _loc24_ = _loc20_.§_-Di§ - _loc19_.§_-Di§;
-            _loc27_ = _loc21_.§_-JQ§ - _loc19_.§_-JQ§;
-            _loc28_ = _loc21_.§with§ - _loc19_.§with§;
-            _loc29_ = _loc21_.§_-Di§ - _loc19_.§_-Di§;
+            _loc19_ = _loc9_.wrapper.vertex;
+            _loc20_ = _loc9_.wrapper.next.vertex;
+            _loc21_ = _loc9_.wrapper.next.next.vertex;
+            _loc22_ = _loc20_._x - _loc19_._x;
+            _loc23_ = _loc20_._y - _loc19_._y;
+            _loc24_ = _loc20_._z - _loc19_._z;
+            _loc27_ = _loc21_._x - _loc19_._x;
+            _loc28_ = _loc21_._y - _loc19_._y;
+            _loc29_ = _loc21_._z - _loc19_._z;
             _loc32_ = _loc29_ * _loc23_ - _loc28_ * _loc24_;
             _loc33_ = _loc27_ * _loc24_ - _loc29_ * _loc22_;
             _loc34_ = _loc28_ * _loc22_ - _loc27_ * _loc23_;
@@ -631,15 +631,15 @@ package alternativa.engine3d.core
                _loc32_ *= _loc35_;
                _loc33_ *= _loc35_;
                _loc34_ *= _loc35_;
-               _loc9_.§_-Kv§ = _loc32_;
-               _loc9_.§_-Gn§ = _loc33_;
-               _loc9_.§_-Go§ = _loc34_;
-               _loc9_.offset = _loc19_.§_-JQ§ * _loc32_ + _loc19_.§with§ * _loc33_ + _loc19_.§_-Di§ * _loc34_;
+               _loc9_.normalX = _loc32_;
+               _loc9_.normalY = _loc33_;
+               _loc9_.normalZ = _loc34_;
+               _loc9_.offset = _loc19_._x * _loc32_ + _loc19_._y * _loc33_ + _loc19_._z * _loc34_;
                _loc38_[_loc9_] = true;
-               _loc14_ = _loc9_.§_-NT§;
+               _loc14_ = _loc9_.wrapper;
                while(_loc14_ != null)
                {
-                  _loc18_ = _loc14_.§_-CC§;
+                  _loc18_ = _loc14_.vertex;
                   _loc36_ = _loc39_[_loc18_];
                   if(_loc36_ == null)
                   {
@@ -677,35 +677,35 @@ package alternativa.engine3d.core
             _loc43_ = 0;
             _loc40_[_loc43_] = _loc9_;
             _loc43_++;
-            _loc19_ = _loc9_.§_-NT§.§_-CC§;
-            _loc20_ = _loc9_.§_-NT§.next.§_-CC§;
-            _loc21_ = _loc9_.§_-NT§.next.next.§_-CC§;
-            _loc22_ = _loc20_.§_-JQ§ - _loc19_.§_-JQ§;
-            _loc23_ = _loc20_.§with§ - _loc19_.§with§;
-            _loc24_ = _loc20_.§_-Di§ - _loc19_.§_-Di§;
-            _loc25_ = _loc20_.§_-Br§ - _loc19_.§_-Br§;
+            _loc19_ = _loc9_.wrapper.vertex;
+            _loc20_ = _loc9_.wrapper.next.vertex;
+            _loc21_ = _loc9_.wrapper.next.next.vertex;
+            _loc22_ = _loc20_._x - _loc19_._x;
+            _loc23_ = _loc20_._y - _loc19_._y;
+            _loc24_ = _loc20_._z - _loc19_._z;
+            _loc25_ = _loc20_._u - _loc19_._u;
             _loc26_ = _loc20_._v - _loc19_._v;
-            _loc27_ = _loc21_.§_-JQ§ - _loc19_.§_-JQ§;
-            _loc28_ = _loc21_.§with§ - _loc19_.§with§;
-            _loc29_ = _loc21_.§_-Di§ - _loc19_.§_-Di§;
-            _loc30_ = _loc21_.§_-Br§ - _loc19_.§_-Br§;
+            _loc27_ = _loc21_._x - _loc19_._x;
+            _loc28_ = _loc21_._y - _loc19_._y;
+            _loc29_ = _loc21_._z - _loc19_._z;
+            _loc30_ = _loc21_._u - _loc19_._u;
             _loc31_ = _loc21_._v - _loc19_._v;
-            _loc32_ = _loc9_.§_-Kv§;
-            _loc33_ = _loc9_.§_-Gn§;
-            _loc34_ = _loc9_.§_-Go§;
+            _loc32_ = _loc9_.normalX;
+            _loc33_ = _loc9_.normalY;
+            _loc34_ = _loc9_.normalZ;
             _loc44_ = -_loc32_ * _loc28_ * _loc24_ + _loc27_ * _loc33_ * _loc24_ + _loc32_ * _loc23_ * _loc29_ - _loc22_ * _loc33_ * _loc29_ - _loc27_ * _loc23_ * _loc34_ + _loc22_ * _loc28_ * _loc34_;
             _loc45_ = (-_loc33_ * _loc29_ + _loc28_ * _loc34_) / _loc44_;
             _loc46_ = (_loc32_ * _loc29_ - _loc27_ * _loc34_) / _loc44_;
             _loc47_ = (-_loc32_ * _loc28_ + _loc27_ * _loc33_) / _loc44_;
-            _loc48_ = (_loc19_.§_-JQ§ * _loc33_ * _loc29_ - _loc32_ * _loc19_.§with§ * _loc29_ - _loc19_.§_-JQ§ * _loc28_ * _loc34_ + _loc27_ * _loc19_.§with§ * _loc34_ + _loc32_ * _loc28_ * _loc19_.§_-Di§ - _loc27_ * _loc33_ * _loc19_.§_-Di§) / _loc44_;
+            _loc48_ = (_loc19_._x * _loc33_ * _loc29_ - _loc32_ * _loc19_._y * _loc29_ - _loc19_._x * _loc28_ * _loc34_ + _loc27_ * _loc19_._y * _loc34_ + _loc32_ * _loc28_ * _loc19_._z - _loc27_ * _loc33_ * _loc19_._z) / _loc44_;
             _loc49_ = (_loc33_ * _loc24_ - _loc23_ * _loc34_) / _loc44_;
             _loc50_ = (-_loc32_ * _loc24_ + _loc22_ * _loc34_) / _loc44_;
             _loc51_ = (_loc32_ * _loc23_ - _loc22_ * _loc33_) / _loc44_;
-            _loc52_ = (_loc32_ * _loc19_.§with§ * _loc24_ - _loc19_.§_-JQ§ * _loc33_ * _loc24_ + _loc19_.§_-JQ§ * _loc23_ * _loc34_ - _loc22_ * _loc19_.§with§ * _loc34_ - _loc32_ * _loc23_ * _loc19_.§_-Di§ + _loc22_ * _loc33_ * _loc19_.§_-Di§) / _loc44_;
+            _loc52_ = (_loc32_ * _loc19_._y * _loc24_ - _loc19_._x * _loc33_ * _loc24_ + _loc19_._x * _loc23_ * _loc34_ - _loc22_ * _loc19_._y * _loc34_ - _loc32_ * _loc23_ * _loc19_._z + _loc22_ * _loc33_ * _loc19_._z) / _loc44_;
             _loc53_ = _loc25_ * _loc45_ + _loc30_ * _loc49_;
             _loc54_ = _loc25_ * _loc46_ + _loc30_ * _loc50_;
             _loc55_ = _loc25_ * _loc47_ + _loc30_ * _loc51_;
-            _loc56_ = _loc25_ * _loc48_ + _loc30_ * _loc52_ + _loc19_.§_-Br§;
+            _loc56_ = _loc25_ * _loc48_ + _loc30_ * _loc52_ + _loc19_._u;
             _loc57_ = _loc26_ * _loc45_ + _loc31_ * _loc49_;
             _loc58_ = _loc26_ * _loc46_ + _loc31_ * _loc50_;
             _loc59_ = _loc26_ * _loc47_ + _loc31_ * _loc51_;
@@ -722,10 +722,10 @@ package alternativa.engine3d.core
                {
                   delete _loc41_[_loc7_];
                }
-               _loc12_ = _loc9_.§_-NT§;
+               _loc12_ = _loc9_.wrapper;
                while(_loc12_ != null)
                {
-                  for(_loc7_ in _loc39_[_loc12_.§_-CC§])
+                  for(_loc7_ in _loc39_[_loc12_.vertex])
                   {
                      if(Boolean(_loc38_[_loc7_]) && !_loc42_[_loc7_])
                      {
@@ -737,14 +737,14 @@ package alternativa.engine3d.core
                for(_loc7_ in _loc41_)
                {
                   _loc8_ = _loc7_;
-                  if(_loc32_ * _loc8_.§_-Kv§ + _loc33_ * _loc8_.§_-Gn§ + _loc34_ * _loc8_.§_-Go§ >= param1)
+                  if(_loc32_ * _loc8_.normalX + _loc33_ * _loc8_.normalY + _loc34_ * _loc8_.normalZ >= param1)
                   {
-                     _loc13_ = _loc8_.§_-NT§;
+                     _loc13_ = _loc8_.wrapper;
                      while(_loc13_ != null)
                      {
-                        _loc18_ = _loc13_.§_-CC§;
-                        _loc61_ = _loc53_ * _loc18_.§_-JQ§ + _loc54_ * _loc18_.§with§ + _loc55_ * _loc18_.§_-Di§ + _loc56_ - _loc18_.§_-Br§;
-                        _loc62_ = _loc57_ * _loc18_.§_-JQ§ + _loc58_ * _loc18_.§with§ + _loc59_ * _loc18_.§_-Di§ + _loc60_ - _loc18_._v;
+                        _loc18_ = _loc13_.vertex;
+                        _loc61_ = _loc53_ * _loc18_._x + _loc54_ * _loc18_._y + _loc55_ * _loc18_._z + _loc56_ - _loc18_._u;
+                        _loc62_ = _loc57_ * _loc18_._x + _loc58_ * _loc18_._y + _loc59_ * _loc18_._z + _loc60_ - _loc18_._v;
                         if(_loc61_ > param2 || _loc61_ < -param2 || _loc62_ > param2 || _loc62_ < -param2)
                         {
                            break;
@@ -753,15 +753,15 @@ package alternativa.engine3d.core
                      }
                      if(_loc13_ == null)
                      {
-                        _loc12_ = _loc9_.§_-NT§;
+                        _loc12_ = _loc9_.wrapper;
                         while(_loc12_ != null)
                         {
-                           _loc14_ = _loc12_.next != null ? _loc12_.next : _loc9_.§_-NT§;
-                           _loc13_ = _loc8_.§_-NT§;
+                           _loc14_ = _loc12_.next != null ? _loc12_.next : _loc9_.wrapper;
+                           _loc13_ = _loc8_.wrapper;
                            while(_loc13_ != null)
                            {
-                              _loc15_ = _loc13_.next != null ? _loc13_.next : _loc8_.§_-NT§;
-                              if(_loc12_.§_-CC§ == _loc15_.§_-CC§ && _loc14_.§_-CC§ == _loc13_.§_-CC§)
+                              _loc15_ = _loc13_.next != null ? _loc13_.next : _loc8_.wrapper;
+                              if(_loc12_.vertex == _loc15_.vertex && _loc14_.vertex == _loc13_.vertex)
                               {
                                  break;
                               }
@@ -814,15 +814,15 @@ package alternativa.engine3d.core
                            _loc8_ = _loc40_[_loc6_];
                            if(_loc8_ != null)
                            {
-                              _loc12_ = _loc9_.§_-NT§;
+                              _loc12_ = _loc9_.wrapper;
                               while(_loc12_ != null)
                               {
-                                 _loc14_ = _loc12_.next != null ? _loc12_.next : _loc9_.§_-NT§;
-                                 _loc13_ = _loc8_.§_-NT§;
+                                 _loc14_ = _loc12_.next != null ? _loc12_.next : _loc9_.wrapper;
+                                 _loc13_ = _loc8_.wrapper;
                                  while(_loc13_ != null)
                                  {
-                                    _loc15_ = _loc13_.next != null ? _loc13_.next : _loc8_.§_-NT§;
-                                    if(_loc12_.§_-CC§ == _loc15_.§_-CC§ && _loc14_.§_-CC§ == _loc13_.§_-CC§)
+                                    _loc15_ = _loc13_.next != null ? _loc13_.next : _loc8_.wrapper;
+                                    if(_loc12_.vertex == _loc15_.vertex && _loc14_.vertex == _loc13_.vertex)
                                     {
                                        break;
                                     }
@@ -838,13 +838,13 @@ package alternativa.engine3d.core
                               {
                                  while(true)
                                  {
-                                    _loc16_ = _loc14_.next != null ? _loc14_.next : _loc9_.§_-NT§;
-                                    _loc11_ = _loc8_.§_-NT§;
+                                    _loc16_ = _loc14_.next != null ? _loc14_.next : _loc9_.wrapper;
+                                    _loc11_ = _loc8_.wrapper;
                                     while(_loc11_.next != _loc13_ && _loc11_.next != null)
                                     {
                                        _loc11_ = _loc11_.next;
                                     }
-                                    if(_loc16_.§_-CC§ != _loc11_.§_-CC§)
+                                    if(_loc16_.vertex != _loc11_.vertex)
                                     {
                                        break;
                                     }
@@ -853,28 +853,28 @@ package alternativa.engine3d.core
                                  }
                                  while(true)
                                  {
-                                    _loc10_ = _loc9_.§_-NT§;
+                                    _loc10_ = _loc9_.wrapper;
                                     while(_loc10_.next != _loc12_ && _loc10_.next != null)
                                     {
                                        _loc10_ = _loc10_.next;
                                     }
-                                    _loc17_ = _loc15_.next != null ? _loc15_.next : _loc8_.§_-NT§;
-                                    if(_loc10_.§_-CC§ != _loc17_.§_-CC§)
+                                    _loc17_ = _loc15_.next != null ? _loc15_.next : _loc8_.wrapper;
+                                    if(_loc10_.vertex != _loc17_.vertex)
                                     {
                                        break;
                                     }
                                     _loc12_ = _loc10_;
                                     _loc15_ = _loc17_;
                                  }
-                                 _loc19_ = _loc12_.§_-CC§;
-                                 _loc20_ = _loc17_.§_-CC§;
-                                 _loc21_ = _loc10_.§_-CC§;
-                                 _loc22_ = _loc20_.§_-JQ§ - _loc19_.§_-JQ§;
-                                 _loc23_ = _loc20_.§with§ - _loc19_.§with§;
-                                 _loc24_ = _loc20_.§_-Di§ - _loc19_.§_-Di§;
-                                 _loc27_ = _loc21_.§_-JQ§ - _loc19_.§_-JQ§;
-                                 _loc28_ = _loc21_.§with§ - _loc19_.§with§;
-                                 _loc29_ = _loc21_.§_-Di§ - _loc19_.§_-Di§;
+                                 _loc19_ = _loc12_.vertex;
+                                 _loc20_ = _loc17_.vertex;
+                                 _loc21_ = _loc10_.vertex;
+                                 _loc22_ = _loc20_._x - _loc19_._x;
+                                 _loc23_ = _loc20_._y - _loc19_._y;
+                                 _loc24_ = _loc20_._z - _loc19_._z;
+                                 _loc27_ = _loc21_._x - _loc19_._x;
+                                 _loc28_ = _loc21_._y - _loc19_._y;
+                                 _loc29_ = _loc21_._z - _loc19_._z;
                                  _loc32_ = _loc29_ * _loc23_ - _loc28_ * _loc24_;
                                  _loc33_ = _loc27_ * _loc24_ - _loc29_ * _loc22_;
                                  _loc34_ = _loc28_ * _loc22_ - _loc27_ * _loc23_;
@@ -885,7 +885,7 @@ package alternativa.engine3d.core
                                        continue;
                                     }
                                  }
-                                 else if(_loc9_.§_-Kv§ * _loc32_ + _loc9_.§_-Gn§ * _loc33_ + _loc9_.§_-Go§ * _loc34_ < 0)
+                                 else if(_loc9_.normalX * _loc32_ + _loc9_.normalY * _loc33_ + _loc9_.normalZ * _loc34_ < 0)
                                  {
                                     continue;
                                  }
@@ -899,15 +899,15 @@ package alternativa.engine3d.core
                                  _loc29_ *= _loc35_;
                                  if(_loc22_ * _loc27_ + _loc23_ * _loc28_ + _loc24_ * _loc29_ >= param3)
                                  {
-                                    _loc19_ = _loc13_.§_-CC§;
-                                    _loc20_ = _loc16_.§_-CC§;
-                                    _loc21_ = _loc11_.§_-CC§;
-                                    _loc22_ = _loc20_.§_-JQ§ - _loc19_.§_-JQ§;
-                                    _loc23_ = _loc20_.§with§ - _loc19_.§with§;
-                                    _loc24_ = _loc20_.§_-Di§ - _loc19_.§_-Di§;
-                                    _loc27_ = _loc21_.§_-JQ§ - _loc19_.§_-JQ§;
-                                    _loc28_ = _loc21_.§with§ - _loc19_.§with§;
-                                    _loc29_ = _loc21_.§_-Di§ - _loc19_.§_-Di§;
+                                    _loc19_ = _loc13_.vertex;
+                                    _loc20_ = _loc16_.vertex;
+                                    _loc21_ = _loc11_.vertex;
+                                    _loc22_ = _loc20_._x - _loc19_._x;
+                                    _loc23_ = _loc20_._y - _loc19_._y;
+                                    _loc24_ = _loc20_._z - _loc19_._z;
+                                    _loc27_ = _loc21_._x - _loc19_._x;
+                                    _loc28_ = _loc21_._y - _loc19_._y;
+                                    _loc29_ = _loc21_._z - _loc19_._z;
                                     _loc32_ = _loc29_ * _loc23_ - _loc28_ * _loc24_;
                                     _loc33_ = _loc27_ * _loc24_ - _loc29_ * _loc22_;
                                     _loc34_ = _loc28_ * _loc22_ - _loc27_ * _loc23_;
@@ -918,7 +918,7 @@ package alternativa.engine3d.core
                                           continue;
                                        }
                                     }
-                                    else if(_loc9_.§_-Kv§ * _loc32_ + _loc9_.§_-Gn§ * _loc33_ + _loc9_.§_-Go§ * _loc34_ < 0)
+                                    else if(_loc9_.normalX * _loc32_ + _loc9_.normalY * _loc33_ + _loc9_.normalZ * _loc34_ < 0)
                                     {
                                        continue;
                                     }
@@ -934,40 +934,40 @@ package alternativa.engine3d.core
                                     {
                                        _loc63_ = true;
                                        _loc64_ = new Face();
-                                       _loc64_.§_-Kv§ = _loc9_.§_-Kv§;
-                                       _loc64_.§_-Gn§ = _loc9_.§_-Gn§;
-                                       _loc64_.§_-Go§ = _loc9_.§_-Go§;
+                                       _loc64_.normalX = _loc9_.normalX;
+                                       _loc64_.normalY = _loc9_.normalY;
+                                       _loc64_.normalZ = _loc9_.normalZ;
                                        _loc64_.offset = _loc9_.offset;
                                        _loc16_ = null;
                                        while(_loc14_ != _loc12_)
                                        {
                                           _loc17_ = new Wrapper();
-                                          _loc17_.§_-CC§ = _loc14_.§_-CC§;
+                                          _loc17_.vertex = _loc14_.vertex;
                                           if(_loc16_ != null)
                                           {
                                              _loc16_.next = _loc17_;
                                           }
                                           else
                                           {
-                                             _loc64_.§_-NT§ = _loc17_;
+                                             _loc64_.wrapper = _loc17_;
                                           }
                                           _loc16_ = _loc17_;
-                                          _loc14_ = _loc14_.next != null ? _loc14_.next : _loc9_.§_-NT§;
+                                          _loc14_ = _loc14_.next != null ? _loc14_.next : _loc9_.wrapper;
                                        }
                                        while(_loc15_ != _loc13_)
                                        {
                                           _loc17_ = new Wrapper();
-                                          _loc17_.§_-CC§ = _loc15_.§_-CC§;
+                                          _loc17_.vertex = _loc15_.vertex;
                                           if(_loc16_ != null)
                                           {
                                              _loc16_.next = _loc17_;
                                           }
                                           else
                                           {
-                                             _loc64_.§_-NT§ = _loc17_;
+                                             _loc64_.wrapper = _loc17_;
                                           }
                                           _loc16_ = _loc17_;
-                                          _loc15_ = _loc15_.next != null ? _loc15_.next : _loc8_.§_-NT§;
+                                          _loc15_ = _loc15_.next != null ? _loc15_.next : _loc8_.wrapper;
                                        }
                                        _loc40_[_loc5_] = _loc64_;
                                        _loc40_[_loc6_] = null;
@@ -992,7 +992,7 @@ package alternativa.engine3d.core
                   _loc9_ = _loc40_[_loc5_];
                   if(_loc9_ != null)
                   {
-                     _loc9_.§_-5Z§();
+                     _loc9_.calculateBestSequenceAndNormal();
                      _loc9_.geometry = this;
                      this._faces[this.faceIdCounter] = _loc9_;
                      ++this.faceIdCounter;
@@ -1008,7 +1008,7 @@ package alternativa.engine3d.core
          this.reset();
       }
       
-      public function §_-1a§(param1:Number, param2:Number, param3:Number, param4:Number = 0, param5:Number = 0, param6:Object = null) : Vertex
+      public function addVertex(param1:Number, param2:Number, param3:Number, param4:Number = 0, param5:Number = 0, param6:Object = null) : Vertex
       {
          if(param6 != null)
          {
@@ -1031,17 +1031,17 @@ package alternativa.engine3d.core
          }
          var _loc7_:Vertex = new Vertex();
          _loc7_.geometry = this;
-         _loc7_.§_-JQ§ = param1;
-         _loc7_.§with§ = param2;
-         _loc7_.§_-Di§ = param3;
-         _loc7_.§_-Br§ = param4;
+         _loc7_._x = param1;
+         _loc7_._y = param2;
+         _loc7_._z = param3;
+         _loc7_._u = param4;
          _loc7_._v = param5;
          this._vertices[param6] = _loc7_;
          this.reset();
          return _loc7_;
       }
       
-      public function §_-Bw§(param1:Face) : Boolean
+      public function hasFace(param1:Face) : Boolean
       {
          if(param1 == null)
          {
@@ -1050,7 +1050,7 @@ package alternativa.engine3d.core
          return param1.geometry == this;
       }
       
-      public function §_-3H§(param1:Vector.<Vertex>, param2:Material = null, param3:Object = null) : Face
+      public function addFace(param1:Vector.<Vertex>, param2:Material = null, param3:Object = null) : Face
       {
          var _loc8_:Wrapper = null;
          var _loc9_:Vertex = null;
@@ -1093,18 +1093,18 @@ package alternativa.engine3d.core
             {
                throw new ArgumentError("Null vertex in vector.");
             }
-            if(!this.§_-GJ§(_loc9_))
+            if(!this.hasVertex(_loc9_))
             {
                throw new ArgumentError("Vertex not found.");
             }
-            _loc8_.§_-CC§ = _loc9_;
+            _loc8_.vertex = _loc9_;
             if(_loc6_ != null)
             {
                _loc6_.next = _loc8_;
             }
             else
             {
-               _loc5_.§_-NT§ = _loc8_;
+               _loc5_.wrapper = _loc8_;
             }
             _loc6_ = _loc8_;
             _loc7_++;
@@ -1117,7 +1117,7 @@ package alternativa.engine3d.core
       
       alternativa3d function §_-C3§(param1:Boolean, param2:Boolean) : §_-Ln§
       {
-         var _loc3_:Vector.<Vertex> = this.§_-3w§;
+         var _loc3_:Vector.<Vertex> = this.orderedVertices;
          var _loc4_:int = int(_loc3_.length);
          var _loc5_:§_-Ln§ = new §_-Ln§();
          _loc5_.§_-2j§ = _loc4_;
@@ -1132,7 +1132,7 @@ package alternativa.engine3d.core
          return _loc5_;
       }
       
-      public function get §_-AC§() : Dictionary
+      public function get faces() : Dictionary
       {
          var _loc2_:* = undefined;
          var _loc1_:Dictionary = new Dictionary();
@@ -1143,7 +1143,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function §_-14§(param1:Object) : Vertex
+      public function removeVertexById(param1:Object) : Vertex
       {
          var _loc3_:* = undefined;
          var _loc4_:Face = null;
@@ -1162,10 +1162,10 @@ package alternativa.engine3d.core
          for(_loc3_ in this._faces)
          {
             _loc4_ = this._faces[_loc3_];
-            _loc5_ = _loc4_.§_-NT§;
+            _loc5_ = _loc4_.wrapper;
             while(_loc5_ != null)
             {
-               if(_loc5_.§_-CC§ == _loc2_)
+               if(_loc5_.vertex == _loc2_)
                {
                   _loc4_.geometry = null;
                   delete this._faces[_loc3_];
@@ -1178,7 +1178,7 @@ package alternativa.engine3d.core
          return _loc2_;
       }
       
-      private function §_-HV§() : Dictionary
+      private function calculateFaceTBNs() : Dictionary
       {
          var _loc2_:Face = null;
          var _loc3_:Wrapper = null;
@@ -1213,17 +1213,17 @@ package alternativa.engine3d.core
          var _loc32_:Vertex = null;
          var _loc33_:Vector.<Number> = null;
          var _loc1_:Dictionary = new Dictionary();
-         for each(_loc2_ in this.§_-AC§)
+         for each(_loc2_ in this.faces)
          {
-            _loc3_ = _loc2_.§_-NT§;
-            _loc4_ = _loc3_.§_-CC§;
+            _loc3_ = _loc2_.wrapper;
+            _loc4_ = _loc3_.vertex;
             _loc3_ = _loc3_.next;
-            _loc5_ = _loc3_.§_-CC§;
+            _loc5_ = _loc3_.vertex;
             _loc3_ = _loc3_.next;
-            _loc6_ = _loc3_.§_-CC§;
-            _loc7_ = _loc5_.§_-71§ - _loc4_.§_-71§;
+            _loc6_ = _loc3_.vertex;
+            _loc7_ = _loc5_.u - _loc4_.u;
             _loc8_ = _loc4_.v - _loc5_.v;
-            _loc9_ = _loc6_.§_-71§ - _loc4_.§_-71§;
+            _loc9_ = _loc6_.u - _loc4_.u;
             _loc10_ = _loc4_.v - _loc6_.v;
             _loc11_ = 1 / (_loc7_ * _loc10_ - _loc9_ * _loc8_);
             _loc12_ = _loc5_.x - _loc4_.x;
@@ -1251,10 +1251,10 @@ package alternativa.engine3d.core
             _loc26_ /= _loc29_;
             _loc27_ /= _loc29_;
             _loc30_ = _loc2_.normal;
-            _loc31_ = _loc2_.§_-NT§;
+            _loc31_ = _loc2_.wrapper;
             while(_loc31_ != null)
             {
-               _loc32_ = _loc31_.§_-CC§;
+               _loc32_ = _loc31_.vertex;
                if(_loc32_.value != null)
                {
                   _loc32_ = _loc32_.value;
@@ -1309,7 +1309,7 @@ package alternativa.engine3d.core
          var _loc22_:Wrapper = null;
          this.numTriangles = 0;
          var _loc3_:int = int(param1.length);
-         var _loc4_:Vector.<Face> = this.§_-9s§;
+         var _loc4_:Vector.<Face> = this.orderedFaces;
          var _loc5_:int = int(_loc4_.length);
          if(_loc5_ <= 0)
          {
@@ -1322,13 +1322,13 @@ package alternativa.engine3d.core
          while(_loc9_ < _loc3_)
          {
             _loc11_ = param1[_loc9_];
-            if(_loc11_.§_-1u§ != null)
+            if(_loc11_._jointsIndices != null)
             {
-               _loc8_ = _loc11_.§_-1u§.length;
+               _loc8_ = _loc11_._jointsIndices.length;
                _loc10_ = 0;
                while(_loc10_ < _loc8_)
                {
-                  _loc7_ = _loc11_.§_-1u§[_loc10_] + 1;
+                  _loc7_ = _loc11_._jointsIndices[_loc10_] + 1;
                   if(_loc7_ > this.numJointsInGeometry)
                   {
                      this.numJointsInGeometry = _loc7_;
@@ -1336,9 +1336,9 @@ package alternativa.engine3d.core
                   _loc10_++;
                }
             }
-            if(_loc11_.§_-H0§ != null)
+            if(_loc11_._attributes != null)
             {
-               _loc7_ = _loc11_.§_-H0§.length;
+               _loc7_ = _loc11_._attributes.length;
                if(_loc7_ > _loc6_)
                {
                   _loc6_ = _loc7_;
@@ -1346,21 +1346,21 @@ package alternativa.engine3d.core
             }
             _loc9_++;
          }
-         _loc6_ = _loc6_ + this.numJointsInGeometry + (this.§_-AR§ ? 12 : (this.§_-Bd§ ? 8 : 5));
+         _loc6_ = _loc6_ + this.numJointsInGeometry + (this.hasTangents ? 12 : (this.hasNormals ? 8 : 5));
          var _loc12_:Vector.<Number> = new Vector.<Number>(_loc3_ * _loc6_);
          _loc9_ = 0;
          while(_loc9_ < _loc3_)
          {
             _loc11_ = param1[_loc9_];
             _loc14_ = int(_loc6_ * _loc9_);
-            _loc12_[int(_loc14_++)] = _loc11_.§_-JQ§;
-            _loc12_[int(_loc14_++)] = _loc11_.§with§;
-            _loc12_[int(_loc14_++)] = _loc11_.§_-Di§;
-            _loc12_[int(_loc14_++)] = _loc11_.§_-Br§;
+            _loc12_[int(_loc14_++)] = _loc11_._x;
+            _loc12_[int(_loc14_++)] = _loc11_._y;
+            _loc12_[int(_loc14_++)] = _loc11_._z;
+            _loc12_[int(_loc14_++)] = _loc11_._u;
             _loc12_[int(_loc14_++)] = _loc11_._v;
-            if(this.§_-AR§)
+            if(this.hasTangents)
             {
-               if(_loc11_.§_-75§ == null)
+               if(_loc11_.tangent == null)
                {
                   _loc12_[int(_loc14_++)] = 0;
                   _loc12_[int(_loc14_++)] = 0;
@@ -1369,13 +1369,13 @@ package alternativa.engine3d.core
                }
                else
                {
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-75§.x;
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-75§.y;
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-75§.z;
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-75§.w;
+                  _loc12_[int(_loc14_++)] = _loc11_.tangent.x;
+                  _loc12_[int(_loc14_++)] = _loc11_.tangent.y;
+                  _loc12_[int(_loc14_++)] = _loc11_.tangent.z;
+                  _loc12_[int(_loc14_++)] = _loc11_.tangent.w;
                }
             }
-            if(this.§_-Bd§)
+            if(this.hasNormals)
             {
                if(_loc11_.normal == null)
                {
@@ -1391,14 +1391,14 @@ package alternativa.engine3d.core
                }
             }
             _loc17_ = 0;
-            if(_loc11_.§_-1u§ != null && _loc11_.§_-5F§ != null)
+            if(_loc11_._jointsIndices != null && _loc11_._jointsWeights != null)
             {
-               _loc8_ = _loc11_.§_-1u§.length;
-               _loc18_ = _loc11_.§_-5F§.length;
+               _loc8_ = _loc11_._jointsIndices.length;
+               _loc18_ = _loc11_._jointsWeights.length;
                _loc10_ = 0;
                while(_loc10_ < _loc18_)
                {
-                  _loc17_ += _loc11_.§_-5F§[_loc10_];
+                  _loc17_ += _loc11_._jointsWeights[_loc10_];
                   _loc10_++;
                }
                if(_loc17_ > 0)
@@ -1406,21 +1406,21 @@ package alternativa.engine3d.core
                   _loc10_ = 0;
                   while(_loc10_ < _loc8_ && _loc10_ < _loc18_)
                   {
-                     _loc15_ = _loc11_.§_-1u§[_loc10_];
-                     _loc16_ = _loc11_.§_-5F§[_loc10_];
+                     _loc15_ = _loc11_._jointsIndices[_loc10_];
+                     _loc16_ = _loc11_._jointsWeights[_loc10_];
                      _loc12_[int(_loc14_ + _loc15_)] = _loc16_ / _loc17_;
                      _loc10_++;
                   }
                }
             }
             _loc14_ += this.numJointsInGeometry;
-            if(_loc11_.§_-H0§ != null)
+            if(_loc11_._attributes != null)
             {
-               _loc7_ = _loc11_.§_-H0§.length;
+               _loc7_ = _loc11_._attributes.length;
                _loc10_ = 0;
                while(_loc10_ < _loc7_)
                {
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-H0§[_loc10_];
+                  _loc12_[int(_loc14_++)] = _loc11_._attributes[_loc10_];
                   _loc10_++;
                }
             }
@@ -1432,14 +1432,14 @@ package alternativa.engine3d.core
          while(_loc9_ < _loc5_)
          {
             _loc19_ = _loc4_[_loc9_];
-            _loc20_ = _loc19_.§_-NT§;
+            _loc20_ = _loc19_.wrapper;
             _loc21_ = _loc20_.next;
             _loc22_ = _loc21_.next;
             while(_loc22_ != null)
             {
-               _loc13_.push(_loc20_.§_-CC§.index);
-               _loc13_.push(_loc21_.§_-CC§.index);
-               _loc13_.push(_loc22_.§_-CC§.index);
+               _loc13_.push(_loc20_.vertex.index);
+               _loc13_.push(_loc21_.vertex.index);
+               _loc13_.push(_loc22_.vertex.index);
                _loc21_ = _loc22_;
                ++this.numTriangles;
                _loc22_ = _loc22_.next;
@@ -1447,7 +1447,7 @@ package alternativa.engine3d.core
             _loc9_++;
          }
          param2.vertices = _loc12_;
-         param2.§_-AC§ = _loc13_;
+         param2.faces = _loc13_;
          param2.§_-7m§ = _loc6_;
       }
       
@@ -1510,7 +1510,7 @@ package alternativa.engine3d.core
          }
       }
       
-      public function §_-9i§(param1:Object) : Face
+      public function getFaceById(param1:Object) : Face
       {
          if(param1 == null)
          {
@@ -1523,7 +1523,7 @@ package alternativa.engine3d.core
          return this._faces[param1];
       }
       
-      public function §_-b§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Material = null, param5:Object = null) : Face
+      public function addTriFace(param1:Vertex, param2:Vertex, param3:Vertex, param4:Material = null, param5:Object = null) : Face
       {
          if(param5 != null)
          {
@@ -1556,32 +1556,32 @@ package alternativa.engine3d.core
          {
             throw new TypeError("Parameter v3 must be non-null.");
          }
-         if(!this.§_-GJ§(param1))
+         if(!this.hasVertex(param1))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.§_-GJ§(param2))
+         if(!this.hasVertex(param2))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.§_-GJ§(param3))
+         if(!this.hasVertex(param3))
          {
             throw new ArgumentError("Vertex not found.");
          }
          var _loc6_:Face = new Face();
          _loc6_.geometry = this;
-         _loc6_.§_-NT§ = new Wrapper();
-         _loc6_.§_-NT§.§_-CC§ = param1;
-         _loc6_.§_-NT§.next = new Wrapper();
-         _loc6_.§_-NT§.next.§_-CC§ = param2;
-         _loc6_.§_-NT§.next.next = new Wrapper();
-         _loc6_.§_-NT§.next.next.§_-CC§ = param3;
+         _loc6_.wrapper = new Wrapper();
+         _loc6_.wrapper.vertex = param1;
+         _loc6_.wrapper.next = new Wrapper();
+         _loc6_.wrapper.next.vertex = param2;
+         _loc6_.wrapper.next.next = new Wrapper();
+         _loc6_.wrapper.next.next.vertex = param3;
          this._faces[param5] = _loc6_;
          this.reset();
          return _loc6_;
       }
       
-      public function §_-1B§(param1:Vertex) : Vertex
+      public function removeVertex(param1:Vertex) : Vertex
       {
          var _loc2_:* = undefined;
          var _loc3_:Face = null;
@@ -1590,19 +1590,19 @@ package alternativa.engine3d.core
          {
             throw new TypeError("Parameter vertex must be non-null.");
          }
-         if(!this.§_-GJ§(param1))
+         if(!this.hasVertex(param1))
          {
             throw new ArgumentError("Vertex not found.");
          }
          param1.geometry = null;
-         delete this._vertices[this.§_-B7§(param1)];
+         delete this._vertices[this.getVertexId(param1)];
          for(_loc2_ in this._faces)
          {
             _loc3_ = this._faces[_loc2_];
-            _loc4_ = _loc3_.§_-NT§;
+            _loc4_ = _loc3_.wrapper;
             while(_loc4_ != null)
             {
-               if(_loc4_.§_-CC§ == param1)
+               if(_loc4_.vertex == param1)
                {
                   _loc3_.geometry = null;
                   delete this._faces[_loc2_];
@@ -1619,26 +1619,26 @@ package alternativa.engine3d.core
       {
          var _loc4_:§_-Ln§ = null;
          var _loc2_:Boolean = this.indexBuffer == null;
-         var _loc3_:Boolean = this.§_-81§ > 0 && this.additionalUVChannels == null;
+         var _loc3_:Boolean = this.numAdditionalUVChannels > 0 && this.additionalUVChannels == null;
          if(_loc2_ || _loc3_)
          {
             _loc4_ = this.§_-C3§(_loc2_,_loc3_);
             if(_loc3_ && _loc4_.§_-HF§ != null)
             {
-               this.additionalUVChannels = param1.createVertexBuffer(_loc4_.§_-2j§,2 * this.§_-81§);
+               this.additionalUVChannels = param1.createVertexBuffer(_loc4_.§_-2j§,2 * this.numAdditionalUVChannels);
                this.additionalUVChannels.uploadFromVector(_loc4_.§_-HF§,0,_loc4_.§_-2j§);
             }
-            if(_loc2_ && _loc4_.vertices != null && _loc4_.§_-AC§ != null)
+            if(_loc2_ && _loc4_.vertices != null && _loc4_.faces != null)
             {
                this.vertexBuffer = param1.createVertexBuffer(_loc4_.§_-2j§,_loc4_.§_-7m§);
                this.vertexBuffer.uploadFromVector(_loc4_.vertices,0,_loc4_.§_-2j§);
-               this.indexBuffer = param1.createIndexBuffer(_loc4_.§_-AC§.length);
-               this.indexBuffer.uploadFromVector(_loc4_.§_-AC§,0,_loc4_.§_-AC§.length);
+               this.indexBuffer = param1.createIndexBuffer(_loc4_.faces.length);
+               this.indexBuffer.uploadFromVector(_loc4_.faces,0,_loc4_.faces.length);
             }
          }
       }
       
-      public function §_-Cq§(param1:Face) : Object
+      public function getFaceId(param1:Face) : Object
       {
          var _loc2_:* = undefined;
          if(param1 == null)
@@ -1667,7 +1667,7 @@ package alternativa.engine3d.core
          this.indexBuffer = null;
       }
       
-      public function §_-Io§(param1:Object) : Boolean
+      public function hasVertexById(param1:Object) : Boolean
       {
          if(param1 == null)
          {
@@ -1714,7 +1714,7 @@ package alternativa.engine3d.core
             }
             this.group(_loc6_,0,_loc7_,0,0,Number.MAX_VALUE,new Vector.<int>());
          }
-         var _loc4_:Dictionary = this.§_-HV§();
+         var _loc4_:Dictionary = this.calculateFaceTBNs();
          for(_loc5_ in _loc4_)
          {
             _loc3_ = _loc5_;
@@ -1744,11 +1744,11 @@ package alternativa.engine3d.core
             _loc27_ = _loc19_ < 0 ? -1 : 1;
             if(param2)
             {
-               _loc3_.§_-1u§ = null;
-               _loc3_.§_-5F§ = null;
+               _loc3_._jointsIndices = null;
+               _loc3_._jointsWeights = null;
             }
             _loc3_.normal = new Vector3D(_loc15_,_loc16_,_loc17_);
-            _loc3_.§_-75§ = new Vector3D(_loc20_ / _loc23_,_loc21_ / _loc23_,_loc22_ / _loc23_,_loc27_);
+            _loc3_.tangent = new Vector3D(_loc20_ / _loc23_,_loc21_ / _loc23_,_loc22_ / _loc23_,_loc27_);
          }
          if(param1)
          {
@@ -1762,9 +1762,9 @@ package alternativa.engine3d.core
                   {
                      _loc3_.normal = _loc3_.value.normal.clone();
                   }
-                  if(_loc3_.value.§_-75§ != null)
+                  if(_loc3_.value.tangent != null)
                   {
-                     _loc3_.§_-75§ = _loc3_.value.§_-75§.clone();
+                     _loc3_.tangent = _loc3_.value.tangent.clone();
                   }
                   _loc3_.value = null;
                }
@@ -1772,11 +1772,11 @@ package alternativa.engine3d.core
             }
          }
          this.reset();
-         this.§_-Bd§ = true;
-         this.§_-AR§ = true;
+         this.hasNormals = true;
+         this.hasTangents = true;
       }
       
-      public function §_-B7§(param1:Vertex) : Object
+      public function getVertexId(param1:Vertex) : Object
       {
          var _loc2_:* = undefined;
          if(param1 == null)
@@ -1806,15 +1806,15 @@ package alternativa.engine3d.core
          var _loc7_:int = 0;
          var _loc8_:int = 0;
          var _loc9_:Point = null;
-         var _loc3_:Vector.<Number> = new Vector.<Number>(2 * param1 * this.§_-81§);
+         var _loc3_:Vector.<Number> = new Vector.<Number>(2 * param1 * this.numAdditionalUVChannels);
          var _loc4_:int = 0;
-         for each(_loc5_ in this.§_-5R§)
+         for each(_loc5_ in this.uvChannels)
          {
             _loc6_ = int(_loc5_.length);
             _loc7_ = 0;
             while(_loc7_ < param1)
             {
-               _loc8_ = 2 * (this.§_-81§ * _loc7_ + _loc4_);
+               _loc8_ = 2 * (this.numAdditionalUVChannels * _loc7_ + _loc4_);
                if(_loc7_ < _loc6_)
                {
                   _loc9_ = _loc5_[_loc7_];
@@ -1829,7 +1829,7 @@ package alternativa.engine3d.core
             _loc4_++;
          }
          param2.§_-HF§ = _loc3_;
-         param2.§_-81§ = this.§_-81§;
+         param2.numAdditionalUVChannels = this.numAdditionalUVChannels;
       }
       
       alternativa3d function §_-5a§(param1:Context3D, param2:int, param3:int, param4:ByteArray, param5:int, param6:ByteArray, param7:int, param8:ByteArray) : void
@@ -1855,7 +1855,7 @@ package alternativa.engine3d.core
             _loc12_++;
          }
          this.indexBuffer.uploadFromVector(_loc11_,0,3 * param5);
-         this.§_-81§ = param7;
+         this.numAdditionalUVChannels = param7;
          if(param7 > 0)
          {
             this.additionalUVChannels = param1.createVertexBuffer(param2,2 * param7);
@@ -1896,18 +1896,18 @@ package alternativa.engine3d.core
             _loc5_ = this._faces[_loc2_];
             _loc6_ = new Face();
             _loc7_ = null;
-            _loc8_ = _loc5_.§_-NT§;
+            _loc8_ = _loc5_.wrapper;
             while(_loc8_ != null)
             {
                _loc9_ = new Wrapper();
-               _loc9_.§_-CC§ = _loc8_.§_-CC§.value;
+               _loc9_.vertex = _loc8_.vertex.value;
                if(_loc7_ != null)
                {
                   _loc7_.next = _loc9_;
                }
                else
                {
-                  _loc6_.§_-NT§ = _loc9_;
+                  _loc6_.wrapper = _loc9_;
                }
                _loc7_ = _loc9_;
                _loc8_ = _loc8_.next;
@@ -1926,7 +1926,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function §_-GJ§(param1:Vertex) : Boolean
+      public function hasVertex(param1:Vertex) : Boolean
       {
          if(param1 == null)
          {
@@ -1935,7 +1935,7 @@ package alternativa.engine3d.core
          return param1.geometry == this;
       }
       
-      public function §_-DI§(param1:Number = 0, param2:Number = 0) : void
+      public function weldVertices(param1:Number = 0, param2:Number = 0) : void
       {
          var _loc3_:Vertex = null;
          var _loc6_:Face = null;
@@ -1951,13 +1951,13 @@ package alternativa.engine3d.core
          this.group(_loc4_,0,_loc5_,0,param1,param2,new Vector.<int>());
          for each(_loc6_ in this._faces)
          {
-            _loc8_ = _loc6_.§_-NT§;
+            _loc8_ = _loc6_.wrapper;
             while(_loc8_ != null)
             {
-               if(_loc8_.§_-CC§.value != null)
+               if(_loc8_.vertex.value != null)
                {
-                  _loc8_.§_-CC§.geometry = null;
-                  _loc8_.§_-CC§ = _loc8_.§_-CC§.value;
+                  _loc8_.vertex.geometry = null;
+                  _loc8_.vertex = _loc8_.vertex.value;
                }
                _loc8_ = _loc8_.next;
             }
@@ -1978,7 +1978,7 @@ package alternativa.engine3d.core
          this.reset();
       }
       
-      public function get §_-9s§() : Vector.<Face>
+      public function get orderedFaces() : Vector.<Face>
       {
          var _loc5_:* = undefined;
          var _loc8_:* = 0;
@@ -2022,7 +2022,7 @@ package alternativa.engine3d.core
          return _loc6_;
       }
       
-      public function §_-3K§(param1:Array, param2:Material = null, param3:Object = null) : Face
+      public function addFaceByIds(param1:Array, param2:Material = null, param3:Object = null) : Face
       {
          var _loc8_:Wrapper = null;
          var _loc9_:Object = null;
@@ -2065,18 +2065,18 @@ package alternativa.engine3d.core
             {
                throw new ArgumentError("Null id in array.");
             }
-            if(!this.§_-Io§(_loc9_))
+            if(!this.hasVertexById(_loc9_))
             {
                throw new ArgumentError("Vertex not found.");
             }
-            _loc8_.§_-CC§ = this._vertices[_loc9_];
+            _loc8_.vertex = this._vertices[_loc9_];
             if(_loc6_ != null)
             {
                _loc6_.next = _loc8_;
             }
             else
             {
-               _loc5_.§_-NT§ = _loc8_;
+               _loc5_.wrapper = _loc8_;
             }
             _loc6_ = _loc8_;
             _loc7_++;
@@ -2110,11 +2110,11 @@ package alternativa.engine3d.core
          while(_loc2_ < _loc6_)
          {
             _loc4_ = _loc5_[_loc2_];
-            _loc7_[_loc3_] = _loc4_.§_-JQ§;
+            _loc7_[_loc3_] = _loc4_._x;
             _loc3_++;
-            _loc7_[_loc3_] = _loc4_.§with§;
+            _loc7_[_loc3_] = _loc4_._y;
             _loc3_++;
-            _loc7_[_loc3_] = _loc4_.§_-Di§;
+            _loc7_[_loc3_] = _loc4_._z;
             _loc3_++;
             _loc2_++;
          }
@@ -2124,18 +2124,18 @@ package alternativa.engine3d.core
          while(_loc2_ < _loc6_)
          {
             _loc4_ = _loc5_[_loc2_];
-            _loc4_.§_-JQ§ = _loc7_[_loc3_];
+            _loc4_._x = _loc7_[_loc3_];
             _loc3_++;
-            _loc4_.§with§ = _loc7_[_loc3_];
+            _loc4_._y = _loc7_[_loc3_];
             _loc3_++;
-            _loc4_.§_-Di§ = _loc7_[_loc3_];
+            _loc4_._z = _loc7_[_loc3_];
             _loc3_++;
             _loc2_++;
          }
          this.reset();
       }
       
-      public function §_-KJ§(param1:Object) : Face
+      public function removeFaceById(param1:Object) : Face
       {
          if(param1 == null)
          {
@@ -2152,7 +2152,7 @@ package alternativa.engine3d.core
          return _loc2_;
       }
       
-      public function §_-Fy§(param1:Vector.<Number>, param2:Vector.<Number>, param3:Vector.<uint>, param4:Boolean = false) : void
+      public function addVerticesAndFaces(param1:Vector.<Number>, param2:Vector.<Number>, param3:Vector.<uint>, param4:Boolean = false) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
@@ -2216,15 +2216,15 @@ package alternativa.engine3d.core
          while(_loc5_ < _loc8_)
          {
             _loc15_ = new Vertex();
-            _loc15_.§_-JQ§ = param1[_loc6_];
+            _loc15_._x = param1[_loc6_];
             _loc6_++;
-            _loc15_.§with§ = param1[_loc6_];
+            _loc15_._y = param1[_loc6_];
             _loc6_++;
-            _loc15_.§_-Di§ = param1[_loc6_];
+            _loc15_._z = param1[_loc6_];
             _loc6_++;
             if(param2 != null)
             {
-               _loc15_.§_-Br§ = param2[_loc7_];
+               _loc15_._u = param2[_loc7_];
                _loc7_++;
                _loc15_._v = param2[_loc7_];
                _loc7_++;
@@ -2255,14 +2255,14 @@ package alternativa.engine3d.core
                this._faces[this.faceIdCounter] = _loc11_;
             }
             _loc16_ = new Wrapper();
-            _loc16_.§_-CC§ = _loc10_[param3[_loc5_]];
+            _loc16_.vertex = _loc10_[param3[_loc5_]];
             if(_loc12_ != null)
             {
                _loc12_.next = _loc16_;
             }
             else
             {
-               _loc11_.§_-NT§ = _loc16_;
+               _loc11_.wrapper = _loc16_;
             }
             _loc12_ = _loc16_;
             _loc5_++;
@@ -2289,7 +2289,7 @@ package alternativa.engine3d.core
                while(_loc8_ < param3)
                {
                   _loc10_ = param1[_loc8_];
-                  _loc10_.offset = _loc10_.§_-JQ§;
+                  _loc10_.offset = _loc10_._x;
                   _loc8_++;
                }
                _loc11_ = param5;
@@ -2299,7 +2299,7 @@ package alternativa.engine3d.core
                while(_loc8_ < param3)
                {
                   _loc10_ = param1[_loc8_];
-                  _loc10_.offset = _loc10_.§with§;
+                  _loc10_.offset = _loc10_._y;
                   _loc8_++;
                }
                _loc11_ = param5;
@@ -2309,7 +2309,7 @@ package alternativa.engine3d.core
                while(_loc8_ < param3)
                {
                   _loc10_ = param1[_loc8_];
-                  _loc10_.offset = _loc10_.§_-Di§;
+                  _loc10_.offset = _loc10_._z;
                   _loc8_++;
                }
                _loc11_ = param5;
@@ -2319,7 +2319,7 @@ package alternativa.engine3d.core
                while(_loc8_ < param3)
                {
                   _loc10_ = param1[_loc8_];
-                  _loc10_.offset = _loc10_.§_-Br§;
+                  _loc10_.offset = _loc10_._u;
                   _loc8_++;
                }
                _loc11_ = param6;

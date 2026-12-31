@@ -356,13 +356,13 @@ package alternativa.engine3d.loaders.collada
       
       private function §_-O6§(param1:int, param2:Vertex, param3:Number) : void
       {
-         if(param2.§_-1u§ == null)
+         if(param2._jointsIndices == null)
          {
-            param2.§_-1u§ = new Vector.<uint>();
-            param2.§_-5F§ = new Vector.<Number>();
+            param2._jointsIndices = new Vector.<uint>();
+            param2._jointsWeights = new Vector.<Number>();
          }
-         param2.§_-1u§.push(param1);
-         param2.§_-5F§.push(param3);
+         param2._jointsIndices.push(param1);
+         param2._jointsWeights.push(param3);
          while(true)
          {
             param2 = param2.value;
@@ -370,13 +370,13 @@ package alternativa.engine3d.loaders.collada
             {
                break;
             }
-            if(param2.§_-1u§ == null)
+            if(param2._jointsIndices == null)
             {
-               param2.§_-1u§ = new Vector.<uint>();
-               param2.§_-5F§ = new Vector.<Number>();
+               param2._jointsIndices = new Vector.<uint>();
+               param2._jointsWeights = new Vector.<Number>();
             }
-            param2.§_-1u§.push(param1);
-            param2.§_-5F§.push(param3);
+            param2._jointsIndices.push(param1);
+            param2._jointsWeights.push(param3);
          }
       }
       
