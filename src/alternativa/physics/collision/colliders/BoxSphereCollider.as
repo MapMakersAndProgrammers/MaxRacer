@@ -1,4 +1,4 @@
-package §_-DF§
+package alternativa.physics.collision.colliders
 {
    import alternativa.physics.collision.primitives.CollisionBox;
    import alternativa.physics.collision.primitives.CollisionSphere;
@@ -8,7 +8,7 @@ package §_-DF§
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.ICollider;
    
-   public class §_-E9§ implements ICollider
+   public class BoxSphereCollider implements ICollider
    {
       
       private var §_-70§:Vector3 = new Vector3();
@@ -19,7 +19,7 @@ package §_-DF§
       
       private var §_-2r§:Vector3 = new Vector3();
       
-      public function §_-E9§()
+      public function BoxSphereCollider()
       {
          super();
       }

@@ -3,11 +3,11 @@ package alternativa.physics.collision
    import alternativa.physics.Body;
    import alternativa.physics.Contact;
    import alternativa.math.Vector3;
-   import §_-DF§.§_-6b§;
-   import §_-DF§.§_-E9§;
-   import §_-DF§.§_-Iu§;
-   import §_-DF§.§_-LC§;
-   import §_-DF§.§_-LI§;
+   import alternativa.physics.collision.colliders.BoxBoxCollider;
+   import alternativa.physics.collision.colliders.BoxSphereCollider;
+   import alternativa.physics.collision.colliders.BoxRectCollider;
+   import alternativa.physics.collision.colliders.BoxTriangleCollider;
+   import alternativa.physics.collision.colliders.SphereSphereCollider;
    import alternativa.physics.collision.types.BoundBox;
    import alternativa.physics.collision.types.RayHit;
    
@@ -39,11 +39,11 @@ package alternativa.physics.collision
          super();
          this.§_-r§ = new CollisionKdTree();
          this.§_-Ki§ = new Vector.<CollisionPrimitive>();
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new §_-6b§());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new §_-E9§());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new §_-Iu§());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new §_-LC§());
-         this.§_-Ag§(CollisionPrimitive.§_-J4§,CollisionPrimitive.§_-J4§,new §_-LI§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new BoxBoxCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new BoxSphereCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new BoxRectCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new BoxTriangleCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-J4§,CollisionPrimitive.§_-J4§,new SphereSphereCollider());
       }
       
       public function §_-HU§(param1:CollisionPrimitive, param2:Boolean = true) : Boolean

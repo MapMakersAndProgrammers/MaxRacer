@@ -14,10 +14,10 @@ package classes
    import alternativa.physics.collision.§_-7c§;
    import alternativa.physics.collision.ICollisionDetector;
    import alternativa.physics.collision.CollisionKdNode;
-   import §_-DF§.§_-6b§;
-   import §_-DF§.§_-E9§;
-   import §_-DF§.§_-Iu§;
-   import §_-DF§.§_-LC§;
+   import alternativa.physics.collision.colliders.BoxBoxCollider;
+   import alternativa.physics.collision.colliders.BoxSphereCollider;
+   import alternativa.physics.collision.colliders.BoxRectCollider;
+   import alternativa.physics.collision.colliders.BoxTriangleCollider;
    import alternativa.physics.collision.types.BoundBox;
    import alternativa.physics.collision.types.RayHit;
    import flash.utils.Dictionary;
@@ -52,10 +52,10 @@ package classes
          super();
          this.§_-r§ = new CollisionKdTree();
          this.§_-H1§ = new BodyList();
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new §_-6b§());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new §_-Iu§());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new §_-LC§());
-         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new §_-E9§());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new BoxBoxCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new BoxRectCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new BoxTriangleCollider());
+         this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new BoxSphereCollider());
       }
       
       public function §_-E6§(param1:Contact) : Contact

@@ -1,14 +1,14 @@
-package §_-DF§
+package alternativa.physics.collision.colliders
 {
    import alternativa.physics.Contact;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.ICollider;
    
-   public class §_-02§ implements ICollider
+   public class BoxCollider implements ICollider
    {
       
-      public function §_-02§()
+      public function BoxCollider()
       {
          super();
       }

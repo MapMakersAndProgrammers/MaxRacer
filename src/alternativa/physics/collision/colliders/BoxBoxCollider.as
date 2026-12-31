@@ -1,4 +1,4 @@
-package §_-DF§
+package alternativa.physics.collision.colliders
 {
    import alternativa.physics.collision.primitives.CollisionBox;
    import alternativa.physics.Contact;
@@ -7,7 +7,7 @@ package §_-DF§
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
    
-   public class §_-6b§ extends §_-02§
+   public class BoxBoxCollider extends BoxCollider
    {
       
       private var §_-CV§:Number = 0.001;
@@ -40,7 +40,7 @@ package §_-DF§
       
       private var §_-0Q§:int;
       
-      public function §_-6b§()
+      public function BoxBoxCollider()
       {
          super();
          var _loc1_:int = 0;

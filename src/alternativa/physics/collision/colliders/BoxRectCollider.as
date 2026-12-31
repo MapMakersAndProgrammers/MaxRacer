@@ -1,4 +1,4 @@
-package §_-DF§
+package alternativa.physics.collision.colliders
 {
    import alternativa.physics.collision.primitives.CollisionBox;
    import alternativa.physics.collision.primitives.CollisionRect;
@@ -8,7 +8,7 @@ package §_-DF§
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
    
-   public class §_-Iu§ extends §_-02§
+   public class BoxRectCollider extends BoxCollider
    {
       
       private var §_-CV§:Number = 0.001;
@@ -37,7 +37,7 @@ package §_-DF§
       
       private var points2:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
-      public function §_-Iu§()
+      public function BoxRectCollider()
       {
          super();
          var _loc1_:int = 0;
