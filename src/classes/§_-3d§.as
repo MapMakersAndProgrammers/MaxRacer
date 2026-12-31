@@ -81,7 +81,7 @@ package classes
       
       private var §_-Dv§:Bitmap;
       
-      private const §_-7g§:Array;
+      private const names:Array;
       
       private var §_-Bz§:Sprite;
       
@@ -103,7 +103,7 @@ package classes
       
       public function §_-3d§()
       {
-         this.§_-7g§ = "Emma Aiden Madison Jacob Ava Ethan Emily Ryan Isabella Matthew Kaitlyn Jack Sophia Noah Olivia NicholasAbigail Joshua Hailey Logan Hannah Andrew Sarah Michael Madeline Caden Lily Dylan Ella Tyler Alyssa Connor Riley Jackson Chloe Caleb Lauren Jayden Grace Alexander Kaylee Nathan Samantha Brayden Brianna Zachary Mia Benjamin Alexis William Addison James Mackenzie Daniel Natalie Gavin Taylor Evan Zoe Luke Sydney Joseph Anna Landon Elizabeth Christopher Isabelle Mason Avery Cameron Maya Anthony Savannah Owen Makayla Gabriel Kayla Austin Julia Lucas Megan Christianorgan John Jasmine Sean Katherine Elijah Ashley David Allison Samuel Kylie Carter Arianna Hunter Jordan Brandon Keira Alex Gabriella Jordan Rachel Liam Peyton Thomas Brooklyn Justin Brooke Dominic Victoria Ian Claire Jake Abby Colin Audrey Hayden Rebecca Jonathan Katie Isaiah Alexandra Cole Sophie Adam Camryn Tristan Kate Isaac Amelia Max Paige Kyle Caroline Aaron Leah Nathaniel Aubrey Wyatt Lillian Robert Gabrielle Chase Jessica Riley Ashlyn Carson Charlotte Brady Jayden Jason Kennedy Parker Jenna Charlie Gracie Devin Alexa Cooper Kendall Blake Molly Eric Lucy Xavier Ellie Sebastian Trinity Brian Faith Henry Mckenna Seth Amanda Steven Nevaeh Brody Nicole Bryce Gianna Will Maggie Brendan Destiny Patrick Jada Sam Angelina Julian Erin Drew Marissa Miles Juliana Kevin Bailey Peyton Layla Ben"
+         this.names = "Emma Aiden Madison Jacob Ava Ethan Emily Ryan Isabella Matthew Kaitlyn Jack Sophia Noah Olivia NicholasAbigail Joshua Hailey Logan Hannah Andrew Sarah Michael Madeline Caden Lily Dylan Ella Tyler Alyssa Connor Riley Jackson Chloe Caleb Lauren Jayden Grace Alexander Kaylee Nathan Samantha Brayden Brianna Zachary Mia Benjamin Alexis William Addison James Mackenzie Daniel Natalie Gavin Taylor Evan Zoe Luke Sydney Joseph Anna Landon Elizabeth Christopher Isabelle Mason Avery Cameron Maya Anthony Savannah Owen Makayla Gabriel Kayla Austin Julia Lucas Megan Christianorgan John Jasmine Sean Katherine Elijah Ashley David Allison Samuel Kylie Carter Arianna Hunter Jordan Brandon Keira Alex Gabriella Jordan Rachel Liam Peyton Thomas Brooklyn Justin Brooke Dominic Victoria Ian Claire Jake Abby Colin Audrey Hayden Rebecca Jonathan Katie Isaiah Alexandra Cole Sophie Adam Camryn Tristan Kate Isaac Amelia Max Paige Kyle Caroline Aaron Leah Nathaniel Aubrey Wyatt Lillian Robert Gabrielle Chase Jessica Riley Ashlyn Carson Charlotte Brady Jayden Jason Kennedy Parker Jenna Charlie Gracie Devin Alexa Cooper Kendall Blake Molly Eric Lucy Xavier Ellie Sebastian Trinity Brian Faith Henry Mckenna Seth Amanda Steven Nevaeh Brody Nicole Bryce Gianna Will Maggie Brendan Destiny Patrick Jada Sam Angelina Julian Erin Drew Marissa Miles Juliana Kevin Bailey Peyton Layla Ben"
          .split(" ");
          this.§_-K3§ = new Sprite();
          this.§_-Dv§ = new §_-Je§();
@@ -198,13 +198,13 @@ package classes
          this.§_-1T§.type = TextFieldType.INPUT;
          this.§_-1T§.maxChars = 20;
          this.§_-1T§.tabEnabled = false;
-         this.§_-7g§.sort();
-         this.§_-7g§.unshift("Player5");
-         this.§_-7g§.unshift("Player4");
-         this.§_-7g§.unshift("Player3");
-         this.§_-7g§.unshift("Player2");
-         this.§_-7g§.unshift("Player1");
-         this.§_-7g§.unshift("");
+         this.names.sort();
+         this.names.unshift("Player5");
+         this.names.unshift("Player4");
+         this.names.unshift("Player3");
+         this.names.unshift("Player2");
+         this.names.unshift("Player1");
+         this.names.unshift("");
          this.§_-1T§.type = TextFieldType.DYNAMIC;
          this.§_-E5§();
          this.§ try§.buttonMode = true;
@@ -365,11 +365,11 @@ package classes
       public function §_-E5§() : void
       {
          ++this.§_-ES§;
-         if(this.§_-ES§ == this.§_-7g§.length)
+         if(this.§_-ES§ == this.names.length)
          {
             this.§_-ES§ = 0;
          }
-         this.§_-1T§.text = this.§_-7g§[this.§_-ES§];
+         this.§_-1T§.text = this.names[this.§_-ES§];
       }
       
       private function §_-18§(param1:MouseEvent = null) : void
@@ -479,9 +479,9 @@ package classes
          --this.§_-ES§;
          if(this.§_-ES§ < 0)
          {
-            this.§_-ES§ = this.§_-7g§.length - 1;
+            this.§_-ES§ = this.names.length - 1;
          }
-         this.§_-1T§.text = this.§_-7g§[this.§_-ES§];
+         this.§_-1T§.text = this.names[this.§_-ES§];
       }
       
       public function get color() : int

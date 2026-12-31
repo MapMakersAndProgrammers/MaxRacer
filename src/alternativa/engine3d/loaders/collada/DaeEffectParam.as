@@ -9,21 +9,21 @@ package alternativa.engine3d.loaders.collada
       
       public function DaeEffectParam(param1:XML, param2:DaeEffect)
       {
-         super(param1,param2.§_-6v§);
+         super(param1,param2.document);
          this.effect = param2;
       }
       
-      public function §_-4m§(param1:Object) : DaeImage
+      public function getImage(param1:Object) : DaeImage
       {
          var _loc3_:String = null;
          var _loc4_:DaeParam = null;
-         var _loc2_:DaeParam = this.§_-g§(param1);
+         var _loc2_:DaeParam = this.getSampler(param1);
          if(_loc2_ != null)
          {
-            _loc3_ = _loc2_.§_-Kf§;
+            _loc3_ = _loc2_.surfaceSID;
             if(_loc3_ != null)
             {
-               _loc4_ = this.effect.§_-Mw§(_loc3_,param1);
+               _loc4_ = this.effect.getParam(_loc3_,param1);
                if(_loc4_ != null)
                {
                   return _loc4_.image;
@@ -32,35 +32,35 @@ package alternativa.engine3d.loaders.collada
             }
             return _loc2_.image;
          }
-         return §_-6v§.findImageByID(this.texture);
+         return document.findImageByID(this.texture);
       }
       
-      public function §_-HW§(param1:Object) : Number
+      public function getFloat(param1:Object) : Number
       {
          var _loc4_:DaeParam = null;
          var _loc2_:XML = data.float[0];
          if(_loc2_ != null)
          {
-            return §_-L§(_loc2_);
+            return parseNumber(_loc2_);
          }
          var _loc3_:XML = data.param.@ref[0];
          if(_loc3_ != null)
          {
-            _loc4_ = this.effect.§_-Mw§(_loc3_.toString(),param1);
+            _loc4_ = this.effect.getParam(_loc3_.toString(),param1);
             if(_loc4_ != null)
             {
-               return _loc4_.§_-HW§();
+               return _loc4_.getFloat();
             }
          }
          return NaN;
       }
       
-      public function §_-g§(param1:Object) : DaeParam
+      public function getSampler(param1:Object) : DaeParam
       {
          var _loc2_:String = this.texture;
          if(_loc2_ != null)
          {
-            return this.effect.§_-Mw§(_loc2_,param1);
+            return this.effect.getParam(_loc2_,param1);
          }
          return null;
       }
@@ -71,18 +71,18 @@ package alternativa.engine3d.loaders.collada
          return _loc1_ == null ? null : _loc1_.toString();
       }
       
-      public function §_-Kh§(param1:Object) : Array
+      public function getColor(param1:Object) : Array
       {
          var _loc4_:DaeParam = null;
          var _loc2_:XML = data.color[0];
          if(_loc2_ != null)
          {
-            return §_-D-§(_loc2_);
+            return parseNumbersArray(_loc2_);
          }
          var _loc3_:XML = data.param.@ref[0];
          if(_loc3_ != null)
          {
-            _loc4_ = this.effect.§_-Mw§(_loc3_.toString(),param1);
+            _loc4_ = this.effect.getParam(_loc3_.toString(),param1);
             if(_loc4_ != null)
             {
                return _loc4_.getFloat4();
@@ -91,7 +91,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function get §_-K4§() : String
+      public function get texCoord() : String
       {
          var _loc1_:XML = data.texture.@texcoord[0];
          return _loc1_ == null ? null : _loc1_.toString();

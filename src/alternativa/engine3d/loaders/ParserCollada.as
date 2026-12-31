@@ -75,7 +75,7 @@ package alternativa.engine3d.loaders
             }
             else
             {
-               param1.addTrack(_loc5_.§_-24§());
+               param1.addTrack(_loc5_.createStaticTransformTrack());
             }
             collectAnimation(param1,_loc5_.nodes);
             _loc3_++;
@@ -100,9 +100,9 @@ package alternativa.engine3d.loaders
          {
             this.lights.push(Light3D(_loc4_));
          }
-         if(param1.§_-3§ != null)
+         if(param1.animation != null)
          {
-            this.animations.push(param1.§_-3§);
+            this.animations.push(param1.animation);
          }
          if(param3)
          {
@@ -146,7 +146,7 @@ package alternativa.engine3d.loaders
          {
             _loc6_ = _loc3_[_loc4_];
             _loc6_.parse();
-            if(_loc6_.§_-0l§ != null)
+            if(_loc6_.skins != null)
             {
                return true;
             }
@@ -336,7 +336,7 @@ package alternativa.engine3d.loaders
          var _loc9_:int = 0;
          for each(_loc7_ in param1)
          {
-            if(_loc7_.§_-FB§)
+            if(_loc7_.used)
             {
                _loc7_.parse();
                this.materials.push(_loc7_.material);
@@ -528,9 +528,9 @@ package alternativa.engine3d.loaders
             _loc6_.parse();
             _loc7_ = null;
             _loc8_ = false;
-            if(_loc6_.§_-0l§ != null)
+            if(_loc6_.skins != null)
             {
-               this.addObjects(_loc6_.§_-0l§,param2,_loc6_.layer);
+               this.addObjects(_loc6_.skins,param2,_loc6_.layer);
             }
             else if(param3 == false && _loc6_.skinOrTopmostJoint == false)
             {
@@ -549,7 +549,7 @@ package alternativa.engine3d.loaders
                {
                   _loc7_ = new Object3DContainer();
                   _loc7_.name = _loc6_.name;
-                  this.addObject(_loc6_.§_-Gj§(_loc6_.§_-DA§(_loc7_)),param2,_loc6_.layer);
+                  this.addObject(_loc6_.applyAnimation(_loc6_.applyTransformations(_loc7_)),param2,_loc6_.layer);
                   this.parseNodes(_loc6_.nodes,_loc7_,param3 || _loc6_.skinOrTopmostJoint);
                   _loc7_.calculateBounds();
                }
@@ -557,7 +557,7 @@ package alternativa.engine3d.loaders
                {
                   _loc9_ = new Object3D();
                   _loc9_.name = _loc6_.name;
-                  this.addObject(_loc6_.§_-Gj§(_loc6_.§_-DA§(_loc9_)),param2,_loc6_.layer);
+                  this.addObject(_loc6_.applyAnimation(_loc6_.applyTransformations(_loc9_)),param2,_loc6_.layer);
                }
             }
             else

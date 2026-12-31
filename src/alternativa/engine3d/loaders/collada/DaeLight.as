@@ -13,7 +13,7 @@ package alternativa.engine3d.loaders.collada
          super(param1,param2);
       }
       
-      public function §_-Lm§() : Light3D
+      public function parseLight() : Light3D
       {
          var info:XML = null;
          var extra:XML = null;
@@ -30,7 +30,7 @@ package alternativa.engine3d.loaders.collada
          light = null;
          if(info != null)
          {
-            color = this.§_-9p§(§_-D-§(info.color[0]));
+            color = this.float4ToUint(parseNumbersArray(info.color[0]));
             linearAttenuation = 0;
             attenuationStart = 0;
             attenuationEnd = 1;
@@ -39,8 +39,8 @@ package alternativa.engine3d.loaders.collada
                case "point":
                   if(extra != null)
                   {
-                     attenuationStart = §_-L§(extra.attenuation_far_start[0]);
-                     attenuationEnd = §_-L§(extra.attenuation_far_end[0]);
+                     attenuationStart = parseNumber(extra.attenuation_far_start[0]);
+                     attenuationEnd = parseNumber(extra.attenuation_far_end[0]);
                   }
                   else
                   {
@@ -48,11 +48,11 @@ package alternativa.engine3d.loaders.collada
                      linearAttenuationXML = info.linear_attenuation[0];
                      if(constantAttenuationXML != null)
                      {
-                        attenuationStart = -§_-L§(constantAttenuationXML);
+                        attenuationStart = -parseNumber(constantAttenuationXML);
                      }
                      if(linearAttenuationXML != null)
                      {
-                        linearAttenuation = §_-L§(linearAttenuationXML);
+                        linearAttenuation = parseNumber(linearAttenuationXML);
                      }
                      if(linearAttenuation > 0)
                      {
@@ -66,7 +66,7 @@ package alternativa.engine3d.loaders.collada
                   oLight = new OmniLight(color,attenuationEnd);
                   if(extra != null)
                   {
-                     oLight.strength = §_-L§(extra.multiplier[0]);
+                     oLight.strength = parseNumber(extra.multiplier[0]);
                   }
                   light = oLight;
             }
@@ -74,13 +74,13 @@ package alternativa.engine3d.loaders.collada
          return light;
       }
       
-      public function get §_-Hg§() : Boolean
+      public function get revertDirection() : Boolean
       {
          var _loc1_:XML = data.technique_common.children()[0];
          return _loc1_ == null ? false : _loc1_.localName() == "directional" || _loc1_.localName() == "spot";
       }
       
-      private function §_-9p§(param1:Array) : uint
+      private function float4ToUint(param1:Array) : uint
       {
          var _loc2_:uint = param1[0] * 255;
          var _loc3_:uint = param1[1] * 255;

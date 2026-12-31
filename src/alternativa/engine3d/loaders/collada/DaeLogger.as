@@ -10,10 +10,10 @@ package alternativa.engine3d.loaders.collada
       
       public function logSkewError(param1:XML) : void
       {
-         this.§_-3G§("<skew> don\'t supported",param1);
+         this.logError("<skew> don\'t supported",param1);
       }
       
-      private function §_-Iz§(param1:String, param2:XML) : void
+      private function logMessage(param1:String, param2:XML) : void
       {
          var _loc4_:String = param2.nodeKind() == "attribute" ? "@" + param2.localName() : param2.localName() + "";
          var _loc5_:* = param2.parent();
@@ -25,34 +25,34 @@ package alternativa.engine3d.loaders.collada
          trace(param1,"| \"" + _loc4_ + "\"");
       }
       
-      private function §_-3G§(param1:String, param2:XML) : void
+      private function logError(param1:String, param2:XML) : void
       {
-         this.§_-Iz§("[ERROR] " + param1,param2);
+         this.logMessage("[ERROR] " + param1,param2);
       }
       
       public function logNotFoundError(param1:XML) : void
       {
-         this.§_-3G§("Element with url \"" + param1.toString() + "\" not found",param1);
+         this.logError("Element with url \"" + param1.toString() + "\" not found",param1);
       }
       
-      public function §_-B-§(param1:XML) : void
+      public function logExternalError(param1:XML) : void
       {
-         this.§_-3G§("External urls don\'t supported",param1);
+         this.logError("External urls don\'t supported",param1);
       }
       
-      public function §_-9g§(param1:XML) : void
+      public function logJointInAnotherSceneError(param1:XML) : void
       {
-         this.§_-3G§("Joints in different scenes don\'t supported",param1);
+         this.logError("Joints in different scenes don\'t supported",param1);
       }
       
       public function logInstanceNodeError(param1:XML) : void
       {
-         this.§_-3G§("<instance_node> don\'t supported",param1);
+         this.logError("<instance_node> don\'t supported",param1);
       }
       
       public function logNotEnoughDataError(param1:XML) : void
       {
-         this.§_-3G§("Not enough data",param1);
+         this.logError("Not enough data",param1);
       }
    }
 }

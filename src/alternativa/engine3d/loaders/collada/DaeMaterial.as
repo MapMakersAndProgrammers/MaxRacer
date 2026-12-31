@@ -9,9 +9,9 @@ package alternativa.engine3d.loaders.collada
       
       public var material:Material;
       
-      public var §_-Ou§:String;
+      public var mainTexCoords:String;
       
-      public var §_-FB§:Boolean = false;
+      public var used:Boolean = false;
       
       public function DaeMaterial(param1:XML, param2:DaeDocument)
       {
@@ -20,12 +20,12 @@ package alternativa.engine3d.loaders.collada
       
       override protected function parseImplementation() : Boolean
       {
-         var _loc1_:DaeEffect = §_-6v§.findEffect(this.§_-2Q§);
+         var _loc1_:DaeEffect = document.findEffect(this.effectURL);
          if(_loc1_ != null)
          {
             _loc1_.parse();
-            this.material = _loc1_.§_-GM§(this.§_-7L§());
-            this.§_-Ou§ = _loc1_.§_-Ou§;
+            this.material = _loc1_.getMaterial(this.parseSetParams());
+            this.mainTexCoords = _loc1_.mainTexCoords;
             if(this.material != null)
             {
                this.material.name = name;
@@ -35,7 +35,7 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      private function §_-7L§() : Object
+      private function parseSetParams() : Object
       {
          var _loc3_:XML = null;
          var _loc4_:DaeParam = null;
@@ -43,13 +43,13 @@ package alternativa.engine3d.loaders.collada
          var _loc2_:XMLList = data.instance_effect.setparam;
          for each(_loc3_ in _loc2_)
          {
-            _loc4_ = new DaeParam(_loc3_,§_-6v§);
+            _loc4_ = new DaeParam(_loc3_,document);
             _loc1_[_loc4_.ref] = _loc4_;
          }
          return _loc1_;
       }
       
-      private function get §_-2Q§() : XML
+      private function get effectURL() : XML
       {
          return data.instance_effect.@url[0];
       }

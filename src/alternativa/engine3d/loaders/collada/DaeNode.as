@@ -18,15 +18,15 @@ package alternativa.engine3d.loaders.collada
    public class DaeNode extends DaeElement
    {
       
-      private var §_-GE§:Vector.<DaeInstanceController>;
+      private var instanceControllers:Vector.<DaeInstanceController>;
       
-      public var §_-MJ§:DaeNode;
+      public var rootJoint:DaeNode;
       
       public var scene:DaeVisualScene;
       
-      public var §_-0l§:Vector.<DaeObject>;
+      public var skins:Vector.<DaeObject>;
       
-      private var §in §:Vector.<DaeChannel>;
+      private var channels:Vector.<DaeChannel>;
       
       public var objects:Vector.<DaeObject>;
       
@@ -41,10 +41,10 @@ package alternativa.engine3d.loaders.collada
          super(param1,param2);
          this.scene = param3;
          this.parent = param4;
-         this.§_-4f§();
+         this.constructNodes();
       }
       
-      private function §true§(param1:AnimationClip, param2:Vector.<Track>) : void
+      private function addTracksToClip(param1:AnimationClip, param2:Vector.<Track>) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = int(param2.length);
@@ -55,9 +55,9 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function §_-DA§(param1:Object3D, param2:Matrix3D = null, param3:Matrix3D = null) : Object3D
+      public function applyTransformations(param1:Object3D, param2:Matrix3D = null, param3:Matrix3D = null) : Object3D
       {
-         var _loc4_:Matrix3D = this.§_-AP§(param2);
+         var _loc4_:Matrix3D = this.getMatrix(param2);
          if(param3 != null)
          {
             _loc4_.append(param3);
@@ -68,12 +68,12 @@ package alternativa.engine3d.loaders.collada
       
       override protected function parseImplementation() : Boolean
       {
-         this.§_-0l§ = this.§_-Ld§();
-         this.objects = this.§_-IQ§();
+         this.skins = this.parseSkins();
+         this.objects = this.parseObjects();
          return true;
       }
       
-      private function §_-F3§(param1:Vector.<Track>, param2:Vector.<Track>) : void
+      private function concatTracks(param1:Vector.<Track>, param2:Vector.<Track>) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = int(param1.length);
@@ -84,16 +84,16 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      private function §_-Dn§(param1:String) : DaeChannel
+      private function getChannel(param1:String) : DaeChannel
       {
          var _loc4_:DaeChannel = null;
          var _loc2_:int = 0;
-         var _loc3_:int = int(this.§in §.length);
+         var _loc3_:int = int(this.channels.length);
          while(_loc2_ < _loc3_)
          {
-            _loc4_ = this.§in §[_loc2_];
+            _loc4_ = this.channels[_loc2_];
             _loc4_.parse();
-            if(_loc4_.§_-Nc§ == param1)
+            if(_loc4_.animatedParam == param1)
             {
                return _loc4_;
             }
@@ -104,112 +104,112 @@ package alternativa.engine3d.loaders.collada
       
       public function parseAnimation(param1:Object3D = null) : AnimationClip
       {
-         if(this.§in § == null || !this.§_-HI§())
+         if(this.channels == null || !this.hasTransformationAnimation())
          {
             return null;
          }
-         var _loc2_:DaeChannel = this.§_-Dn§(DaeChannel.§_-Fw§);
+         var _loc2_:DaeChannel = this.getChannel(DaeChannel.PARAM_MATRIX);
          if(_loc2_ != null)
          {
-            return this.§_-Dd§(_loc2_.§_-Ao§);
+            return this.createClip(_loc2_.tracks);
          }
          var _loc3_:AnimationClip = new AnimationClip();
-         var _loc4_:Vector.<Vector3D> = param1 != null ? null : this.§_-AP§().decompose();
-         _loc2_ = this.§_-Dn§(DaeChannel.§_-Os§);
+         var _loc4_:Vector.<Vector3D> = param1 != null ? null : this.getMatrix().decompose();
+         _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE);
          if(_loc2_ != null)
          {
-            this.§true§(_loc3_,_loc2_.§_-Ao§);
+            this.addTracksToClip(_loc3_,_loc2_.tracks);
          }
          else
          {
-            _loc2_ = this.§_-Dn§(DaeChannel.§super§);
+            _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE_X);
             if(_loc2_ != null)
             {
-               this.§true§(_loc3_,_loc2_.§_-Ao§);
+               this.addTracksToClip(_loc3_,_loc2_.tracks);
             }
             else
             {
-               _loc3_.addTrack(this.§_-7§("x",param1 == null ? _loc4_[0].x : param1.x));
+               _loc3_.addTrack(this.createValueStaticTrack("x",param1 == null ? _loc4_[0].x : param1.x));
             }
-            _loc2_ = this.§_-Dn§(DaeChannel.§_-1R§);
+            _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE_Y);
             if(_loc2_ != null)
             {
-               this.§true§(_loc3_,_loc2_.§_-Ao§);
+               this.addTracksToClip(_loc3_,_loc2_.tracks);
             }
             else
             {
-               _loc3_.addTrack(this.§_-7§("y",param1 == null ? _loc4_[0].y : param1.y));
+               _loc3_.addTrack(this.createValueStaticTrack("y",param1 == null ? _loc4_[0].y : param1.y));
             }
-            _loc2_ = this.§_-Dn§(DaeChannel.§_-3i§);
+            _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE_Z);
             if(_loc2_ != null)
             {
-               this.§true§(_loc3_,_loc2_.§_-Ao§);
+               this.addTracksToClip(_loc3_,_loc2_.tracks);
             }
             else
             {
-               _loc3_.addTrack(this.§_-7§("z",param1 == null ? _loc4_[0].z : param1.z));
+               _loc3_.addTrack(this.createValueStaticTrack("z",param1 == null ? _loc4_[0].z : param1.z));
             }
          }
-         _loc2_ = this.§_-Dn§(DaeChannel.§_-37§);
+         _loc2_ = this.getChannel(DaeChannel.PARAM_ROTATION_X);
          if(_loc2_ != null)
          {
-            this.§true§(_loc3_,_loc2_.§_-Ao§);
+            this.addTracksToClip(_loc3_,_loc2_.tracks);
          }
          else
          {
-            _loc3_.addTrack(this.§_-7§("rotationX",param1 == null ? _loc4_[1].x : param1.rotationX));
+            _loc3_.addTrack(this.createValueStaticTrack("rotationX",param1 == null ? _loc4_[1].x : param1.rotationX));
          }
-         _loc2_ = this.§_-Dn§(DaeChannel.§_-9V§);
+         _loc2_ = this.getChannel(DaeChannel.PARAM_ROTATION_Y);
          if(_loc2_ != null)
          {
-            this.§true§(_loc3_,_loc2_.§_-Ao§);
+            this.addTracksToClip(_loc3_,_loc2_.tracks);
          }
          else
          {
-            _loc3_.addTrack(this.§_-7§("rotationY",param1 == null ? _loc4_[1].y : param1.rotationY));
+            _loc3_.addTrack(this.createValueStaticTrack("rotationY",param1 == null ? _loc4_[1].y : param1.rotationY));
          }
-         _loc2_ = this.§_-Dn§(DaeChannel.§_-Oj§);
+         _loc2_ = this.getChannel(DaeChannel.PARAM_ROTATION_Z);
          if(_loc2_ != null)
          {
-            this.§true§(_loc3_,_loc2_.§_-Ao§);
+            this.addTracksToClip(_loc3_,_loc2_.tracks);
          }
          else
          {
-            _loc3_.addTrack(this.§_-7§("rotationZ",param1 == null ? _loc4_[1].z : param1.rotationZ));
+            _loc3_.addTrack(this.createValueStaticTrack("rotationZ",param1 == null ? _loc4_[1].z : param1.rotationZ));
          }
-         _loc2_ = this.§_-Dn§(DaeChannel.§_-HS§);
+         _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE);
          if(_loc2_ != null)
          {
-            this.§true§(_loc3_,_loc2_.§_-Ao§);
+            this.addTracksToClip(_loc3_,_loc2_.tracks);
          }
          else
          {
-            _loc2_ = this.§_-Dn§(DaeChannel.§_-D9§);
+            _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE_X);
             if(_loc2_ != null)
             {
-               this.§true§(_loc3_,_loc2_.§_-Ao§);
+               this.addTracksToClip(_loc3_,_loc2_.tracks);
             }
             else
             {
-               _loc3_.addTrack(this.§_-7§("scaleX",param1 == null ? _loc4_[2].x : param1.scaleX));
+               _loc3_.addTrack(this.createValueStaticTrack("scaleX",param1 == null ? _loc4_[2].x : param1.scaleX));
             }
-            _loc2_ = this.§_-Dn§(DaeChannel.§_-4-§);
+            _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE_Y);
             if(_loc2_ != null)
             {
-               this.§true§(_loc3_,_loc2_.§_-Ao§);
+               this.addTracksToClip(_loc3_,_loc2_.tracks);
             }
             else
             {
-               _loc3_.addTrack(this.§_-7§("scaleY",param1 == null ? _loc4_[2].y : param1.scaleY));
+               _loc3_.addTrack(this.createValueStaticTrack("scaleY",param1 == null ? _loc4_[2].y : param1.scaleY));
             }
-            _loc2_ = this.§_-Dn§(DaeChannel.§_-8n§);
+            _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE_Z);
             if(_loc2_ != null)
             {
-               this.§true§(_loc3_,_loc2_.§_-Ao§);
+               this.addTracksToClip(_loc3_,_loc2_.tracks);
             }
             else
             {
-               _loc3_.addTrack(this.§_-7§("scaleZ",param1 == null ? _loc4_[2].z : param1.scaleZ));
+               _loc3_.addTrack(this.createValueStaticTrack("scaleZ",param1 == null ? _loc4_[2].z : param1.scaleZ));
             }
          }
          if(_loc3_.numTracks > 0)
@@ -219,37 +219,37 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §_-2e§(param1:DaeInstanceController) : void
+      public function addInstanceController(param1:DaeInstanceController) : void
       {
-         if(this.§_-GE§ == null)
+         if(this.instanceControllers == null)
          {
-            this.§_-GE§ = new Vector.<DaeInstanceController>();
+            this.instanceControllers = new Vector.<DaeInstanceController>();
          }
-         this.§_-GE§.push(param1);
+         this.instanceControllers.push(param1);
       }
       
-      private function §_-HI§() : Boolean
+      private function hasTransformationAnimation() : Boolean
       {
          var _loc3_:DaeChannel = null;
          var _loc4_:Boolean = false;
          var _loc1_:int = 0;
-         var _loc2_:int = int(this.§in §.length);
+         var _loc2_:int = int(this.channels.length);
          while(_loc1_ < _loc2_)
          {
-            _loc3_ = this.§in §[_loc1_];
+            _loc3_ = this.channels[_loc1_];
             _loc3_.parse();
-            _loc4_ = _loc3_.§_-Nc§ == DaeChannel.§_-Fw§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-Os§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§super§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-1R§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-3i§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-37§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-9V§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-Oj§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-HS§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-D9§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-4-§;
-            _loc4_ = (_loc4_) || _loc3_.§_-Nc§ == DaeChannel.§_-8n§;
+            _loc4_ = _loc3_.animatedParam == DaeChannel.PARAM_MATRIX;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_TRANSLATE;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_TRANSLATE_X;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_TRANSLATE_Y;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_TRANSLATE_Z;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_ROTATION_X;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_ROTATION_Y;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_ROTATION_Z;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_SCALE;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_SCALE_X;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_SCALE_Y;
+            _loc4_ = (_loc4_) || _loc3_.animatedParam == DaeChannel.PARAM_SCALE_Z;
             if(_loc4_)
             {
                return true;
@@ -259,7 +259,7 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      private function §_-4f§() : void
+      private function constructNodes() : void
       {
          var _loc4_:DaeNode = null;
          var _loc1_:XMLList = data.node;
@@ -268,10 +268,10 @@ package alternativa.engine3d.loaders.collada
          var _loc3_:int = 0;
          while(_loc3_ < _loc2_)
          {
-            _loc4_ = new DaeNode(_loc1_[_loc3_],§_-6v§,this.scene,this);
+            _loc4_ = new DaeNode(_loc1_[_loc3_],document,this.scene,this);
             if(_loc4_.id != null)
             {
-               §_-6v§.nodes[_loc4_.id] = _loc4_;
+               document.nodes[_loc4_.id] = _loc4_;
             }
             this.nodes[_loc3_] = _loc4_;
             _loc3_++;
@@ -294,18 +294,18 @@ package alternativa.engine3d.loaders.collada
          {
             this.skinOrTopmostJoint = true;
             _loc4_ = _loc1_[_loc2_];
-            _loc5_ = new DaeInstanceController(_loc4_,§_-6v§,this);
+            _loc5_ = new DaeInstanceController(_loc4_,document,this);
             if(_loc5_.parse())
             {
-               _loc6_ = _loc5_.§_-3B§;
+               _loc6_ = _loc5_.topmostJoints;
                _loc7_ = int(_loc6_.length);
                if(_loc7_ > 0)
                {
                   _loc8_ = _loc6_[0];
-                  _loc8_.§_-2e§(_loc5_);
-                  if(this.§_-MJ§ == null)
+                  _loc8_.addInstanceController(_loc5_);
+                  if(this.rootJoint == null)
                   {
-                     this.§_-MJ§ = _loc8_;
+                     this.rootJoint = _loc8_;
                   }
                   _loc9_ = 0;
                   while(_loc9_ < _loc7_)
@@ -326,7 +326,7 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function §_-IQ§() : Vector.<DaeObject>
+      public function parseObjects() : Vector.<DaeObject>
       {
          var _loc5_:XML = null;
          var _loc6_:DaeLight = null;
@@ -346,84 +346,84 @@ package alternativa.engine3d.loaders.collada
             switch(_loc5_.localName())
             {
                case "instance_light":
-                  _loc6_ = §_-6v§.findLight(_loc5_.@url[0]);
+                  _loc6_ = document.findLight(_loc5_.@url[0]);
                   if(_loc6_ != null)
                   {
-                     _loc8_ = _loc6_.§_-Lm§();
+                     _loc8_ = _loc6_.parseLight();
                      if(_loc8_ != null)
                      {
                         _loc8_.name = name;
-                        if(_loc6_.§_-Hg§)
+                        if(_loc6_.revertDirection)
                         {
                            _loc9_ = new Matrix3D();
                            _loc9_.appendRotation(180,Vector3D.X_AXIS);
-                           _loc1_.push(new DaeObject(this.§_-DA§(_loc8_,_loc9_)));
+                           _loc1_.push(new DaeObject(this.applyTransformations(_loc8_,_loc9_)));
                         }
                         else
                         {
-                           _loc1_.push(this.§_-Gj§(this.§_-DA§(_loc8_)));
+                           _loc1_.push(this.applyAnimation(this.applyTransformations(_loc8_)));
                         }
                      }
                   }
                   else
                   {
-                     §_-6v§.logger.logNotFoundError(_loc5_.@url[0]);
+                     document.logger.logNotFoundError(_loc5_.@url[0]);
                   }
                   break;
                case "instance_geometry":
-                  _loc7_ = §_-6v§.findGeometry(_loc5_.@url[0]);
+                  _loc7_ = document.findGeometry(_loc5_.@url[0]);
                   if(_loc7_ != null)
                   {
                      _loc7_.parse();
-                     _loc10_ = _loc7_.§_-LJ§(this.§_-9x§(_loc5_));
+                     _loc10_ = _loc7_.parseByPrimitives(this.parseInstanceMaterials(_loc5_));
                      _loc11_ = 0;
                      while(_loc11_ < _loc10_.length)
                      {
                         _loc12_ = _loc10_[_loc11_];
                         _loc12_.name = name;
-                        _loc1_.push(this.§_-Gj§(this.§_-DA§(_loc12_)));
+                        _loc1_.push(this.applyAnimation(this.applyTransformations(_loc12_)));
                         _loc11_++;
                      }
                   }
                   else
                   {
-                     §_-6v§.logger.logNotFoundError(_loc5_.@url[0]);
+                     document.logger.logNotFoundError(_loc5_.@url[0]);
                   }
                   break;
                case "instance_node":
-                  §_-6v§.logger.logInstanceNodeError(_loc5_);
+                  document.logger.logInstanceNodeError(_loc5_);
             }
             _loc3_++;
          }
          return _loc1_.length > 0 ? _loc1_ : null;
       }
       
-      public function §_-0v§(param1:DaeChannel) : void
+      public function addChannel(param1:DaeChannel) : void
       {
-         if(this.§in § == null)
+         if(this.channels == null)
          {
-            this.§in § = new Vector.<DaeChannel>();
+            this.channels = new Vector.<DaeChannel>();
          }
-         this.§in §.push(param1);
+         this.channels.push(param1);
       }
       
-      public function §_-Ld§() : Vector.<DaeObject>
+      public function parseSkins() : Vector.<DaeObject>
       {
          var _loc4_:DaeInstanceController = null;
          var _loc5_:DaeObject = null;
          var _loc6_:Skin = null;
-         if(this.§_-GE§ == null)
+         if(this.instanceControllers == null)
          {
             return null;
          }
          var _loc1_:Vector.<DaeObject> = new Vector.<DaeObject>();
          var _loc2_:int = 0;
-         var _loc3_:int = int(this.§_-GE§.length);
+         var _loc3_:int = int(this.instanceControllers.length);
          while(_loc2_ < _loc3_)
          {
-            _loc4_ = this.§_-GE§[_loc2_];
+            _loc4_ = this.instanceControllers[_loc2_];
             _loc4_.parse();
-            _loc5_ = _loc4_.§_-Eq§(this.§_-9x§(_loc4_.data));
+            _loc5_ = _loc4_.parseSkin(this.parseInstanceMaterials(_loc4_.data));
             if(_loc5_ != null)
             {
                _loc6_ = Skin(_loc5_.object);
@@ -490,7 +490,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-9x§(param1:XML) : Object
+      private function parseInstanceMaterials(param1:XML) : Object
       {
          var _loc6_:DaeInstanceMaterial = null;
          var _loc2_:Object = new Object();
@@ -499,40 +499,40 @@ package alternativa.engine3d.loaders.collada
          var _loc5_:int = _loc3_.length();
          while(_loc4_ < _loc5_)
          {
-            _loc6_ = new DaeInstanceMaterial(_loc3_[_loc4_],§_-6v§);
+            _loc6_ = new DaeInstanceMaterial(_loc3_[_loc4_],document);
             _loc2_[_loc6_.symbol] = _loc6_;
             _loc4_++;
          }
          return _loc2_;
       }
       
-      private function §_-7§(param1:String, param2:Number) : Track
+      private function createValueStaticTrack(param1:String, param2:Number) : Track
       {
-         var _loc3_:NumberTrack = new NumberTrack(this.§_-D7§,param1);
+         var _loc3_:NumberTrack = new NumberTrack(this.animName,param1);
          _loc3_.addKey(0,param2);
          return _loc3_;
       }
       
-      public function §_-24§() : TransformTrack
+      public function createStaticTransformTrack() : TransformTrack
       {
-         var _loc1_:TransformTrack = new TransformTrack(this.§_-D7§);
-         _loc1_.addKey(0,this.§_-AP§());
+         var _loc1_:TransformTrack = new TransformTrack(this.animName);
+         _loc1_.addKey(0,this.getMatrix());
          return _loc1_;
       }
       
-      public function §_-Gj§(param1:Object3D) : DaeObject
+      public function applyAnimation(param1:Object3D) : DaeObject
       {
          var _loc2_:AnimationClip = this.parseAnimation(param1);
          if(_loc2_ == null)
          {
             return new DaeObject(param1);
          }
-         param1.name = this.§_-D7§;
+         param1.name = this.animName;
          _loc2_.attach(param1);
          return new DaeObject(param1,_loc2_);
       }
       
-      private function §_-AP§(param1:Matrix3D = null) : Matrix3D
+      private function getMatrix(param1:Matrix3D = null) : Matrix3D
       {
          var _loc3_:Array = null;
          var _loc6_:XML = null;
@@ -551,23 +551,23 @@ package alternativa.engine3d.loaders.collada
             switch(_loc6_.localName())
             {
                case "scale":
-                  _loc3_ = §_-D-§(_loc6_);
+                  _loc3_ = parseNumbersArray(_loc6_);
                   _loc2_.appendScale(_loc3_[0],_loc3_[1],_loc3_[2]);
                   break;
                case "rotate":
-                  _loc3_ = §_-D-§(_loc6_);
+                  _loc3_ = parseNumbersArray(_loc6_);
                   _loc2_.appendRotation(_loc3_[3],new Vector3D(_loc3_[0],_loc3_[1],_loc3_[2]));
                   break;
                case "translate":
-                  _loc3_ = §_-D-§(_loc6_);
+                  _loc3_ = parseNumbersArray(_loc6_);
                   _loc2_.appendTranslation(_loc3_[0],_loc3_[1],_loc3_[2]);
                   break;
                case "matrix":
-                  _loc3_ = §_-D-§(_loc6_);
+                  _loc3_ = parseNumbersArray(_loc6_);
                   _loc2_.append(new Matrix3D(Vector.<Number>([_loc3_[0],_loc3_[4],_loc3_[8],_loc3_[12],_loc3_[1],_loc3_[5],_loc3_[9],_loc3_[13],_loc3_[2],_loc3_[6],_loc3_[10],_loc3_[14],_loc3_[3],_loc3_[7],_loc3_[11],_loc3_[15]])));
                   break;
                case "skew":
-                  §_-6v§.logger.logSkewError(_loc6_);
+                  document.logger.logSkewError(_loc6_);
                   break;
                case "lookat":
             }
@@ -575,7 +575,7 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      private function §_-Dd§(param1:Vector.<Track>) : AnimationClip
+      private function createClip(param1:Vector.<Track>) : AnimationClip
       {
          var _loc2_:AnimationClip = new AnimationClip();
          var _loc3_:int = 0;
@@ -588,7 +588,7 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      public function get §_-D7§() : String
+      public function get animName() : String
       {
          var _loc1_:String = this.name;
          return _loc1_ == null ? this.id : _loc1_;

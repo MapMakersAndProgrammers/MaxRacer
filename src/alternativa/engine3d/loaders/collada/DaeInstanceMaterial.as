@@ -21,7 +21,7 @@ package alternativa.engine3d.loaders.collada
          return data.@target[0];
       }
       
-      public function §_-E8§(param1:String) : int
+      public function getBindVertexInputSetNum(param1:String) : int
       {
          var bindVertexInputXML:XML = null;
          var setNumXML:XML = null;
@@ -37,10 +37,10 @@ package alternativa.engine3d.loaders.collada
       
       public function get material() : DaeMaterial
       {
-         var _loc1_:DaeMaterial = §_-6v§.findMaterial(this.target);
+         var _loc1_:DaeMaterial = document.findMaterial(this.target);
          if(_loc1_ == null)
          {
-            §_-6v§.logger.logNotFoundError(this.target);
+            document.logger.logNotFoundError(this.target);
          }
          return _loc1_;
       }

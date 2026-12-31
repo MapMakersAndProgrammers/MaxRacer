@@ -7,7 +7,7 @@ package alternativa.engine3d.loaders.collada
    public class DaeInstanceController extends DaeElement
    {
       
-      public var §_-3B§:Vector.<DaeNode>;
+      public var topmostJoints:Vector.<DaeNode>;
       
       public var node:DaeNode;
       
@@ -17,13 +17,13 @@ package alternativa.engine3d.loaders.collada
          this.node = param3;
       }
       
-      public function §_-Eq§(param1:Object) : DaeObject
+      public function parseSkin(param1:Object) : DaeObject
       {
          var _loc2_:DaeController = this.controller;
          if(_loc2_ != null)
          {
             _loc2_.parse();
-            return _loc2_.§_-Eq§(param1,this.§_-3B§,this.skeletons);
+            return _loc2_.parseSkin(param1,this.topmostJoints,this.skeletons);
          }
          return null;
       }
@@ -33,13 +33,13 @@ package alternativa.engine3d.loaders.collada
          var _loc1_:DaeController = this.controller;
          if(_loc1_ != null)
          {
-            this.§_-3B§ = _loc1_.§_-5b§(this.skeletons);
-            if(this.§_-3B§ != null && this.§_-3B§.length > 1)
+            this.topmostJoints = _loc1_.findRootJointNodes(this.skeletons);
+            if(this.topmostJoints != null && this.topmostJoints.length > 1)
             {
-               this.§_-l§(this.§_-3B§);
+               this.replaceNodesByTopmost(this.topmostJoints);
             }
          }
-         return this.§_-3B§ != null;
+         return this.topmostJoints != null;
       }
       
       private function get skeletons() : Vector.<DaeNode>
@@ -58,14 +58,14 @@ package alternativa.engine3d.loaders.collada
             while(_loc3_ < _loc4_)
             {
                _loc5_ = _loc1_[_loc3_];
-               _loc6_ = §_-6v§.findNode(_loc5_.text()[0]);
+               _loc6_ = document.findNode(_loc5_.text()[0]);
                if(_loc6_ != null)
                {
                   _loc2_.push(_loc6_);
                }
                else
                {
-                  §_-6v§.logger.logNotFoundError(_loc5_);
+                  document.logger.logNotFoundError(_loc5_);
                }
                _loc3_++;
             }
@@ -74,7 +74,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-l§(param1:Vector.<DaeNode>) : void
+      private function replaceNodesByTopmost(param1:Vector.<DaeNode>) : void
       {
          var _loc2_:int = 0;
          var _loc3_:DaeNode = null;
@@ -120,10 +120,10 @@ package alternativa.engine3d.loaders.collada
       
       private function get controller() : DaeController
       {
-         var _loc1_:DaeController = §_-6v§.findController(data.@url[0]);
+         var _loc1_:DaeController = document.findController(data.@url[0]);
          if(_loc1_ == null)
          {
-            §_-6v§.logger.logNotFoundError(data.@url[0]);
+            document.logger.logNotFoundError(data.@url[0]);
          }
          return _loc1_;
       }

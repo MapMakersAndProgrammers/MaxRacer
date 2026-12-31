@@ -10,7 +10,7 @@ package alternativa.engine3d.loaders.collada
    public class DaeVertices extends DaeElement
    {
       
-      private var §_-5h§:DaeSource;
+      private var positions:DaeSource;
       
       public function DaeVertices(param1:XML, param2:DaeDocument)
       {
@@ -23,8 +23,8 @@ package alternativa.engine3d.loaders.collada
          inputXML = data.input.(@semantic == "POSITION")[0];
          if(inputXML != null)
          {
-            this.§_-5h§ = new DaeInput(inputXML,§_-6v§).prepareSource(3);
-            if(this.§_-5h§ != null)
+            this.positions = new DaeInput(inputXML,document).prepareSource(3);
+            if(this.positions != null)
             {
                return true;
             }
@@ -32,14 +32,14 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      public function §_-KC§(param1:Geometry) : Vector.<Vertex>
+      public function fillInMesh(param1:Geometry) : Vector.<Vertex>
       {
          var _loc6_:int = 0;
          var _loc7_:int = 0;
          var _loc8_:Vertex = null;
-         var _loc2_:int = this.§_-5h§.stride;
-         var _loc3_:Vector.<Number> = this.§_-5h§.numbers;
-         var _loc4_:int = this.§_-5h§.numbers.length / _loc2_;
+         var _loc2_:int = this.positions.stride;
+         var _loc3_:Vector.<Number> = this.positions.numbers;
+         var _loc4_:int = this.positions.numbers.length / _loc2_;
          var _loc5_:Vector.<Vertex> = new Vector.<Vertex>(_loc4_);
          _loc6_ = 0;
          while(_loc6_ < _loc4_)

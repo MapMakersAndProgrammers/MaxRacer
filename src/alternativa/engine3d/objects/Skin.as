@@ -23,7 +23,7 @@ package alternativa.engine3d.objects
       
       alternativa3d var §_-Nj§:Vector.<int>;
       
-      alternativa3d var §_-MJ§:Joint = new Joint();
+      alternativa3d var rootJoint:Joint = new Joint();
       
       alternativa3d var §_-JI§:Vector.<int>;
       
@@ -53,10 +53,10 @@ package alternativa.engine3d.objects
          projectionMatrix.append(cameraMatrix);
          projectionMatrix.append(param1.projectionMatrix);
          material.update(param1.view._context3d);
-         this.§_-MJ§.projectionMatrix.identity();
-         this.§_-MJ§.projectionMatrix.append(projectionMatrix);
-         this.§_-MJ§.§_-DQ§.identity();
-         this.§_-MJ§.§_-LD§();
+         this.rootJoint.projectionMatrix.identity();
+         this.rootJoint.projectionMatrix.append(projectionMatrix);
+         this.rootJoint.§_-DQ§.identity();
+         this.rootJoint.§_-LD§();
          var _loc2_:uint = this.§_-3u§.length;
          if(this.§_-3X§ == null)
          {
@@ -130,8 +130,8 @@ package alternativa.engine3d.objects
          {
             return null;
          }
-         this.§_-MJ§.composeMatrix();
-         this.§_-MJ§.§_-LD§();
+         this.rootJoint.composeMatrix();
+         this.rootJoint.§_-LD§();
          var _loc7_:Dictionary = new Dictionary();
          var _loc8_:Vector.<Number> = new Vector.<Number>(3);
          var _loc9_:Vector.<Number> = new Vector.<Number>(3);
@@ -257,7 +257,7 @@ package alternativa.engine3d.objects
       
       public function get §_-Mv§() : int
       {
-         return this.§_-MJ§.§_-Mv§;
+         return this.rootJoint.§_-Mv§;
       }
       
       override public function clone() : Object3D
@@ -283,12 +283,12 @@ package alternativa.engine3d.objects
          var _loc14_:Number = NaN;
          if(geometry != null)
          {
-            this.§_-MJ§.composeMatrix();
+            this.rootJoint.composeMatrix();
             if(param2 != null)
             {
-               this.§_-MJ§.cameraMatrix.append(param2);
+               this.rootJoint.cameraMatrix.append(param2);
             }
-            this.§_-MJ§.§_-LD§();
+            this.rootJoint.§_-LD§();
             _loc4_ = new Vector.<Number>(3);
             _loc5_ = new Vector.<Number>(3);
             for each(_loc6_ in geometry._vertices)
@@ -351,28 +351,28 @@ package alternativa.engine3d.objects
       {
          super.cloneBaseProperties(param1);
          var _loc2_:Skin = Skin(param1);
-         this.§_-MJ§ = Joint(_loc2_.§_-MJ§.clone());
+         this.rootJoint = Joint(_loc2_.rootJoint.clone());
          this.§_-LZ§ = _loc2_.§_-LZ§;
          if(_loc2_.§_-3u§ != null)
          {
             this.§_-3u§ = new Vector.<Joint>().concat(_loc2_.§_-3u§);
-            this.§_-1D§(this.§_-MJ§,_loc2_.§_-MJ§);
+            this.§_-1D§(this.rootJoint,_loc2_.rootJoint);
          }
       }
       
       public function §return§(param1:Joint) : Joint
       {
-         return this.§_-MJ§.§return§(param1);
+         return this.rootJoint.§return§(param1);
       }
       
       public function §_-6x§(param1:int) : Joint
       {
-         return this.§_-MJ§.§_-6x§(param1);
+         return this.rootJoint.§_-6x§(param1);
       }
       
       public function §_-A3§(param1:Joint) : Joint
       {
-         return this.§_-MJ§.§_-A3§(param1);
+         return this.rootJoint.§_-A3§(param1);
       }
       
       private function §_-1D§(param1:Joint, param2:Joint) : void

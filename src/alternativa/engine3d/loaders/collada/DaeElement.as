@@ -7,22 +7,22 @@ package alternativa.engine3d.loaders.collada
    public class DaeElement
    {
       
-      private static var §_-8s§:ByteArray = new ByteArray();
+      private static var _byteArray:ByteArray = new ByteArray();
       
       public var data:XML;
       
-      private var §_-MV§:int = -1;
+      private var _parsed:int = -1;
       
-      public var §_-6v§:DaeDocument;
+      public var document:DaeDocument;
       
       public function DaeElement(param1:XML, param2:DaeDocument)
       {
          super();
-         this.§_-6v§ = param2;
+         this.document = param2;
          this.data = param1;
       }
       
-      protected function §_-2s§(param1:XML) : Array
+      protected function parseIntsArray(param1:XML) : Array
       {
          var _loc5_:String = null;
          var _loc2_:Array = param1.text().toString().split(/\s+/);
@@ -37,16 +37,16 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      protected function §_-Am§(param1:XML) : String
+      protected function cloneString(param1:XML) : String
       {
          var _loc2_:String = null;
          if(param1 != null)
          {
             _loc2_ = param1.toString();
-            §_-8s§.position = 0;
-            §_-8s§.writeUTF(_loc2_);
-            §_-8s§.position = 0;
-            return §_-8s§.readUTF();
+            _byteArray.position = 0;
+            _byteArray.writeUTF(_loc2_);
+            _byteArray.position = 0;
+            return _byteArray.readUTF();
          }
          return null;
       }
@@ -56,7 +56,7 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      protected function §_-D-§(param1:XML) : Array
+      protected function parseNumbersArray(param1:XML) : Array
       {
          var _loc5_:String = null;
          var _loc2_:Array = param1.text().toString().split(/\s+/);
@@ -89,20 +89,20 @@ package alternativa.engine3d.loaders.collada
       
       public function parse() : Boolean
       {
-         if(this.§_-MV§ < 0)
+         if(this._parsed < 0)
          {
-            this.§_-MV§ = this.parseImplementation() ? 1 : 0;
-            return this.§_-MV§ != 0;
+            this._parsed = this.parseImplementation() ? 1 : 0;
+            return this._parsed != 0;
          }
-         return this.§_-MV§ != 0;
+         return this._parsed != 0;
       }
       
-      protected function §_-4B§(param1:XML) : Array
+      protected function parseStringArray(param1:XML) : Array
       {
          return param1.text().toString().split(/\s+/);
       }
       
-      protected function §_-L§(param1:XML) : Number
+      protected function parseNumber(param1:XML) : Number
       {
          var _loc2_:String = param1.toString().replace(/,/,".");
          return parseFloat(_loc2_);

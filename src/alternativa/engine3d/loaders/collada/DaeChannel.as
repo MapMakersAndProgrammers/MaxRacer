@@ -10,37 +10,37 @@ package alternativa.engine3d.loaders.collada
    public class DaeChannel extends DaeElement
    {
       
-      public static const §_-BX§:String = "undefined";
+      public static const PARAM_UNDEFINED:String = "undefined";
       
-      public static const §super§:String = "x";
+      public static const PARAM_TRANSLATE_X:String = "x";
       
-      public static const §_-1R§:String = "y";
+      public static const PARAM_TRANSLATE_Y:String = "y";
       
-      public static const §_-3i§:String = "z";
+      public static const PARAM_TRANSLATE_Z:String = "z";
       
-      public static const §_-D9§:String = "scaleX";
+      public static const PARAM_SCALE_X:String = "scaleX";
       
-      public static const §_-4-§:String = "scaleY";
+      public static const PARAM_SCALE_Y:String = "scaleY";
       
-      public static const §_-8n§:String = "scaleZ";
+      public static const PARAM_SCALE_Z:String = "scaleZ";
       
-      public static const §_-37§:String = "rotationX";
+      public static const PARAM_ROTATION_X:String = "rotationX";
       
-      public static const §_-9V§:String = "rotationY";
+      public static const PARAM_ROTATION_Y:String = "rotationY";
       
-      public static const §_-Oj§:String = "rotationZ";
+      public static const PARAM_ROTATION_Z:String = "rotationZ";
       
-      public static const §_-Os§:String = "translate";
+      public static const PARAM_TRANSLATE:String = "translate";
       
-      public static const §_-HS§:String = "scale";
+      public static const PARAM_SCALE:String = "scale";
       
-      public static const §_-Fw§:String = "matrix";
+      public static const PARAM_MATRIX:String = "matrix";
       
-      public var §_-Ao§:Vector.<Track>;
+      public var tracks:Vector.<Track>;
       
-      public var §_-Nc§:String = "undefined";
+      public var animatedParam:String = "undefined";
       
-      public var §_-D7§:String;
+      public var animName:String;
       
       public function DaeChannel(param1:XML, param2:DaeDocument)
       {
@@ -58,7 +58,7 @@ package alternativa.engine3d.loaders.collada
          if(_loc1_ != null)
          {
             _loc2_ = _loc1_.toString().split("/");
-            _loc3_ = §_-6v§.findNodeByID(_loc2_[0]);
+            _loc3_ = document.findNodeByID(_loc2_[0]);
             if(_loc3_ != null)
             {
                _loc2_.pop();
@@ -82,12 +82,12 @@ package alternativa.engine3d.loaders.collada
       
       override protected function parseImplementation() : Boolean
       {
-         this.§_-1n§();
-         this.§for §();
+         this.parseTransformationType();
+         this.parseSampler();
          return true;
       }
       
-      private function §_-1n§() : void
+      private function parseTransformationType() : void
       {
          var _loc6_:XML = null;
          var _loc12_:XML = null;
@@ -108,7 +108,7 @@ package alternativa.engine3d.loaders.collada
          {
             return;
          }
-         this.§_-D7§ = _loc7_.§_-D7§;
+         this.animName = _loc7_.animName;
          var _loc8_:XMLList = _loc7_.data.children();
          var _loc9_:int = 0;
          var _loc10_:int = _loc8_.length();
@@ -133,40 +133,40 @@ package alternativa.engine3d.loaders.collada
                   switch(_loc14_)
                   {
                      case "X":
-                        this.§_-Nc§ = §super§;
+                        this.animatedParam = PARAM_TRANSLATE_X;
                         break;
                      case "Y":
-                        this.§_-Nc§ = §_-1R§;
+                        this.animatedParam = PARAM_TRANSLATE_Y;
                         break;
                      case "Z":
-                        this.§_-Nc§ = §_-3i§;
+                        this.animatedParam = PARAM_TRANSLATE_Z;
                   }
                   break;
                case "rotate":
-                  _loc15_ = §_-D-§(_loc6_);
+                  _loc15_ = parseNumbersArray(_loc6_);
                   switch(_loc15_.indexOf(1))
                   {
                      case 0:
-                        this.§_-Nc§ = §_-37§;
+                        this.animatedParam = PARAM_ROTATION_X;
                         break;
                      case 1:
-                        this.§_-Nc§ = §_-9V§;
+                        this.animatedParam = PARAM_ROTATION_Y;
                         break;
                      case 2:
-                        this.§_-Nc§ = §_-Oj§;
+                        this.animatedParam = PARAM_ROTATION_Z;
                   }
                   break;
                case "scale":
                   switch(_loc14_)
                   {
                      case "X":
-                        this.§_-Nc§ = §_-D9§;
+                        this.animatedParam = PARAM_SCALE_X;
                         break;
                      case "Y":
-                        this.§_-Nc§ = §_-4-§;
+                        this.animatedParam = PARAM_SCALE_Y;
                         break;
                      case "Z":
-                        this.§_-Nc§ = §_-8n§;
+                        this.animatedParam = PARAM_SCALE_Z;
                   }
             }
          }
@@ -175,44 +175,44 @@ package alternativa.engine3d.loaders.collada
             switch(_loc11_)
             {
                case "translate":
-                  this.§_-Nc§ = §_-Os§;
+                  this.animatedParam = PARAM_TRANSLATE;
                   break;
                case "scale":
-                  this.§_-Nc§ = §_-HS§;
+                  this.animatedParam = PARAM_SCALE;
                   break;
                case "matrix":
-                  this.§_-Nc§ = §_-Fw§;
+                  this.animatedParam = PARAM_MATRIX;
             }
          }
       }
       
-      private function §for §() : void
+      private function parseSampler() : void
       {
          var _loc2_:NumberTrack = null;
          var _loc3_:Number = NaN;
          var _loc4_:NumberKey = null;
-         var _loc1_:DaeSampler = §_-6v§.findSampler(data.@source[0]);
+         var _loc1_:DaeSampler = document.findSampler(data.@source[0]);
          if(_loc1_ != null)
          {
             _loc1_.parse();
-            if(this.§_-Nc§ == §_-Fw§)
+            if(this.animatedParam == PARAM_MATRIX)
             {
-               this.§_-Ao§ = Vector.<Track>([_loc1_.§_-9c§(this.§_-D7§)]);
+               this.tracks = Vector.<Track>([_loc1_.parseTransformationTrack(this.animName)]);
                return;
             }
-            if(this.§_-Nc§ == §_-Os§)
+            if(this.animatedParam == PARAM_TRANSLATE)
             {
-               this.§_-Ao§ = _loc1_.§_-Ec§(this.§_-D7§,"x","y","z");
+               this.tracks = _loc1_.parsePointsTracks(this.animName,"x","y","z");
                return;
             }
-            if(this.§_-Nc§ == §_-HS§)
+            if(this.animatedParam == PARAM_SCALE)
             {
-               this.§_-Ao§ = _loc1_.§_-Ec§(this.§_-D7§,"scaleX","scaleY","scaleZ");
+               this.tracks = _loc1_.parsePointsTracks(this.animName,"scaleX","scaleY","scaleZ");
                return;
             }
-            if(this.§_-Nc§ == §_-37§ || this.§_-Nc§ == §_-9V§ || this.§_-Nc§ == §_-Oj§)
+            if(this.animatedParam == PARAM_ROTATION_X || this.animatedParam == PARAM_ROTATION_Y || this.animatedParam == PARAM_ROTATION_Z)
             {
-               _loc2_ = _loc1_.§_-C6§(this.§_-D7§,this.§_-Nc§);
+               _loc2_ = _loc1_.parseNumbersTrack(this.animName,this.animatedParam);
                _loc3_ = Math.PI / 180;
                _loc4_ = _loc2_.keyList;
                while(_loc4_ != null)
@@ -220,17 +220,17 @@ package alternativa.engine3d.loaders.collada
                   _loc4_._value *= _loc3_;
                   _loc4_ = _loc4_.next;
                }
-               this.§_-Ao§ = Vector.<Track>([_loc2_]);
+               this.tracks = Vector.<Track>([_loc2_]);
                return;
             }
-            if(this.§_-Nc§ == §super§ || this.§_-Nc§ == §_-1R§ || this.§_-Nc§ == §_-3i§ || this.§_-Nc§ == §_-D9§ || this.§_-Nc§ == §_-4-§ || this.§_-Nc§ == §_-8n§)
+            if(this.animatedParam == PARAM_TRANSLATE_X || this.animatedParam == PARAM_TRANSLATE_Y || this.animatedParam == PARAM_TRANSLATE_Z || this.animatedParam == PARAM_SCALE_X || this.animatedParam == PARAM_SCALE_Y || this.animatedParam == PARAM_SCALE_Z)
             {
-               this.§_-Ao§ = Vector.<Track>([_loc1_.§_-C6§(this.§_-D7§,this.§_-Nc§)]);
+               this.tracks = Vector.<Track>([_loc1_.parseNumbersTrack(this.animName,this.animatedParam)]);
             }
          }
          else
          {
-            §_-6v§.logger.logNotFoundError(data.@source[0]);
+            document.logger.logNotFoundError(data.@source[0]);
          }
       }
    }

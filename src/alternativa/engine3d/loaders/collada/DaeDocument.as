@@ -7,15 +7,15 @@ package alternativa.engine3d.loaders.collada
       
       internal var arrays:Object;
       
-      internal var §_-1y§:Object;
+      internal var effects:Object;
       
       public var versionMajor:uint;
       
       public var scene:DaeVisualScene;
       
-      internal var §_-Ik§:Object;
+      internal var geometries:Object;
       
-      internal var §_-G8§:Object;
+      internal var controllers:Object;
       
       internal var lights:Object;
       
@@ -23,7 +23,7 @@ package alternativa.engine3d.loaders.collada
       
       private var data:XML;
       
-      internal var §_-8x§:Object;
+      internal var samplers:Object;
       
       public var materials:Object;
       
@@ -33,9 +33,9 @@ package alternativa.engine3d.loaders.collada
       
       internal var vertices:Object;
       
-      public var §_-6y§:uint;
+      public var versionMinor:uint;
       
-      internal var §_-Fx§:Object;
+      internal var sources:Object;
       
       public function DaeDocument(param1:XML)
       {
@@ -43,17 +43,17 @@ package alternativa.engine3d.loaders.collada
          this.data = param1;
          var _loc2_:Array = this.data.@version[0].toString().split(/[.,]/);
          this.versionMajor = parseInt(_loc2_[1],10);
-         this.§_-6y§ = parseInt(_loc2_[2],10);
+         this.versionMinor = parseInt(_loc2_[2],10);
          this.logger = new DaeLogger();
-         this.§_-IS§();
-         this.§_-4Y§();
+         this.constructStructures();
+         this.constructScenes();
          this.registerInstanceControllers();
-         this.§_-22§();
+         this.constructAnimations();
       }
       
       public function findMaterial(param1:XML) : DaeMaterial
       {
-         return this.materials[this.§_-92§(param1)];
+         return this.materials[this.getLocalID(param1)];
       }
       
       public function findImageByID(param1:String) : DaeImage
@@ -63,30 +63,30 @@ package alternativa.engine3d.loaders.collada
       
       public function findGeometry(param1:XML) : DaeGeometry
       {
-         return this.§_-Ik§[this.§_-92§(param1)];
+         return this.geometries[this.getLocalID(param1)];
       }
       
       public function findController(param1:XML) : DaeController
       {
-         return this.§_-G8§[this.§_-92§(param1)];
+         return this.controllers[this.getLocalID(param1)];
       }
       
       public function findSampler(param1:XML) : DaeSampler
       {
-         return this.§_-8x§[this.§_-92§(param1)];
+         return this.samplers[this.getLocalID(param1)];
       }
       
       public function findVertices(param1:XML) : DaeVertices
       {
-         return this.vertices[this.§_-92§(param1)];
+         return this.vertices[this.getLocalID(param1)];
       }
       
       public function findNode(param1:XML) : DaeNode
       {
-         return this.nodes[this.§_-92§(param1)];
+         return this.nodes[this.getLocalID(param1)];
       }
       
-      private function §_-IS§() : void
+      private function constructStructures() : void
       {
          var _loc1_:XML = null;
          var _loc2_:DaeSource = null;
@@ -97,14 +97,14 @@ package alternativa.engine3d.loaders.collada
          var _loc7_:DaeGeometry = null;
          var _loc8_:DaeController = null;
          var _loc9_:DaeNode = null;
-         this.§_-Fx§ = new Object();
+         this.sources = new Object();
          this.arrays = new Object();
          for each(_loc1_ in this.data..source)
          {
             _loc2_ = new DaeSource(_loc1_,this);
             if(_loc2_.id != null)
             {
-               this.§_-Fx§[_loc2_.id] = _loc2_;
+               this.sources[_loc2_.id] = _loc2_;
             }
          }
          this.lights = new Object();
@@ -125,13 +125,13 @@ package alternativa.engine3d.loaders.collada
                this.images[_loc4_.id] = _loc4_;
             }
          }
-         this.§_-1y§ = new Object();
+         this.effects = new Object();
          for each(_loc1_ in this.data.library_effects.effect)
          {
             _loc5_ = new DaeEffect(_loc1_,this);
             if(_loc5_.id != null)
             {
-               this.§_-1y§[_loc5_.id] = _loc5_;
+               this.effects[_loc5_.id] = _loc5_;
             }
          }
          this.materials = new Object();
@@ -143,23 +143,23 @@ package alternativa.engine3d.loaders.collada
                this.materials[_loc6_.id] = _loc6_;
             }
          }
-         this.§_-Ik§ = new Object();
+         this.geometries = new Object();
          this.vertices = new Object();
          for each(_loc1_ in this.data.library_geometries.geometry)
          {
             _loc7_ = new DaeGeometry(_loc1_,this);
             if(_loc7_.id != null)
             {
-               this.§_-Ik§[_loc7_.id] = _loc7_;
+               this.geometries[_loc7_.id] = _loc7_;
             }
          }
-         this.§_-G8§ = new Object();
+         this.controllers = new Object();
          for each(_loc1_ in this.data.library_controllers.controller)
          {
             _loc8_ = new DaeController(_loc1_,this);
             if(_loc8_.id != null)
             {
-               this.§_-G8§[_loc8_.id] = _loc8_;
+               this.controllers[_loc8_.id] = _loc8_;
             }
          }
          this.nodes = new Object();
@@ -175,26 +175,26 @@ package alternativa.engine3d.loaders.collada
       
       public function findEffect(param1:XML) : DaeEffect
       {
-         return this.§_-1y§[this.§_-92§(param1)];
+         return this.effects[this.getLocalID(param1)];
       }
       
-      private function §_-92§(param1:XML) : String
+      private function getLocalID(param1:XML) : String
       {
          var _loc2_:String = param1.toString();
          if(_loc2_.charAt(0) == "#")
          {
             return _loc2_.substr(1);
          }
-         this.logger.§_-B-§(param1);
+         this.logger.logExternalError(param1);
          return null;
       }
       
-      private function §_-4Y§() : void
+      private function constructScenes() : void
       {
          var _loc3_:XML = null;
          var _loc4_:DaeVisualScene = null;
          var _loc1_:XML = this.data.scene.instance_visual_scene.@url[0];
-         var _loc2_:String = this.§_-92§(_loc1_);
+         var _loc2_:String = this.getLocalID(_loc1_);
          for each(_loc3_ in this.data.library_visual_scenes.visual_scene)
          {
             _loc4_ = new DaeVisualScene(_loc3_,this);
@@ -227,22 +227,22 @@ package alternativa.engine3d.loaders.collada
       
       public function findImage(param1:XML) : DaeImage
       {
-         return this.images[this.§_-92§(param1)];
+         return this.images[this.getLocalID(param1)];
       }
       
-      private function §_-22§() : void
+      private function constructAnimations() : void
       {
          var _loc1_:XML = null;
          var _loc2_:DaeSampler = null;
          var _loc3_:DaeChannel = null;
          var _loc4_:DaeNode = null;
-         this.§_-8x§ = new Object();
+         this.samplers = new Object();
          for each(_loc1_ in this.data.library_animations..sampler)
          {
             _loc2_ = new DaeSampler(_loc1_,this);
             if(_loc2_.id != null)
             {
-               this.§_-8x§[_loc2_.id] = _loc2_;
+               this.samplers[_loc2_.id] = _loc2_;
             }
          }
          for each(_loc1_ in this.data.library_animations..channel)
@@ -251,24 +251,24 @@ package alternativa.engine3d.loaders.collada
             _loc4_ = _loc3_.node;
             if(_loc4_ != null)
             {
-               _loc4_.§_-0v§(_loc3_);
+               _loc4_.addChannel(_loc3_);
             }
          }
       }
       
       public function findArray(param1:XML) : DaeArray
       {
-         return this.arrays[this.§_-92§(param1)];
+         return this.arrays[this.getLocalID(param1)];
       }
       
       public function findLight(param1:XML) : DaeLight
       {
-         return this.lights[this.§_-92§(param1)];
+         return this.lights[this.getLocalID(param1)];
       }
       
       public function findSource(param1:XML) : DaeSource
       {
-         return this.§_-Fx§[this.§_-92§(param1)];
+         return this.sources[this.getLocalID(param1)];
       }
       
       public function findNodeByID(param1:String) : DaeNode

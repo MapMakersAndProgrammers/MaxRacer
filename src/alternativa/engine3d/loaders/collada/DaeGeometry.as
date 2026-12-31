@@ -12,35 +12,35 @@ package alternativa.engine3d.loaders.collada
    public class DaeGeometry extends DaeElement
    {
       
-      private var §_-F4§:Vector.<DaePrimitive>;
+      private var primitives:Vector.<DaePrimitive>;
       
       private var vertices:DaeVertices;
       
       public function DaeGeometry(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
-         this.§_-I1§();
+         this.constructVertices();
       }
       
-      public function §_-IK§(param1:Object) : Mesh
+      public function parseMesh(param1:Object) : Mesh
       {
          var _loc2_:Geometry = null;
          var _loc3_:Mesh = null;
          if(data.mesh.length() > 0)
          {
             _loc2_ = new Geometry();
-            this.§_-KC§(_loc2_,param1);
-            this.§_-C5§(_loc2_);
+            this.fillInMesh(_loc2_,param1);
+            this.cleanVertices(_loc2_);
             _loc3_ = new Mesh();
             _loc3_.geometry = _loc2_;
-            _loc3_.material = this.§catch§(param1);
+            _loc3_.material = this.getAnyMaterial(param1);
             _loc3_.calculateBounds();
             return _loc3_;
          }
          return null;
       }
       
-      public function §_-C5§(param1:Geometry) : void
+      public function cleanVertices(param1:Geometry) : void
       {
          var _loc2_:Vertex = null;
          for each(_loc2_ in param1._vertices)
@@ -55,43 +55,43 @@ package alternativa.engine3d.loaders.collada
       {
          if(this.vertices != null)
          {
-            return this.§_-7E§();
+            return this.parsePrimitives();
          }
          return false;
       }
       
-      private function §_-I1§() : void
+      private function constructVertices() : void
       {
          var _loc1_:XML = data.mesh.vertices[0];
          if(_loc1_ != null)
          {
-            this.vertices = new DaeVertices(_loc1_,§_-6v§);
-            §_-6v§.vertices[this.vertices.id] = this.vertices;
+            this.vertices = new DaeVertices(_loc1_,document);
+            document.vertices[this.vertices.id] = this.vertices;
          }
       }
       
-      public function §_-KC§(param1:Geometry, param2:Object) : Vector.<Vertex>
+      public function fillInMesh(param1:Geometry, param2:Object) : Vector.<Vertex>
       {
          var _loc7_:DaePrimitive = null;
          this.vertices.parse();
-         var _loc3_:Vector.<Vertex> = this.vertices.§_-KC§(param1);
+         var _loc3_:Vector.<Vertex> = this.vertices.fillInMesh(param1);
          var _loc4_:Vector.<DaeVertex> = new Vector.<DaeVertex>(_loc3_.length);
          var _loc5_:int = 0;
-         var _loc6_:int = int(this.§_-F4§.length);
+         var _loc6_:int = int(this.primitives.length);
          while(_loc5_ < _loc6_)
          {
-            _loc7_ = this.§_-F4§[_loc5_];
+            _loc7_ = this.primitives[_loc5_];
             _loc7_.parse();
-            if(_loc7_.§_-Mk§(this.vertices))
+            if(_loc7_.verticesEquals(this.vertices))
             {
-               _loc7_.§_-KC§(param1,_loc3_,_loc4_,param2[_loc7_.materialSymbol]);
+               _loc7_.fillInMesh(param1,_loc3_,_loc4_,param2[_loc7_.materialSymbol]);
             }
             _loc5_++;
          }
          return _loc3_;
       }
       
-      public function §_-LJ§(param1:Object) : Vector.<Mesh>
+      public function parseByPrimitives(param1:Object) : Vector.<Mesh>
       {
          var _loc2_:Vector.<Mesh> = null;
          var _loc3_:int = 0;
@@ -107,20 +107,20 @@ package alternativa.engine3d.loaders.collada
             _loc2_ = new Vector.<Mesh>();
             this.vertices.parse();
             _loc3_ = 0;
-            _loc4_ = int(this.§_-F4§.length);
+            _loc4_ = int(this.primitives.length);
             while(_loc3_ < _loc4_)
             {
                _loc5_ = new Geometry();
-               _loc6_ = this.vertices.§_-KC§(_loc5_);
+               _loc6_ = this.vertices.fillInMesh(_loc5_);
                _loc7_ = new Vector.<DaeVertex>(_loc6_.length);
-               _loc8_ = this.§_-F4§[_loc3_];
+               _loc8_ = this.primitives[_loc3_];
                _loc8_.parse();
                _loc9_ = null;
-               if(_loc8_.§_-Mk§(this.vertices))
+               if(_loc8_.verticesEquals(this.vertices))
                {
                   _loc9_ = param1[_loc8_.materialSymbol];
-                  _loc8_.§_-KC§(_loc5_,_loc6_,_loc7_,_loc9_);
-                  this.§_-C5§(_loc5_);
+                  _loc8_.fillInMesh(_loc5_,_loc6_,_loc7_,_loc9_);
+                  this.cleanVertices(_loc5_);
                   _loc10_ = new Mesh();
                   _loc10_.geometry = _loc5_;
                   _loc10_.material = _loc9_ == null ? null : _loc9_.material.material;
@@ -134,13 +134,13 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §catch§(param1:Object) : Material
+      public function getAnyMaterial(param1:Object) : Material
       {
          var _loc2_:DaeInstanceMaterial = null;
          var _loc3_:DaeMaterial = null;
-         if(this.§_-F4§.length > 0)
+         if(this.primitives.length > 0)
          {
-            _loc2_ = param1[this.§_-F4§[0].materialSymbol];
+            _loc2_ = param1[this.primitives[0].materialSymbol];
             _loc3_ = _loc2_ == null ? null : _loc2_.material;
             if(_loc3_ != null)
             {
@@ -151,10 +151,10 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-7E§() : Boolean
+      private function parsePrimitives() : Boolean
       {
          var _loc4_:XML = null;
-         this.§_-F4§ = new Vector.<DaePrimitive>();
+         this.primitives = new Vector.<DaePrimitive>();
          var _loc1_:XMLList = data.mesh.children();
          var _loc2_:int = 0;
          var _loc3_:int = _loc1_.length();
@@ -168,7 +168,7 @@ package alternativa.engine3d.loaders.collada
                case "triangles":
                case "trifans":
                case "tristrips":
-                  this.§_-F4§.push(new DaePrimitive(_loc4_,§_-6v§));
+                  this.primitives.push(new DaePrimitive(_loc4_,document));
             }
             _loc2_++;
          }

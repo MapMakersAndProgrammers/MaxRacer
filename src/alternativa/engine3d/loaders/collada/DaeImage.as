@@ -16,7 +16,7 @@ package alternativa.engine3d.loaders.collada
          var _loc1_:XML = data.init_from[0];
          if(_loc1_ != null)
          {
-            if(§_-6v§.versionMajor > 4)
+            if(document.versionMajor > 4)
             {
                _loc2_ = _loc1_.ref[0];
                return _loc2_ == null ? null : _loc2_.text().toString();

@@ -15,17 +15,17 @@ package alternativa.engine3d.loaders.collada
    public class DaePrimitive extends DaeElement
    {
       
-      private var §_-5N§:DaeInput;
+      private var verticesInput:DaeInput;
       
-      private var §_-§:Vector.<DaeInput>;
+      private var tangentsInputs:Vector.<DaeInput>;
       
-      private var §_-I0§:int;
+      private var inputsStride:int;
       
-      private var §_-Gy§:Vector.<DaeInput>;
+      private var texCoordsInputs:Vector.<DaeInput>;
       
-      private var §_-CZ§:Vector.<DaeInput>;
+      private var biNormalsInputs:Vector.<DaeInput>;
       
-      private var §_-1S§:DaeInput;
+      private var normalsInput:DaeInput;
       
       public function DaePrimitive(param1:XML, param2:DaeDocument)
       {
@@ -37,21 +37,21 @@ package alternativa.engine3d.loaders.collada
          return data.localName() as String;
       }
       
-      private function §_-Ab§() : void
+      private function parseInputs() : void
       {
          var _loc5_:DaeInput = null;
          var _loc6_:String = null;
          var _loc7_:int = 0;
-         this.§_-Gy§ = new Vector.<DaeInput>();
-         this.§_-§ = new Vector.<DaeInput>();
-         this.§_-CZ§ = new Vector.<DaeInput>();
+         this.texCoordsInputs = new Vector.<DaeInput>();
+         this.tangentsInputs = new Vector.<DaeInput>();
+         this.biNormalsInputs = new Vector.<DaeInput>();
          var _loc1_:XMLList = data.input;
          var _loc2_:int = 0;
          var _loc3_:int = 0;
          var _loc4_:int = _loc1_.length();
          for(; _loc3_ < _loc4_; _loc7_ = _loc5_.offset,_loc2_ = _loc7_ > _loc2_ ? _loc7_ : _loc2_,_loc3_++)
          {
-            _loc5_ = new DaeInput(_loc1_[_loc3_],§_-6v§);
+            _loc5_ = new DaeInput(_loc1_[_loc3_],document);
             _loc6_ = _loc5_.semantic;
             if(_loc6_ == null)
             {
@@ -60,37 +60,37 @@ package alternativa.engine3d.loaders.collada
             switch(_loc6_)
             {
                case "VERTEX":
-                  if(this.§_-5N§ == null)
+                  if(this.verticesInput == null)
                   {
-                     this.§_-5N§ = _loc5_;
+                     this.verticesInput = _loc5_;
                   }
                   break;
                case "TEXCOORD":
-                  this.§_-Gy§.push(_loc5_);
+                  this.texCoordsInputs.push(_loc5_);
                   break;
                case "NORMAL":
-                  if(this.§_-1S§ == null)
+                  if(this.normalsInput == null)
                   {
-                     this.§_-1S§ = _loc5_;
+                     this.normalsInput = _loc5_;
                   }
                   break;
                case "TEXTANGENT":
-                  this.§_-§.push(_loc5_);
+                  this.tangentsInputs.push(_loc5_);
                   break;
                case "TEXBINORMAL":
-                  this.§_-CZ§.push(_loc5_);
+                  this.biNormalsInputs.push(_loc5_);
             }
          }
-         this.§_-I0§ = _loc2_ + 1;
+         this.inputsStride = _loc2_ + 1;
       }
       
       override protected function parseImplementation() : Boolean
       {
-         this.§_-Ab§();
+         this.parseInputs();
          return true;
       }
       
-      private function §_-Hv§(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function fillInTriangles(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc13_:int = 0;
          var _loc14_:int = 0;
@@ -104,9 +104,9 @@ package alternativa.engine3d.loaders.collada
          var _loc12_:int = 0;
          while(_loc12_ < param6)
          {
-            _loc13_ = 3 * this.§_-I0§ * _loc12_;
-            _loc14_ = _loc13_ + this.§_-I0§;
-            _loc15_ = _loc14_ + this.§_-I0§;
+            _loc13_ = 3 * this.inputsStride * _loc12_;
+            _loc14_ = _loc13_ + this.inputsStride;
+            _loc15_ = _loc14_ + this.inputsStride;
             _loc16_ = param3[param7[int(_loc13_ + param5)]];
             _loc17_ = param3[param7[int(_loc14_ + param5)]];
             _loc18_ = param3[param7[int(_loc15_ + param5)]];
@@ -162,7 +162,7 @@ package alternativa.engine3d.loaders.collada
                }
             }
             _loc18_ = this.§_-O§(param1,param4,_loc18_,param8,param9,param10,param11);
-            this.§_-OV§(param1,_loc16_,_loc17_,_loc18_);
+            this.addTriFaceToGeometry(param1,_loc16_,_loc17_,_loc18_);
             _loc12_++;
          }
       }
@@ -261,12 +261,12 @@ package alternativa.engine3d.loaders.collada
                param3.tangent = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
                _loc9_ = param7.stride * param7.index;
                _loc10_ = param7.values;
-               this.§_-Jw§(param3.normal,param3.tangent,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+               this.fillBiNormalDirectional(param3.normal,param3.tangent,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
             }
          }
       }
       
-      public function §_-KC§(param1:Geometry, param2:Vector.<Vertex>, param3:Vector.<DaeVertex>, param4:DaeInstanceMaterial = null) : void
+      public function fillInMesh(param1:Geometry, param2:Vector.<Vertex>, param3:Vector.<DaeVertex>, param4:DaeInstanceMaterial = null) : void
       {
          var _loc7_:Vector.<VertexChannelData> = null;
          var _loc8_:Material = null;
@@ -293,7 +293,7 @@ package alternativa.engine3d.loaders.collada
          var _loc5_:XML = data.@count[0];
          if(_loc5_ == null)
          {
-            §_-6v§.logger.logNotEnoughDataError(data);
+            document.logger.logNotEnoughDataError(data);
             return;
          }
          var _loc6_:int = parseInt(_loc5_.toString(),10);
@@ -302,14 +302,14 @@ package alternativa.engine3d.loaders.collada
          {
             _loc16_ = param4.material;
             _loc16_.parse();
-            if(_loc16_.§_-Ou§ != null)
+            if(_loc16_.mainTexCoords != null)
             {
-               _loc9_ = param4.§_-E8§(_loc16_.§_-Ou§);
+               _loc9_ = param4.getBindVertexInputSetNum(_loc16_.mainTexCoords);
             }
-            _loc16_.§_-FB§ = true;
+            _loc16_.used = true;
             _loc8_ = _loc16_.material;
          }
-         _loc7_ = this.§_-Es§(_loc9_);
+         _loc7_ = this.getTexCoordsDatas(_loc9_);
          if(_loc7_ != null)
          {
             _loc17_ = int(_loc7_.length);
@@ -341,26 +341,26 @@ package alternativa.engine3d.loaders.collada
             }
          }
          var _loc11_:VertexChannelData = null;
-         if(this.§_-1S§ != null)
+         if(this.normalsInput != null)
          {
-            _loc20_ = this.§_-1S§.prepareSource(3);
+            _loc20_ = this.normalsInput.prepareSource(3);
             if(_loc20_ != null)
             {
-               _loc11_ = new VertexChannelData(_loc20_.numbers,_loc20_.stride,this.§_-1S§.offset);
+               _loc11_ = new VertexChannelData(_loc20_.numbers,_loc20_.stride,this.normalsInput.offset);
                param1.hasNormals = true;
             }
          }
          var _loc12_:VertexChannelData = null;
          var _loc13_:VertexChannelData = null;
-         if(_loc7_ != null && _loc11_ != null && this.§_-CZ§.length > 0 && this.§_-§.length > 0)
+         if(_loc7_ != null && _loc11_ != null && this.biNormalsInputs.length > 0 && this.tangentsInputs.length > 0)
          {
             _loc21_ = VertexChannelData(_loc7_[0]).inputSet;
-            _loc22_ = this.§_-11§(this.§_-§,_loc21_);
-            _loc23_ = this.§_-11§(this.§_-CZ§,_loc21_);
+            _loc22_ = this.findInputBySet(this.tangentsInputs,_loc21_);
+            _loc23_ = this.findInputBySet(this.biNormalsInputs,_loc21_);
             if(_loc23_ == null || _loc22_ == null)
             {
-               _loc23_ = this.§_-CZ§[0];
-               _loc22_ = this.§_-§[0];
+               _loc23_ = this.biNormalsInputs[0];
+               _loc22_ = this.tangentsInputs[0];
             }
             _loc24_ = _loc22_.prepareSource(3);
             _loc25_ = _loc23_.prepareSource(3);
@@ -407,8 +407,8 @@ package alternativa.engine3d.loaders.collada
                _loc10_ = 0;
                while(_loc10_ < _loc30_)
                {
-                  _loc15_ = §_-2s§(_loc29_[_loc10_]);
-                  this.§_-4H§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc15_.length / this.§_-I0§,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
+                  _loc15_ = parseIntsArray(_loc29_[_loc10_]);
+                  this.fillInPolygon(param1,_loc8_,param2,param3,this.verticesInput.offset,_loc15_.length / this.inputsStride,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
                   _loc10_++;
                }
                break;
@@ -416,49 +416,49 @@ package alternativa.engine3d.loaders.collada
                _loc14_ = data.p[0];
                if(_loc14_ == null)
                {
-                  §_-6v§.logger.logNotEnoughDataError(data);
+                  document.logger.logNotEnoughDataError(data);
                   return;
                }
-               _loc15_ = §_-2s§(_loc14_);
+               _loc15_ = parseIntsArray(_loc14_);
                _loc31_ = data.vcount[0];
                if(_loc31_ != null)
                {
-                  _loc32_ = §_-2s§(_loc31_);
+                  _loc32_ = parseIntsArray(_loc31_);
                   if(_loc32_.length < _loc6_)
                   {
                      return;
                   }
-                  this.§_-BW§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc6_,_loc15_,_loc32_,_loc7_,_loc11_,_loc12_,_loc13_);
+                  this.fillInPolylist(param1,_loc8_,param2,param3,this.verticesInput.offset,_loc6_,_loc15_,_loc32_,_loc7_,_loc11_,_loc12_,_loc13_);
                   break;
                }
                if(_loc15_.length > 3)
                {
-                  this.§_-4H§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc6_,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
+                  this.fillInPolygon(param1,_loc8_,param2,param3,this.verticesInput.offset,_loc6_,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
                }
                break;
             case "triangles":
                _loc14_ = data.p[0];
                if(_loc14_ == null)
                {
-                  §_-6v§.logger.logNotEnoughDataError(data);
+                  document.logger.logNotEnoughDataError(data);
                   return;
                }
-               _loc15_ = §_-2s§(_loc14_);
-               this.§_-Hv§(param1,_loc8_,param2,param3,this.§_-5N§.offset,_loc6_,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
+               _loc15_ = parseIntsArray(_loc14_);
+               this.fillInTriangles(param1,_loc8_,param2,param3,this.verticesInput.offset,_loc6_,_loc15_,_loc7_,_loc11_,_loc12_,_loc13_);
          }
       }
       
-      public function §_-Mk§(param1:DaeVertices) : Boolean
+      public function verticesEquals(param1:DaeVertices) : Boolean
       {
-         var _loc2_:DaeVertices = §_-6v§.findVertices(this.§_-5N§.source);
+         var _loc2_:DaeVertices = document.findVertices(this.verticesInput.source);
          if(_loc2_ == null)
          {
-            §_-6v§.logger.logNotFoundError(this.§_-5N§.source);
+            document.logger.logNotFoundError(this.verticesInput.source);
          }
          return _loc2_ == param1;
       }
       
-      private function §_-BW§(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
+      private function fillInPolylist(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
       {
          var _loc15_:int = 0;
          var _loc16_:Vector.<Vertex> = null;
@@ -479,7 +479,7 @@ package alternativa.engine3d.loaders.collada
                _loc17_ = 0;
                while(_loc17_ < _loc15_)
                {
-                  _loc18_ = this.§_-I0§ * (_loc13_ + _loc17_);
+                  _loc18_ = this.inputsStride * (_loc13_ + _loc17_);
                   _loc19_ = param3[param7[int(_loc18_ + param5)]];
                   if(param9 != null)
                   {
@@ -504,30 +504,30 @@ package alternativa.engine3d.loaders.collada
                   _loc16_[_loc17_] = this.§_-O§(param1,param4,_loc19_,param9,param10,param11,param12);
                   _loc17_++;
                }
-               this.§_-8D§(param1,_loc16_);
+               this.addFaceToGeometry(param1,_loc16_);
                _loc13_ += _loc15_;
             }
             _loc14_++;
          }
       }
       
-      private function §_-Es§(param1:int) : Vector.<VertexChannelData>
+      private function getTexCoordsDatas(param1:int) : Vector.<VertexChannelData>
       {
          var _loc3_:int = 0;
          var _loc6_:DaeInput = null;
          var _loc7_:DaeSource = null;
          var _loc8_:VertexChannelData = null;
-         var _loc2_:DaeInput = this.§_-11§(this.§_-Gy§,param1);
-         var _loc4_:int = int(this.§_-Gy§.length);
+         var _loc2_:DaeInput = this.findInputBySet(this.texCoordsInputs,param1);
+         var _loc4_:int = int(this.texCoordsInputs.length);
          var _loc5_:Vector.<VertexChannelData> = new Vector.<VertexChannelData>();
          _loc3_ = 0;
          while(_loc3_ < _loc4_)
          {
-            _loc6_ = this.§_-Gy§[_loc3_];
+            _loc6_ = this.texCoordsInputs[_loc3_];
             _loc7_ = _loc6_.prepareSource(2);
             if(_loc7_ != null)
             {
-               _loc8_ = new VertexChannelData(_loc7_.numbers,_loc7_.stride,_loc6_.offset,_loc6_.§_-57§);
+               _loc8_ = new VertexChannelData(_loc7_.numbers,_loc7_.stride,_loc6_.offset,_loc6_.setNum);
                if(_loc6_ == _loc2_)
                {
                   _loc5_.unshift(_loc8_);
@@ -580,7 +580,7 @@ package alternativa.engine3d.loaders.collada
          return _loc1_ == null ? null : _loc1_.toString();
       }
       
-      private function §_-4H§(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function fillInPolygon(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc14_:int = 0;
          var _loc15_:Vertex = null;
@@ -591,7 +591,7 @@ package alternativa.engine3d.loaders.collada
          var _loc13_:int = 0;
          while(_loc13_ < param6)
          {
-            _loc14_ = this.§_-I0§ * _loc13_;
+            _loc14_ = this.inputsStride * _loc13_;
             _loc15_ = param3[param7[int(_loc14_ + param5)]];
             if(param8 != null)
             {
@@ -616,10 +616,10 @@ package alternativa.engine3d.loaders.collada
             _loc12_[_loc13_] = this.§_-O§(param1,param4,_loc15_,param8,param9,param10,param11);
             _loc13_++;
          }
-         this.§_-8D§(param1,_loc12_);
+         this.addFaceToGeometry(param1,_loc12_);
       }
       
-      private function §_-8D§(param1:Geometry, param2:Vector.<Vertex>) : void
+      private function addFaceToGeometry(param1:Geometry, param2:Vector.<Vertex>) : void
       {
          var _loc7_:Wrapper = null;
          var _loc3_:Face = new Face();
@@ -645,7 +645,7 @@ package alternativa.engine3d.loaders.collada
          param1._faces[int(param1.faceIdCounter++)] = _loc3_;
       }
       
-      private function §_-OV§(param1:Geometry, param2:Vertex, param3:Vertex, param4:Vertex) : void
+      private function addTriFaceToGeometry(param1:Geometry, param2:Vertex, param3:Vertex, param4:Vertex) : void
       {
          var _loc5_:Face = new Face();
          var _loc6_:Wrapper = new Wrapper();
@@ -662,7 +662,7 @@ package alternativa.engine3d.loaders.collada
          param1._faces[int(param1.faceIdCounter++)] = _loc5_;
       }
       
-      private function §_-Jw§(param1:Vector3D, param2:Vector3D, param3:Number, param4:Number, param5:Number) : void
+      private function fillBiNormalDirectional(param1:Vector3D, param2:Vector3D, param3:Number, param4:Number, param5:Number) : void
       {
          var _loc6_:Number = param1.y * param2.z - param1.z * param2.y;
          var _loc7_:Number = param1.z * param2.x - param1.x * param2.z;
@@ -671,7 +671,7 @@ package alternativa.engine3d.loaders.collada
          param2.w = _loc9_ < 0 ? -1 : 1;
       }
       
-      private function §_-11§(param1:Vector.<DaeInput>, param2:int) : DaeInput
+      private function findInputBySet(param1:Vector.<DaeInput>, param2:int) : DaeInput
       {
          var _loc5_:DaeInput = null;
          var _loc3_:int = 0;
@@ -679,7 +679,7 @@ package alternativa.engine3d.loaders.collada
          while(_loc3_ < _loc4_)
          {
             _loc5_ = param1[_loc3_];
-            if(_loc5_.§_-57§ == param2)
+            if(_loc5_.setNum == param2)
             {
                return _loc5_;
             }

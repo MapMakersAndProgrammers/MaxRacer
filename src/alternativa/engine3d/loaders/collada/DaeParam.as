@@ -10,7 +10,7 @@ package alternativa.engine3d.loaders.collada
          super(param1,param2);
       }
       
-      public function get §_-Kf§() : String
+      public function get surfaceSID() : String
       {
          var _loc1_:XML = data.sampler2D.source[0];
          return _loc1_ == null ? null : _loc1_.text().toString();
@@ -31,23 +31,23 @@ package alternativa.engine3d.loaders.collada
             _loc1_ = data.float3[0];
             if(_loc1_ != null)
             {
-               _loc2_ = §_-D-§(_loc1_);
+               _loc2_ = parseNumbersArray(_loc1_);
                _loc2_[3] = 1;
             }
          }
          else
          {
-            _loc2_ = §_-D-§(_loc1_);
+            _loc2_ = parseNumbersArray(_loc1_);
          }
          return _loc2_;
       }
       
-      public function §_-HW§() : Number
+      public function getFloat() : Number
       {
          var _loc1_:XML = data.float[0];
          if(_loc1_ != null)
          {
-            return §_-L§(_loc1_);
+            return parseNumber(_loc1_);
          }
          return NaN;
       }
@@ -65,7 +65,7 @@ package alternativa.engine3d.loaders.collada
             {
                return null;
             }
-            _loc2_ = §_-6v§.findImageByID(_loc3_.text().toString());
+            _loc2_ = document.findImageByID(_loc3_.text().toString());
          }
          else
          {
@@ -74,7 +74,7 @@ package alternativa.engine3d.loaders.collada
             {
                return null;
             }
-            _loc2_ = §_-6v§.findImage(_loc4_);
+            _loc2_ = document.findImage(_loc4_);
          }
          return _loc2_;
       }

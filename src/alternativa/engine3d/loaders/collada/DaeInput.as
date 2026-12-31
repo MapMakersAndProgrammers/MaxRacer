@@ -12,7 +12,7 @@ package alternativa.engine3d.loaders.collada
       
       public function prepareSource(param1:int) : DaeSource
       {
-         var _loc2_:DaeSource = §_-6v§.findSource(this.source);
+         var _loc2_:DaeSource = document.findSource(this.source);
          if(_loc2_ != null)
          {
             _loc2_.parse();
@@ -23,7 +23,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            §_-6v§.logger.logNotFoundError(data.@source[0]);
+            document.logger.logNotFoundError(data.@source[0]);
          }
          return null;
       }
@@ -33,7 +33,7 @@ package alternativa.engine3d.loaders.collada
          return data.@source[0];
       }
       
-      public function get §_-57§() : int
+      public function get setNum() : int
       {
          var _loc1_:XML = data.@set[0];
          return _loc1_ == null ? 0 : int(parseInt(_loc1_.toString(),10));

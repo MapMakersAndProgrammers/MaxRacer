@@ -5,43 +5,43 @@ package alternativa.engine3d.loaders.collada
    public class DaeSource extends DaeElement
    {
       
-      public var §_-G2§:Vector.<int>;
+      public var ints:Vector.<int>;
       
-      private const §_-6t§:String = "Name_array";
+      private const NAME_ARRAY:String = "Name_array";
       
-      private const §_-E§:String = "int_array";
+      private const INT_ARRAY:String = "int_array";
       
       public var numbers:Vector.<Number>;
       
-      public var §_-7g§:Vector.<String>;
+      public var names:Vector.<String>;
       
-      private const §_-79§:String = "float_array";
+      private const FLOAT_ARRAY:String = "float_array";
       
       public var stride:int;
       
       public function DaeSource(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
-         this.§_-Hx§();
+         this.constructArrays();
       }
       
-      private function §_-A5§(param1:int, param2:int, param3:int, param4:Array, param5:String) : int
+      private function parseArray(param1:int, param2:int, param3:int, param4:Array, param5:String) : int
       {
          var _loc10_:XML = null;
          var _loc11_:int = 0;
          var _loc12_:String = null;
          var _loc6_:XMLList = this.accessor.param;
-         var _loc7_:int = Math.max(this.§_-56§(_loc6_),param3);
+         var _loc7_:int = Math.max(this.numValidParams(_loc6_),param3);
          switch(param5)
          {
-            case this.§_-79§:
+            case this.FLOAT_ARRAY:
                this.numbers = new Vector.<Number>(int(_loc7_ * param2));
                break;
-            case this.§_-E§:
-               this.§_-G2§ = new Vector.<int>(int(_loc7_ * param2));
+            case this.INT_ARRAY:
+               this.ints = new Vector.<int>(int(_loc7_ * param2));
                break;
-            case this.§_-6t§:
-               this.§_-7g§ = new Vector.<String>(int(_loc7_ * param2));
+            case this.NAME_ARRAY:
+               this.names = new Vector.<String>(int(_loc7_ * param2));
          }
          var _loc8_:int = 0;
          var _loc9_:int = 0;
@@ -52,7 +52,7 @@ package alternativa.engine3d.loaders.collada
             {
                switch(param5)
                {
-                  case this.§_-79§:
+                  case this.FLOAT_ARRAY:
                      _loc11_ = 0;
                      while(_loc11_ < param2)
                      {
@@ -65,19 +65,19 @@ package alternativa.engine3d.loaders.collada
                         _loc11_++;
                      }
                      break;
-                  case this.§_-E§:
+                  case this.INT_ARRAY:
                      _loc11_ = 0;
                      while(_loc11_ < param2)
                      {
-                        this.§_-G2§[int(_loc7_ * _loc11_ + _loc8_)] = parseInt(param4[int(param1 + param3 * _loc11_ + _loc9_)],10);
+                        this.ints[int(_loc7_ * _loc11_ + _loc8_)] = parseInt(param4[int(param1 + param3 * _loc11_ + _loc9_)],10);
                         _loc11_++;
                      }
                      break;
-                  case this.§_-6t§:
+                  case this.NAME_ARRAY:
                      _loc11_ = 0;
                      while(_loc11_ < param2)
                      {
-                        this.§_-7g§[int(_loc7_ * _loc11_ + _loc8_)] = param4[int(param1 + param3 * _loc11_ + _loc9_)];
+                        this.names[int(_loc7_ * _loc11_ + _loc8_)] = param4[int(param1 + param3 * _loc11_ + _loc9_)];
                         _loc11_++;
                      }
                }
@@ -93,7 +93,7 @@ package alternativa.engine3d.loaders.collada
          return data.technique_common.accessor[0];
       }
       
-      private function §_-Hx§() : void
+      private function constructArrays() : void
       {
          var _loc4_:XML = null;
          var _loc5_:DaeArray = null;
@@ -105,20 +105,20 @@ package alternativa.engine3d.loaders.collada
             _loc4_ = _loc1_[_loc2_];
             switch(_loc4_.localName())
             {
-               case this.§_-79§:
-               case this.§_-E§:
-               case this.§_-6t§:
-                  _loc5_ = new DaeArray(_loc4_,§_-6v§);
+               case this.FLOAT_ARRAY:
+               case this.INT_ARRAY:
+               case this.NAME_ARRAY:
+                  _loc5_ = new DaeArray(_loc4_,document);
                   if(_loc5_.id != null)
                   {
-                     §_-6v§.arrays[_loc5_.id] = _loc5_;
+                     document.arrays[_loc5_.id] = _loc5_;
                   }
             }
             _loc2_++;
          }
       }
       
-      private function §_-56§(param1:XMLList) : int
+      private function numValidParams(param1:XMLList) : int
       {
          var _loc2_:int = 0;
          var _loc3_:int = 0;
@@ -148,7 +148,7 @@ package alternativa.engine3d.loaders.collada
          if(_loc1_ != null)
          {
             _loc2_ = _loc1_.@source[0];
-            _loc3_ = _loc2_ == null ? null : §_-6v§.findArray(_loc2_);
+            _loc3_ = _loc2_ == null ? null : document.findArray(_loc2_);
             if(_loc3_ != null)
             {
                _loc4_ = _loc1_.@count[0];
@@ -160,18 +160,18 @@ package alternativa.engine3d.loaders.collada
                   _loc8_ = _loc6_ == null ? 0 : int(parseInt(_loc6_.toString(),10));
                   _loc9_ = _loc7_ == null ? 1 : int(parseInt(_loc7_.toString(),10));
                   _loc3_.parse();
-                  if(_loc3_.§_-BJ§.length < _loc8_ + _loc5_ * _loc9_)
+                  if(_loc3_.array.length < _loc8_ + _loc5_ * _loc9_)
                   {
-                     §_-6v§.logger.logNotEnoughDataError(_loc1_);
+                     document.logger.logNotEnoughDataError(_loc1_);
                      return false;
                   }
-                  this.stride = this.§_-A5§(_loc8_,_loc5_,_loc9_,_loc3_.§_-BJ§,_loc3_.type);
+                  this.stride = this.parseArray(_loc8_,_loc5_,_loc9_,_loc3_.array,_loc3_.type);
                   return true;
                }
             }
             else
             {
-               §_-6v§.logger.logNotFoundError(_loc2_);
+               document.logger.logNotFoundError(_loc2_);
             }
          }
          return false;

@@ -10,13 +10,13 @@ package alternativa.engine3d.loaders.collada
    public class DaeEffect extends DaeElement
    {
       
-      public static var §_-H-§:Boolean = false;
+      public static var commonAlways:Boolean = false;
       
       private var specular:DaeEffectParam;
       
       private var emission:DaeEffectParam;
       
-      private var §_-Ey§:Object;
+      private var commonParams:Object;
       
       private var transparent:DaeEffectParam;
       
@@ -24,16 +24,16 @@ package alternativa.engine3d.loaders.collada
       
       private var diffuse:DaeEffectParam;
       
-      private var §_-DC§:Object;
+      private var techniqueParams:Object;
       
-      private var §use §:Object;
+      private var effectParams:Object;
       
       private var bump:DaeEffectParam;
       
       public function DaeEffect(param1:XML, param2:DaeDocument)
       {
          super(param1,param2);
-         this.§_-NI§();
+         this.constructImages();
       }
       
       override protected function parseImplementation() : Boolean
@@ -48,26 +48,26 @@ package alternativa.engine3d.loaders.collada
          var transparencyXML:XML = null;
          var emissionXML:XML = null;
          var specularXML:XML = null;
-         this.§use § = new Object();
+         this.effectParams = new Object();
          for each(element in data.newparam)
          {
-            param = new DaeParam(element,§_-6v§);
-            this.§use §[param.sid] = param;
+            param = new DaeParam(element,document);
+            this.effectParams[param.sid] = param;
          }
-         this.§_-Ey§ = new Object();
+         this.commonParams = new Object();
          for each(element in data.profile_COMMON.newparam)
          {
-            param = new DaeParam(element,§_-6v§);
-            this.§_-Ey§[param.sid] = param;
+            param = new DaeParam(element,document);
+            this.commonParams[param.sid] = param;
          }
-         this.§_-DC§ = new Object();
+         this.techniqueParams = new Object();
          technique = data.profile_COMMON.technique[0];
          if(technique != null)
          {
             for each(element in technique.newparam)
             {
-               param = new DaeParam(element,§_-6v§);
-               this.§_-DC§[param.sid] = param;
+               param = new DaeParam(element,document);
+               this.techniqueParams[param.sid] = param;
             }
          }
          shader = data.profile_COMMON.technique.*.(localName() == "constant" || localName() == "lambert" || localName() == "phong" || localName() == "blinn")[0];
@@ -118,27 +118,27 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      internal function §_-Mw§(param1:String, param2:Object) : DaeParam
+      internal function getParam(param1:String, param2:Object) : DaeParam
       {
          var _loc3_:DaeParam = param2[param1];
          if(_loc3_ != null)
          {
             return _loc3_;
          }
-         _loc3_ = this.§_-DC§[param1];
+         _loc3_ = this.techniqueParams[param1];
          if(_loc3_ != null)
          {
             return _loc3_;
          }
-         _loc3_ = this.§_-Ey§[param1];
+         _loc3_ = this.commonParams[param1];
          if(_loc3_ != null)
          {
             return _loc3_;
          }
-         return this.§use §[param1];
+         return this.effectParams[param1];
       }
       
-      public function §_-GM§(param1:Object) : Material
+      public function getMaterial(param1:Object) : Material
       {
          var _loc3_:DaeImage = null;
          var _loc4_:DaeImage = null;
@@ -155,9 +155,9 @@ package alternativa.engine3d.loaders.collada
          var _loc15_:DaeParam = null;
          var _loc16_:TextureMaterial = null;
          var _loc2_:String = null;
-         if(this.bump != null || §_-H-§)
+         if(this.bump != null || commonAlways)
          {
-            _loc4_ = this.bump != null ? this.bump.§_-4m§(param1) : null;
+            _loc4_ = this.bump != null ? this.bump.getImage(param1) : null;
             if(_loc4_ != null)
             {
                _loc2_ = _loc4_.init_from;
@@ -165,7 +165,7 @@ package alternativa.engine3d.loaders.collada
             _loc5_ = null;
             if(this.emission != null)
             {
-               _loc9_ = this.emission.§_-4m§(param1);
+               _loc9_ = this.emission.getImage(param1);
                if(_loc9_ != null)
                {
                   _loc5_ = _loc9_.init_from;
@@ -174,19 +174,19 @@ package alternativa.engine3d.loaders.collada
             _loc6_ = null;
             if(this.specular != null)
             {
-               _loc10_ = this.specular.§_-4m§(param1);
+               _loc10_ = this.specular.getImage(param1);
                if(_loc10_ != null)
                {
                   _loc6_ = _loc10_.init_from;
                }
             }
             _loc7_ = new CommonMaterial();
-            _loc8_ = this.diffuse == null ? null : this.diffuse.§_-4m§(param1);
+            _loc8_ = this.diffuse == null ? null : this.diffuse.getImage(param1);
             if(_loc8_ != null)
             {
                _loc7_.§_-FU§ = _loc8_.init_from;
             }
-            _loc3_ = this.transparent == null ? null : this.transparent.§_-4m§(param1);
+            _loc3_ = this.transparent == null ? null : this.transparent.getImage(param1);
             if(_loc3_ != null)
             {
                _loc7_.§_-68§ = _loc3_.init_from;
@@ -198,13 +198,13 @@ package alternativa.engine3d.loaders.collada
          }
          if(this.diffuse != null)
          {
-            _loc11_ = this.diffuse.§_-Kh§(param1);
+            _loc11_ = this.diffuse.getColor(param1);
             if(_loc11_ != null)
             {
-               _loc12_ = new FillMaterial(this.§_-9p§(_loc11_,false),_loc11_[3]);
+               _loc12_ = new FillMaterial(this.float4ToUint(_loc11_,false),_loc11_[3]);
                if(this.transparency != null)
                {
-                  _loc13_ = this.transparency.§_-HW§(param1);
+                  _loc13_ = this.transparency.getFloat(param1);
                   if(!isNaN(_loc13_))
                   {
                      _loc12_.alpha = _loc13_;
@@ -212,14 +212,14 @@ package alternativa.engine3d.loaders.collada
                }
                return _loc12_;
             }
-            _loc14_ = this.diffuse.§_-4m§(param1);
+            _loc14_ = this.diffuse.getImage(param1);
             if(_loc14_ != null)
             {
-               _loc15_ = this.diffuse.§_-g§(param1);
+               _loc15_ = this.diffuse.getSampler(param1);
                _loc16_ = new TextureMaterial();
                _loc16_.repeat = _loc15_ == null ? true : _loc15_.wrap_s == null || _loc15_.wrap_s == "WRAP";
                _loc16_.§_-FU§ = _loc14_.init_from;
-               _loc3_ = this.transparent == null ? null : this.transparent.§_-4m§(param1);
+               _loc3_ = this.transparent == null ? null : this.transparent.getImage(param1);
                if(_loc3_ != null)
                {
                   _loc16_.§_-68§ = _loc3_.init_from;
@@ -230,7 +230,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-9p§(param1:Array, param2:Boolean = true) : uint
+      private function float4ToUint(param1:Array, param2:Boolean = true) : uint
       {
          var _loc6_:uint = 0;
          var _loc3_:uint = param1[0] * 255;
@@ -244,29 +244,29 @@ package alternativa.engine3d.loaders.collada
          return _loc3_ << 16 | _loc4_ << 8 | _loc5_;
       }
       
-      private function §_-NI§() : void
+      private function constructImages() : void
       {
          var _loc2_:XML = null;
          var _loc3_:DaeImage = null;
          var _loc1_:XMLList = data..image;
          for each(_loc2_ in _loc1_)
          {
-            _loc3_ = new DaeImage(_loc2_,§_-6v§);
+            _loc3_ = new DaeImage(_loc2_,document);
             if(_loc3_.id != null)
             {
-               §_-6v§.images[_loc3_.id] = _loc3_;
+               document.images[_loc3_.id] = _loc3_;
             }
          }
       }
       
-      public function get §_-Ou§() : String
+      public function get mainTexCoords() : String
       {
          var _loc1_:String = null;
-         _loc1_ = _loc1_ == null && this.diffuse != null ? this.diffuse.§_-K4§ : _loc1_;
-         _loc1_ = _loc1_ == null && this.transparent != null ? this.transparent.§_-K4§ : _loc1_;
-         _loc1_ = _loc1_ == null && this.bump != null ? this.bump.§_-K4§ : _loc1_;
-         _loc1_ = _loc1_ == null && this.emission != null ? this.emission.§_-K4§ : _loc1_;
-         return _loc1_ == null && this.specular != null ? this.specular.§_-K4§ : _loc1_;
+         _loc1_ = _loc1_ == null && this.diffuse != null ? this.diffuse.texCoord : _loc1_;
+         _loc1_ = _loc1_ == null && this.transparent != null ? this.transparent.texCoord : _loc1_;
+         _loc1_ = _loc1_ == null && this.bump != null ? this.bump.texCoord : _loc1_;
+         _loc1_ = _loc1_ == null && this.emission != null ? this.emission.texCoord : _loc1_;
+         return _loc1_ == null && this.specular != null ? this.specular.texCoord : _loc1_;
       }
    }
 }
