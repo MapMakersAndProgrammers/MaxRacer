@@ -84,14 +84,14 @@ package alternativa.physics.collision.colliders
          {
             this.§_-Cn§.z = this.§_-70§.z;
          }
-         var _loc10_:Number = this.§_-70§.subtract(this.§_-Cn§).§in§();
+         var _loc10_:Number = this.§_-70§.subtract(this.§_-Cn§).lengthSqr();
          if(_loc10_ > _loc4_.r * _loc4_.r)
          {
             return false;
          }
          param3.body1 = _loc4_.body;
          param3.body2 = _loc5_.body;
-         param3.§_-4c§.copy(this.§_-Cn§).transform4(_loc5_.transform).subtract(this.§_-2r§).normalize().§_-Bp§();
+         param3.§_-4c§.copy(this.§_-Cn§).transform4(_loc5_.transform).subtract(this.§_-2r§).normalize().reverse();
          param3.§_-0Q§ = 1;
          var _loc11_:ContactPoint = param3.§_-BR§[0];
          _loc11_.penetration = _loc4_.r - Math.sqrt(_loc10_);
@@ -161,7 +161,7 @@ package alternativa.physics.collision.colliders
          {
             this.§_-Cn§.z = this.§_-70§.z;
          }
-         var _loc9_:Number = this.§_-70§.subtract(this.§_-Cn§).§in§();
+         var _loc9_:Number = this.§_-70§.subtract(this.§_-Cn§).lengthSqr();
          return _loc9_ <= _loc3_.r * _loc3_.r;
       }
    }

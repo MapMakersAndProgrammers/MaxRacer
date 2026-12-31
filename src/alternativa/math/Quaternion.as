@@ -5,9 +5,9 @@ package alternativa.math
    public class Quaternion
    {
       
-      public static const §_-MR§:Quaternion = new Quaternion();
+      public static const IDENTITY:Quaternion = new Quaternion();
       
-      private static var §_-At§:Quaternion = new Quaternion();
+      private static var _q:Quaternion = new Quaternion();
       
       public var w:Number;
       
@@ -26,7 +26,7 @@ package alternativa.math
          this.z = param4;
       }
       
-      public static function §_-Bq§(param1:Quaternion, param2:Quaternion, param3:Quaternion) : void
+      public static function multiply(param1:Quaternion, param2:Quaternion, param3:Quaternion) : void
       {
          param3.w = param1.w * param2.w - param1.x * param2.x - param1.y * param2.y - param1.z * param2.z;
          param3.x = param1.w * param2.x + param1.x * param2.w + param1.y * param2.z - param1.z * param2.y;
@@ -34,29 +34,29 @@ package alternativa.math
          param3.z = param1.w * param2.z + param1.z * param2.w + param1.x * param2.y - param1.y * param2.x;
       }
       
-      public static function § set§(param1:Vector3, param2:Number) : Quaternion
+      public static function createFromAxisAngle(param1:Vector3, param2:Number) : Quaternion
       {
          var _loc3_:Quaternion = new Quaternion();
-         _loc3_.§_-Dz§(param1,param2);
+         _loc3_.setFromAxisAngle(param1,param2);
          return _loc3_;
       }
       
-      public static function §_-7n§(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
+      public static function createFromAxisAngleComponents(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
       {
          var _loc5_:Quaternion = new Quaternion();
-         _loc5_.§_-0R§(param1,param2,param3,param4);
+         _loc5_.setFromAxisAngleComponents(param1,param2,param3,param4);
          return _loc5_;
       }
       
-      public static function §_-J2§(param1:Number, param2:Number, param3:Number) : Quaternion
+      public static function createFromEulerAnglesXYZ(param1:Number, param2:Number, param3:Number) : Quaternion
       {
          var _loc4_:Quaternion = new Quaternion();
-         _loc4_.§_-0R§(1,0,0,param1);
-         §_-At§.§_-0R§(0,1,0,param2);
-         _loc4_.append(§_-At§);
+         _loc4_.setFromAxisAngleComponents(1,0,0,param1);
+         _q.setFromAxisAngleComponents(0,1,0,param2);
+         _loc4_.append(_q);
          _loc4_.normalize();
-         §_-At§.§_-0R§(0,0,1,param3);
-         _loc4_.append(§_-At§);
+         _q.setFromAxisAngleComponents(0,0,1,param3);
+         _loc4_.append(_q);
          _loc4_.normalize();
          return _loc4_;
       }
@@ -114,7 +114,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-Ll§(param1:Vector3) : Quaternion
+      public function rotateByVector(param1:Vector3) : Quaternion
       {
          var _loc2_:Number = -param1.x * this.x - param1.y * this.y - param1.z * this.z;
          var _loc3_:Number = param1.x * this.w + param1.y * this.z - param1.z * this.y;
@@ -127,7 +127,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-4Q§(param1:Vector3, param2:Number) : Quaternion
+      public function addScaledVector(param1:Vector3, param2:Number) : Quaternion
       {
          var _loc3_:Number = param1.x * param2;
          var _loc4_:Number = param1.y * param2;
@@ -218,12 +218,12 @@ package alternativa.math
          return Math.sqrt(this.w * this.w + this.x * this.x + this.y * this.y + this.z * this.z);
       }
       
-      public function §in§() : Number
+      public function lengthSqr() : Number
       {
          return this.w * this.w + this.x * this.x + this.y * this.y + this.z * this.z;
       }
       
-      public function §_-Dz§(param1:Vector3, param2:Number) : Quaternion
+      public function setFromAxisAngle(param1:Vector3, param2:Number) : Quaternion
       {
          this.w = Math.cos(0.5 * param2);
          var _loc3_:Number = Math.sin(0.5 * param2) / Math.sqrt(param1.x * param1.x + param1.y * param1.y + param1.z * param1.z);
@@ -233,7 +233,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-0R§(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
+      public function setFromAxisAngleComponents(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
       {
          this.w = Math.cos(0.5 * param4);
          var _loc5_:Number = Math.sin(0.5 * param4) / Math.sqrt(param1 * param1 + param2 * param2 + param3 * param3);
@@ -243,7 +243,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-4L§(param1:Vector3 = null) : Vector3
+      public function toAxisVector(param1:Vector3 = null) : Vector3
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
@@ -281,7 +281,7 @@ package alternativa.math
          return param1;
       }
       
-      public function §_-7d§(param1:Vector3) : Vector3
+      public function getEulerAngles(param1:Vector3) : Vector3
       {
          var _loc2_:Number = 2 * this.x * this.x;
          var _loc3_:Number = 2 * this.y * this.y;
@@ -328,23 +328,23 @@ package alternativa.math
       
       public function setFromEulerAnglesXYZ(param1:Number, param2:Number, param3:Number) : void
       {
-         this.§_-0R§(1,0,0,param1);
-         §_-At§.§_-0R§(0,1,0,param2);
-         this.append(§_-At§);
+         this.setFromAxisAngleComponents(1,0,0,param1);
+         _q.setFromAxisAngleComponents(0,1,0,param2);
+         this.append(_q);
          this.normalize();
-         §_-At§.§_-0R§(0,0,1,param3);
-         this.append(§_-At§);
+         _q.setFromAxisAngleComponents(0,0,1,param3);
+         this.append(_q);
          this.normalize();
       }
       
-      public function §_-Dw§() : void
+      public function conjugate() : void
       {
          this.x = -this.x;
          this.y = -this.y;
          this.z = -this.z;
       }
       
-      public function §_-Ok§(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
+      public function nlerp(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
       {
          var _loc4_:Number = 1 - param3;
          this.w = param1.w * _loc4_ + param2.w * param3;
@@ -394,7 +394,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-1Y§(param1:Vector3D) : Vector3D
+      public function toVector3D(param1:Vector3D) : Vector3D
       {
          param1.x = this.x;
          param1.y = this.y;
@@ -413,7 +413,7 @@ package alternativa.math
          return "[" + this.w + ", " + this.x + ", " + this.y + ", " + this.z + "]";
       }
       
-      public function §_-Ed§(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
+      public function slerp(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
       {
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;

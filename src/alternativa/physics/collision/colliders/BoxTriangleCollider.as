@@ -359,8 +359,8 @@ package alternativa.physics.collision.colliders
             return false;
          }
          §_-L6§(param1.§_-3D§,_loc8_,_loc12_,this.points1);
-         _loc5_.dynamic(this.points1,this.points2,4);
-         _loc6_.§_-Gv§(this.points2,this.points1,4);
+         _loc5_.transformPointsN(this.points1,this.points2,4);
+         _loc6_.transformPointsTransposedN(this.points2,this.points1,4);
          var _loc14_:int = this.§_-L4§(param2);
          param4.§_-0Q§ = 0;
          var _loc16_:int = 0;
@@ -430,8 +430,8 @@ package alternativa.physics.collision.colliders
          _loc10_.x = param2.v2.x;
          _loc10_.y = param2.v2.y;
          _loc10_.z = param2.v2.z;
-         _loc7_.dynamic(this.points1,this.points2,3);
-         _loc6_.§_-Gv§(this.points2,this.points1,3);
+         _loc7_.transformPointsN(this.points1,this.points2,3);
+         _loc6_.transformPointsTransposedN(this.points2,this.points1,3);
          var _loc11_:int = this.§_-L2§(param1.§_-3D§,param4);
          param5.§_-0Q§ = 0;
          var _loc13_:int = 0;

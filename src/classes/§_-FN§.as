@@ -201,13 +201,13 @@ package classes
                _loc8_.normalize();
                _loc9_.normalize();
                _loc12_ = new Matrix4();
-               _loc12_.§_-4E§(_loc7_,_loc8_,_loc9_,Vector3.ZERO);
+               _loc12_.setAxes(_loc7_,_loc8_,_loc9_,Vector3.ZERO);
                _loc7_.scale(_loc10_.x);
                _loc8_.scale(_loc10_.y);
-               _loc12_.§_-2B§(_loc4_.x + _loc7_.x + _loc8_.x,_loc4_.y + _loc7_.y + _loc8_.y,_loc4_.z + _loc7_.z + _loc8_.z);
+               _loc12_.setPositionXYZ(_loc4_.x + _loc7_.x + _loc8_.x,_loc4_.y + _loc7_.y + _loc8_.y,_loc4_.z + _loc7_.z + _loc8_.z);
                _loc13_ = new Matrix4();
-               _loc13_.§_-y§(param1.rotationX,param1.rotationY,param1.rotationZ);
-               _loc13_.§_-2B§(param1.x,param1.y,param1.z);
+               _loc13_.setRotationMatrix(param1.rotationX,param1.rotationY,param1.rotationZ);
+               _loc13_.setPositionXYZ(param1.x,param1.y,param1.z);
                _loc12_.append(_loc13_);
                _loc11_.transform.copy(_loc12_);
                param2.push(_loc11_);
@@ -216,7 +216,7 @@ package classes
                _loc14_.geometry = new Geometry();
                _loc14_.geometry.§_-Fy§(Vector.<Number>([-_loc10_.x,_loc10_.y,0,-_loc10_.x,-_loc10_.y,0,_loc10_.x,-_loc10_.y,0,_loc10_.x,_loc10_.y,0]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
                _loc15_ = new Vector3();
-               _loc12_.§_-7d§(_loc15_);
+               _loc12_.getEulerAngles(_loc15_);
                _loc14_.rotationX = _loc15_.x;
                _loc14_.rotationY = _loc15_.y;
                _loc14_.rotationZ = _loc15_.z;

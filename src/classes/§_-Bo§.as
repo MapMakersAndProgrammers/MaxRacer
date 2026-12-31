@@ -132,7 +132,7 @@ package classes
          var _loc15_:ByteArray = null;
          var _loc16_:Object3D = null;
          var _loc17_:Mesh = null;
-         super(1 / param4,Matrix3.§_-MR§);
+         super(1 / param4,Matrix3.IDENTITY);
          this.§_-5B§ = param3;
          if(§_-KN§ == null)
          {
@@ -227,7 +227,7 @@ package classes
             if(_loc3_ > 0)
             {
                _loc4_ = new Vector3(-§_-K-§.g,§_-K-§.c,0).normalize();
-               _loc5_ = _loc4_.§_-MS§(§_-6D§.rotation);
+               _loc5_ = _loc4_.dot(§_-6D§.rotation);
                _loc4_.scale(_loc5_);
                _loc6_ = new Vector3().diff(§_-6D§.rotation,_loc4_);
                _loc4_.normalize().scale(-1);
@@ -395,8 +395,8 @@ package classes
             _loc1_.normalize();
             _loc2_ = new Vector3();
             _loc2_.cross2(Vector3.Y_AXIS,_loc1_).normalize();
-            _loc3_ = Math.acos(_loc1_.§_-MS§(Vector3.Y_AXIS));
-            _loc4_ = Quaternion.§ set§(_loc2_,_loc3_);
+            _loc3_ = Math.acos(_loc1_.dot(Vector3.Y_AXIS));
+            _loc4_ = Quaternion.createFromAxisAngle(_loc2_,_loc3_);
             _loc4_.normalize();
             §_-6D§.orientation.copy(_loc4_);
          }
@@ -445,7 +445,7 @@ package classes
          position.z += this.matrix3.k * §_-Eg§.z;
          if(this.§_-5B§)
          {
-            orientation.§_-7d§(§_-1U§);
+            orientation.getEulerAngles(§_-1U§);
             _loc3_ = 0.2;
             _loc4_ = §_-82§.velocity;
             this.skin.x += _loc4_.x * param2 + (position.x - this.skin.x) * _loc3_;

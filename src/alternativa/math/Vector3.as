@@ -17,7 +17,7 @@ package alternativa.math
       
       public static const LEFT:Vector3 = new Vector3(-1,0,0);
       
-      public static const §_-34§:Vector3 = new Vector3(0,1,0);
+      public static const FORWARD:Vector3 = new Vector3(0,1,0);
       
       public static const BACK:Vector3 = new Vector3(0,-1,0);
       
@@ -44,12 +44,12 @@ package alternativa.math
          return Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);
       }
       
-      public function §in§() : Number
+      public function lengthSqr() : Number
       {
          return this.x * this.x + this.y * this.y + this.z * this.z;
       }
       
-      public function §_-C9§(param1:Number) : Vector3
+      public function setLength(param1:Number) : Vector3
       {
          var _loc3_:Number = NaN;
          var _loc2_:Number = this.x * this.x + this.y * this.y + this.z * this.z;
@@ -92,7 +92,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-Ka§(param1:Number, param2:Vector3) : Vector3
+      public function addScaled(param1:Number, param2:Vector3) : Vector3
       {
          this.x += param1 * param2.x;
          this.y += param1 * param2.y;
@@ -108,7 +108,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-Aa§(param1:Vector3, param2:Vector3) : Vector3
+      public function sum(param1:Vector3, param2:Vector3) : Vector3
       {
          this.x = param1.x + param2.x;
          this.y = param1.y + param2.y;
@@ -132,7 +132,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-Bp§() : Vector3
+      public function reverse() : Vector3
       {
          this.x = -this.x;
          this.y = -this.y;
@@ -140,12 +140,12 @@ package alternativa.math
          return this;
       }
       
-      public function §_-MS§(param1:Vector3) : Number
+      public function dot(param1:Vector3) : Number
       {
          return this.x * param1.x + this.y * param1.y + this.z * param1.z;
       }
       
-      public function §_-CH§(param1:Vector3) : Vector3
+      public function cross(param1:Vector3) : Vector3
       {
          var _loc2_:Number = this.y * param1.z - this.z * param1.y;
          var _loc3_:Number = this.z * param1.x - this.x * param1.z;
@@ -208,7 +208,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-Js§(param1:Matrix4) : Vector3
+      public function transformVector4(param1:Matrix4) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
@@ -240,7 +240,7 @@ package alternativa.math
          return new Vector3(this.x,this.y,this.z);
       }
       
-      public function §_-1Y§(param1:Vector3D) : Vector3D
+      public function toVector3D(param1:Vector3D) : Vector3D
       {
          param1.x = this.x;
          param1.y = this.y;
@@ -248,7 +248,7 @@ package alternativa.math
          return param1;
       }
       
-      public function §_-3l§(param1:Vector3D) : Vector3
+      public function copyFromVector3D(param1:Vector3D) : Vector3
       {
          this.x = param1.x;
          this.y = param1.y;
@@ -256,7 +256,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-JO§(param1:Vector3) : Number
+      public function distanceTo(param1:Vector3) : Number
       {
          var _loc2_:Number = this.x - param1.x;
          var _loc3_:Number = this.y - param1.y;

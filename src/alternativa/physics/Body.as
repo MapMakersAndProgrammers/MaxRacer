@@ -19,7 +19,7 @@ package alternativa.physics
       
       private static var §_-Db§:Vector3 = new Vector3();
       
-      private static var §_-At§:Quaternion = new Quaternion();
+      private static var _q:Quaternion = new Quaternion();
       
       public var id:int;
       
@@ -126,7 +126,7 @@ package alternativa.physics
          param2.x = this.§_-82§.pos.x * _loc4_ + this.§_-6D§.pos.x * param1;
          param2.y = this.§_-82§.pos.y * _loc4_ + this.§_-6D§.pos.y * param1;
          param2.z = this.§_-82§.pos.z * _loc4_ + this.§_-6D§.pos.z * param1;
-         param3.§_-Ed§(this.§_-82§.orientation,this.§_-6D§.orientation,param1);
+         param3.slerp(this.§_-82§.orientation,this.§_-6D§.orientation,param1);
       }
       
       public function §_-Od§(param1:Number, param2:Matrix4) : void
@@ -136,12 +136,12 @@ package alternativa.physics
          param2.d = this.§_-82§.pos.x * _loc3_ + this.§_-6D§.pos.x * param1;
          param2.h = this.§_-82§.pos.y * _loc3_ + this.§_-6D§.pos.y * param1;
          param2.l = this.§_-82§.pos.z * _loc3_ + this.§_-6D§.pos.z * param1;
-         §_-At§.w = this.§_-82§.orientation.w * _loc3_ + this.§_-6D§.orientation.w * param1;
-         §_-At§.x = this.§_-82§.orientation.x * _loc3_ + this.§_-6D§.orientation.x * param1;
-         §_-At§.y = this.§_-82§.orientation.y * _loc3_ + this.§_-6D§.orientation.y * param1;
-         §_-At§.z = this.§_-82§.orientation.z * _loc3_ + this.§_-6D§.orientation.z * param1;
-         §_-At§.normalize();
-         §_-At§.toMatrix4(param2);
+         _q.w = this.§_-82§.orientation.w * _loc3_ + this.§_-6D§.orientation.w * param1;
+         _q.x = this.§_-82§.orientation.x * _loc3_ + this.§_-6D§.orientation.x * param1;
+         _q.y = this.§_-82§.orientation.y * _loc3_ + this.§_-6D§.orientation.y * param1;
+         _q.z = this.§_-82§.orientation.z * _loc3_ + this.§_-6D§.orientation.z * param1;
+         _q.normalize();
+         _q.toMatrix4(param2);
       }
       
       public function §_-KE§(param1:Number, param2:Matrix4) : void
@@ -150,17 +150,17 @@ package alternativa.physics
          param2.d = this.§_-82§.pos.x * _loc3_ + this.§_-6D§.pos.x * param1;
          param2.h = this.§_-82§.pos.y * _loc3_ + this.§_-6D§.pos.y * param1;
          param2.l = this.§_-82§.pos.z * _loc3_ + this.§_-6D§.pos.z * param1;
-         §_-At§.§_-Ed§(this.§_-82§.orientation,this.§_-6D§.orientation,param1);
-         §_-At§.normalize();
-         §_-At§.toMatrix4(param2);
+         _q.slerp(this.§_-82§.orientation,this.§_-6D§.orientation,param1);
+         _q.normalize();
+         _q.toMatrix4(param2);
       }
       
-      public function §_-3q§(param1:Vector3) : void
+      public function setPosition(param1:Vector3) : void
       {
          this.§_-6D§.pos.copy(param1);
       }
       
-      public function §_-2B§(param1:Number, param2:Number, param3:Number) : void
+      public function setPositionXYZ(param1:Number, param2:Number, param3:Number) : void
       {
          this.§_-6D§.pos.reset(param1,param2,param3);
       }
@@ -234,7 +234,7 @@ package alternativa.physics
       public function §_-5q§(param1:Vector3, param2:Vector3) : void
       {
          this.§_-4x§.add(param2);
-         this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).§_-CH§(param2));
+         this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).cross(param2));
       }
       
       public function § do§(param1:Vector3, param2:Vector3, param3:Number) : void
@@ -243,7 +243,7 @@ package alternativa.physics
          §_-Db§.y = param3 * param2.y;
          §_-Db§.z = param3 * param2.z;
          this.§_-4x§.add(§_-Db§);
-         this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).§_-CH§(§_-Db§));
+         this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).cross(§_-Db§));
       }
       
       public function §_-Ei§(param1:Vector3, param2:Vector3) : void
@@ -251,14 +251,14 @@ package alternativa.physics
          this.§_-K-§.transformVector(param1,§_-Bu§);
          this.§_-K-§.transformVector(param2,§_-Db§);
          this.§_-4x§.add(§_-Db§);
-         this.§_-D8§.add(§_-Bu§.§_-CH§(§_-Db§));
+         this.§_-D8§.add(§_-Bu§.cross(§_-Db§));
       }
       
       public function §_-7S§(param1:Vector3, param2:Vector3) : void
       {
          this.§_-K-§.transformVector(param1,§_-Bu§);
          this.§_-4x§.add(param2);
-         this.§_-D8§.add(§_-Bu§.§_-CH§(param2));
+         this.§_-D8§.add(§_-Bu§.cross(param2));
       }
       
       public function beforePhysicsStep(param1:Number) : void
@@ -291,7 +291,7 @@ package alternativa.physics
          var _loc1_:CollisionPrimitiveListItem = null;
          var _loc2_:CollisionPrimitive = null;
          this.§_-6D§.orientation.toMatrix3(this.§_-K-§);
-         this.§_-MP§.copy(this.§_-NO§).append(this.§_-K-§).§_-L8§(this.§_-K-§);
+         this.§_-MP§.copy(this.§_-NO§).append(this.§_-K-§).prependTransposed(this.§_-K-§);
          if(this.§_-2o§ != null)
          {
             this.§_-H7§.§_-8b§();
@@ -299,7 +299,7 @@ package alternativa.physics
             while(_loc1_ != null)
             {
                _loc2_ = _loc1_.primitive;
-               _loc2_.transform.§_-55§(this.§_-K-§,this.§_-6D§.pos);
+               _loc2_.transform.setFromMatrix3(this.§_-K-§,this.§_-6D§.pos);
                if(_loc2_.§_-9q§ != null)
                {
                   _loc2_.transform.prepend(_loc2_.§_-9q§);
@@ -342,7 +342,7 @@ package alternativa.physics
          this.§_-6D§.pos.x += this.§_-6D§.velocity.x * param1;
          this.§_-6D§.pos.y += this.§_-6D§.velocity.y * param1;
          this.§_-6D§.pos.z += this.§_-6D§.velocity.z * param1;
-         this.§_-6D§.orientation.§_-4Q§(this.§_-6D§.rotation,param1);
+         this.§_-6D§.orientation.addScaledVector(this.§_-6D§.rotation,param1);
       }
    }
 }

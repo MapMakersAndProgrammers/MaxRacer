@@ -400,7 +400,7 @@ package
          }
          var _loc5_:§_-Bo§ = new §_-Bo§(this.view,param1,param3,1000,20000);
          _loc5_.§_-KK§ = param2;
-         _loc5_.§_-2B§(param4.x,param4.y,param4.z);
+         _loc5_.setPositionXYZ(param4.x,param4.y,param4.z);
          _loc5_.§_-6D§.orientation.setFromEulerAnglesXYZ(0,0,param4.w);
          _loc5_.§_-NS§();
          this.scene.addChild(_loc5_.skin);

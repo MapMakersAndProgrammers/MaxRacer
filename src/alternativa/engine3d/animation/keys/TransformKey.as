@@ -37,7 +37,7 @@ package alternativa.engine3d.animation.keys
          this.x = _loc4_ * param1.x + param3 * param2.x;
          this.y = _loc4_ * param1.y + param3 * param2.y;
          this.z = _loc4_ * param1.z + param3 * param2.z;
-         this.§_-Ed§(param1.rotation,param2.rotation,param3,this.rotation);
+         this.slerp(param1.rotation,param2.rotation,param3,this.rotation);
          this.scaleX = _loc4_ * param1.scaleX + param3 * param2.scaleX;
          this.scaleY = _loc4_ * param1.scaleY + param3 * param2.scaleY;
          this.scaleZ = _loc4_ * param1.scaleZ + param3 * param2.scaleZ;
@@ -66,7 +66,7 @@ package alternativa.engine3d.animation.keys
          this.scaleZ = _loc3_[2].z;
       }
       
-      private function §_-Ed§(param1:Vector3D, param2:Vector3D, param3:Number, param4:Vector3D) : void
+      private function slerp(param1:Vector3D, param2:Vector3D, param3:Number, param4:Vector3D) : void
       {
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;

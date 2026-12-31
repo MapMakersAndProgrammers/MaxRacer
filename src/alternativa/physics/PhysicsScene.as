@@ -240,16 +240,16 @@ package alternativa.physics
                _loc7_.§_-9d§ = 0;
                if(_loc4_.§_-HJ§)
                {
-                  _loc7_.angularInertia1 = this.§_-4§.cross2(_loc7_.r1,_loc2_.§_-4c§).transform3(_loc4_.§_-MP§).§_-CH§(_loc7_.r1).§_-MS§(_loc2_.§_-4c§);
+                  _loc7_.angularInertia1 = this.§_-4§.cross2(_loc7_.r1,_loc2_.§_-4c§).transform3(_loc4_.§_-MP§).cross(_loc7_.r1).dot(_loc2_.§_-4c§);
                   _loc7_.§_-9d§ += _loc4_.§_-Fq§ + _loc7_.angularInertia1;
                }
                if(_loc5_ != null && _loc5_.§_-HJ§)
                {
-                  _loc7_.angularInertia2 = this.§_-4§.cross2(_loc7_.r2,_loc2_.§_-4c§).transform3(_loc5_.§_-MP§).§_-CH§(_loc7_.r2).§_-MS§(_loc2_.§_-4c§);
+                  _loc7_.angularInertia2 = this.§_-4§.cross2(_loc7_.r2,_loc2_.§_-4c§).transform3(_loc5_.§_-MP§).cross(_loc7_.r2).dot(_loc2_.§_-4c§);
                   _loc7_.§_-9d§ += _loc5_.§_-Fq§ + _loc7_.angularInertia2;
                }
                this.§_-N9§(_loc4_,_loc5_,_loc7_,this.§_-4§);
-               _loc7_.§_-7s§ = this.§_-4§.§_-MS§(_loc2_.§_-4c§);
+               _loc7_.§_-7s§ = this.§_-4§.dot(_loc2_.§_-4c§);
                if(_loc7_.§_-7s§ < 0)
                {
                   _loc7_.§_-7s§ = -_loc2_.§_-8w§ * _loc7_.§_-7s§;

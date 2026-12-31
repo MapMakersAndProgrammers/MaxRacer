@@ -3,7 +3,7 @@ package alternativa.math
    public class Matrix4
    {
       
-      public static const §_-MR§:Matrix4 = new Matrix4();
+      public static const IDENTITY:Matrix4 = new Matrix4();
       
       public var a:Number;
       
@@ -46,7 +46,7 @@ package alternativa.math
          this.l = param12;
       }
       
-      public function §_-HG§() : Matrix4
+      public function toIdentity() : Matrix4
       {
          this.a = this.f = this.k = 1;
          this.b = this.c = this.e = this.g = this.i = this.j = this.d = this.h = this.l = 0;
@@ -175,7 +175,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-9v§(param1:Vector3, param2:Vector3) : void
+      public function transformPoint(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z + this.d;
          param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z + this.h;
@@ -192,7 +192,7 @@ package alternativa.math
          param2.z = this.c * _loc3_ + this.g * _loc4_ + this.k * _loc5_;
       }
       
-      public function §_-48§(param1:Vector.<Vector3>, param2:Vector.<Vector3>) : void
+      public function transformPoints(param1:Vector.<Vector3>, param2:Vector.<Vector3>) : void
       {
          var _loc4_:Vector3 = null;
          var _loc5_:Vector3 = null;
@@ -209,7 +209,7 @@ package alternativa.math
          }
       }
       
-      public function dynamic(param1:Vector.<Vector3>, param2:Vector.<Vector3>, param3:int) : void
+      public function transformPointsN(param1:Vector.<Vector3>, param2:Vector.<Vector3>, param3:int) : void
       {
          var _loc4_:Vector3 = null;
          var _loc5_:Vector3 = null;
@@ -225,7 +225,7 @@ package alternativa.math
          }
       }
       
-      public function §_-OE§(param1:Vector.<Vector3>, param2:Vector.<Vector3>) : void
+      public function transformPointsTransposed(param1:Vector.<Vector3>, param2:Vector.<Vector3>) : void
       {
          var _loc4_:Vector3 = null;
          var _loc5_:Vector3 = null;
@@ -248,7 +248,7 @@ package alternativa.math
          }
       }
       
-      public function §_-Gv§(param1:Vector.<Vector3>, param2:Vector.<Vector3>, param3:int) : void
+      public function transformPointsTransposedN(param1:Vector.<Vector3>, param2:Vector.<Vector3>, param3:int) : void
       {
          var _loc4_:Vector3 = null;
          var _loc5_:Vector3 = null;
@@ -299,7 +299,7 @@ package alternativa.math
          }
       }
       
-      public function §_-4E§(param1:Vector3, param2:Vector3, param3:Vector3, param4:Vector3) : void
+      public function setAxes(param1:Vector3, param2:Vector3, param3:Vector3, param4:Vector3) : void
       {
          this.a = param1.x;
          this.e = param1.y;
@@ -322,7 +322,7 @@ package alternativa.math
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
       }
       
-      public function §_-AA§(param1:Vector3, param2:Vector3) : void
+      public function transformVectorTransposed(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.e * param1.y + this.i * param1.z;
          param2.y = this.b * param1.x + this.f * param1.y + this.j * param1.z;
@@ -346,7 +346,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-55§(param1:Matrix3, param2:Vector3) : Matrix4
+      public function setFromMatrix3(param1:Matrix3, param2:Vector3) : Matrix4
       {
          this.a = param1.a;
          this.b = param1.b;
@@ -363,7 +363,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-6R§(param1:Matrix3) : Matrix4
+      public function setOrientationFromMatrix3(param1:Matrix3) : Matrix4
       {
          this.a = param1.a;
          this.b = param1.b;
@@ -377,7 +377,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-7d§(param1:Vector3) : void
+      public function getEulerAngles(param1:Vector3) : void
       {
          if(-1 < this.i && this.i < 1)
          {
@@ -394,14 +394,14 @@ package alternativa.math
          }
       }
       
-      public function §_-3q§(param1:Vector3) : void
+      public function setPosition(param1:Vector3) : void
       {
          this.d = param1.x;
          this.h = param1.y;
          this.l = param1.z;
       }
       
-      public function §_-2B§(param1:Number, param2:Number, param3:Number) : void
+      public function setPositionXYZ(param1:Number, param2:Number, param3:Number) : void
       {
          this.d = param1;
          this.h = param2;
@@ -418,7 +418,7 @@ package alternativa.math
          return "[Matrix4 [" + this.a.toFixed(3) + " " + this.b.toFixed(3) + " " + this.c.toFixed(3) + " " + this.d.toFixed(3) + "] [" + this.e.toFixed(3) + " " + this.f.toFixed(3) + " " + this.g.toFixed(3) + " " + this.h.toFixed(3) + "] [" + this.i.toFixed(3) + " " + this.j.toFixed(3) + " " + this.k.toFixed(3) + " " + this.l.toFixed(3) + "]]";
       }
       
-      public function §_-y§(param1:Number, param2:Number, param3:Number) : void
+      public function setRotationMatrix(param1:Number, param2:Number, param3:Number) : void
       {
          var _loc4_:Number = Math.cos(param1);
          var _loc5_:Number = Math.sin(param1);
@@ -439,7 +439,7 @@ package alternativa.math
          this.k = _loc6_ * _loc4_;
       }
       
-      public function §_-2a§(param1:Vector3, param2:Number) : void
+      public function fromAxisAngle(param1:Vector3, param2:Number) : void
       {
          var _loc3_:Number = Math.cos(param2);
          var _loc4_:Number = Math.sin(param2);

@@ -254,8 +254,8 @@ package alternativa.physics.collision.colliders
          }
          _loc8_.getAxis(_loc12_,this.§finally§);
          §_-L6§(param2.§_-3D§,_loc12_,_loc13_ < 0,this.points1);
-         _loc8_.dynamic(this.points1,this.points2,4);
-         _loc7_.§_-Gv§(this.points2,this.points1,4);
+         _loc8_.transformPointsN(this.points1,this.points2,4);
+         _loc7_.transformPointsTransposedN(this.points2,this.points1,4);
          var _loc16_:int = this.§_-5j§(param1.§_-3D§,param4);
          this.§_-0Q§ = 0;
          var _loc18_:int = 0;

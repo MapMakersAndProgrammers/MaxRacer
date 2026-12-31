@@ -366,7 +366,7 @@ package
          }
          if(_loc3_ != null)
          {
-            _loc3_.§_-2B§(param2.x,param2.y,param2.z);
+            _loc3_.setPositionXYZ(param2.x,param2.y,param2.z);
             _loc3_.§_-8X§(new Quaternion(param2.ow,param2.ox,param2.oy,param2.oz));
             _loc3_.§_-BQ§(param2.rx,param2.ry,param2.rz);
             _loc3_.§_-Ko§(param2.vx,param2.vy,param2.vz);

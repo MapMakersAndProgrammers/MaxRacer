@@ -7,7 +7,7 @@ package alternativa.math
       
       public static const ZERO:Matrix3 = new Matrix3(0,0,0,0,0,0,0,0,0);
       
-      public static const §_-MR§:Matrix3 = new Matrix3();
+      public static const IDENTITY:Matrix3 = new Matrix3();
       
       public var a:Number;
       
@@ -41,7 +41,7 @@ package alternativa.math
          this.k = param9;
       }
       
-      public function §_-HG§() : Matrix3
+      public function toIdentity() : Matrix3
       {
          this.a = this.f = this.k = 1;
          this.b = this.c = this.e = this.g = this.i = this.j = 0;
@@ -118,7 +118,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-L8§(param1:Matrix3) : Matrix3
+      public function prependTransposed(param1:Matrix3) : Matrix3
       {
          var _loc2_:Number = this.a;
          var _loc3_:Number = this.b;
@@ -169,7 +169,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-Mf§() : Matrix3
+      public function transpose() : Matrix3
       {
          var _loc1_:Number = this.b;
          this.b = this.e;
@@ -190,7 +190,7 @@ package alternativa.math
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
       }
       
-      public function §_-AA§(param1:Vector3, param2:Vector3) : void
+      public function transformVectorTransposed(param1:Vector3, param2:Vector3) : void
       {
          param2.x = this.a * param1.x + this.e * param1.y + this.i * param1.z;
          param2.y = this.b * param1.x + this.f * param1.y + this.j * param1.z;
@@ -204,7 +204,7 @@ package alternativa.math
          param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
       }
       
-      public function §_-GK§(param1:Vector3) : Matrix3
+      public function createSkewSymmetric(param1:Vector3) : Matrix3
       {
          this.a = this.f = this.k = 0;
          this.b = -param1.z;
@@ -230,7 +230,7 @@ package alternativa.math
          return this;
       }
       
-      public function §_-y§(param1:Number, param2:Number, param3:Number) : void
+      public function setRotationMatrix(param1:Number, param2:Number, param3:Number) : void
       {
          var _loc4_:Number = Math.cos(param1);
          var _loc5_:Number = Math.sin(param1);
@@ -251,7 +251,7 @@ package alternativa.math
          this.k = _loc6_ * _loc4_;
       }
       
-      public function §_-2a§(param1:Vector3, param2:Number) : void
+      public function fromAxisAngle(param1:Vector3, param2:Number) : void
       {
          var _loc3_:Number = Math.cos(param2);
          var _loc4_:Number = Math.sin(param2);
@@ -280,7 +280,7 @@ package alternativa.math
          return "[Matrix3 (" + this.a + ", " + this.b + ", " + this.c + "), (" + this.e + ", " + this.f + ", " + this.g + "), (" + this.i + ", " + this.j + ", " + this.k + ")]";
       }
       
-      public function §_-7d§(param1:Vector3) : void
+      public function getEulerAngles(param1:Vector3) : void
       {
          if(-1 < this.i && this.i < 1)
          {
