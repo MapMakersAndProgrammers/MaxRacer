@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders
 {
-   import alternativa.engine3d.lights.§_-9f§;
+   import alternativa.engine3d.lights.Light3D;
    import alternativa.engine3d.loaders.collada.DaeDocument;
    import alternativa.engine3d.loaders.collada.DaeMaterial;
    import alternativa.engine3d.loaders.collada.DaeNode;
@@ -28,7 +28,7 @@ package alternativa.engine3d.loaders
       
       public var §_-Gf§:Vector.<TextureMaterial>;
       
-      public var §_-25§:Vector.<§_-9f§>;
+      public var §_-25§:Vector.<Light3D>;
       
       public var §_-JH§:Vector.<Material>;
       
@@ -96,9 +96,9 @@ package alternativa.engine3d.loaders
          {
             _loc5_.addChild(_loc4_);
          }
-         if(_loc4_ is §_-9f§)
+         if(_loc4_ is Light3D)
          {
-            this.§_-25§.push(§_-9f§(_loc4_));
+            this.§_-25§.push(Light3D(_loc4_));
          }
          if(param1.§_-3§ != null)
          {
@@ -172,7 +172,7 @@ package alternativa.engine3d.loaders
          this.§_-7u§ = new Vector.<Object3D>();
          this.§_-Gh§ = new Vector.<Object3D>();
          this.§_-Gu§ = new Vector.<Object3D>();
-         this.§_-25§ = new Vector.<§_-9f§>();
+         this.§_-25§ = new Vector.<Light3D>();
          this.§_-7U§ = new Vector.<AnimationClip>();
          this.§_-JH§ = new Vector.<Material>();
          this.§_-Gf§ = new Vector.<TextureMaterial>();

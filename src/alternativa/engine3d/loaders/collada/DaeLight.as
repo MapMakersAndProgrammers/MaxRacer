@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   import alternativa.engine3d.lights.§_-9f§;
+   import alternativa.engine3d.lights.Light3D;
    import alternativa.engine3d.lights.OmniLight;
    
    use namespace collada;
@@ -13,11 +13,11 @@ package alternativa.engine3d.loaders.collada
          super(param1,param2);
       }
       
-      public function §_-Lm§() : §_-9f§
+      public function §_-Lm§() : Light3D
       {
          var info:XML = null;
          var extra:XML = null;
-         var light:§_-9f§ = null;
+         var light:Light3D = null;
          var color:uint = 0;
          var constantAttenuationXML:XML = null;
          var linearAttenuationXML:XML = null;

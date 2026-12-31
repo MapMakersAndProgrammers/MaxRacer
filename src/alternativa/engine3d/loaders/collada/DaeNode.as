@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   import alternativa.engine3d.lights.§_-9f§;
+   import alternativa.engine3d.lights.Light3D;
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
@@ -331,7 +331,7 @@ package alternativa.engine3d.loaders.collada
          var _loc5_:XML = null;
          var _loc6_:DaeLight = null;
          var _loc7_:DaeGeometry = null;
-         var _loc8_:§_-9f§ = null;
+         var _loc8_:Light3D = null;
          var _loc9_:Matrix3D = null;
          var _loc10_:Vector.<Mesh> = null;
          var _loc11_:int = 0;

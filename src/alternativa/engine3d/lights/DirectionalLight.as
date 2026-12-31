@@ -15,7 +15,7 @@ package alternativa.engine3d.lights
    
    use namespace alternativa3d;
    
-   public class DirectionalLight extends §_-9f§
+   public class DirectionalLight extends Light3D
    {
       
       private static var §_-Of§:Texture;

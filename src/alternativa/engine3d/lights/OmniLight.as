@@ -9,7 +9,7 @@ package alternativa.engine3d.lights
    
    use namespace alternativa3d;
    
-   public class OmniLight extends §_-9f§
+   public class OmniLight extends Light3D
    {
       
       public var §_-23§:Number;
