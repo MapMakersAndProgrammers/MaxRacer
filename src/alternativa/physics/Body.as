@@ -4,7 +4,7 @@ package alternativa.physics
    import alternativa.math.Matrix4;
    import alternativa.math.Quaternion;
    import alternativa.math.Vector3;
-   import alternativa.physics.collision.IBodyCollisionFilter;
+   import alternativa.physics.collision.IBodyCollisionPredicate;
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.types.BoundBox;
    
@@ -39,7 +39,7 @@ package alternativa.physics
       
       public var §_-H7§:BoundBox = new BoundBox();
       
-      public var §_-Eo§:IBodyCollisionFilter;
+      public var §_-Eo§:IBodyCollisionPredicate;
       
       public var §_-6D§:BodyState = new BodyState();
       

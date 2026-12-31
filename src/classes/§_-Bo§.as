@@ -7,7 +7,7 @@ package classes
    import alternativa.math.Matrix4;
    import alternativa.math.Quaternion;
    import alternativa.math.Vector3;
-   import alternativa.physics.collision.IBodyCollisionFilter;
+   import alternativa.physics.collision.IBodyCollisionPredicate;
    import alternativa.engine3d.loaders.ParserA3D;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.core.Object3D;
@@ -22,7 +22,7 @@ package classes
    import flash.geom.Vector3D;
    import flash.utils.ByteArray;
    
-   public class §_-Bo§ extends Body implements IBodyCollisionFilter
+   public class §_-Bo§ extends Body implements IBodyCollisionPredicate
    {
       
       public static var §_-5f§:Texture;

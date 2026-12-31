@@ -22,7 +22,7 @@ package alternativa.physics.collision
       
       public var §_-5J§:int;
       
-      public var §_-Eo§:IRaycastFilter;
+      public var §_-Eo§:ICollisionPredicate;
       
       public var body:Body;
       

@@ -7,7 +7,7 @@ package classes
    import alternativa.physics.ContactPoint;
    import alternativa.physics.CollisionPrimitiveListItem;
    import alternativa.math.Vector3;
-   import alternativa.physics.collision.IBodyCollisionFilter;
+   import alternativa.physics.collision.IBodyCollisionPredicate;
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.CollisionKdTree;
    import alternativa.physics.collision.ICollider;
@@ -111,7 +111,7 @@ package classes
          var _loc7_:CollisionPrimitive = null;
          var _loc8_:int = 0;
          var _loc9_:CollisionPrimitive = null;
-         var _loc10_:IBodyCollisionFilter = null;
+         var _loc10_:IBodyCollisionPredicate = null;
          var _loc4_:int = int(param1.length);
          var _loc5_:int = int(param2.length);
          var _loc6_:int = 0;
