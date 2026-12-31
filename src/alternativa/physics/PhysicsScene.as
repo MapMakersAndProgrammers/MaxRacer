@@ -4,7 +4,7 @@ package alternativa.physics
    import alternativa.math.Vector3;
    import alternativa.physics.collision.KdTreeCollisionDetector;
    import alternativa.physics.collision.ICollisionDetector;
-   import §_-Ob§.§_-If§;
+   import alternativa.physics.constraints.Constraint;
    
    public class PhysicsScene
    {
@@ -41,7 +41,7 @@ package alternativa.physics
       
       public var §_-31§:Contact;
       
-      public var §_-Kj§:Vector.<§_-If§> = new Vector.<§_-If§>();
+      public var §_-Kj§:Vector.<Constraint> = new Vector.<Constraint>();
       
       public var §_-7Y§:int;
       
@@ -96,13 +96,13 @@ package alternativa.physics
          }
       }
       
-      public function §_-0J§(param1:§_-If§) : void
+      public function §_-0J§(param1:Constraint) : void
       {
          this.§_-Kj§[this.§_-7Y§++] = param1;
          param1.§_-5t§ = this;
       }
       
-      public function §_-3n§(param1:§_-If§) : Boolean
+      public function §_-3n§(param1:Constraint) : Boolean
       {
          var _loc2_:int = this.§_-Kj§.indexOf(param1);
          if(_loc2_ < 0)
@@ -206,7 +206,7 @@ package alternativa.physics
          var _loc5_:Body = null;
          var _loc6_:int = 0;
          var _loc7_:ContactPoint = null;
-         var _loc8_:§_-If§ = null;
+         var _loc8_:Constraint = null;
          var _loc2_:Contact = this.§_-31§;
          while(_loc2_ != this.§_-EN§)
          {
@@ -276,7 +276,7 @@ package alternativa.physics
       {
          var _loc4_:int = 0;
          var _loc7_:Contact = null;
-         var _loc8_:§_-If§ = null;
+         var _loc8_:Constraint = null;
          var _loc3_:int = param2 ? this.§_-MW§ : this.§_-F9§;
          var _loc5_:Boolean = false;
          var _loc6_:int = 0;

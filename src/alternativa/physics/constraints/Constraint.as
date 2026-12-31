@@ -1,15 +1,15 @@
-package §_-Ob§
+package alternativa.physics.constraints
 {
    import alternativa.physics.PhysicsScene;
    
-   public class §_-If§
+   public class Constraint
    {
       
       public var §_-Jl§:Boolean;
       
       public var §_-5t§:PhysicsScene;
       
-      public function §_-If§()
+      public function Constraint()
       {
          super();
       }
