@@ -1,6 +1,6 @@
 package classes
 {
-   import §_-64§.§_-6M§;
+   import alternativa.physics.BodyState;
    import alternativa.math.Matrix3;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.types.RayHit;
@@ -159,7 +159,7 @@ package classes
          var _loc10_:Number = §_-LS§.y * §_-2x§.z - §_-LS§.z * §_-2x§.y;
          var _loc11_:Number = §_-LS§.z * §_-2x§.x - §_-LS§.x * §_-2x§.z;
          var _loc12_:Number = §_-LS§.x * §_-2x§.y - §_-LS§.y * §_-2x§.x;
-         var _loc13_:§_-6M§ = this.§_-6e§.§_-6D§;
+         var _loc13_:BodyState = this.§_-6e§.§_-6D§;
          _loc6_ = this.§_-MT§.pos.x - _loc13_.pos.x;
          _loc7_ = this.§_-MT§.pos.y - _loc13_.pos.y;
          _loc8_ = this.§_-MT§.pos.z - _loc13_.pos.z;
@@ -274,7 +274,7 @@ package classes
    }
 }
 
-import §_-64§.Body;
+import alternativa.physics.Body;
 import alternativa.physics.collision.§_-7c§;
 
 class RayPredicate implements §_-7c§

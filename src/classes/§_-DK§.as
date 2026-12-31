@@ -1,11 +1,11 @@
 package classes
 {
-   import §_-64§.Body;
-   import §_-64§.§_-3F§;
-   import §_-64§.§_-F5§;
-   import §_-64§.§_-HX§;
-   import §_-64§.§_-I4§;
-   import §_-64§.§_-Ls§;
+   import alternativa.physics.Body;
+   import alternativa.physics.BodyListItem;
+   import alternativa.physics.BodyList;
+   import alternativa.physics.Contact;
+   import alternativa.physics.ContactPoint;
+   import alternativa.physics.CollisionPrimitiveListItem;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.IBodyCollisionFilter;
    import alternativa.physics.collision.CollisionPrimitive;
@@ -27,11 +27,11 @@ package classes
       
       private var §_-Hs§:BoundBox = new BoundBox();
       
-      private var §_-83§:§_-F5§ = new §_-F5§();
+      private var §_-83§:BodyList = new BodyList();
       
       private var §_-r§:CollisionKdTree;
       
-      private var §_-H1§:§_-F5§;
+      private var §_-H1§:BodyList;
       
       private var §_-Ja§:RayHit = new RayHit();
       
@@ -51,22 +51,22 @@ package classes
       {
          super();
          this.§_-r§ = new CollisionKdTree();
-         this.§_-H1§ = new §_-F5§();
+         this.§_-H1§ = new BodyList();
          this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-9U§,new §_-6b§());
          this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-4v§,new §_-Iu§());
          this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-Cj§,new §_-LC§());
          this.§_-Ag§(CollisionPrimitive.§_-9U§,CollisionPrimitive.§_-J4§,new §_-E9§());
       }
       
-      public function §_-E6§(param1:§_-HX§) : §_-HX§
+      public function §_-E6§(param1:Contact) : Contact
       {
-         var _loc2_:§_-Ls§ = null;
+         var _loc2_:CollisionPrimitiveListItem = null;
          var _loc4_:Body = null;
          var _loc5_:Body = null;
-         var _loc6_:§_-3F§ = null;
+         var _loc6_:BodyListItem = null;
          var _loc7_:Body = null;
          var _loc8_:Body = null;
-         var _loc3_:§_-3F§ = this.§_-H1§.head;
+         var _loc3_:BodyListItem = this.§_-H1§.head;
          while(_loc3_ != null)
          {
             _loc4_ = _loc3_.body;
@@ -106,7 +106,7 @@ package classes
          return param1;
       }
       
-      private function §_-O7§(param1:Vector.<CollisionPrimitive>, param2:Vector.<CollisionPrimitive>, param3:§_-HX§) : §_-HX§
+      private function §_-O7§(param1:Vector.<CollisionPrimitive>, param2:Vector.<CollisionPrimitive>, param3:Contact) : Contact
       {
          var _loc7_:CollisionPrimitive = null;
          var _loc8_:int = 0;
@@ -143,7 +143,7 @@ package classes
          return param3;
       }
       
-      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:§_-HX§) : §_-HX§
+      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:Contact) : Contact
       {
          var _loc4_:Number = NaN;
          var _loc5_:Number = NaN;
@@ -243,7 +243,7 @@ package classes
       {
          var _loc12_:Body = null;
          var _loc13_:BoundBox = null;
-         var _loc14_:§_-Ls§ = null;
+         var _loc14_:CollisionPrimitiveListItem = null;
          var _loc15_:CollisionPrimitive = null;
          var _loc16_:Number = NaN;
          var _loc7_:Number = param1.x + param2.x * param4;
@@ -280,7 +280,7 @@ package classes
             this.§_-Hs§.maxZ = _loc9_;
          }
          var _loc10_:Number = param4 + 1;
-         var _loc11_:§_-3F§ = this.§_-H1§.head;
+         var _loc11_:BodyListItem = this.§_-H1§.head;
          while(_loc11_ != null)
          {
             _loc12_ = _loc11_.body;
@@ -546,10 +546,10 @@ package classes
          return this.§var §(_loc11_ == param1.§_-Ov§ ? param1.§_-8P§ : param1.§_-Ov§,param2,this.§_-La§,param4,param5,_loc10_,param7,param8,param9);
       }
       
-      private function §_-4R§(param1:Body, param2:Body, param3:§_-HX§) : §_-HX§
+      private function §_-4R§(param1:Body, param2:Body, param3:Contact) : Contact
       {
-         var _loc5_:§_-Ls§ = null;
-         var _loc4_:§_-Ls§ = param1.§_-2o§.head;
+         var _loc5_:CollisionPrimitiveListItem = null;
+         var _loc4_:CollisionPrimitiveListItem = param1.§_-2o§.head;
          while(_loc4_ != null)
          {
             _loc5_ = param2.§_-2o§.head;
@@ -566,7 +566,7 @@ package classes
          return param3;
       }
       
-      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          var _loc6_:Body = null;
          var _loc7_:Body = null;
@@ -609,11 +609,11 @@ package classes
                   return false;
                }
             }
-            param3.§_-Ar§ = §_-I4§(param3.§_-BR§[0]).penetration;
+            param3.§_-Ar§ = ContactPoint(param3.§_-BR§[0]).penetration;
             _loc9_ = int(param3.§_-0Q§ - 1);
             while(_loc9_ >= 1)
             {
-               _loc8_ = §_-I4§(param3.§_-BR§[_loc9_]).penetration;
+               _loc8_ = ContactPoint(param3.§_-BR§[_loc9_]).penetration;
                if(_loc8_ > param3.§_-Ar§)
                {
                   param3.§_-Ar§ = _loc8_;

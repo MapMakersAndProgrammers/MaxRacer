@@ -1,12 +1,12 @@
-package §_-64§
+package alternativa.physics
 {
    import alternativa.math.Matrix3;
    import alternativa.math.Vector3;
    
-   public class §_-OA§
+   public class PhysicsUtils
    {
       
-      public function §_-OA§()
+      public function PhysicsUtils()
       {
          super();
       }

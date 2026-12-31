@@ -1,7 +1,7 @@
 package
 {
    import alternativa.physics.collision.primitives.CollisionRect;
-   import §_-64§.§_-Ad§;
+   import alternativa.physics.PhysicsScene;
    import alternativa.math.Vector3;
    import alternativa.engine3d.controllers.SimpleObjectController;
    import alternativa.physics.collision.types.BoundBox;
@@ -80,7 +80,7 @@ package
       
       private var §_-3z§:§_-FN§;
       
-      private var §_-Em§:§_-Ad§;
+      private var §_-Em§:PhysicsScene;
       
       private var §_-T§:Number;
       
@@ -434,7 +434,7 @@ package
          this.scene.addChild(_loc2_);
          this.§_-43§ = new §_-60§(this.view);
          this.collisionDetector = new §_-DK§();
-         this.§_-Em§ = new §_-Ad§();
+         this.§_-Em§ = new PhysicsScene();
          this.§_-Em§.§_-I8§ = new Vector3(0,0,-100);
          this.§_-Em§.§_-4T§ = true;
          this.§_-Em§.collisionDetector = this.collisionDetector;

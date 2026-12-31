@@ -1,22 +1,22 @@
-package §_-64§
+package alternativa.physics
 {
-   public class §_-F5§
+   public class BodyList
    {
       
-      public var head:§_-3F§;
+      public var head:BodyListItem;
       
-      public var §_-I7§:§_-3F§;
+      public var §_-I7§:BodyListItem;
       
       public var §_-6K§:int;
       
-      public function §_-F5§()
+      public function BodyList()
       {
          super();
       }
       
       public function append(param1:Body) : void
       {
-         var _loc2_:§_-3F§ = §_-3F§.§_-9-§(param1);
+         var _loc2_:BodyListItem = BodyListItem.§_-9-§(param1);
          if(this.head == null)
          {
             this.head = this.§_-I7§ = _loc2_;
@@ -32,7 +32,7 @@ package §_-64§
       
       public function §_-Be§(param1:Body) : Boolean
       {
-         var _loc2_:§_-3F§ = this.§_-5W§(param1);
+         var _loc2_:BodyListItem = this.§_-5W§(param1);
          if(_loc2_ == null)
          {
             return false;
@@ -64,9 +64,9 @@ package §_-64§
          return true;
       }
       
-      public function §_-5W§(param1:Body) : §_-3F§
+      public function §_-5W§(param1:Body) : BodyListItem
       {
-         var _loc2_:§_-3F§ = this.head;
+         var _loc2_:BodyListItem = this.head;
          while(_loc2_ != null && _loc2_.body != param1)
          {
             _loc2_ = _loc2_.next;

@@ -1,6 +1,6 @@
 package §_-DF§
 {
-   import §_-64§.§_-HX§;
+   import alternativa.physics.Contact;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.ICollider;
@@ -13,7 +13,7 @@ package §_-DF§
          super();
       }
       
-      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          return false;
       }

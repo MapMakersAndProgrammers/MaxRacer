@@ -1,8 +1,8 @@
 package §_-DF§
 {
    import alternativa.physics.collision.primitives.CollisionSphere;
-   import §_-64§.§_-HX§;
-   import §_-64§.§_-I4§;
+   import alternativa.physics.Contact;
+   import alternativa.physics.ContactPoint;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
    import alternativa.physics.collision.ICollider;
@@ -19,7 +19,7 @@ package §_-DF§
          super();
       }
       
-      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          var _loc4_:CollisionSphere = null;
          var _loc5_:CollisionSphere = null;
@@ -55,7 +55,7 @@ package §_-DF§
          param3.§_-4c§.y = _loc7_;
          param3.§_-4c§.z = _loc8_;
          param3.§_-0Q§ = 1;
-         var _loc11_:§_-I4§ = param3.§_-BR§[0];
+         var _loc11_:ContactPoint = param3.§_-BR§[0];
          _loc11_.penetration = _loc10_ - _loc9_;
          _loc11_.pos.x = this.p1.x - _loc6_ * _loc4_.r;
          _loc11_.pos.y = this.p1.y - _loc7_ * _loc4_.r;

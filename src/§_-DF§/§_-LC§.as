@@ -2,8 +2,8 @@ package §_-DF§
 {
    import alternativa.physics.collision.primitives.CollisionBox;
    import alternativa.physics.collision.primitives.CollisionTriangle;
-   import §_-64§.§_-HX§;
-   import §_-64§.§_-I4§;
+   import alternativa.physics.Contact;
+   import alternativa.physics.ContactPoint;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
@@ -57,7 +57,7 @@ package §_-DF§
          }
       }
       
-      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          var _loc5_:CollisionBox = null;
          if(!this.haveCollision(param1,param2))
@@ -302,7 +302,7 @@ package §_-DF§
          return _loc6_ + _loc12_ - _loc8_;
       }
       
-      private function §_-4k§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
+      private function §_-4k§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:Contact) : Boolean
       {
          if(param4 == 0)
          {
@@ -311,9 +311,9 @@ package §_-DF§
          return this.§_-Ny§(param1,param2,param3,param4,param5);
       }
       
-      private function §_-8§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:§_-HX§) : Boolean
+      private function §_-8§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:Contact) : Boolean
       {
-         var _loc15_:§_-I4§ = null;
+         var _loc15_:ContactPoint = null;
          var _loc17_:Number = NaN;
          var _loc18_:Number = NaN;
          var _loc19_:Vector3 = null;
@@ -392,10 +392,10 @@ package §_-DF§
          return true;
       }
       
-      private function §_-Ny§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
+      private function §_-Ny§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:Contact) : Boolean
       {
          var _loc12_:Number = NaN;
-         var _loc14_:§_-I4§ = null;
+         var _loc14_:ContactPoint = null;
          var _loc15_:Vector3 = null;
          var _loc16_:Vector3 = null;
          param4--;
@@ -627,7 +627,7 @@ package §_-DF§
          return _loc13_;
       }
       
-      private function §_-NB§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:int, param6:§_-HX§) : Boolean
+      private function §_-NB§(param1:CollisionBox, param2:CollisionTriangle, param3:Vector3, param4:int, param5:int, param6:Contact) : Boolean
       {
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
@@ -753,7 +753,7 @@ package §_-DF§
          var _loc30_:Number = (_loc29_ * _loc23_ - _loc28_) / _loc24_;
          var _loc31_:Number = (_loc29_ - _loc28_ * _loc23_) / _loc24_;
          param6.§_-0Q§ = 1;
-         var _loc32_:§_-I4§ = param6.§_-BR§[0];
+         var _loc32_:ContactPoint = param6.§_-BR§[0];
          _loc32_.penetration = this.§_-II§;
          _loc18_ = _loc32_.pos;
          _loc18_.x = 0.5 * (_loc20_ + this.axis10.x * _loc30_ + _loc14_ + this.axis20.x * _loc31_);

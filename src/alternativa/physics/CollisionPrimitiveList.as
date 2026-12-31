@@ -1,24 +1,24 @@
-package §_-64§
+package alternativa.physics
 {
    import alternativa.physics.collision.CollisionPrimitive;
    
-   public class §_-9X§
+   public class CollisionPrimitiveList
    {
       
-      public var head:§_-Ls§;
+      public var head:CollisionPrimitiveListItem;
       
-      public var §_-I7§:§_-Ls§;
+      public var §_-I7§:CollisionPrimitiveListItem;
       
       public var §_-6K§:int;
       
-      public function §_-9X§()
+      public function CollisionPrimitiveList()
       {
          super();
       }
       
       public function append(param1:CollisionPrimitive) : void
       {
-         var _loc2_:§_-Ls§ = §_-Ls§.§_-9-§(param1);
+         var _loc2_:CollisionPrimitiveListItem = CollisionPrimitiveListItem.§_-9-§(param1);
          if(this.head == null)
          {
             this.head = this.§_-I7§ = _loc2_;
@@ -34,7 +34,7 @@ package §_-64§
       
       public function §_-Be§(param1:CollisionPrimitive) : void
       {
-         var _loc2_:§_-Ls§ = this.§_-5W§(param1);
+         var _loc2_:CollisionPrimitiveListItem = this.§_-5W§(param1);
          if(_loc2_ == null)
          {
             return;
@@ -65,9 +65,9 @@ package §_-64§
          --this.§_-6K§;
       }
       
-      public function §_-5W§(param1:CollisionPrimitive) : §_-Ls§
+      public function §_-5W§(param1:CollisionPrimitive) : CollisionPrimitiveListItem
       {
-         var _loc2_:§_-Ls§ = this.head;
+         var _loc2_:CollisionPrimitiveListItem = this.head;
          while(_loc2_ != null && _loc2_.primitive != param1)
          {
             _loc2_ = _loc2_.next;
@@ -77,7 +77,7 @@ package §_-64§
       
       public function clear() : void
       {
-         var _loc1_:§_-Ls§ = null;
+         var _loc1_:CollisionPrimitiveListItem = null;
          while(this.head != null)
          {
             _loc1_ = this.head;

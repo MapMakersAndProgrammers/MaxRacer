@@ -1,28 +1,28 @@
-package §_-64§
+package alternativa.physics
 {
-   public class §_-3F§
+   public class BodyListItem
    {
       
-      private static var §_-EQ§:§_-3F§;
+      private static var §_-EQ§:BodyListItem;
       
       public var body:Body;
       
-      public var next:§_-3F§;
+      public var next:BodyListItem;
       
-      public var §_-0Y§:§_-3F§;
+      public var §_-0Y§:BodyListItem;
       
-      public function §_-3F§(param1:Body)
+      public function BodyListItem(param1:Body)
       {
          super();
          this.body = param1;
       }
       
-      public static function §_-9-§(param1:Body) : §_-3F§
+      public static function §_-9-§(param1:Body) : BodyListItem
       {
-         var _loc2_:§_-3F§ = null;
+         var _loc2_:BodyListItem = null;
          if(§_-EQ§ == null)
          {
-            _loc2_ = new §_-3F§(param1);
+            _loc2_ = new BodyListItem(param1);
          }
          else
          {
@@ -36,7 +36,7 @@ package §_-64§
       
       public static function §_-C7§() : void
       {
-         var _loc1_:§_-3F§ = §_-EQ§;
+         var _loc1_:BodyListItem = §_-EQ§;
          while(_loc1_ != null)
          {
             §_-EQ§ = _loc1_.next;

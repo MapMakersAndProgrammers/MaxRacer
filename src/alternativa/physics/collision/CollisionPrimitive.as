@@ -1,6 +1,6 @@
 package alternativa.physics.collision
 {
-   import §_-64§.Body;
+   import alternativa.physics.Body;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.types.BoundBox;

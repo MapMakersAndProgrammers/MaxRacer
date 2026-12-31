@@ -2,8 +2,8 @@ package §_-DF§
 {
    import alternativa.physics.collision.primitives.CollisionBox;
    import alternativa.physics.collision.primitives.CollisionRect;
-   import §_-64§.§_-HX§;
-   import §_-64§.§_-I4§;
+   import alternativa.physics.Contact;
+   import alternativa.physics.ContactPoint;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
@@ -49,7 +49,7 @@ package §_-DF§
          }
       }
       
-      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          var _loc5_:CollisionRect = null;
          if(!this.haveCollision(param1,param2))
@@ -162,12 +162,12 @@ package §_-DF§
          return true;
       }
       
-      private function §_-4k§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
+      private function §_-4k§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Contact) : Boolean
       {
          var _loc6_:int = 0;
          var _loc7_:int = 0;
          var _loc8_:Vector3 = null;
-         var _loc9_:§_-I4§ = null;
+         var _loc9_:ContactPoint = null;
          var _loc10_:Matrix4 = null;
          var _loc11_:Matrix4 = null;
          var _loc12_:Vector3 = null;
@@ -417,7 +417,7 @@ package §_-DF§
          return §_-Nw§(param1.y,_loc2_,this.points2,this.points1,this.§_-CV§);
       }
       
-      private function §_-NB§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:int, param6:§_-HX§) : Boolean
+      private function §_-NB§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:int, param6:Contact) : Boolean
       {
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
@@ -533,7 +533,7 @@ package §_-DF§
          var _loc25_:Number = (_loc24_ * _loc10_ - _loc23_) / _loc22_;
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
          param6.§_-0Q§ = 1;
-         var _loc27_:§_-I4§ = param6.§_-BR§[0];
+         var _loc27_:ContactPoint = param6.§_-BR§[0];
          _loc27_.penetration = this.§_-II§;
          var _loc28_:Vector3 = _loc27_.pos;
          _loc28_.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);

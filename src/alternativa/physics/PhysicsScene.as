@@ -1,4 +1,4 @@
-package §_-64§
+package alternativa.physics
 {
    import alternativa.math.Matrix3;
    import alternativa.math.Vector3;
@@ -6,7 +6,7 @@ package §_-64§
    import alternativa.physics.collision.ICollisionDetector;
    import §_-Ob§.§_-If§;
    
-   public class §_-Ad§
+   public class PhysicsScene
    {
       
       private static var §_-JE§:int;
@@ -37,9 +37,9 @@ package §_-64§
       
       public var collisionDetector:ICollisionDetector;
       
-      public var §_-Ef§:§_-F5§ = new §_-F5§();
+      public var §_-Ef§:BodyList = new BodyList();
       
-      public var §_-31§:§_-HX§;
+      public var §_-31§:Contact;
       
       public var §_-Kj§:Vector.<§_-If§> = new Vector.<§_-If§>();
       
@@ -49,21 +49,21 @@ package §_-64§
       
       public var time:int;
       
-      private var §_-EN§:§_-HX§;
+      private var §_-EN§:Contact;
       
       private var §_-Oe§:Vector3 = new Vector3();
       
       private var §_-4§:Vector3 = new Vector3();
       
-      public function §_-Ad§()
+      public function PhysicsScene()
       {
          super();
-         this.§_-31§ = new §_-HX§(0);
-         var _loc1_:§_-HX§ = this.§_-31§;
+         this.§_-31§ = new Contact(0);
+         var _loc1_:Contact = this.§_-31§;
          var _loc2_:int = 1;
          while(_loc2_ < this.§_-7H§)
          {
-            _loc1_.next = new §_-HX§(_loc2_);
+            _loc1_.next = new Contact(_loc2_);
             _loc1_ = _loc1_.next;
             _loc2_++;
          }
@@ -118,7 +118,7 @@ package §_-64§
       private function §_-6m§(param1:Number) : void
       {
          var _loc3_:Body = null;
-         var _loc2_:§_-3F§ = this.§_-Ef§.head;
+         var _loc2_:BodyListItem = this.§_-Ef§.head;
          while(_loc2_ != null)
          {
             _loc3_ = _loc2_.body;
@@ -140,9 +140,9 @@ package §_-64§
          var _loc5_:Body = null;
          var _loc6_:Body = null;
          var _loc7_:int = 0;
-         var _loc8_:§_-I4§ = null;
+         var _loc8_:ContactPoint = null;
          var _loc9_:Vector3 = null;
-         var _loc2_:§_-3F§ = this.§_-Ef§.head;
+         var _loc2_:BodyListItem = this.§_-Ef§.head;
          while(_loc2_ != null)
          {
             _loc4_ = _loc2_.body;
@@ -160,7 +160,7 @@ package §_-64§
             _loc2_ = _loc2_.next;
          }
          this.§_-EN§ = this.collisionDetector.§_-E6§(this.§_-31§);
-         var _loc3_:§_-HX§ = this.§_-31§;
+         var _loc3_:Contact = this.§_-31§;
          while(_loc3_ != this.§_-EN§)
          {
             _loc5_ = _loc3_.body1;
@@ -205,9 +205,9 @@ package §_-64§
          var _loc4_:Body = null;
          var _loc5_:Body = null;
          var _loc6_:int = 0;
-         var _loc7_:§_-I4§ = null;
+         var _loc7_:ContactPoint = null;
          var _loc8_:§_-If§ = null;
-         var _loc2_:§_-HX§ = this.§_-31§;
+         var _loc2_:Contact = this.§_-31§;
          while(_loc2_ != this.§_-EN§)
          {
             _loc4_ = _loc2_.body1;
@@ -275,7 +275,7 @@ package §_-64§
       private function §_-Ht§(param1:Number, param2:Boolean) : void
       {
          var _loc4_:int = 0;
-         var _loc7_:§_-HX§ = null;
+         var _loc7_:Contact = null;
          var _loc8_:§_-If§ = null;
          var _loc3_:int = param2 ? this.§_-MW§ : this.§_-F9§;
          var _loc5_:Boolean = false;
@@ -300,7 +300,7 @@ package §_-64§
          }
       }
       
-      private function §_-1k§(param1:§_-HX§, param2:Boolean, param3:Boolean) : void
+      private function §_-1k§(param1:Contact, param2:Boolean, param3:Boolean) : void
       {
          var _loc7_:* = 0;
          var _loc4_:Body = param1.body1;
@@ -326,7 +326,7 @@ package §_-64§
          }
       }
       
-      private function §_-G7§(param1:int, param2:Body, param3:Body, param4:§_-HX§, param5:Vector3, param6:Boolean) : void
+      private function §_-G7§(param1:int, param2:Body, param3:Body, param4:Contact, param5:Vector3, param6:Boolean) : void
       {
          var _loc18_:Vector3 = null;
          var _loc19_:Matrix3 = null;
@@ -334,7 +334,7 @@ package §_-64§
          var _loc21_:Number = NaN;
          var _loc22_:Number = NaN;
          var _loc25_:Number = NaN;
-         var _loc7_:§_-I4§ = param4.§_-BR§[param1];
+         var _loc7_:ContactPoint = param4.§_-BR§[param1];
          if(!param6)
          {
             _loc7_.§_-Jl§ = true;
@@ -445,7 +445,7 @@ package §_-64§
          }
       }
       
-      private function §_-N9§(param1:Body, param2:Body, param3:§_-I4§, param4:Vector3) : void
+      private function §_-N9§(param1:Body, param2:Body, param3:ContactPoint, param4:Vector3) : void
       {
          var _loc5_:Vector3 = param1.§_-6D§.rotation;
          var _loc6_:Vector3 = param3.r1;
@@ -472,7 +472,7 @@ package §_-64§
       
       private function §_-Ej§(param1:Number) : void
       {
-         var _loc2_:§_-3F§ = this.§_-Ef§.head;
+         var _loc2_:BodyListItem = this.§_-Ef§.head;
          while(_loc2_ != null)
          {
             _loc2_.body.§_-DT§(param1);
@@ -483,7 +483,7 @@ package §_-64§
       private function §_-CP§(param1:Number) : void
       {
          var _loc3_:Body = null;
-         var _loc2_:§_-3F§ = this.§_-Ef§.head;
+         var _loc2_:BodyListItem = this.§_-Ef§.head;
          while(_loc2_ != null)
          {
             _loc3_ = _loc2_.body;
@@ -498,7 +498,7 @@ package §_-64§
       private function §_-LO§() : void
       {
          var _loc2_:Body = null;
-         var _loc1_:§_-3F§ = this.§_-Ef§.head;
+         var _loc1_:BodyListItem = this.§_-Ef§.head;
          while(_loc1_ != null)
          {
             _loc2_ = _loc1_.body;

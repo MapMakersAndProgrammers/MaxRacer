@@ -1,30 +1,30 @@
-package §_-64§
+package alternativa.physics
 {
    import alternativa.physics.collision.CollisionPrimitive;
    
-   public class §_-Ls§
+   public class CollisionPrimitiveListItem
    {
       
-      private static var §_-EQ§:§_-Ls§;
+      private static var §_-EQ§:CollisionPrimitiveListItem;
       
       public var primitive:CollisionPrimitive;
       
-      public var next:§_-Ls§;
+      public var next:CollisionPrimitiveListItem;
       
-      public var §_-0Y§:§_-Ls§;
+      public var §_-0Y§:CollisionPrimitiveListItem;
       
-      public function §_-Ls§(param1:CollisionPrimitive)
+      public function CollisionPrimitiveListItem(param1:CollisionPrimitive)
       {
          super();
          this.primitive = param1;
       }
       
-      public static function §_-9-§(param1:CollisionPrimitive) : §_-Ls§
+      public static function §_-9-§(param1:CollisionPrimitive) : CollisionPrimitiveListItem
       {
-         var _loc2_:§_-Ls§ = null;
+         var _loc2_:CollisionPrimitiveListItem = null;
          if(§_-EQ§ == null)
          {
-            _loc2_ = new §_-Ls§(param1);
+            _loc2_ = new CollisionPrimitiveListItem(param1);
          }
          else
          {
@@ -38,7 +38,7 @@ package §_-64§
       
       public static function §_-C7§() : void
       {
-         var _loc1_:§_-Ls§ = §_-EQ§;
+         var _loc1_:CollisionPrimitiveListItem = §_-EQ§;
          while(_loc1_ != null)
          {
             §_-EQ§ = _loc1_.next;

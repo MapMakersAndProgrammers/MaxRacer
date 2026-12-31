@@ -1,7 +1,7 @@
 package alternativa.physics.collision
 {
-   import §_-64§.Body;
-   import §_-64§.§_-HX§;
+   import alternativa.physics.Body;
+   import alternativa.physics.Contact;
    import alternativa.math.Vector3;
    import §_-DF§.§_-6b§;
    import §_-DF§.§_-E9§;
@@ -61,12 +61,12 @@ package alternativa.physics.collision
          this.§_-r§.§_-5U§(param1);
       }
       
-      public function §_-E6§(param1:§_-HX§) : §_-HX§
+      public function §_-E6§(param1:Contact) : Contact
       {
          return param1;
       }
       
-      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          if((param1.§_-5J§ & param2.§_-5J§) == 0)
          {
@@ -191,7 +191,7 @@ package alternativa.physics.collision
          this.§_-3b§[param1 <= param2 ? param1 << 16 | param2 : param2 << 16 | param1] = param3;
       }
       
-      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:§_-HX§) : §_-HX§
+      private function §_-L3§(param1:CollisionKdNode, param2:CollisionPrimitive, param3:Contact) : Contact
       {
          return null;
       }

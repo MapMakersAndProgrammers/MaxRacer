@@ -1,8 +1,8 @@
 package classes
 {
    import alternativa.physics.collision.primitives.CollisionBox;
-   import §_-64§.Body;
-   import §_-64§.§_-OA§;
+   import alternativa.physics.Body;
+   import alternativa.physics.PhysicsUtils;
    import alternativa.math.Matrix3;
    import alternativa.math.Matrix4;
    import alternativa.math.Quaternion;
@@ -201,7 +201,7 @@ package classes
          this.§_-2E§.geometry = new Geometry();
          this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
          this.§_-2E§.z = -4;
-         §_-OA§.§_-Lk§(param4,§_-Eg§,§_-NO§);
+         PhysicsUtils.§_-Lk§(param4,§_-Eg§,§_-NO§);
          §_-Kc§(new CollisionBox(§_-Eg§,1));
          §_-Kc§(new CollisionBox(new Vector3(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
          this.§_-0K§ = new §_-Lv§(this,new Vector3(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);

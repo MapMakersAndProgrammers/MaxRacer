@@ -1,13 +1,13 @@
-package §_-64§
+package alternativa.physics
 {
-   public class §_-8q§
+   public class BodyMaterial
    {
       
       public var §_-8w§:Number = 0;
       
       public var friction:Number = 0.3;
       
-      public function §_-8q§()
+      public function BodyMaterial()
       {
          super();
       }

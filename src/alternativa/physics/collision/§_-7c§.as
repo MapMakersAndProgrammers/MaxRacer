@@ -1,6 +1,6 @@
 package alternativa.physics.collision
 {
-   import §_-64§.Body;
+   import alternativa.physics.Body;
    
    public interface §_-7c§
    {

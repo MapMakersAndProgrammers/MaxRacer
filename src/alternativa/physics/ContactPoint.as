@@ -1,8 +1,8 @@
-package §_-64§
+package alternativa.physics
 {
    import alternativa.math.Vector3;
    
-   public class §_-I4§
+   public class ContactPoint
    {
       
       public var pos:Vector3 = new Vector3();
@@ -31,12 +31,12 @@ package §_-64§
       
       public var §_-Jl§:Boolean;
       
-      public function §_-I4§()
+      public function ContactPoint()
       {
          super();
       }
       
-      public function copyFrom(param1:§_-I4§) : void
+      public function copyFrom(param1:ContactPoint) : void
       {
          this.pos.copy(param1.pos);
          this.penetration = param1.penetration;

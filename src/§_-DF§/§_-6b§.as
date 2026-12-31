@@ -1,8 +1,8 @@
 package §_-DF§
 {
    import alternativa.physics.collision.primitives.CollisionBox;
-   import §_-64§.§_-HX§;
-   import §_-64§.§_-I4§;
+   import alternativa.physics.Contact;
+   import alternativa.physics.ContactPoint;
    import alternativa.math.Matrix4;
    import alternativa.math.Vector3;
    import alternativa.physics.collision.CollisionPrimitive;
@@ -36,7 +36,7 @@ package §_-DF§
       
       private var points2:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
-      private var §_-z§:Vector.<§_-I4§> = new Vector.<§_-I4§>(8,true);
+      private var §_-z§:Vector.<ContactPoint> = new Vector.<ContactPoint>(8,true);
       
       private var §_-0Q§:int;
       
@@ -46,14 +46,14 @@ package §_-DF§
          var _loc1_:int = 0;
          while(_loc1_ < 8)
          {
-            this.§_-z§[_loc1_] = new §_-I4§();
+            this.§_-z§[_loc1_] = new ContactPoint();
             this.points1[_loc1_] = new Vector3();
             this.points2[_loc1_] = new Vector3();
             _loc1_++;
          }
       }
       
-      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:§_-HX§) : Boolean
+      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
       {
          var _loc4_:CollisionBox = null;
          var _loc5_:CollisionBox = null;
@@ -191,7 +191,7 @@ package §_-DF§
          return true;
       }
       
-      private function §_-4k§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:§_-HX§) : Boolean
+      private function §_-4k§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:Contact) : Boolean
       {
          var _loc8_:Matrix4 = null;
          var _loc9_:Vector3 = null;
@@ -201,7 +201,7 @@ package §_-DF§
          var _loc20_:Number = NaN;
          var _loc21_:Number = NaN;
          var _loc22_:Vector3 = null;
-         var _loc23_:§_-I4§ = null;
+         var _loc23_:ContactPoint = null;
          var _loc24_:Vector3 = null;
          var _loc25_:Vector3 = null;
          var _loc6_:Boolean = false;
@@ -307,8 +307,8 @@ package §_-DF§
       {
          var _loc1_:int = 0;
          var _loc2_:int = 0;
-         var _loc3_:§_-I4§ = null;
-         var _loc4_:§_-I4§ = null;
+         var _loc3_:ContactPoint = null;
+         var _loc4_:ContactPoint = null;
          var _loc5_:Number = NaN;
          var _loc6_:Vector3 = null;
          var _loc7_:Vector3 = null;
@@ -320,11 +320,11 @@ package §_-DF§
          while(this.§_-0Q§ > 4)
          {
             _loc5_ = 10000000000;
-            _loc6_ = (this.§_-z§[int(this.§_-0Q§ - 1)] as §_-I4§).pos;
+            _loc6_ = (this.§_-z§[int(this.§_-0Q§ - 1)] as ContactPoint).pos;
             _loc1_ = 0;
             while(_loc1_ < this.§_-0Q§)
             {
-               _loc7_ = (this.§_-z§[_loc1_] as §_-I4§).pos;
+               _loc7_ = (this.§_-z§[_loc1_] as ContactPoint).pos;
                _loc9_ = _loc7_.x - _loc6_.x;
                _loc10_ = _loc7_.y - _loc6_.y;
                _loc11_ = _loc7_.z - _loc6_.z;
@@ -454,7 +454,7 @@ package §_-DF§
          }
       }
       
-      private function §_-NB§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:int, param6:§_-HX§) : void
+      private function §_-NB§(param1:CollisionBox, param2:CollisionBox, param3:Vector3, param4:int, param5:int, param6:Contact) : void
       {
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
@@ -555,7 +555,7 @@ package §_-DF§
          var _loc25_:Number = (_loc24_ * _loc10_ - _loc23_) / _loc22_;
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
          param6.§_-0Q§ = 1;
-         var _loc27_:§_-I4§ = param6.§_-BR§[0];
+         var _loc27_:ContactPoint = param6.§_-BR§[0];
          var _loc28_:Vector3 = _loc27_.pos;
          _loc27_.pos.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);
          _loc27_.pos.y = 0.5 * (_loc20_ + this.axis10.y * _loc25_ + _loc17_ + this.axis20.y * _loc26_);

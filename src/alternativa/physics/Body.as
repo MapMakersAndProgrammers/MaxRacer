@@ -1,4 +1,4 @@
-package §_-64§
+package alternativa.physics
 {
    import alternativa.math.Matrix3;
    import alternativa.math.Matrix4;
@@ -25,7 +25,7 @@ package §_-64§
       
       public var name:String;
       
-      public var §_-5t§:§_-Ad§;
+      public var §_-5t§:PhysicsScene;
       
       public var §_-HJ§:Boolean = true;
       
@@ -41,15 +41,15 @@ package §_-64§
       
       public var §_-Eo§:IBodyCollisionFilter;
       
-      public var §_-6D§:§_-6M§ = new §_-6M§();
+      public var §_-6D§:BodyState = new BodyState();
       
-      public var §_-82§:§_-6M§ = new §_-6M§();
+      public var §_-82§:BodyState = new BodyState();
       
       public var §_-Kk§:Vector3 = new Vector3();
       
       public var §_-A7§:Vector3 = new Vector3();
       
-      public var material:§_-8q§ = new §_-8q§();
+      public var material:BodyMaterial = new BodyMaterial();
       
       public var §_-Fq§:Number = 1;
       
@@ -61,11 +61,11 @@ package §_-64§
       
       public const §_-7H§:int = 20;
       
-      public var §_-31§:Vector.<§_-HX§> = new Vector.<§_-HX§>(this.§_-7H§);
+      public var §_-31§:Vector.<Contact> = new Vector.<Contact>(this.§_-7H§);
       
       public var §_-F0§:int;
       
-      public var §_-2o§:§_-9X§;
+      public var §_-2o§:CollisionPrimitiveList;
       
       public var §_-4x§:Vector3 = new Vector3();
       
@@ -86,7 +86,7 @@ package §_-64§
          }
          if(this.§_-2o§ == null)
          {
-            this.§_-2o§ = new §_-9X§();
+            this.§_-2o§ = new CollisionPrimitiveList();
          }
          this.§_-2o§.append(param1);
          param1.§_-Ca§(this,param2);
@@ -288,7 +288,7 @@ package §_-64§
       
       public function §_-AI§() : void
       {
-         var _loc1_:§_-Ls§ = null;
+         var _loc1_:CollisionPrimitiveListItem = null;
          var _loc2_:CollisionPrimitive = null;
          this.§_-6D§.orientation.toMatrix3(this.§_-K-§);
          this.§_-MP§.copy(this.§_-NO§).append(this.§_-K-§).§_-L8§(this.§_-K-§);
