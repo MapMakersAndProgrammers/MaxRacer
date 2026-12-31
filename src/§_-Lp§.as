@@ -363,8 +363,8 @@ package
          {
             if(_loc1_ != this.§_-LG§)
             {
-               _loc1_.§_-AI§();
-               if(this.collisionDetector.§_-2J§(_loc1_.§_-2o§.head.primitive,this.§_-LG§.§_-2o§.head.primitive))
+               _loc1_.calcDerivedData();
+               if(this.collisionDetector.§_-2J§(_loc1_.collisionPrimitives.head.primitive,this.§_-LG§.collisionPrimitives.head.primitive))
                {
                   return false;
                }
@@ -401,11 +401,11 @@ package
          var _loc5_:§_-Bo§ = new §_-Bo§(this.view,param1,param3,1000,20000);
          _loc5_.§_-KK§ = param2;
          _loc5_.setPositionXYZ(param4.x,param4.y,param4.z);
-         _loc5_.§_-6D§.orientation.setFromEulerAnglesXYZ(0,0,param4.w);
-         _loc5_.§_-NS§();
+         _loc5_.state.orientation.setFromEulerAnglesXYZ(0,0,param4.w);
+         _loc5_.saveState();
          this.scene.addChild(_loc5_.skin);
          this.scene.addChild(_loc5_.§_-2E§);
-         this.§_-Em§.§_-Fk§(_loc5_);
+         this.§_-Em§.addBody(_loc5_);
          this.collisionDetector.§_-H8§(_loc5_);
          this.§_-15§[param2] = _loc5_;
          _loc5_.§_-Fl§();
@@ -435,14 +435,14 @@ package
          this.§_-43§ = new §_-60§(this.view);
          this.collisionDetector = new §_-DK§();
          this.§_-Em§ = new PhysicsScene();
-         this.§_-Em§.§_-I8§ = new Vector3(0,0,-100);
-         this.§_-Em§.§_-4T§ = true;
+         this.§_-Em§.gravity = new Vector3(0,0,-100);
+         this.§_-Em§.usePrediction = true;
          this.§_-Em§.collisionDetector = this.collisionDetector;
-         this.§_-Em§.§_-M0§ = 2;
+         this.§_-Em§.maxPenResolutionSpeed = 2;
          var _loc3_:BoundBox = new BoundBox();
          _loc3_.§_-t§(-10000,-10000,-10000,10000,10000,10000);
-         this.§_-3z§.§_-2o§.push(new CollisionRect(new Vector3(3000,3000,0),1));
-         this.collisionDetector.§extends§(this.§_-3z§.§_-2o§,_loc3_);
+         this.§_-3z§.collisionPrimitives.push(new CollisionRect(new Vector3(3000,3000,0),1));
+         this.collisionDetector.§extends§(this.§_-3z§.collisionPrimitives,_loc3_);
          if(this.§_-EG§)
          {
             this.§_-LG§ = this.§_-2Z§(11535872,"main",false,new Vector3D(0,0,5,0));
@@ -517,7 +517,7 @@ package
          }
          this.scene.removeChild(_loc2_.skin);
          this.scene.removeChild(_loc2_.§_-2E§);
-         this.§_-Em§.§_-3x§(_loc2_);
+         this.§_-Em§.removeBody(_loc2_);
          this.collisionDetector.§_-6J§(_loc2_);
          if(_loc2_ == this.§_-LG§)
          {

@@ -24,13 +24,13 @@ package alternativa.engine3d.core
       
       alternativa3d var offset:Number;
       
-      public var §_-4c§:Vector3D;
+      public var normal:Vector3D;
       
       alternativa3d var value:Vertex;
       
       alternativa3d var next:Vertex;
       
-      public var §_-4§:Number = 0;
+      public var _v:Number = 0;
       
       public var §_-JQ§:Number = 0;
       
@@ -97,7 +97,7 @@ package alternativa.engine3d.core
       
       public function set v(param1:Number) : void
       {
-         this.§_-4§ = param1;
+         this._v = param1;
          this.geometry.reset();
       }
       
@@ -154,7 +154,7 @@ package alternativa.engine3d.core
          _loc1_.§with§ = this.§with§;
          _loc1_.§_-Di§ = this.§_-Di§;
          _loc1_.§_-Br§ = this.§_-Br§;
-         _loc1_.§_-4§ = this.§_-4§;
+         _loc1_._v = this._v;
          if(this.§_-H0§ != null)
          {
             _loc3_ = int(this.§_-H0§.length);
@@ -191,7 +191,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      alternativa3d function §_-9-§() : Vertex
+      alternativa3d function create() : Vertex
       {
          var _loc1_:Vertex = null;
          if(alternativa3d::§_-Cr§ != null)
@@ -206,7 +206,7 @@ package alternativa.engine3d.core
       
       public function get v() : Number
       {
-         return this.§_-4§;
+         return this._v;
       }
       
       public function set §_-71§(param1:Number) : void

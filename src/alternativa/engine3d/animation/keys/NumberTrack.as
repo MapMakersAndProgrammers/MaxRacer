@@ -55,7 +55,7 @@ package alternativa.engine3d.animation.keys
          {
             if(_loc5_ != null)
             {
-               §_-8d§.final(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
+               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
                param3.§_-H2§(this.§_-1W§,§_-8d§.§_-L7§,param2);
             }
             else
@@ -85,7 +85,7 @@ package alternativa.engine3d.animation.keys
       
       override alternativa3d function interpolateKeyFrame(param1:Keyframe, param2:Keyframe, param3:Keyframe, param4:Number) : void
       {
-         NumberKey(param1).final(NumberKey(param2),NumberKey(param3),param4);
+         NumberKey(param1).interpolate(NumberKey(param2),NumberKey(param3),param4);
       }
    }
 }

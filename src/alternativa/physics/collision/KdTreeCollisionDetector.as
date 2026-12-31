@@ -76,18 +76,18 @@ package alternativa.physics.collision
          {
             return false;
          }
-         if(!param1.§_-H7§.§_-Bh§(param2.§_-H7§,0.01))
+         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
          {
             return false;
          }
          var _loc4_:ICollider = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
          if(_loc4_ != null && _loc4_.getContact(param1,param2,param3))
          {
-            if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
+            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.§_-Ix§(param2))
             {
                return false;
             }
-            if(param2.§_-Eo§ != null && !param2.§_-Eo§.§_-Ix§(param1))
+            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.§_-Ix§(param1))
             {
                return false;
             }
@@ -106,18 +106,18 @@ package alternativa.physics.collision
          {
             return false;
          }
-         if(!param1.§_-H7§.§_-Bh§(param2.§_-H7§,0.01))
+         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
          {
             return false;
          }
          var _loc3_:ICollider = this.§_-3b§[param1.type <= param2.type ? param1.type << 16 | param2.type : param2.type << 16 | param1.type] as ICollider;
          if(_loc3_ != null && _loc3_.haveCollision(param1,param2))
          {
-            if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
+            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.§_-Ix§(param2))
             {
                return false;
             }
-            if(param2.§_-Eo§ != null && !param2.§_-Eo§.§_-Ix§(param1))
+            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.§_-Ix§(param1))
             {
                return false;
             }
@@ -242,7 +242,7 @@ package alternativa.physics.collision
             _loc12_ = this.§_-Ki§[_loc11_];
             if((_loc12_.§_-5J§ & param3) != 0)
             {
-               _loc13_ = _loc12_.§_-H7§;
+               _loc13_ = _loc12_.aabb;
                if(!(§_-Hs§.maxX < _loc13_.minX || §_-Hs§.minX > _loc13_.maxX || §_-Hs§.maxY < _loc13_.minY || §_-Hs§.minY > _loc13_.maxY || §_-Hs§.maxZ < _loc13_.minZ || §_-Hs§.minZ > _loc13_.maxZ))
                {
                   if(!(param5 != null && _loc12_.body != null && !param5.considerBody(_loc12_.body)))
@@ -252,9 +252,9 @@ package alternativa.physics.collision
                      {
                         _loc10_ = _loc14_;
                         param6.primitive = _loc12_;
-                        param6.§_-4c§.x = this.§_-88§.x;
-                        param6.§_-4c§.y = this.§_-88§.y;
-                        param6.§_-4c§.z = this.§_-88§.z;
+                        param6.normal.x = this.§_-88§.x;
+                        param6.normal.y = this.§_-88§.y;
+                        param6.normal.z = this.§_-88§.z;
                      }
                   }
                }
@@ -432,9 +432,9 @@ package alternativa.physics.collision
                   {
                      _loc9_ = _loc12_;
                      param7.primitive = _loc11_;
-                     param7.§_-4c§.x = this.§_-88§.x;
-                     param7.§_-4c§.y = this.§_-88§.y;
-                     param7.§_-4c§.z = this.§_-88§.z;
+                     param7.normal.x = this.§_-88§.x;
+                     param7.normal.y = this.§_-88§.y;
+                     param7.normal.z = this.§_-88§.z;
                   }
                }
             }

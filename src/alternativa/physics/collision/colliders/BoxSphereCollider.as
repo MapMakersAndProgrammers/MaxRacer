@@ -91,11 +91,11 @@ package alternativa.physics.collision.colliders
          }
          param3.body1 = _loc4_.body;
          param3.body2 = _loc5_.body;
-         param3.§_-4c§.copy(this.§_-Cn§).transform4(_loc5_.transform).subtract(this.§_-2r§).normalize().reverse();
-         param3.§_-0Q§ = 1;
-         var _loc11_:ContactPoint = param3.§_-BR§[0];
+         param3.normal.copy(this.§_-Cn§).transform4(_loc5_.transform).subtract(this.§_-2r§).normalize().reverse();
+         param3.pcount = 1;
+         var _loc11_:ContactPoint = param3.points[0];
          _loc11_.penetration = _loc4_.r - Math.sqrt(_loc10_);
-         _loc11_.pos.copy(param3.§_-4c§).scale(-_loc4_.r).add(this.§_-2r§);
+         _loc11_.pos.copy(param3.normal).scale(-_loc4_.r).add(this.§_-2r§);
          _loc11_.r1.diff(_loc11_.pos,this.§_-2r§);
          _loc11_.r2.diff(_loc11_.pos,this.§_-JT§);
          return true;

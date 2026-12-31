@@ -5,9 +5,9 @@ package alternativa.physics.constraints
    public class Constraint
    {
       
-      public var §_-Jl§:Boolean;
+      public var satisfied:Boolean;
       
-      public var §_-5t§:PhysicsScene;
+      public var world:PhysicsScene;
       
       public function Constraint()
       {

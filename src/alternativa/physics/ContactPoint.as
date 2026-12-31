@@ -13,11 +13,11 @@ package alternativa.physics
       
       public var feature2:int;
       
-      public var §_-7s§:Number;
+      public var normalVel:Number;
       
-      public var §_-9G§:Number;
+      public var minSepVel:Number;
       
-      public var §_-9d§:Number;
+      public var velByUnitImpulseN:Number;
       
       public var angularInertia1:Number;
       
@@ -27,9 +27,9 @@ package alternativa.physics
       
       public var r2:Vector3 = new Vector3();
       
-      public var §_-2K§:Number;
+      public var accumImpulseN:Number;
       
-      public var §_-Jl§:Boolean;
+      public var satisfied:Boolean;
       
       public function ContactPoint()
       {

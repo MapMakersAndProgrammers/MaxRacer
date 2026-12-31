@@ -264,7 +264,7 @@ package alternativa.engine3d.animation
       public function §_-6z§(param1:TransformKey, param2:Number) : void
       {
          this.§_-5V§ += param2;
-         this.transform.final(this.transform,param1,param2 / this.§_-5V§);
+         this.transform.interpolate(this.transform,param1,param2 / this.§_-5V§);
       }
    }
 }

@@ -30,7 +30,7 @@ package alternativa.engine3d.core
          super();
       }
       
-      alternativa3d static function §_-9-§() : Face
+      alternativa3d static function create() : Face
       {
          var _loc1_:Face = null;
          if(alternativa3d::§_-Cr§ != null)
@@ -43,7 +43,7 @@ package alternativa.engine3d.core
          return new Face();
       }
       
-      alternativa3d function §_-9-§() : Face
+      alternativa3d function create() : Face
       {
          var _loc1_:Face = null;
          if(alternativa3d::§_-Cr§ != null)
@@ -56,7 +56,7 @@ package alternativa.engine3d.core
          return new Face();
       }
       
-      public function get §_-4c§() : Vector3D
+      public function get normal() : Vector3D
       {
          var _loc1_:Wrapper = this.§_-NT§;
          var _loc2_:Vertex = _loc1_.§_-CC§;
@@ -202,7 +202,7 @@ package alternativa.engine3d.core
          var _loc32_:Vector3D = null;
          if(this.§_-Kv§ != this.§_-Kv§)
          {
-            _loc32_ = this.§_-4c§;
+            _loc32_ = this.normal;
             this.§_-Kv§ = _loc32_.x;
             this.§_-Gn§ = _loc32_.y;
             this.§_-Go§ = _loc32_.z;

@@ -10,7 +10,7 @@ package alternativa.physics.collision.types
       
       public var pos:Vector3 = new Vector3();
       
-      public var §_-4c§:Vector3 = new Vector3();
+      public var normal:Vector3 = new Vector3();
       
       public var t:Number = 0;
       
@@ -23,7 +23,7 @@ package alternativa.physics.collision.types
       {
          this.primitive = param1.primitive;
          this.pos.copy(param1.pos);
-         this.§_-4c§.copy(param1.§_-4c§);
+         this.normal.copy(param1.normal);
          this.t = param1.t;
       }
    }

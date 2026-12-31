@@ -327,12 +327,12 @@ package alternativa.engine3d.core
                {
                   _loc8_ = param2[_loc6_];
                   _loc7_.§_-Br§ = _loc8_.x;
-                  _loc7_.§_-4§ = _loc8_.y;
+                  _loc7_._v = _loc8_.y;
                }
                else
                {
                   _loc7_.§_-Br§ = 0;
-                  _loc7_.§_-4§ = 0;
+                  _loc7_._v = 0;
                }
                _loc6_++;
             }
@@ -438,7 +438,7 @@ package alternativa.engine3d.core
             while(_loc5_ < _loc3_)
             {
                _loc6_ = _loc2_[_loc5_];
-               _loc4_[_loc5_] = new Point(_loc6_.§_-Br§,_loc6_.§_-4§);
+               _loc4_[_loc5_] = new Point(_loc6_.§_-Br§,_loc6_._v);
                _loc5_++;
             }
             return _loc4_;
@@ -684,12 +684,12 @@ package alternativa.engine3d.core
             _loc23_ = _loc20_.§with§ - _loc19_.§with§;
             _loc24_ = _loc20_.§_-Di§ - _loc19_.§_-Di§;
             _loc25_ = _loc20_.§_-Br§ - _loc19_.§_-Br§;
-            _loc26_ = _loc20_.§_-4§ - _loc19_.§_-4§;
+            _loc26_ = _loc20_._v - _loc19_._v;
             _loc27_ = _loc21_.§_-JQ§ - _loc19_.§_-JQ§;
             _loc28_ = _loc21_.§with§ - _loc19_.§with§;
             _loc29_ = _loc21_.§_-Di§ - _loc19_.§_-Di§;
             _loc30_ = _loc21_.§_-Br§ - _loc19_.§_-Br§;
-            _loc31_ = _loc21_.§_-4§ - _loc19_.§_-4§;
+            _loc31_ = _loc21_._v - _loc19_._v;
             _loc32_ = _loc9_.§_-Kv§;
             _loc33_ = _loc9_.§_-Gn§;
             _loc34_ = _loc9_.§_-Go§;
@@ -709,7 +709,7 @@ package alternativa.engine3d.core
             _loc57_ = _loc26_ * _loc45_ + _loc31_ * _loc49_;
             _loc58_ = _loc26_ * _loc46_ + _loc31_ * _loc50_;
             _loc59_ = _loc26_ * _loc47_ + _loc31_ * _loc51_;
-            _loc60_ = _loc26_ * _loc48_ + _loc31_ * _loc52_ + _loc19_.§_-4§;
+            _loc60_ = _loc26_ * _loc48_ + _loc31_ * _loc52_ + _loc19_._v;
             for(_loc7_ in _loc42_)
             {
                delete _loc42_[_loc7_];
@@ -744,7 +744,7 @@ package alternativa.engine3d.core
                      {
                         _loc18_ = _loc13_.§_-CC§;
                         _loc61_ = _loc53_ * _loc18_.§_-JQ§ + _loc54_ * _loc18_.§with§ + _loc55_ * _loc18_.§_-Di§ + _loc56_ - _loc18_.§_-Br§;
-                        _loc62_ = _loc57_ * _loc18_.§_-JQ§ + _loc58_ * _loc18_.§with§ + _loc59_ * _loc18_.§_-Di§ + _loc60_ - _loc18_.§_-4§;
+                        _loc62_ = _loc57_ * _loc18_.§_-JQ§ + _loc58_ * _loc18_.§with§ + _loc59_ * _loc18_.§_-Di§ + _loc60_ - _loc18_._v;
                         if(_loc61_ > param2 || _loc61_ < -param2 || _loc62_ > param2 || _loc62_ < -param2)
                         {
                            break;
@@ -1035,7 +1035,7 @@ package alternativa.engine3d.core
          _loc7_.§with§ = param2;
          _loc7_.§_-Di§ = param3;
          _loc7_.§_-Br§ = param4;
-         _loc7_.§_-4§ = param5;
+         _loc7_._v = param5;
          this._vertices[param6] = _loc7_;
          this.reset();
          return _loc7_;
@@ -1250,7 +1250,7 @@ package alternativa.engine3d.core
             _loc25_ /= _loc29_;
             _loc26_ /= _loc29_;
             _loc27_ /= _loc29_;
-            _loc30_ = _loc2_.§_-4c§;
+            _loc30_ = _loc2_.normal;
             _loc31_ = _loc2_.§_-NT§;
             while(_loc31_ != null)
             {
@@ -1357,7 +1357,7 @@ package alternativa.engine3d.core
             _loc12_[int(_loc14_++)] = _loc11_.§with§;
             _loc12_[int(_loc14_++)] = _loc11_.§_-Di§;
             _loc12_[int(_loc14_++)] = _loc11_.§_-Br§;
-            _loc12_[int(_loc14_++)] = _loc11_.§_-4§;
+            _loc12_[int(_loc14_++)] = _loc11_._v;
             if(this.§_-AR§)
             {
                if(_loc11_.§_-75§ == null)
@@ -1377,7 +1377,7 @@ package alternativa.engine3d.core
             }
             if(this.§_-Bd§)
             {
-               if(_loc11_.§_-4c§ == null)
+               if(_loc11_.normal == null)
                {
                   _loc12_[int(_loc14_++)] = 0;
                   _loc12_[int(_loc14_++)] = 0;
@@ -1385,9 +1385,9 @@ package alternativa.engine3d.core
                }
                else
                {
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-4c§.x;
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-4c§.y;
-                  _loc12_[int(_loc14_++)] = _loc11_.§_-4c§.z;
+                  _loc12_[int(_loc14_++)] = _loc11_.normal.x;
+                  _loc12_[int(_loc14_++)] = _loc11_.normal.y;
+                  _loc12_[int(_loc14_++)] = _loc11_.normal.z;
                }
             }
             _loc17_ = 0;
@@ -1747,7 +1747,7 @@ package alternativa.engine3d.core
                _loc3_.§_-1u§ = null;
                _loc3_.§_-5F§ = null;
             }
-            _loc3_.§_-4c§ = new Vector3D(_loc15_,_loc16_,_loc17_);
+            _loc3_.normal = new Vector3D(_loc15_,_loc16_,_loc17_);
             _loc3_.§_-75§ = new Vector3D(_loc20_ / _loc23_,_loc21_ / _loc23_,_loc22_ / _loc23_,_loc27_);
          }
          if(param1)
@@ -1758,9 +1758,9 @@ package alternativa.engine3d.core
                _loc3_ = _loc6_[_loc28_];
                if(_loc3_.value != null)
                {
-                  if(_loc3_.value.§_-4c§ != null)
+                  if(_loc3_.value.normal != null)
                   {
-                     _loc3_.§_-4c§ = _loc3_.value.§_-4c§.clone();
+                     _loc3_.normal = _loc3_.value.normal.clone();
                   }
                   if(_loc3_.value.§_-75§ != null)
                   {
@@ -2226,7 +2226,7 @@ package alternativa.engine3d.core
             {
                _loc15_.§_-Br§ = param2[_loc7_];
                _loc7_++;
-               _loc15_.§_-4§ = param2[_loc7_];
+               _loc15_._v = param2[_loc7_];
                _loc7_++;
             }
             _loc15_.geometry = this;
@@ -2329,7 +2329,7 @@ package alternativa.engine3d.core
                while(_loc8_ < param3)
                {
                   _loc10_ = param1[_loc8_];
-                  _loc10_.offset = _loc10_.§_-4§;
+                  _loc10_.offset = _loc10_._v;
                   _loc8_++;
                }
                _loc11_ = param6;

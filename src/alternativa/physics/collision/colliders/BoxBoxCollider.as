@@ -38,7 +38,7 @@ package alternativa.physics.collision.colliders
       
       private var §_-z§:Vector.<ContactPoint> = new Vector.<ContactPoint>(8,true);
       
-      private var §_-0Q§:int;
+      private var pcount:int;
       
       public function BoxBoxCollider()
       {
@@ -218,7 +218,7 @@ package alternativa.physics.collision.colliders
          }
          var _loc7_:Matrix4 = param1.transform;
          _loc8_ = param2.transform;
-         _loc9_ = param5.§_-4c§;
+         _loc9_ = param5.normal;
          _loc7_.getAxis(param4,_loc9_);
          var _loc10_:Boolean = _loc9_.x * param3.x + _loc9_.y * param3.y + _loc9_.z * param3.z > 0;
          var _loc11_:int = 1 << (param4 << 1);
@@ -257,7 +257,7 @@ package alternativa.physics.collision.colliders
          _loc8_.transformPointsN(this.points1,this.points2,4);
          _loc7_.transformPointsTransposedN(this.points2,this.points1,4);
          var _loc16_:int = this.§_-5j§(param1.§_-3D§,param4);
-         this.§_-0Q§ = 0;
+         this.pcount = 0;
          var _loc18_:int = 0;
          while(_loc18_ < _loc16_)
          {
@@ -265,7 +265,7 @@ package alternativa.physics.collision.colliders
             _loc17_ = this.§_-9Y§(param1.§_-3D§,_loc22_,param4,_loc10_);
             if(_loc17_ > -this.§_-CV§)
             {
-               _loc23_ = this.§_-z§[this.§_-0Q§++];
+               _loc23_ = this.§_-z§[this.pcount++];
                _loc24_ = _loc23_.pos;
                _loc24_.x = _loc7_.a * _loc22_.x + _loc7_.b * _loc22_.y + _loc7_.c * _loc22_.z + _loc7_.d;
                _loc24_.y = _loc7_.e * _loc22_.x + _loc7_.f * _loc22_.y + _loc7_.g * _loc22_.z + _loc7_.h;
@@ -288,18 +288,18 @@ package alternativa.physics.collision.colliders
             _loc9_.y = -_loc9_.y;
             _loc9_.z = -_loc9_.z;
          }
-         if(this.§_-0Q§ > 4)
+         if(this.pcount > 4)
          {
             this.§_-C2§();
          }
          _loc18_ = 0;
-         while(_loc18_ < this.§_-0Q§)
+         while(_loc18_ < this.pcount)
          {
-            _loc23_ = param5.§_-BR§[_loc18_];
+            _loc23_ = param5.points[_loc18_];
             _loc23_.copyFrom(this.§_-z§[_loc18_]);
             _loc18_++;
          }
-         param5.§_-0Q§ = this.§_-0Q§;
+         param5.pcount = this.pcount;
          return true;
       }
       
@@ -317,12 +317,12 @@ package alternativa.physics.collision.colliders
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
-         while(this.§_-0Q§ > 4)
+         while(this.pcount > 4)
          {
             _loc5_ = 10000000000;
-            _loc6_ = (this.§_-z§[int(this.§_-0Q§ - 1)] as ContactPoint).pos;
+            _loc6_ = (this.§_-z§[int(this.pcount - 1)] as ContactPoint).pos;
             _loc1_ = 0;
-            while(_loc1_ < this.§_-0Q§)
+            while(_loc1_ < this.pcount)
             {
                _loc7_ = (this.§_-z§[_loc1_] as ContactPoint).pos;
                _loc9_ = _loc7_.x - _loc6_.x;
@@ -337,7 +337,7 @@ package alternativa.physics.collision.colliders
                _loc6_ = _loc7_;
                _loc1_++;
             }
-            _loc8_ = _loc2_ == 0 ? int(this.§_-0Q§ - 1) : int(_loc2_ - 1);
+            _loc8_ = _loc2_ == 0 ? int(this.pcount - 1) : int(_loc2_ - 1);
             _loc3_ = this.§_-z§[_loc8_];
             _loc4_ = this.§_-z§[_loc2_];
             _loc6_ = _loc3_.pos;
@@ -349,14 +349,14 @@ package alternativa.physics.collision.colliders
             if(_loc2_ > 0)
             {
                _loc1_ = _loc2_;
-               while(_loc1_ < this.§_-0Q§)
+               while(_loc1_ < this.pcount)
                {
                   this.§_-z§[int(_loc1_ - 1)] = this.§_-z§[_loc1_];
                   _loc1_++;
                }
-               this.§_-z§[int(this.§_-0Q§ - 1)] = _loc3_;
+               this.§_-z§[int(this.pcount - 1)] = _loc3_;
             }
-            --this.§_-0Q§;
+            --this.pcount;
          }
       }
       
@@ -462,7 +462,7 @@ package alternativa.physics.collision.colliders
          var _loc8_:Matrix4 = param2.transform;
          _loc7_.getAxis(param4,this.axis10);
          _loc8_.getAxis(param5,this.axis20);
-         var _loc9_:Vector3 = param6.§_-4c§;
+         var _loc9_:Vector3 = param6.normal;
          _loc9_.x = this.axis10.y * this.axis20.z - this.axis10.z * this.axis20.y;
          _loc9_.y = this.axis10.z * this.axis20.x - this.axis10.x * this.axis20.z;
          _loc9_.z = this.axis10.x * this.axis20.y - this.axis10.y * this.axis20.x;
@@ -554,8 +554,8 @@ package alternativa.physics.collision.colliders
          var _loc24_:Number = this.axis20.x * _loc13_ + this.axis20.y * _loc14_ + this.axis20.z * _loc15_;
          var _loc25_:Number = (_loc24_ * _loc10_ - _loc23_) / _loc22_;
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
-         param6.§_-0Q§ = 1;
-         var _loc27_:ContactPoint = param6.§_-BR§[0];
+         param6.pcount = 1;
+         var _loc27_:ContactPoint = param6.points[0];
          var _loc28_:Vector3 = _loc27_.pos;
          _loc27_.pos.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);
          _loc27_.pos.y = 0.5 * (_loc20_ + this.axis10.y * _loc25_ + _loc17_ + this.axis20.y * _loc26_);

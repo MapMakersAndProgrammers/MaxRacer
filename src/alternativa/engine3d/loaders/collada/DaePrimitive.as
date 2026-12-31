@@ -241,7 +241,7 @@ package alternativa.engine3d.loaders.collada
                else
                {
                   param3.§_-Br§ = _loc15_;
-                  param3.§_-4§ = _loc16_;
+                  param3._v = _loc16_;
                }
                _loc13_++;
             }
@@ -251,7 +251,7 @@ package alternativa.engine3d.loaders.collada
             _loc8_.§_-9z§ = param5.index;
             _loc9_ = param5.stride * param5.index;
             _loc10_ = param5.values;
-            param3.§_-4c§ = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+            param3.normal = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
             if(param6 != null)
             {
                _loc8_.§_-HN§ = param6.index;
@@ -261,7 +261,7 @@ package alternativa.engine3d.loaders.collada
                param3.§_-75§ = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
                _loc9_ = param7.stride * param7.index;
                _loc10_ = param7.values;
-               this.§_-Jw§(param3.§_-4c§,param3.§_-75§,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
+               this.§_-Jw§(param3.normal,param3.§_-75§,_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
             }
          }
       }

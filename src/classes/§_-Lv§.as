@@ -89,7 +89,7 @@ package classes
          }
       }
       
-      public function §_-OI§(param1:Number, param2:Number) : void
+      public function addForce(param1:Number, param2:Number) : void
       {
          var _loc16_:Number = NaN;
          var _loc17_:Number = NaN;
@@ -103,7 +103,7 @@ package classes
             return;
          }
          var _loc3_:§_-AH§ = this.§_-6e§.§_-CI§;
-         var _loc4_:Vector3 = this.§_-6e§.§_-6D§.rotation;
+         var _loc4_:Vector3 = this.§_-6e§.state.rotation;
          var _loc5_:Number = this.§_-6e§.§_-9I§;
          if(_loc5_ > 1)
          {
@@ -134,8 +134,8 @@ package classes
             this.§_-8B§ = this.§_-9e§ * _loc5_;
             this.§_-6e§.§_-9a§.visible = false;
          }
-         this.globalMatrix.copy(this.§_-DQ§).append(this.§_-6e§.§_-K-§);
-         §_-LS§ = this.§_-MT§.§_-4c§;
+         this.globalMatrix.copy(this.§_-DQ§).append(this.§_-6e§.baseMatrix);
+         §_-LS§ = this.§_-MT§.normal;
          var _loc6_:Number = this.globalMatrix.b;
          var _loc7_:Number = this.globalMatrix.f;
          var _loc8_:Number = this.globalMatrix.j;
@@ -159,7 +159,7 @@ package classes
          var _loc10_:Number = §_-LS§.y * §_-2x§.z - §_-LS§.z * §_-2x§.y;
          var _loc11_:Number = §_-LS§.z * §_-2x§.x - §_-LS§.x * §_-2x§.z;
          var _loc12_:Number = §_-LS§.x * §_-2x§.y - §_-LS§.y * §_-2x§.x;
-         var _loc13_:BodyState = this.§_-6e§.§_-6D§;
+         var _loc13_:BodyState = this.§_-6e§.state;
          _loc6_ = this.§_-MT§.pos.x - _loc13_.pos.x;
          _loc7_ = this.§_-MT§.pos.y - _loc13_.pos.y;
          _loc8_ = this.§_-MT§.pos.z - _loc13_.pos.z;
@@ -168,7 +168,7 @@ package classes
          §_-Ak§.z = _loc4_.x * _loc7_ - _loc4_.y * _loc6_ + _loc13_.velocity.z;
          if(this.§_-MT§.primitive.body != null)
          {
-            _loc13_ = this.§_-MT§.primitive.body.§_-6D§;
+            _loc13_ = this.§_-MT§.primitive.body.state;
             _loc6_ = this.§_-MT§.pos.x - _loc13_.pos.x;
             _loc7_ = this.§_-MT§.pos.y - _loc13_.pos.y;
             _loc8_ = this.§_-MT§.pos.z - _loc13_.pos.z;
@@ -188,14 +188,14 @@ package classes
             _loc16_ = this.§_-8B§ * _loc10_;
             _loc17_ = this.§_-8B§ * _loc11_;
             _loc18_ = this.§_-8B§ * _loc12_;
-            this.§_-6e§.§_-Ir§(_loc6_,_loc7_,_loc8_,_loc16_,_loc17_,_loc18_);
+            this.§_-6e§.addWorldForceXYZ(_loc6_,_loc7_,_loc8_,_loc16_,_loc17_,_loc18_);
          }
-         var _loc19_:Number = this.§_-6e§.§_-K-§.c;
-         var _loc20_:Number = this.§_-6e§.§_-K-§.g;
-         var _loc21_:Number = this.§_-6e§.§_-K-§.k;
+         var _loc19_:Number = this.§_-6e§.baseMatrix.c;
+         var _loc20_:Number = this.§_-6e§.baseMatrix.g;
+         var _loc21_:Number = this.§_-6e§.baseMatrix.k;
          var _loc22_:Number = this.§_-MT§.t;
          var _loc23_:Number = _loc3_.§_-AW§ - _loc22_;
-         var _loc24_:Number = param2 * _loc23_ * (_loc19_ * this.§_-MT§.§_-4c§.x + _loc20_ * this.§_-MT§.§_-4c§.y + _loc21_ * this.§_-MT§.§_-4c§.z);
+         var _loc24_:Number = param2 * _loc23_ * (_loc19_ * this.§_-MT§.normal.x + _loc20_ * this.§_-MT§.normal.y + _loc21_ * this.§_-MT§.normal.z);
          var _loc25_:Number = (_loc23_ - this.§_-Lt§) / param1;
          _loc24_ += _loc25_ * _loc3_.§_-5E§;
          if(_loc24_ < 0)
@@ -253,14 +253,14 @@ package classes
          _loc6_ = this.§_-GV§.x + _loc3_.§_-1g§ * this.§_-2n§.x;
          _loc7_ = this.§_-GV§.y + _loc3_.§_-1g§ * this.§_-2n§.y;
          _loc8_ = this.§_-GV§.z + _loc3_.§_-1g§ * this.§_-2n§.z;
-         this.§_-6e§.§_-Ir§(_loc6_,_loc7_,_loc8_,_loc16_,_loc17_,_loc18_);
+         this.§_-6e§.addWorldForceXYZ(_loc6_,_loc7_,_loc8_,_loc16_,_loc17_,_loc18_);
       }
       
       public function §_-Hj§(param1:Number) : Boolean
       {
-         this.§_-6e§.§_-K-§.transformVector(this.§_-9§,this.§_-2n§);
-         this.§_-6e§.§_-K-§.transformVector(this.§_-Fv§,this.§_-GV§);
-         var _loc2_:Vector3 = this.§_-6e§.§_-6D§.pos;
+         this.§_-6e§.baseMatrix.transformVector(this.§_-9§,this.§_-2n§);
+         this.§_-6e§.baseMatrix.transformVector(this.§_-Fv§,this.§_-GV§);
+         var _loc2_:Vector3 = this.§_-6e§.state.pos;
          this.§_-GV§.x += _loc2_.x;
          this.§_-GV§.y += _loc2_.y;
          this.§_-GV§.z += _loc2_.z;
@@ -268,7 +268,7 @@ package classes
          {
             this.§_-Lt§ = param1 - this.§_-MT§.t;
          }
-         this.§_-IY§ = this.§_-6e§.§_-5t§.collisionDetector.raycast(this.§_-GV§,this.§_-2n§,this.§_-5J§,param1,this.§_-BC§,this.§_-MT§);
+         this.§_-IY§ = this.§_-6e§.world.collisionDetector.raycast(this.§_-GV§,this.§_-2n§,this.§_-5J§,param1,this.§_-BC§,this.§_-MT§);
          return this.§_-IY§;
       }
    }

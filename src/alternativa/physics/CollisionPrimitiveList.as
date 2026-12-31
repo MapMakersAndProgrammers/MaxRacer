@@ -7,9 +7,9 @@ package alternativa.physics
       
       public var head:CollisionPrimitiveListItem;
       
-      public var §_-I7§:CollisionPrimitiveListItem;
+      public var tail:CollisionPrimitiveListItem;
       
-      public var §_-6K§:int;
+      public var size:int;
       
       public function CollisionPrimitiveList()
       {
@@ -18,54 +18,54 @@ package alternativa.physics
       
       public function append(param1:CollisionPrimitive) : void
       {
-         var _loc2_:CollisionPrimitiveListItem = CollisionPrimitiveListItem.§_-9-§(param1);
+         var _loc2_:CollisionPrimitiveListItem = CollisionPrimitiveListItem.create(param1);
          if(this.head == null)
          {
-            this.head = this.§_-I7§ = _loc2_;
+            this.head = this.tail = _loc2_;
          }
          else
          {
-            this.§_-I7§.next = _loc2_;
-            _loc2_.§_-0Y§ = this.§_-I7§;
-            this.§_-I7§ = _loc2_;
+            this.tail.next = _loc2_;
+            _loc2_.prev = this.tail;
+            this.tail = _loc2_;
          }
-         ++this.§_-6K§;
+         ++this.size;
       }
       
-      public function §_-Be§(param1:CollisionPrimitive) : void
+      public function remove(param1:CollisionPrimitive) : void
       {
-         var _loc2_:CollisionPrimitiveListItem = this.§_-5W§(param1);
+         var _loc2_:CollisionPrimitiveListItem = this.findItem(param1);
          if(_loc2_ == null)
          {
             return;
          }
          if(_loc2_ == this.head)
          {
-            if(this.§_-6K§ == 1)
+            if(this.size == 1)
             {
-               this.head = this.§_-I7§ = null;
+               this.head = this.tail = null;
             }
             else
             {
                this.head = _loc2_.next;
-               this.head.§_-0Y§ = null;
+               this.head.prev = null;
             }
          }
-         else if(_loc2_ == this.§_-I7§)
+         else if(_loc2_ == this.tail)
          {
-            this.§_-I7§ = this.§_-I7§.§_-0Y§;
-            this.§_-I7§.next = null;
+            this.tail = this.tail.prev;
+            this.tail.next = null;
          }
          else
          {
-            _loc2_.§_-0Y§.next = _loc2_.next;
-            _loc2_.next.§_-0Y§ = _loc2_.§_-0Y§;
+            _loc2_.prev.next = _loc2_.next;
+            _loc2_.next.prev = _loc2_.prev;
          }
          _loc2_.dispose();
-         --this.§_-6K§;
+         --this.size;
       }
       
-      public function §_-5W§(param1:CollisionPrimitive) : CollisionPrimitiveListItem
+      public function findItem(param1:CollisionPrimitive) : CollisionPrimitiveListItem
       {
          var _loc2_:CollisionPrimitiveListItem = this.head;
          while(_loc2_ != null && _loc2_.primitive != param1)
@@ -84,8 +84,8 @@ package alternativa.physics
             this.head = this.head.next;
             _loc1_.dispose();
          }
-         this.§_-I7§ = null;
-         this.§_-6K§ = 0;
+         this.tail = null;
+         this.size = 0;
       }
    }
 }

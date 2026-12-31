@@ -70,9 +70,9 @@ package classes
          while(_loc3_ != null)
          {
             _loc4_ = _loc3_.body;
-            if(!_loc4_.§_-87§)
+            if(!_loc4_.frozen)
             {
-               _loc2_ = _loc4_.§_-2o§.head;
+               _loc2_ = _loc4_.collisionPrimitives.head;
                while(_loc2_ != null)
                {
                   param1 = this.§_-L3§(this.§_-r§.§_-2T§,_loc2_.primitive,param1);
@@ -86,7 +86,7 @@ package classes
                while(_loc6_ != null)
                {
                   _loc7_ = _loc6_.body;
-                  if(_loc4_.§_-87§ && _loc7_.§_-87§ || !_loc4_.§_-H7§.§_-Bh§(_loc7_.§_-H7§,0.1))
+                  if(_loc4_.frozen && _loc7_.frozen || !_loc4_.aabb.§_-Bh§(_loc7_.aabb,0.1))
                   {
                      _loc6_ = _loc6_.next;
                   }
@@ -124,12 +124,12 @@ package classes
                _loc9_ = param2[_loc8_];
                if(this.getContact(_loc7_,_loc9_,param3))
                {
-                  _loc10_ = _loc7_.body.§_-Eo§;
+                  _loc10_ = _loc7_.body.postCollisionPredicate;
                   if(_loc10_ != null && !_loc10_.§_-BZ§(_loc7_.body,_loc9_.body))
                   {
                      return param3;
                   }
-                  _loc10_ = _loc9_.body.§_-Eo§;
+                  _loc10_ = _loc9_.body.postCollisionPredicate;
                   if(_loc10_ != null && !_loc10_.§_-BZ§(_loc9_.body,_loc7_.body))
                   {
                      return param3;
@@ -171,16 +171,16 @@ package classes
          switch(param1.§finally§)
          {
             case 0:
-               _loc4_ = param2.§_-H7§.minX;
-               _loc5_ = param2.§_-H7§.maxX;
+               _loc4_ = param2.aabb.minX;
+               _loc5_ = param2.aabb.maxX;
                break;
             case 1:
-               _loc4_ = param2.§_-H7§.minY;
-               _loc5_ = param2.§_-H7§.maxY;
+               _loc4_ = param2.aabb.minY;
+               _loc5_ = param2.aabb.maxY;
                break;
             case 2:
-               _loc4_ = param2.§_-H7§.minZ;
-               _loc5_ = param2.§_-H7§.maxZ;
+               _loc4_ = param2.aabb.minZ;
+               _loc5_ = param2.aabb.maxZ;
          }
          if(_loc4_ < param1.§_-Mo§)
          {
@@ -212,7 +212,7 @@ package classes
          {
             return false;
          }
-         if(!param1.§_-H7§.§_-Bh§(param2.§_-H7§,0.01))
+         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
          {
             return false;
          }
@@ -220,18 +220,18 @@ package classes
          var _loc4_:ICollider = this.§_-3b§[_loc3_];
          if(_loc4_ != null && _loc4_.haveCollision(param1,param2))
          {
-            if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
+            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.§_-Ix§(param2))
             {
                return false;
             }
-            return !(param2.§_-Eo§ != null && !param2.§_-Eo§.§_-Ix§(param1));
+            return !(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.§_-Ix§(param1));
          }
          return false;
       }
       
       public function §_-6J§(param1:Body) : void
       {
-         this.§_-H1§.§_-Be§(param1);
+         this.§_-H1§.remove(param1);
       }
       
       public function §_-H8§(param1:Body) : void
@@ -284,14 +284,14 @@ package classes
          while(_loc11_ != null)
          {
             _loc12_ = _loc11_.body;
-            _loc13_ = _loc12_.§_-H7§;
+            _loc13_ = _loc12_.aabb;
             if(this.§_-Hs§.maxX < _loc13_.minX || this.§_-Hs§.minX > _loc13_.maxX || this.§_-Hs§.maxY < _loc13_.minY || this.§_-Hs§.minY > _loc13_.maxY || this.§_-Hs§.maxZ < _loc13_.minZ || this.§_-Hs§.minZ > _loc13_.maxZ)
             {
                _loc11_ = _loc11_.next;
             }
             else
             {
-               _loc14_ = _loc12_.§_-2o§.head;
+               _loc14_ = _loc12_.collisionPrimitives.head;
                while(_loc14_ != null)
                {
                   _loc15_ = _loc14_.primitive;
@@ -301,7 +301,7 @@ package classes
                   }
                   else
                   {
-                     _loc13_ = _loc15_.§_-H7§;
+                     _loc13_ = _loc15_.aabb;
                      if(this.§_-Hs§.maxX < _loc13_.minX || this.§_-Hs§.minX > _loc13_.maxX || this.§_-Hs§.maxY < _loc13_.minY || this.§_-Hs§.minY > _loc13_.maxY || this.§_-Hs§.maxZ < _loc13_.minZ || this.§_-Hs§.minZ > _loc13_.maxZ)
                      {
                         _loc14_ = _loc14_.next;
@@ -317,9 +317,9 @@ package classes
                         {
                            _loc10_ = _loc16_;
                            param6.primitive = _loc15_;
-                           param6.§_-4c§.x = this.§_-88§.x;
-                           param6.§_-4c§.y = this.§_-88§.y;
-                           param6.§_-4c§.z = this.§_-88§.z;
+                           param6.normal.x = this.§_-88§.x;
+                           param6.normal.y = this.§_-88§.y;
+                           param6.normal.z = this.§_-88§.z;
                         }
                         _loc14_ = _loc14_.next;
                      }
@@ -367,16 +367,16 @@ package classes
          switch(param2.§finally§)
          {
             case 0:
-               _loc3_ = param1.§_-H7§.minX;
-               _loc4_ = param1.§_-H7§.maxX;
+               _loc3_ = param1.aabb.minX;
+               _loc4_ = param1.aabb.maxX;
                break;
             case 1:
-               _loc3_ = param1.§_-H7§.minY;
-               _loc4_ = param1.§_-H7§.maxY;
+               _loc3_ = param1.aabb.minY;
+               _loc4_ = param1.aabb.maxY;
                break;
             case 2:
-               _loc3_ = param1.§_-H7§.minZ;
-               _loc4_ = param1.§_-H7§.maxZ;
+               _loc3_ = param1.aabb.minZ;
+               _loc4_ = param1.aabb.maxZ;
          }
          if(param2.§_-Ah§ != null && _loc3_ < param2.§_-Mo§ && _loc4_ > param2.§_-Mo§)
          {
@@ -421,9 +421,9 @@ package classes
                   {
                      _loc9_ = _loc12_;
                      param7.primitive = _loc11_;
-                     param7.§_-4c§.x = this.§_-88§.x;
-                     param7.§_-4c§.y = this.§_-88§.y;
-                     param7.§_-4c§.z = this.§_-88§.z;
+                     param7.normal.x = this.§_-88§.x;
+                     param7.normal.y = this.§_-88§.y;
+                     param7.normal.z = this.§_-88§.z;
                   }
                }
             }
@@ -530,7 +530,7 @@ package classes
                   {
                      if(!(param8 != null && _loc15_.body != null && !param8.considerBody(_loc15_.body)))
                      {
-                        param9.t = _loc15_.raycast(param2,param4,this.§_-O5§,param9.§_-4c§);
+                        param9.t = _loc15_.raycast(param2,param4,this.§_-O5§,param9.normal);
                         if(param9.t >= 0)
                         {
                            param9.pos.copy(this.§_-La§);
@@ -549,10 +549,10 @@ package classes
       private function §_-4R§(param1:Body, param2:Body, param3:Contact) : Contact
       {
          var _loc5_:CollisionPrimitiveListItem = null;
-         var _loc4_:CollisionPrimitiveListItem = param1.§_-2o§.head;
+         var _loc4_:CollisionPrimitiveListItem = param1.collisionPrimitives.head;
          while(_loc4_ != null)
          {
-            _loc5_ = param2.§_-2o§.head;
+            _loc5_ = param2.collisionPrimitives.head;
             while(_loc5_ != null)
             {
                if(this.getContact(_loc4_.primitive,_loc5_.primitive,param3))
@@ -580,7 +580,7 @@ package classes
          {
             return false;
          }
-         if(!param1.§_-H7§.§_-Bh§(param2.§_-H7§,0.01))
+         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
          {
             return false;
          }
@@ -588,11 +588,11 @@ package classes
          var _loc5_:ICollider = this.§_-3b§[_loc4_];
          if(_loc5_ != null && _loc5_.getContact(param1,param2,param3))
          {
-            if(param1.§_-Eo§ != null && !param1.§_-Eo§.§_-Ix§(param2))
+            if(param1.postCollisionPredicate != null && !param1.postCollisionPredicate.§_-Ix§(param2))
             {
                return false;
             }
-            if(param2.§_-Eo§ != null && !param2.§_-Eo§.§_-Ix§(param1))
+            if(param2.postCollisionPredicate != null && !param2.postCollisionPredicate.§_-Ix§(param1))
             {
                return false;
             }
@@ -600,23 +600,23 @@ package classes
             _loc7_ = param2.body;
             if(_loc6_ != null && _loc7_ != null)
             {
-               if(_loc6_.§_-Eo§ != null && !_loc6_.§_-Eo§.§_-BZ§(_loc6_,_loc7_))
+               if(_loc6_.postCollisionPredicate != null && !_loc6_.postCollisionPredicate.§_-BZ§(_loc6_,_loc7_))
                {
                   return false;
                }
-               if(_loc7_.§_-Eo§ != null && !_loc7_.§_-Eo§.§_-BZ§(_loc7_,_loc6_))
+               if(_loc7_.postCollisionPredicate != null && !_loc7_.postCollisionPredicate.§_-BZ§(_loc7_,_loc6_))
                {
                   return false;
                }
             }
-            param3.§_-Ar§ = ContactPoint(param3.§_-BR§[0]).penetration;
-            _loc9_ = int(param3.§_-0Q§ - 1);
+            param3.maxPenetration = ContactPoint(param3.points[0]).penetration;
+            _loc9_ = int(param3.pcount - 1);
             while(_loc9_ >= 1)
             {
-               _loc8_ = ContactPoint(param3.§_-BR§[_loc9_]).penetration;
-               if(_loc8_ > param3.§_-Ar§)
+               _loc8_ = ContactPoint(param3.points[_loc9_]).penetration;
+               if(_loc8_ > param3.maxPenetration)
                {
-                  param3.§_-Ar§ = _loc8_;
+                  param3.maxPenetration = _loc8_;
                }
                _loc9_--;
             }

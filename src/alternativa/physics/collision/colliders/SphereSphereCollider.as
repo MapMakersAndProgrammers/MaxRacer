@@ -51,11 +51,11 @@ package alternativa.physics.collision.colliders
          _loc8_ /= _loc9_;
          param3.body1 = _loc4_.body;
          param3.body2 = _loc5_.body;
-         param3.§_-4c§.x = _loc6_;
-         param3.§_-4c§.y = _loc7_;
-         param3.§_-4c§.z = _loc8_;
-         param3.§_-0Q§ = 1;
-         var _loc11_:ContactPoint = param3.§_-BR§[0];
+         param3.normal.x = _loc6_;
+         param3.normal.y = _loc7_;
+         param3.normal.z = _loc8_;
+         param3.pcount = 1;
+         var _loc11_:ContactPoint = param3.points[0];
          _loc11_.penetration = _loc10_ - _loc9_;
          _loc11_.pos.x = this.p1.x - _loc6_ * _loc4_.r;
          _loc11_.pos.y = this.p1.y - _loc7_ * _loc4_.r;

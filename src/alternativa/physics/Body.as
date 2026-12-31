@@ -11,13 +11,13 @@ package alternativa.physics
    public class Body
    {
       
-      public static var §_-2p§:Number = 0.997;
+      public static var linDamping:Number = 0.997;
       
-      public static var §_-Mn§:Number = 0.997;
+      public static var rotDamping:Number = 0.997;
       
-      private static var §_-Bu§:Vector3 = new Vector3();
+      private static var _r:Vector3 = new Vector3();
       
-      private static var §_-Db§:Vector3 = new Vector3();
+      private static var _f:Vector3 = new Vector3();
       
       private static var _q:Quaternion = new Quaternion();
       
@@ -25,324 +25,324 @@ package alternativa.physics
       
       public var name:String;
       
-      public var §_-5t§:PhysicsScene;
+      public var world:PhysicsScene;
       
-      public var §_-HJ§:Boolean = true;
+      public var movable:Boolean = true;
       
-      public var §_-GS§:Boolean = false;
+      public var canFreeze:Boolean = false;
       
-      public var §_-8u§:int;
+      public var freezeCounter:int;
       
-      public var §_-87§:Boolean = false;
+      public var frozen:Boolean = false;
       
-      public var §_-1c§:Boolean = true;
+      public var useGravity:Boolean = true;
       
-      public var §_-H7§:BoundBox = new BoundBox();
+      public var aabb:BoundBox = new BoundBox();
       
-      public var §_-Eo§:IBodyCollisionPredicate;
+      public var postCollisionPredicate:IBodyCollisionPredicate;
       
-      public var §_-6D§:BodyState = new BodyState();
+      public var state:BodyState = new BodyState();
       
-      public var §_-82§:BodyState = new BodyState();
+      public var prevState:BodyState = new BodyState();
       
-      public var §_-Kk§:Vector3 = new Vector3();
+      public var accel:Vector3 = new Vector3();
       
-      public var §_-A7§:Vector3 = new Vector3();
+      public var angleAccel:Vector3 = new Vector3();
       
       public var material:BodyMaterial = new BodyMaterial();
       
-      public var §_-Fq§:Number = 1;
+      public var invMass:Number = 1;
       
-      public var §_-NO§:Matrix3 = new Matrix3();
+      public var invInertia:Matrix3 = new Matrix3();
       
-      public var §_-MP§:Matrix3 = new Matrix3();
+      public var invInertiaWorld:Matrix3 = new Matrix3();
       
-      public var §_-K-§:Matrix3 = new Matrix3();
+      public var baseMatrix:Matrix3 = new Matrix3();
       
-      public const §_-7H§:int = 20;
+      public const MAX_CONTACTS:int = 20;
       
-      public var §_-31§:Vector.<Contact> = new Vector.<Contact>(this.§_-7H§);
+      public var contacts:Vector.<Contact> = new Vector.<Contact>(this.MAX_CONTACTS);
       
-      public var §_-F0§:int;
+      public var contactsNum:int;
       
-      public var §_-2o§:CollisionPrimitiveList;
+      public var collisionPrimitives:CollisionPrimitiveList;
       
-      public var §_-4x§:Vector3 = new Vector3();
+      public var forceAccum:Vector3 = new Vector3();
       
-      public var §_-D8§:Vector3 = new Vector3();
+      public var torqueAccum:Vector3 = new Vector3();
       
       public function Body(param1:Number, param2:Matrix3)
       {
          super();
-         this.§_-Fq§ = param1;
-         this.§_-NO§.copy(param2);
+         this.invMass = param1;
+         this.invInertia.copy(param2);
       }
       
-      public function §_-Kc§(param1:CollisionPrimitive, param2:Matrix4 = null) : void
+      public function addCollisionPrimitive(param1:CollisionPrimitive, param2:Matrix4 = null) : void
       {
          if(param1 == null)
          {
             throw new ArgumentError("Primitive cannot be null");
          }
-         if(this.§_-2o§ == null)
+         if(this.collisionPrimitives == null)
          {
-            this.§_-2o§ = new CollisionPrimitiveList();
+            this.collisionPrimitives = new CollisionPrimitiveList();
          }
-         this.§_-2o§.append(param1);
+         this.collisionPrimitives.append(param1);
          param1.§_-Ca§(this,param2);
       }
       
-      public function §_-3Q§(param1:CollisionPrimitive) : void
+      public function removeCollisionPrimitive(param1:CollisionPrimitive) : void
       {
-         if(this.§_-2o§ == null)
+         if(this.collisionPrimitives == null)
          {
             return;
          }
          param1.§_-Ca§(null);
-         this.§_-2o§.§_-Be§(param1);
-         if(this.§_-2o§.§_-6K§ == 0)
+         this.collisionPrimitives.remove(param1);
+         if(this.collisionPrimitives.size == 0)
          {
-            this.§_-2o§ = null;
+            this.collisionPrimitives = null;
          }
       }
       
-      public function final(param1:Number, param2:Vector3, param3:Quaternion) : void
+      public function interpolate(param1:Number, param2:Vector3, param3:Quaternion) : void
       {
          var _loc4_:Number = NaN;
          _loc4_ = 1 - param1;
-         param2.x = this.§_-82§.pos.x * _loc4_ + this.§_-6D§.pos.x * param1;
-         param2.y = this.§_-82§.pos.y * _loc4_ + this.§_-6D§.pos.y * param1;
-         param2.z = this.§_-82§.pos.z * _loc4_ + this.§_-6D§.pos.z * param1;
-         param3.w = this.§_-82§.orientation.w * _loc4_ + this.§_-6D§.orientation.w * param1;
-         param3.x = this.§_-82§.orientation.x * _loc4_ + this.§_-6D§.orientation.x * param1;
-         param3.y = this.§_-82§.orientation.y * _loc4_ + this.§_-6D§.orientation.y * param1;
-         param3.z = this.§_-82§.orientation.z * _loc4_ + this.§_-6D§.orientation.z * param1;
+         param2.x = this.prevState.pos.x * _loc4_ + this.state.pos.x * param1;
+         param2.y = this.prevState.pos.y * _loc4_ + this.state.pos.y * param1;
+         param2.z = this.prevState.pos.z * _loc4_ + this.state.pos.z * param1;
+         param3.w = this.prevState.orientation.w * _loc4_ + this.state.orientation.w * param1;
+         param3.x = this.prevState.orientation.x * _loc4_ + this.state.orientation.x * param1;
+         param3.y = this.prevState.orientation.y * _loc4_ + this.state.orientation.y * param1;
+         param3.z = this.prevState.orientation.z * _loc4_ + this.state.orientation.z * param1;
       }
       
-      public function §_-Iw§(param1:Number, param2:Vector3, param3:Quaternion) : void
+      public function interpolateSLERP(param1:Number, param2:Vector3, param3:Quaternion) : void
       {
          var _loc4_:Number = NaN;
          _loc4_ = 1 - param1;
-         param2.x = this.§_-82§.pos.x * _loc4_ + this.§_-6D§.pos.x * param1;
-         param2.y = this.§_-82§.pos.y * _loc4_ + this.§_-6D§.pos.y * param1;
-         param2.z = this.§_-82§.pos.z * _loc4_ + this.§_-6D§.pos.z * param1;
-         param3.slerp(this.§_-82§.orientation,this.§_-6D§.orientation,param1);
+         param2.x = this.prevState.pos.x * _loc4_ + this.state.pos.x * param1;
+         param2.y = this.prevState.pos.y * _loc4_ + this.state.pos.y * param1;
+         param2.z = this.prevState.pos.z * _loc4_ + this.state.pos.z * param1;
+         param3.slerp(this.prevState.orientation,this.state.orientation,param1);
       }
       
-      public function §_-Od§(param1:Number, param2:Matrix4) : void
+      public function interpolateToMatrix(param1:Number, param2:Matrix4) : void
       {
          var _loc3_:Number = NaN;
          _loc3_ = 1 - param1;
-         param2.d = this.§_-82§.pos.x * _loc3_ + this.§_-6D§.pos.x * param1;
-         param2.h = this.§_-82§.pos.y * _loc3_ + this.§_-6D§.pos.y * param1;
-         param2.l = this.§_-82§.pos.z * _loc3_ + this.§_-6D§.pos.z * param1;
-         _q.w = this.§_-82§.orientation.w * _loc3_ + this.§_-6D§.orientation.w * param1;
-         _q.x = this.§_-82§.orientation.x * _loc3_ + this.§_-6D§.orientation.x * param1;
-         _q.y = this.§_-82§.orientation.y * _loc3_ + this.§_-6D§.orientation.y * param1;
-         _q.z = this.§_-82§.orientation.z * _loc3_ + this.§_-6D§.orientation.z * param1;
+         param2.d = this.prevState.pos.x * _loc3_ + this.state.pos.x * param1;
+         param2.h = this.prevState.pos.y * _loc3_ + this.state.pos.y * param1;
+         param2.l = this.prevState.pos.z * _loc3_ + this.state.pos.z * param1;
+         _q.w = this.prevState.orientation.w * _loc3_ + this.state.orientation.w * param1;
+         _q.x = this.prevState.orientation.x * _loc3_ + this.state.orientation.x * param1;
+         _q.y = this.prevState.orientation.y * _loc3_ + this.state.orientation.y * param1;
+         _q.z = this.prevState.orientation.z * _loc3_ + this.state.orientation.z * param1;
          _q.normalize();
          _q.toMatrix4(param2);
       }
       
-      public function §_-KE§(param1:Number, param2:Matrix4) : void
+      public function interpolateToMatrixSLERP(param1:Number, param2:Matrix4) : void
       {
          var _loc3_:Number = 1 - param1;
-         param2.d = this.§_-82§.pos.x * _loc3_ + this.§_-6D§.pos.x * param1;
-         param2.h = this.§_-82§.pos.y * _loc3_ + this.§_-6D§.pos.y * param1;
-         param2.l = this.§_-82§.pos.z * _loc3_ + this.§_-6D§.pos.z * param1;
-         _q.slerp(this.§_-82§.orientation,this.§_-6D§.orientation,param1);
+         param2.d = this.prevState.pos.x * _loc3_ + this.state.pos.x * param1;
+         param2.h = this.prevState.pos.y * _loc3_ + this.state.pos.y * param1;
+         param2.l = this.prevState.pos.z * _loc3_ + this.state.pos.z * param1;
+         _q.slerp(this.prevState.orientation,this.state.orientation,param1);
          _q.normalize();
          _q.toMatrix4(param2);
       }
       
       public function setPosition(param1:Vector3) : void
       {
-         this.§_-6D§.pos.copy(param1);
+         this.state.pos.copy(param1);
       }
       
       public function setPositionXYZ(param1:Number, param2:Number, param3:Number) : void
       {
-         this.§_-6D§.pos.reset(param1,param2,param3);
+         this.state.pos.reset(param1,param2,param3);
       }
       
-      public function §_-JZ§(param1:Vector3) : void
+      public function setVelocity(param1:Vector3) : void
       {
-         this.§_-6D§.velocity.copy(param1);
+         this.state.velocity.copy(param1);
       }
       
-      public function §_-Ko§(param1:Number, param2:Number, param3:Number) : void
+      public function setVelocityXYZ(param1:Number, param2:Number, param3:Number) : void
       {
-         this.§_-6D§.velocity.reset(param1,param2,param3);
+         this.state.velocity.reset(param1,param2,param3);
       }
       
-      public function §_-IR§(param1:Vector3) : void
+      public function setRotation(param1:Vector3) : void
       {
-         this.§_-6D§.rotation.copy(param1);
+         this.state.rotation.copy(param1);
       }
       
-      public function §_-BQ§(param1:Number, param2:Number, param3:Number) : void
+      public function setRotationXYZ(param1:Number, param2:Number, param3:Number) : void
       {
-         this.§_-6D§.rotation.reset(param1,param2,param3);
+         this.state.rotation.reset(param1,param2,param3);
       }
       
-      public function §_-8X§(param1:Quaternion) : void
+      public function setOrientation(param1:Quaternion) : void
       {
-         this.§_-6D§.orientation.copy(param1);
+         this.state.orientation.copy(param1);
       }
       
-      public function §_-Ee§(param1:Vector3, param2:Vector3, param3:Number) : void
+      public function applyRelPosWorldImpulse(param1:Vector3, param2:Vector3, param3:Number) : void
       {
          var _loc4_:Number = NaN;
-         _loc4_ = param3 * this.§_-Fq§;
-         this.§_-6D§.velocity.x += _loc4_ * param2.x;
-         this.§_-6D§.velocity.y += _loc4_ * param2.y;
-         this.§_-6D§.velocity.z += _loc4_ * param2.z;
+         _loc4_ = param3 * this.invMass;
+         this.state.velocity.x += _loc4_ * param2.x;
+         this.state.velocity.y += _loc4_ * param2.y;
+         this.state.velocity.z += _loc4_ * param2.z;
          var _loc5_:Number = (param1.y * param2.z - param1.z * param2.y) * param3;
          var _loc6_:Number = (param1.z * param2.x - param1.x * param2.z) * param3;
          var _loc7_:Number = (param1.x * param2.y - param1.y * param2.x) * param3;
-         this.§_-6D§.rotation.x += this.§_-MP§.a * _loc5_ + this.§_-MP§.b * _loc6_ + this.§_-MP§.c * _loc7_;
-         this.§_-6D§.rotation.y += this.§_-MP§.e * _loc5_ + this.§_-MP§.f * _loc6_ + this.§_-MP§.g * _loc7_;
-         this.§_-6D§.rotation.z += this.§_-MP§.i * _loc5_ + this.§_-MP§.j * _loc6_ + this.§_-MP§.k * _loc7_;
+         this.state.rotation.x += this.invInertiaWorld.a * _loc5_ + this.invInertiaWorld.b * _loc6_ + this.invInertiaWorld.c * _loc7_;
+         this.state.rotation.y += this.invInertiaWorld.e * _loc5_ + this.invInertiaWorld.f * _loc6_ + this.invInertiaWorld.g * _loc7_;
+         this.state.rotation.z += this.invInertiaWorld.i * _loc5_ + this.invInertiaWorld.j * _loc6_ + this.invInertiaWorld.k * _loc7_;
       }
       
-      public function §_-OI§(param1:Vector3) : void
+      public function addForce(param1:Vector3) : void
       {
-         this.§_-4x§.add(param1);
+         this.forceAccum.add(param1);
       }
       
-      public function §_-45§(param1:Number, param2:Number, param3:Number) : void
+      public function addForceXYZ(param1:Number, param2:Number, param3:Number) : void
       {
-         this.§_-4x§.x += param1;
-         this.§_-4x§.y += param2;
-         this.§_-4x§.z += param3;
+         this.forceAccum.x += param1;
+         this.forceAccum.y += param2;
+         this.forceAccum.z += param3;
       }
       
-      public function §_-Ir§(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Number) : void
+      public function addWorldForceXYZ(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Number) : void
       {
-         this.§_-4x§.x += param4;
-         this.§_-4x§.y += param5;
-         this.§_-4x§.z += param6;
-         var _loc7_:Vector3 = this.§_-6D§.pos;
+         this.forceAccum.x += param4;
+         this.forceAccum.y += param5;
+         this.forceAccum.z += param6;
+         var _loc7_:Vector3 = this.state.pos;
          var _loc8_:Number = param1 - _loc7_.x;
          var _loc9_:Number = param2 - _loc7_.y;
          var _loc10_:Number = param3 - _loc7_.z;
-         this.§_-D8§.x += _loc9_ * param6 - _loc10_ * param5;
-         this.§_-D8§.y += _loc10_ * param4 - _loc8_ * param6;
-         this.§_-D8§.z += _loc8_ * param5 - _loc9_ * param4;
+         this.torqueAccum.x += _loc9_ * param6 - _loc10_ * param5;
+         this.torqueAccum.y += _loc10_ * param4 - _loc8_ * param6;
+         this.torqueAccum.z += _loc8_ * param5 - _loc9_ * param4;
       }
       
-      public function §_-5q§(param1:Vector3, param2:Vector3) : void
+      public function addWorldForce(param1:Vector3, param2:Vector3) : void
       {
-         this.§_-4x§.add(param2);
-         this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).cross(param2));
+         this.forceAccum.add(param2);
+         this.torqueAccum.add(_r.diff(param1,this.state.pos).cross(param2));
       }
       
-      public function § do§(param1:Vector3, param2:Vector3, param3:Number) : void
+      public function addWorldForceScaled(param1:Vector3, param2:Vector3, param3:Number) : void
       {
-         §_-Db§.x = param3 * param2.x;
-         §_-Db§.y = param3 * param2.y;
-         §_-Db§.z = param3 * param2.z;
-         this.§_-4x§.add(§_-Db§);
-         this.§_-D8§.add(§_-Bu§.diff(param1,this.§_-6D§.pos).cross(§_-Db§));
+         _f.x = param3 * param2.x;
+         _f.y = param3 * param2.y;
+         _f.z = param3 * param2.z;
+         this.forceAccum.add(_f);
+         this.torqueAccum.add(_r.diff(param1,this.state.pos).cross(_f));
       }
       
-      public function §_-Ei§(param1:Vector3, param2:Vector3) : void
+      public function addLocalForce(param1:Vector3, param2:Vector3) : void
       {
-         this.§_-K-§.transformVector(param1,§_-Bu§);
-         this.§_-K-§.transformVector(param2,§_-Db§);
-         this.§_-4x§.add(§_-Db§);
-         this.§_-D8§.add(§_-Bu§.cross(§_-Db§));
+         this.baseMatrix.transformVector(param1,_r);
+         this.baseMatrix.transformVector(param2,_f);
+         this.forceAccum.add(_f);
+         this.torqueAccum.add(_r.cross(_f));
       }
       
-      public function §_-7S§(param1:Vector3, param2:Vector3) : void
+      public function addWorldForceAtLocalPoint(param1:Vector3, param2:Vector3) : void
       {
-         this.§_-K-§.transformVector(param1,§_-Bu§);
-         this.§_-4x§.add(param2);
-         this.§_-D8§.add(§_-Bu§.cross(param2));
+         this.baseMatrix.transformVector(param1,_r);
+         this.forceAccum.add(param2);
+         this.torqueAccum.add(_r.cross(param2));
       }
       
       public function beforePhysicsStep(param1:Number) : void
       {
       }
       
-      public function §_-A§(param1:Vector3) : void
+      public function addTorque(param1:Vector3) : void
       {
-         this.§_-D8§.add(param1);
+         this.torqueAccum.add(param1);
       }
       
-      internal function §_-6F§() : void
+      internal function clearAccumulators() : void
       {
-         this.§_-4x§.x = this.§_-4x§.y = this.§_-4x§.z = 0;
-         this.§_-D8§.x = this.§_-D8§.y = this.§_-D8§.z = 0;
+         this.forceAccum.x = this.forceAccum.y = this.forceAccum.z = 0;
+         this.torqueAccum.x = this.torqueAccum.y = this.torqueAccum.z = 0;
       }
       
-      internal function §_-9O§() : void
+      internal function calcAccelerations() : void
       {
-         this.§_-Kk§.x = this.§_-4x§.x * this.§_-Fq§;
-         this.§_-Kk§.y = this.§_-4x§.y * this.§_-Fq§;
-         this.§_-Kk§.z = this.§_-4x§.z * this.§_-Fq§;
-         this.§_-A7§.x = this.§_-MP§.a * this.§_-D8§.x + this.§_-MP§.b * this.§_-D8§.y + this.§_-MP§.c * this.§_-D8§.z;
-         this.§_-A7§.y = this.§_-MP§.e * this.§_-D8§.x + this.§_-MP§.f * this.§_-D8§.y + this.§_-MP§.g * this.§_-D8§.z;
-         this.§_-A7§.z = this.§_-MP§.i * this.§_-D8§.x + this.§_-MP§.j * this.§_-D8§.y + this.§_-MP§.k * this.§_-D8§.z;
+         this.accel.x = this.forceAccum.x * this.invMass;
+         this.accel.y = this.forceAccum.y * this.invMass;
+         this.accel.z = this.forceAccum.z * this.invMass;
+         this.angleAccel.x = this.invInertiaWorld.a * this.torqueAccum.x + this.invInertiaWorld.b * this.torqueAccum.y + this.invInertiaWorld.c * this.torqueAccum.z;
+         this.angleAccel.y = this.invInertiaWorld.e * this.torqueAccum.x + this.invInertiaWorld.f * this.torqueAccum.y + this.invInertiaWorld.g * this.torqueAccum.z;
+         this.angleAccel.z = this.invInertiaWorld.i * this.torqueAccum.x + this.invInertiaWorld.j * this.torqueAccum.y + this.invInertiaWorld.k * this.torqueAccum.z;
       }
       
-      public function §_-AI§() : void
+      public function calcDerivedData() : void
       {
          var _loc1_:CollisionPrimitiveListItem = null;
          var _loc2_:CollisionPrimitive = null;
-         this.§_-6D§.orientation.toMatrix3(this.§_-K-§);
-         this.§_-MP§.copy(this.§_-NO§).append(this.§_-K-§).prependTransposed(this.§_-K-§);
-         if(this.§_-2o§ != null)
+         this.state.orientation.toMatrix3(this.baseMatrix);
+         this.invInertiaWorld.copy(this.invInertia).append(this.baseMatrix).prependTransposed(this.baseMatrix);
+         if(this.collisionPrimitives != null)
          {
-            this.§_-H7§.§_-8b§();
-            _loc1_ = this.§_-2o§.head;
+            this.aabb.§_-8b§();
+            _loc1_ = this.collisionPrimitives.head;
             while(_loc1_ != null)
             {
                _loc2_ = _loc1_.primitive;
-               _loc2_.transform.setFromMatrix3(this.§_-K-§,this.§_-6D§.pos);
+               _loc2_.transform.setFromMatrix3(this.baseMatrix,this.state.pos);
                if(_loc2_.§_-9q§ != null)
                {
                   _loc2_.transform.prepend(_loc2_.§_-9q§);
                }
                _loc2_.calculateAABB();
-               this.§_-H7§.§_-BG§(_loc2_.§_-H7§);
+               this.aabb.§_-BG§(_loc2_.aabb);
                _loc1_ = _loc1_.next;
             }
          }
       }
       
-      public function §_-NS§() : void
+      public function saveState() : void
       {
-         this.§_-82§.copy(this.§_-6D§);
+         this.prevState.copy(this.state);
       }
       
-      internal function §_-6S§() : void
+      internal function restoreState() : void
       {
-         this.§_-6D§.copy(this.§_-82§);
+         this.state.copy(this.prevState);
       }
       
-      internal function §_-DT§(param1:Number) : void
+      internal function integrateVelocity(param1:Number) : void
       {
-         this.§_-6D§.velocity.x += this.§_-Kk§.x * param1;
-         this.§_-6D§.velocity.y += this.§_-Kk§.y * param1;
-         this.§_-6D§.velocity.z += this.§_-Kk§.z * param1;
-         this.§_-6D§.rotation.x += this.§_-A7§.x * param1;
-         this.§_-6D§.rotation.y += this.§_-A7§.y * param1;
-         this.§_-6D§.rotation.z += this.§_-A7§.z * param1;
-         this.§_-6D§.velocity.x *= §_-2p§;
-         this.§_-6D§.velocity.y *= §_-2p§;
-         this.§_-6D§.velocity.z *= §_-2p§;
-         this.§_-6D§.rotation.x *= §_-Mn§;
-         this.§_-6D§.rotation.y *= §_-Mn§;
-         this.§_-6D§.rotation.z *= §_-Mn§;
+         this.state.velocity.x += this.accel.x * param1;
+         this.state.velocity.y += this.accel.y * param1;
+         this.state.velocity.z += this.accel.z * param1;
+         this.state.rotation.x += this.angleAccel.x * param1;
+         this.state.rotation.y += this.angleAccel.y * param1;
+         this.state.rotation.z += this.angleAccel.z * param1;
+         this.state.velocity.x *= linDamping;
+         this.state.velocity.y *= linDamping;
+         this.state.velocity.z *= linDamping;
+         this.state.rotation.x *= rotDamping;
+         this.state.rotation.y *= rotDamping;
+         this.state.rotation.z *= rotDamping;
       }
       
-      internal function §_-4F§(param1:Number) : void
+      internal function integratePosition(param1:Number) : void
       {
-         this.§_-6D§.pos.x += this.§_-6D§.velocity.x * param1;
-         this.§_-6D§.pos.y += this.§_-6D§.velocity.y * param1;
-         this.§_-6D§.pos.z += this.§_-6D§.velocity.z * param1;
-         this.§_-6D§.orientation.addScaledVector(this.§_-6D§.rotation,param1);
+         this.state.pos.x += this.state.velocity.x * param1;
+         this.state.pos.y += this.state.velocity.y * param1;
+         this.state.pos.z += this.state.velocity.z * param1;
+         this.state.orientation.addScaledVector(this.state.rotation,param1);
       }
    }
 }

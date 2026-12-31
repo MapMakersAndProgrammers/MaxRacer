@@ -93,9 +93,9 @@ package alternativa.physics.collision.colliders
          param3.body2 = _loc4_.body;
          if(_loc4_.transform.k > 0.99999)
          {
-            param3.§_-4c§.x = 0;
-            param3.§_-4c§.y = 0;
-            param3.§_-4c§.z = 1;
+            param3.normal.x = 0;
+            param3.normal.y = 0;
+            param3.normal.z = 1;
          }
          return true;
       }
@@ -362,14 +362,14 @@ package alternativa.physics.collision.colliders
          _loc5_.transformPointsN(this.points1,this.points2,4);
          _loc6_.transformPointsTransposedN(this.points2,this.points1,4);
          var _loc14_:int = this.§_-L4§(param2);
-         param4.§_-0Q§ = 0;
+         param4.pcount = 0;
          var _loc16_:int = 0;
          while(_loc16_ < _loc14_)
          {
             _loc19_ = this.points2[_loc16_];
             if(_loc7_ && _loc19_.z < 0 || !_loc7_ && _loc19_.z > 0)
             {
-               _loc15_ = param4.§_-BR§[param4.§_-0Q§++];
+               _loc15_ = param4.points[param4.pcount++];
                _loc20_ = _loc15_.pos;
                _loc20_.x = _loc6_.a * _loc19_.x + _loc6_.b * _loc19_.y + _loc6_.c * _loc19_.z + _loc6_.d;
                _loc20_.y = _loc6_.e * _loc19_.x + _loc6_.f * _loc19_.y + _loc6_.g * _loc19_.z + _loc6_.h;
@@ -386,9 +386,9 @@ package alternativa.physics.collision.colliders
             }
             _loc16_++;
          }
-         param4.§_-4c§.x = this.§_-12§.x;
-         param4.§_-4c§.y = this.§_-12§.y;
-         param4.§_-4c§.z = this.§_-12§.z;
+         param4.normal.x = this.§_-12§.x;
+         param4.normal.y = this.§_-12§.y;
+         param4.normal.z = this.§_-12§.z;
          return true;
       }
       
@@ -433,7 +433,7 @@ package alternativa.physics.collision.colliders
          _loc7_.transformPointsN(this.points1,this.points2,3);
          _loc6_.transformPointsTransposedN(this.points2,this.points1,3);
          var _loc11_:int = this.§_-L2§(param1.§_-3D§,param4);
-         param5.§_-0Q§ = 0;
+         param5.pcount = 0;
          var _loc13_:int = 0;
          while(_loc13_ < _loc11_)
          {
@@ -441,7 +441,7 @@ package alternativa.physics.collision.colliders
             _loc12_ = this.§_-9Y§(param1.§_-3D§,_loc10_,param4,_loc8_);
             if(_loc12_ > -this.§_-CV§)
             {
-               _loc14_ = param5.§_-BR§[param5.§_-0Q§++];
+               _loc14_ = param5.points[param5.pcount++];
                _loc15_ = _loc14_.pos;
                _loc15_.x = _loc6_.a * _loc10_.x + _loc6_.b * _loc10_.y + _loc6_.c * _loc10_.z + _loc6_.d;
                _loc15_.y = _loc6_.e * _loc10_.x + _loc6_.f * _loc10_.y + _loc6_.g * _loc10_.z + _loc6_.h;
@@ -458,9 +458,9 @@ package alternativa.physics.collision.colliders
             }
             _loc13_++;
          }
-         param5.§_-4c§.x = this.§_-12§.x;
-         param5.§_-4c§.y = this.§_-12§.y;
-         param5.§_-4c§.z = this.§_-12§.z;
+         param5.normal.x = this.§_-12§.x;
+         param5.normal.y = this.§_-12§.y;
+         param5.normal.z = this.§_-12§.z;
          return true;
       }
       
@@ -672,7 +672,7 @@ package alternativa.physics.collision.colliders
          var _loc16_:Number = _loc13_.i * _loc10_ + _loc13_.j * _loc11_ + _loc13_.k * _loc12_ + _loc13_.l;
          var _loc17_:Matrix4 = param1.transform;
          _loc17_.getAxis(param4,this.axis10);
-         var _loc18_:Vector3 = param6.§_-4c§;
+         var _loc18_:Vector3 = param6.normal;
          _loc18_.x = this.axis10.y * this.axis20.z - this.axis10.z * this.axis20.y;
          _loc18_.y = this.axis10.z * this.axis20.x - this.axis10.x * this.axis20.z;
          _loc18_.z = this.axis10.x * this.axis20.y - this.axis10.y * this.axis20.x;
@@ -752,8 +752,8 @@ package alternativa.physics.collision.colliders
          var _loc29_:Number = this.axis20.x * _loc25_ + this.axis20.y * _loc26_ + this.axis20.z * _loc27_;
          var _loc30_:Number = (_loc29_ * _loc23_ - _loc28_) / _loc24_;
          var _loc31_:Number = (_loc29_ - _loc28_ * _loc23_) / _loc24_;
-         param6.§_-0Q§ = 1;
-         var _loc32_:ContactPoint = param6.§_-BR§[0];
+         param6.pcount = 1;
+         var _loc32_:ContactPoint = param6.points[0];
          _loc32_.penetration = this.§_-II§;
          _loc18_ = _loc32_.pos;
          _loc18_.x = 0.5 * (_loc20_ + this.axis10.x * _loc30_ + _loc14_ + this.axis20.x * _loc31_);

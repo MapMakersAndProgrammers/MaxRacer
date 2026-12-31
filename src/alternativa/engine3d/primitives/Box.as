@@ -211,7 +211,7 @@ package alternativa.engine3d.primitives
          _loc6_.§with§ = param2;
          _loc6_.§_-Di§ = param3;
          _loc6_.§_-Br§ = param4;
-         _loc6_.§_-4§ = param5;
+         _loc6_._v = param5;
          _loc6_.geometry = geometry;
          var _loc7_:Number;
          geometry._vertices[_loc7_ = geometry.vertexIdCounter++] = _loc6_;

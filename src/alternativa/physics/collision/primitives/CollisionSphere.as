@@ -17,13 +17,13 @@ package alternativa.physics.collision.primitives
       
       override public function calculateAABB() : BoundBox
       {
-         §_-H7§.maxX = transform.d + this.r;
-         §_-H7§.minX = transform.d - this.r;
-         §_-H7§.maxY = transform.h + this.r;
-         §_-H7§.minY = transform.h - this.r;
-         §_-H7§.maxZ = transform.l + this.r;
-         §_-H7§.minZ = transform.l - this.r;
-         return §_-H7§;
+         aabb.maxX = transform.d + this.r;
+         aabb.minX = transform.d - this.r;
+         aabb.maxY = transform.h + this.r;
+         aabb.minY = transform.h - this.r;
+         aabb.maxZ = transform.l + this.r;
+         aabb.minZ = transform.l - this.r;
+         return aabb;
       }
       
       override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number

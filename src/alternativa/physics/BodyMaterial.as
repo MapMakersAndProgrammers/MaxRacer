@@ -3,7 +3,7 @@ package alternativa.physics
    public class BodyMaterial
    {
       
-      public var §_-8w§:Number = 0;
+      public var restitution:Number = 0;
       
       public var friction:Number = 0.3;
       

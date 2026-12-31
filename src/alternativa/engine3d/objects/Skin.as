@@ -636,8 +636,8 @@ package alternativa.engine3d.objects
                _loc36_[int(_loc9_++)] = _loc30_.§with§;
                _loc36_[int(_loc9_++)] = _loc30_.§_-Di§;
                _loc36_[int(_loc9_++)] = _loc30_.§_-Br§;
-               _loc36_[int(_loc9_++)] = _loc30_.§_-4§;
-               if(_loc30_.§_-4c§ == null)
+               _loc36_[int(_loc9_++)] = _loc30_._v;
+               if(_loc30_.normal == null)
                {
                   _loc36_[int(_loc9_++)] = 0;
                   _loc36_[int(_loc9_++)] = 0;
@@ -645,9 +645,9 @@ package alternativa.engine3d.objects
                }
                else
                {
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-4c§.x;
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-4c§.y;
-                  _loc36_[int(_loc9_++)] = _loc30_.§_-4c§.z;
+                  _loc36_[int(_loc9_++)] = _loc30_.normal.x;
+                  _loc36_[int(_loc9_++)] = _loc30_.normal.y;
+                  _loc36_[int(_loc9_++)] = _loc30_.normal.z;
                }
                if(_loc30_.§_-75§ == null)
                {

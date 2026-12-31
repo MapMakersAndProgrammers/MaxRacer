@@ -85,9 +85,9 @@ package alternativa.physics.collision.colliders
          param3.body2 = _loc5_.body;
          if(_loc5_.transform.k > 0.99999)
          {
-            param3.§_-4c§.x = 0;
-            param3.§_-4c§.y = 0;
-            param3.§_-4c§.z = 1;
+            param3.normal.x = 0;
+            param3.normal.y = 0;
+            param3.normal.z = 1;
          }
          return true;
       }
@@ -183,7 +183,7 @@ package alternativa.physics.collision.colliders
          var _loc22_:Number = NaN;
          _loc10_ = param1.transform;
          _loc11_ = param2.transform;
-         _loc12_ = param5.§_-4c§;
+         _loc12_ = param5.normal;
          if(param4 == 0)
          {
             _loc12_.x = _loc11_.c;
@@ -220,14 +220,14 @@ package alternativa.physics.collision.colliders
             _loc10_.transformPointsN(this.points1,this.points2,4);
             _loc11_.transformPointsTransposedN(this.points2,this.points1,4);
             _loc6_ = this.§_-FP§(param2.§_-3D§);
-            param5.§_-0Q§ = 0;
+            param5.pcount = 0;
             _loc7_ = 0;
             while(_loc7_ < _loc6_)
             {
                _loc8_ = this.points1[_loc7_];
                if(_loc8_.z < this.§_-CV§)
                {
-                  _loc9_ = param5.§_-BR§[param5.§_-0Q§++];
+                  _loc9_ = param5.points[param5.pcount++];
                   _loc9_.penetration = -_loc8_.z;
                   _loc21_ = _loc9_.pos;
                   _loc21_.x = _loc11_.a * _loc8_.x + _loc11_.b * _loc8_.y + _loc11_.c * _loc8_.z + _loc11_.d;
@@ -273,7 +273,7 @@ package alternativa.physics.collision.colliders
             _loc11_.transformPointsN(this.points1,this.points2,4);
             _loc10_.transformPointsTransposedN(this.points2,this.points1,4);
             _loc6_ = this.§_-L2§(param1.§_-3D§,param4);
-            param5.§_-0Q§ = 0;
+            param5.pcount = 0;
             _loc7_ = 0;
             while(_loc7_ < _loc6_)
             {
@@ -281,7 +281,7 @@ package alternativa.physics.collision.colliders
                _loc22_ = this.§_-9Y§(param1.§_-3D§,_loc8_,param4,_loc13_);
                if(_loc22_ > -this.§_-CV§)
                {
-                  _loc9_ = param5.§_-BR§[param5.§_-0Q§++];
+                  _loc9_ = param5.points[param5.pcount++];
                   _loc9_.penetration = _loc22_;
                   _loc21_ = _loc9_.pos;
                   _loc21_.x = _loc10_.a * _loc8_.x + _loc10_.b * _loc8_.y + _loc10_.c * _loc8_.z + _loc10_.d;
@@ -425,7 +425,7 @@ package alternativa.physics.collision.colliders
          var _loc8_:Matrix4 = param2.transform;
          _loc7_.getAxis(param4,this.axis10);
          _loc8_.getAxis(param5,this.axis20);
-         var _loc9_:Vector3 = param6.§_-4c§;
+         var _loc9_:Vector3 = param6.normal;
          _loc9_.x = this.axis10.y * this.axis20.z - this.axis10.z * this.axis20.y;
          _loc9_.y = this.axis10.z * this.axis20.x - this.axis10.x * this.axis20.z;
          _loc9_.z = this.axis10.x * this.axis20.y - this.axis10.y * this.axis20.x;
@@ -532,8 +532,8 @@ package alternativa.physics.collision.colliders
          var _loc24_:Number = this.axis20.x * _loc13_ + this.axis20.y * _loc14_ + this.axis20.z * _loc15_;
          var _loc25_:Number = (_loc24_ * _loc10_ - _loc23_) / _loc22_;
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
-         param6.§_-0Q§ = 1;
-         var _loc27_:ContactPoint = param6.§_-BR§[0];
+         param6.pcount = 1;
+         var _loc27_:ContactPoint = param6.points[0];
          _loc27_.penetration = this.§_-II§;
          var _loc28_:Vector3 = _loc27_.pos;
          _loc28_.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);

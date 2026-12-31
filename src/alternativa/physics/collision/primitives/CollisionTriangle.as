@@ -34,164 +34,164 @@ package alternativa.physics.collision.primitives
          var _loc5_:Number = 0.005 * transform.g;
          var _loc6_:Number = 0.005 * transform.k;
          _loc2_ = this.v0.x * transform.a + this.v0.y * transform.b;
-         §_-H7§.minX = §_-H7§.maxX = _loc2_ + _loc4_;
+         aabb.minX = aabb.maxX = _loc2_ + _loc4_;
          _loc3_ = _loc2_ - _loc4_;
-         if(_loc3_ > §_-H7§.maxX)
+         if(_loc3_ > aabb.maxX)
          {
-            §_-H7§.maxX = _loc3_;
+            aabb.maxX = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minX)
+         else if(_loc3_ < aabb.minX)
          {
-            §_-H7§.minX = _loc3_;
+            aabb.minX = _loc3_;
          }
          _loc2_ = this.v0.x * transform.e + this.v0.y * transform.f;
-         §_-H7§.minY = §_-H7§.maxY = _loc2_ + _loc5_;
+         aabb.minY = aabb.maxY = _loc2_ + _loc5_;
          _loc3_ = _loc2_ - _loc5_;
-         if(_loc3_ > §_-H7§.maxY)
+         if(_loc3_ > aabb.maxY)
          {
-            §_-H7§.maxY = _loc3_;
+            aabb.maxY = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minY)
+         else if(_loc3_ < aabb.minY)
          {
-            §_-H7§.minY = _loc3_;
+            aabb.minY = _loc3_;
          }
          _loc2_ = this.v0.x * transform.i + this.v0.y * transform.j;
-         §_-H7§.minZ = §_-H7§.maxZ = _loc2_ + _loc6_;
+         aabb.minZ = aabb.maxZ = _loc2_ + _loc6_;
          _loc3_ = _loc2_ - _loc6_;
-         if(_loc3_ > §_-H7§.maxZ)
+         if(_loc3_ > aabb.maxZ)
          {
-            §_-H7§.maxZ = _loc3_;
+            aabb.maxZ = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minZ)
+         else if(_loc3_ < aabb.minZ)
          {
-            §_-H7§.minZ = _loc3_;
+            aabb.minZ = _loc3_;
          }
          _loc2_ = this.v1.x * transform.a + this.v1.y * transform.b;
          _loc3_ = _loc2_ + _loc4_;
-         if(_loc3_ > §_-H7§.maxX)
+         if(_loc3_ > aabb.maxX)
          {
-            §_-H7§.maxX = _loc3_;
+            aabb.maxX = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minX)
+         else if(_loc3_ < aabb.minX)
          {
-            §_-H7§.minX = _loc3_;
+            aabb.minX = _loc3_;
          }
          _loc3_ = _loc2_ - _loc4_;
-         if(_loc3_ > §_-H7§.maxX)
+         if(_loc3_ > aabb.maxX)
          {
-            §_-H7§.maxX = _loc3_;
+            aabb.maxX = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minX)
+         else if(_loc3_ < aabb.minX)
          {
-            §_-H7§.minX = _loc3_;
+            aabb.minX = _loc3_;
          }
          _loc2_ = this.v1.x * transform.e + this.v1.y * transform.f;
          _loc3_ = _loc2_ + _loc5_;
-         if(_loc3_ > §_-H7§.maxY)
+         if(_loc3_ > aabb.maxY)
          {
-            §_-H7§.maxY = _loc3_;
+            aabb.maxY = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minY)
+         else if(_loc3_ < aabb.minY)
          {
-            §_-H7§.minY = _loc3_;
+            aabb.minY = _loc3_;
          }
          _loc3_ = _loc2_ - _loc5_;
-         if(_loc3_ > §_-H7§.maxY)
+         if(_loc3_ > aabb.maxY)
          {
-            §_-H7§.maxY = _loc3_;
+            aabb.maxY = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minY)
+         else if(_loc3_ < aabb.minY)
          {
-            §_-H7§.minY = _loc3_;
+            aabb.minY = _loc3_;
          }
          _loc2_ = this.v1.x * transform.i + this.v1.y * transform.j;
          _loc3_ = _loc2_ + _loc6_;
-         if(_loc3_ > §_-H7§.maxZ)
+         if(_loc3_ > aabb.maxZ)
          {
-            §_-H7§.maxZ = _loc3_;
+            aabb.maxZ = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minZ)
+         else if(_loc3_ < aabb.minZ)
          {
-            §_-H7§.minZ = _loc3_;
+            aabb.minZ = _loc3_;
          }
          _loc3_ = _loc2_ - _loc6_;
-         if(_loc3_ > §_-H7§.maxZ)
+         if(_loc3_ > aabb.maxZ)
          {
-            §_-H7§.maxZ = _loc3_;
+            aabb.maxZ = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minZ)
+         else if(_loc3_ < aabb.minZ)
          {
-            §_-H7§.minZ = _loc3_;
+            aabb.minZ = _loc3_;
          }
          _loc2_ = this.v2.x * transform.a + this.v2.y * transform.b;
          _loc3_ = _loc2_ + _loc4_;
-         if(_loc3_ > §_-H7§.maxX)
+         if(_loc3_ > aabb.maxX)
          {
-            §_-H7§.maxX = _loc3_;
+            aabb.maxX = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minX)
+         else if(_loc3_ < aabb.minX)
          {
-            §_-H7§.minX = _loc3_;
+            aabb.minX = _loc3_;
          }
          _loc3_ = _loc2_ - _loc4_;
-         if(_loc3_ > §_-H7§.maxX)
+         if(_loc3_ > aabb.maxX)
          {
-            §_-H7§.maxX = _loc3_;
+            aabb.maxX = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minX)
+         else if(_loc3_ < aabb.minX)
          {
-            §_-H7§.minX = _loc3_;
+            aabb.minX = _loc3_;
          }
          _loc2_ = this.v2.x * transform.e + this.v2.y * transform.f;
          _loc3_ = _loc2_ + _loc5_;
-         if(_loc3_ > §_-H7§.maxY)
+         if(_loc3_ > aabb.maxY)
          {
-            §_-H7§.maxY = _loc3_;
+            aabb.maxY = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minY)
+         else if(_loc3_ < aabb.minY)
          {
-            §_-H7§.minY = _loc3_;
+            aabb.minY = _loc3_;
          }
          _loc3_ = _loc2_ - _loc5_;
-         if(_loc3_ > §_-H7§.maxY)
+         if(_loc3_ > aabb.maxY)
          {
-            §_-H7§.maxY = _loc3_;
+            aabb.maxY = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minY)
+         else if(_loc3_ < aabb.minY)
          {
-            §_-H7§.minY = _loc3_;
+            aabb.minY = _loc3_;
          }
          _loc2_ = this.v2.x * transform.i + this.v2.y * transform.j;
          _loc3_ = _loc2_ + _loc6_;
-         if(_loc3_ > §_-H7§.maxZ)
+         if(_loc3_ > aabb.maxZ)
          {
-            §_-H7§.maxZ = _loc3_;
+            aabb.maxZ = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minZ)
+         else if(_loc3_ < aabb.minZ)
          {
-            §_-H7§.minZ = _loc3_;
+            aabb.minZ = _loc3_;
          }
          _loc3_ = _loc2_ - _loc6_;
-         if(_loc3_ > §_-H7§.maxZ)
+         if(_loc3_ > aabb.maxZ)
          {
-            §_-H7§.maxZ = _loc3_;
+            aabb.maxZ = _loc3_;
          }
-         else if(_loc3_ < §_-H7§.minZ)
+         else if(_loc3_ < aabb.minZ)
          {
-            §_-H7§.minZ = _loc3_;
+            aabb.minZ = _loc3_;
          }
-         §_-H7§.minX += transform.d;
-         §_-H7§.maxX += transform.d;
-         §_-H7§.minY += transform.h;
-         §_-H7§.maxY += transform.h;
-         §_-H7§.minZ += transform.l;
-         §_-H7§.maxZ += transform.l;
-         if(isNaN(§_-H7§.minX) || isNaN(§_-H7§.minY) || isNaN(§_-H7§.minZ) || isNaN(§_-H7§.maxX) || isNaN(§_-H7§.maxY) || isNaN(§_-H7§.maxZ))
+         aabb.minX += transform.d;
+         aabb.maxX += transform.d;
+         aabb.minY += transform.h;
+         aabb.maxY += transform.h;
+         aabb.minZ += transform.l;
+         aabb.maxZ += transform.l;
+         if(isNaN(aabb.minX) || isNaN(aabb.minY) || isNaN(aabb.minZ) || isNaN(aabb.maxX) || isNaN(aabb.maxY) || isNaN(aabb.maxZ))
          {
             _loc7_ = 1;
-            trace(§_-H7§);
+            trace(aabb);
          }
-         return §_-H7§;
+         return aabb;
       }
       
       override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number

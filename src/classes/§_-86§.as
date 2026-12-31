@@ -261,7 +261,7 @@ package classes
             param1.group(_loc10_,0,_loc11_,0,0.001,100,new Vector.<int>());
             for each(_loc4_ in param1.§_-AC§)
             {
-               _loc5_ = _loc4_.§_-4c§;
+               _loc5_ = _loc4_.normal;
                for each(_loc3_ in _loc4_.vertices)
                {
                   if(_loc3_.value != null)
@@ -308,7 +308,7 @@ package classes
          {
             for each(_loc4_ in param1.§_-AC§)
             {
-               _loc5_ = _loc4_.§_-4c§;
+               _loc5_ = _loc4_.normal;
                for each(_loc3_ in _loc4_.vertices)
                {
                   if(_loc3_.§_-5u§ == null)

@@ -31,7 +31,7 @@ package alternativa.engine3d.animation.keys
          super();
       }
       
-      public function final(param1:TransformKey, param2:TransformKey, param3:Number) : void
+      public function interpolate(param1:TransformKey, param2:TransformKey, param3:Number) : void
       {
          var _loc4_:Number = 1 - param3;
          this.x = _loc4_ * param1.x + param3 * param2.x;

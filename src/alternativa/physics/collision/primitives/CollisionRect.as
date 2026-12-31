@@ -27,25 +27,25 @@ package alternativa.physics.collision.primitives
          var _loc2_:Number = _loc1_.a < 0 ? -_loc1_.a : _loc1_.a;
          var _loc3_:Number = _loc1_.b < 0 ? -_loc1_.b : _loc1_.b;
          var _loc4_:Number = _loc1_.c < 0 ? -_loc1_.c : _loc1_.c;
-         §_-H7§.maxX = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
-         §_-H7§.minX = -§_-H7§.maxX;
+         aabb.maxX = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         aabb.minX = -aabb.maxX;
          _loc2_ = _loc1_.e < 0 ? -_loc1_.e : _loc1_.e;
          _loc3_ = _loc1_.f < 0 ? -_loc1_.f : _loc1_.f;
          _loc4_ = _loc1_.g < 0 ? -_loc1_.g : _loc1_.g;
-         §_-H7§.maxY = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
-         §_-H7§.minY = -§_-H7§.maxY;
+         aabb.maxY = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         aabb.minY = -aabb.maxY;
          _loc2_ = _loc1_.i < 0 ? -_loc1_.i : _loc1_.i;
          _loc3_ = _loc1_.j < 0 ? -_loc1_.j : _loc1_.j;
          _loc4_ = _loc1_.k < 0 ? -_loc1_.k : _loc1_.k;
-         §_-H7§.maxZ = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
-         §_-H7§.minZ = -§_-H7§.maxZ;
-         §_-H7§.minX += _loc1_.d;
-         §_-H7§.maxX += _loc1_.d;
-         §_-H7§.minY += _loc1_.h;
-         §_-H7§.maxY += _loc1_.h;
-         §_-H7§.minZ += _loc1_.l;
-         §_-H7§.maxZ += _loc1_.l;
-         return §_-H7§;
+         aabb.maxZ = this.§_-3D§.x * _loc2_ + this.§_-3D§.y * _loc3_ + §_-KT§ * _loc4_;
+         aabb.minZ = -aabb.maxZ;
+         aabb.minX += _loc1_.d;
+         aabb.maxX += _loc1_.d;
+         aabb.minY += _loc1_.h;
+         aabb.maxY += _loc1_.h;
+         aabb.minZ += _loc1_.l;
+         aabb.maxZ += _loc1_.l;
+         return aabb;
       }
       
       override public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive

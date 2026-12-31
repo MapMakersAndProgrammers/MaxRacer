@@ -11,7 +11,7 @@ package alternativa.physics
          super();
       }
       
-      public static function §_-Lk§(param1:Number, param2:Vector3, param3:Matrix3) : void
+      public static function getBoxInvInertia(param1:Number, param2:Vector3, param3:Matrix3) : void
       {
          if(param1 <= 0)
          {
@@ -30,7 +30,7 @@ package alternativa.physics
          param3.k = 3 / (param1 * (_loc4_ + _loc5_));
       }
       
-      public static function §if§(param1:Number, param2:Number, param3:Number, param4:Matrix3) : void
+      public static function getCylinderInvInertia(param1:Number, param2:Number, param3:Number, param4:Matrix3) : void
       {
          if(param1 <= 0)
          {

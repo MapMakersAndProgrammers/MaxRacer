@@ -113,7 +113,7 @@ package alternativa.engine3d.animation.keys
       
       override alternativa3d function interpolateKeyFrame(param1:Keyframe, param2:Keyframe, param3:Keyframe, param4:Number) : void
       {
-         TransformKey(param1).final(TransformKey(param2),TransformKey(param3),param4);
+         TransformKey(param1).interpolate(TransformKey(param2),TransformKey(param3),param4);
       }
       
       override alternativa3d function blend(param1:Number, param2:Number, param3:AnimationState) : void
@@ -129,7 +129,7 @@ package alternativa.engine3d.animation.keys
          {
             if(_loc5_ != null)
             {
-               §_-8d§.final(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
+               §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_.§_-MD§) / (_loc5_.§_-MD§ - _loc4_.§_-MD§));
                param3.§_-6z§(§_-8d§,param2);
             }
             else

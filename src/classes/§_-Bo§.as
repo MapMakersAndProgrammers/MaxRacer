@@ -201,9 +201,9 @@ package classes
          this.§_-2E§.geometry = new Geometry();
          this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
          this.§_-2E§.z = -4;
-         PhysicsUtils.§_-Lk§(param4,§_-Eg§,§_-NO§);
-         §_-Kc§(new CollisionBox(§_-Eg§,1));
-         §_-Kc§(new CollisionBox(new Vector3(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
+         PhysicsUtils.getBoxInvInertia(param4,§_-Eg§,invInertia);
+         addCollisionPrimitive(new CollisionBox(§_-Eg§,1));
+         addCollisionPrimitive(new CollisionBox(new Vector3(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
          this.§_-0K§ = new §_-Lv§(this,new Vector3(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
          this.§_-1J§ = new §_-Lv§(this,new Vector3(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
          var _loc14_:Number = param5;
@@ -220,18 +220,18 @@ package classes
          var _loc4_:Vector3 = null;
          var _loc5_:Number = NaN;
          var _loc6_:Vector3 = null;
-         var _loc2_:Number = Math.acos(§_-K-§.k);
+         var _loc2_:Number = Math.acos(baseMatrix.k);
          if(_loc2_ > Math.PI / 3)
          {
             _loc3_ = (_loc2_ - this.§_-CL§) / param1;
             if(_loc3_ > 0)
             {
-               _loc4_ = new Vector3(-§_-K-§.g,§_-K-§.c,0).normalize();
-               _loc5_ = _loc4_.dot(§_-6D§.rotation);
+               _loc4_ = new Vector3(-baseMatrix.g,baseMatrix.c,0).normalize();
+               _loc5_ = _loc4_.dot(state.rotation);
                _loc4_.scale(_loc5_);
-               _loc6_ = new Vector3().diff(§_-6D§.rotation,_loc4_);
+               _loc6_ = new Vector3().diff(state.rotation,_loc4_);
                _loc4_.normalize().scale(-1);
-               §_-6D§.rotation.copy(_loc6_).add(_loc4_);
+               state.rotation.copy(_loc6_).add(_loc4_);
             }
          }
          this.§_-CL§ = _loc2_;
@@ -239,7 +239,7 @@ package classes
       
       public function §_-MN§() : void
       {
-         §_-Eo§ = this;
+         postCollisionPredicate = this;
       }
       
       public function get §_-G6§() : Number
@@ -255,19 +255,19 @@ package classes
       public function §_-IN§() : Object
       {
          var _loc1_:Object = new Object();
-         _loc1_.x = §_-6D§.pos.x;
-         _loc1_.y = §_-6D§.pos.y;
-         _loc1_.z = §_-6D§.pos.z;
-         _loc1_.rx = §_-6D§.rotation.x;
-         _loc1_.ry = §_-6D§.rotation.y;
-         _loc1_.rz = §_-6D§.rotation.z;
-         _loc1_.ow = §_-6D§.orientation.w;
-         _loc1_.ox = §_-6D§.orientation.x;
-         _loc1_.oy = §_-6D§.orientation.y;
-         _loc1_.oz = §_-6D§.orientation.z;
-         _loc1_.vx = §_-6D§.velocity.x;
-         _loc1_.vy = §_-6D§.velocity.y;
-         _loc1_.vz = §_-6D§.velocity.z;
+         _loc1_.x = state.pos.x;
+         _loc1_.y = state.pos.y;
+         _loc1_.z = state.pos.z;
+         _loc1_.rx = state.rotation.x;
+         _loc1_.ry = state.rotation.y;
+         _loc1_.rz = state.rotation.z;
+         _loc1_.ow = state.orientation.w;
+         _loc1_.ox = state.orientation.x;
+         _loc1_.oy = state.orientation.y;
+         _loc1_.oz = state.orientation.z;
+         _loc1_.vx = state.velocity.x;
+         _loc1_.vy = state.velocity.y;
+         _loc1_.vz = state.velocity.z;
          return _loc1_;
       }
       
@@ -312,17 +312,17 @@ package classes
          this.§_-1J§.§_-K8§(this.§_-8K§);
          this.§_-G-§.rotationZ = this.§_-8K§;
          this.§_-3U§.rotationZ = this.§_-8K§;
-         var _loc4_:Number = 1 / §_-Fq§;
-         var _loc5_:Number = _loc4_ * §_-5t§._gravityMagnitude;
+         var _loc4_:Number = 1 / invMass;
+         var _loc5_:Number = _loc4_ * world._gravityMagnitude;
          var _loc6_:Number = _loc5_ / (4 * (this.§_-CI§.§_-AW§ - this.§_-CI§.§_-Kl§));
          this.§_-0K§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§_-0K§.§_-OI§(param1,_loc6_);
+         this.§_-0K§.addForce(param1,_loc6_);
          this.§_-1J§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§_-1J§.§_-OI§(param1,_loc6_);
+         this.§_-1J§.addForce(param1,_loc6_);
          this.§ each§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§ each§.§_-OI§(param1,_loc6_);
+         this.§ each§.addForce(param1,_loc6_);
          this.§_-AL§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§_-AL§.§_-OI§(param1,_loc6_);
+         this.§_-AL§.addForce(param1,_loc6_);
          this.§_-G-§.rotationX -= param1 * this.§_-0K§.§_-63§ / 3.5;
          this.§_-3U§.rotationX -= param1 * this.§_-1J§.§_-63§ / 3.5;
          if(!this.§_-N2§)
@@ -347,13 +347,13 @@ package classes
       
       public function §_-Fl§() : void
       {
-         §_-J8§.x = §_-6D§.pos.x;
-         §_-J8§.y = §_-6D§.pos.y;
-         §_-J8§.z = §_-6D§.pos.z;
-         rotation.x = §_-6D§.orientation.x;
-         rotation.y = §_-6D§.orientation.y;
-         rotation.z = §_-6D§.orientation.z;
-         rotation.w = §_-6D§.orientation.w;
+         §_-J8§.x = state.pos.x;
+         §_-J8§.y = state.pos.y;
+         §_-J8§.z = state.pos.z;
+         rotation.x = state.orientation.x;
+         rotation.y = state.orientation.y;
+         rotation.z = state.orientation.z;
+         rotation.w = state.orientation.w;
          matrix.recompose(§_-8i§,Orientation3D.QUATERNION);
          this.skin.matrix = matrix;
          this.§_-2E§.x = this.skin.x;
@@ -368,11 +368,11 @@ package classes
       
       public function §_-4o§() : void
       {
-         if(§_-Eo§ != null)
+         if(postCollisionPredicate != null)
          {
             if(this.§_-6-§ == 0)
             {
-               §_-Eo§ = null;
+               postCollisionPredicate = null;
             }
             else
             {
@@ -388,17 +388,17 @@ package classes
          var _loc3_:Number = NaN;
          var _loc4_:Quaternion = null;
          this.§_-CL§ = 0;
-         §_-6D§.orientation.reset();
-         if(§_-K-§.b != 0 && §_-K-§.f != 0)
+         state.orientation.reset();
+         if(baseMatrix.b != 0 && baseMatrix.f != 0)
          {
-            _loc1_ = new Vector3(§_-K-§.b,§_-K-§.f,0);
+            _loc1_ = new Vector3(baseMatrix.b,baseMatrix.f,0);
             _loc1_.normalize();
             _loc2_ = new Vector3();
             _loc2_.cross2(Vector3.Y_AXIS,_loc1_).normalize();
             _loc3_ = Math.acos(_loc1_.dot(Vector3.Y_AXIS));
             _loc4_ = Quaternion.createFromAxisAngle(_loc2_,_loc3_);
             _loc4_.normalize();
-            §_-6D§.orientation.copy(_loc4_);
+            state.orientation.copy(_loc4_);
          }
       }
       
@@ -438,7 +438,7 @@ package classes
          var _loc3_:Number = NaN;
          var _loc4_:Vector3 = null;
          var _loc5_:Vector3 = null;
-         §_-Iw§(param1,position,orientation);
+         interpolateSLERP(param1,position,orientation);
          orientation.toMatrix3(this.matrix3);
          position.x += this.matrix3.c * §_-Eg§.z;
          position.y += this.matrix3.g * §_-Eg§.z;
@@ -447,11 +447,11 @@ package classes
          {
             orientation.getEulerAngles(§_-1U§);
             _loc3_ = 0.2;
-            _loc4_ = §_-82§.velocity;
+            _loc4_ = prevState.velocity;
             this.skin.x += _loc4_.x * param2 + (position.x - this.skin.x) * _loc3_;
             this.skin.y += _loc4_.y * param2 + (position.y - this.skin.y) * _loc3_;
             this.skin.z += _loc4_.z * param2 + (position.z - this.skin.z) * _loc3_;
-            _loc5_ = §_-82§.rotation;
+            _loc5_ = prevState.rotation;
             this.skin.rotationX += _loc5_.x * param2 + this.§_-IT§(§_-1U§.x,this.skin.rotationX) * _loc3_;
             this.skin.rotationX = this.§_-Hi§(this.skin.rotationX);
             this.skin.rotationY += _loc5_.y * param2 + this.§_-IT§(§_-1U§.y,this.skin.rotationY) * _loc3_;

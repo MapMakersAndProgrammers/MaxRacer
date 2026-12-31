@@ -18,7 +18,7 @@ package alternativa.engine3d.core
          super();
       }
       
-      alternativa3d static function §_-9-§() : Wrapper
+      alternativa3d static function create() : Wrapper
       {
          var _loc1_:Wrapper = null;
          if(alternativa3d::§_-Cr§ != null)
@@ -31,7 +31,7 @@ package alternativa.engine3d.core
          return new Wrapper();
       }
       
-      alternativa3d function §_-9-§() : Wrapper
+      alternativa3d function create() : Wrapper
       {
          var _loc1_:Wrapper = null;
          if(alternativa3d::§_-Cr§ != null)

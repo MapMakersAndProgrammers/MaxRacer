@@ -21,7 +21,7 @@ package alternativa.engine3d.animation.keys
          return this.next;
       }
       
-      public function final(param1:NumberKey, param2:NumberKey, param3:Number) : void
+      public function interpolate(param1:NumberKey, param2:NumberKey, param3:Number) : void
       {
          this.§_-L7§ = (1 - param3) * param1.§_-L7§ + param3 * param2.§_-L7§;
       }

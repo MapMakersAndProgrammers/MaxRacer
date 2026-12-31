@@ -78,7 +78,7 @@ package classes
       
       private var counter:int;
       
-      public var §_-2o§:Vector.<CollisionPrimitive>;
+      public var collisionPrimitives:Vector.<CollisionPrimitive>;
       
       public function §_-FN§(param1:View, param2:§_-Ky§ = null)
       {
@@ -462,7 +462,7 @@ package classes
          this.§_-59§ = null;
          this.§_-06§ = new Object3DContainer();
          this.§_-NK§ = new Object3DContainer();
-         this.§_-2o§ = new Vector.<CollisionPrimitive>();
+         this.collisionPrimitives = new Vector.<CollisionPrimitive>();
          for each(_loc5_ in this.§_-KN§.§_-7u§)
          {
             _loc10_ = _loc5_ as Mesh;
@@ -470,11 +470,11 @@ package classes
             {
                if(_loc10_.name.toLowerCase().indexOf("box") >= 0)
                {
-                  this.§_-2o§.push(this.§_-Gg§(_loc10_));
+                  this.collisionPrimitives.push(this.§_-Gg§(_loc10_));
                }
                else if(_loc10_.name.toLowerCase().indexOf("plane") >= 0)
                {
-                  this.§_-2i§(_loc10_,this.§_-2o§);
+                  this.§_-2i§(_loc10_,this.collisionPrimitives);
                }
                else
                {

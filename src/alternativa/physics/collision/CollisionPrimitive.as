@@ -22,7 +22,7 @@ package alternativa.physics.collision
       
       public var §_-5J§:int;
       
-      public var §_-Eo§:ICollisionPredicate;
+      public var postCollisionPredicate:ICollisionPredicate;
       
       public var body:Body;
       
@@ -30,7 +30,7 @@ package alternativa.physics.collision
       
       public var transform:Matrix4 = new Matrix4();
       
-      public var §_-H7§:BoundBox = new BoundBox();
+      public var aabb:BoundBox = new BoundBox();
       
       public function CollisionPrimitive(param1:int, param2:int)
       {
@@ -65,7 +65,7 @@ package alternativa.physics.collision
       
       public function calculateAABB() : BoundBox
       {
-         return this.§_-H7§;
+         return this.aabb;
       }
       
       public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
@@ -89,7 +89,7 @@ package alternativa.physics.collision
          this.transform.copy(param1.transform);
          this.§_-5J§ = param1.§_-5J§;
          this.§_-Ca§(param1.body,param1.§_-9q§);
-         this.§_-H7§.copyFrom(param1.§_-H7§);
+         this.aabb.copyFrom(param1.aabb);
          return this;
       }
       

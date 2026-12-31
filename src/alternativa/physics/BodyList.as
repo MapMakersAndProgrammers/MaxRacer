@@ -5,9 +5,9 @@ package alternativa.physics
       
       public var head:BodyListItem;
       
-      public var §_-I7§:BodyListItem;
+      public var tail:BodyListItem;
       
-      public var §_-6K§:int;
+      public var size:int;
       
       public function BodyList()
       {
@@ -16,55 +16,55 @@ package alternativa.physics
       
       public function append(param1:Body) : void
       {
-         var _loc2_:BodyListItem = BodyListItem.§_-9-§(param1);
+         var _loc2_:BodyListItem = BodyListItem.create(param1);
          if(this.head == null)
          {
-            this.head = this.§_-I7§ = _loc2_;
+            this.head = this.tail = _loc2_;
          }
          else
          {
-            this.§_-I7§.next = _loc2_;
-            _loc2_.§_-0Y§ = this.§_-I7§;
-            this.§_-I7§ = _loc2_;
+            this.tail.next = _loc2_;
+            _loc2_.prev = this.tail;
+            this.tail = _loc2_;
          }
-         ++this.§_-6K§;
+         ++this.size;
       }
       
-      public function §_-Be§(param1:Body) : Boolean
+      public function remove(param1:Body) : Boolean
       {
-         var _loc2_:BodyListItem = this.§_-5W§(param1);
+         var _loc2_:BodyListItem = this.findItem(param1);
          if(_loc2_ == null)
          {
             return false;
          }
          if(_loc2_ == this.head)
          {
-            if(this.§_-6K§ == 1)
+            if(this.size == 1)
             {
-               this.head = this.§_-I7§ = null;
+               this.head = this.tail = null;
             }
             else
             {
                this.head = _loc2_.next;
-               this.head.§_-0Y§ = null;
+               this.head.prev = null;
             }
          }
-         else if(_loc2_ == this.§_-I7§)
+         else if(_loc2_ == this.tail)
          {
-            this.§_-I7§ = _loc2_.§_-0Y§;
-            this.§_-I7§.next = null;
+            this.tail = _loc2_.prev;
+            this.tail.next = null;
          }
          else
          {
-            _loc2_.§_-0Y§.next = _loc2_.next;
-            _loc2_.next.§_-0Y§ = _loc2_.§_-0Y§;
+            _loc2_.prev.next = _loc2_.next;
+            _loc2_.next.prev = _loc2_.prev;
          }
          _loc2_.dispose();
-         --this.§_-6K§;
+         --this.size;
          return true;
       }
       
-      public function §_-5W§(param1:Body) : BodyListItem
+      public function findItem(param1:Body) : BodyListItem
       {
          var _loc2_:BodyListItem = this.head;
          while(_loc2_ != null && _loc2_.body != param1)
