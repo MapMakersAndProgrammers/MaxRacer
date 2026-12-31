@@ -8,7 +8,8 @@ package classes
    public class §_-NN§
    {
       
-      private static const §_-G0§:Class = CarSound_SNDHorn;
+      [Embed(source="/_assets/1_classes.CarSound_SNDHorn_classes.CarSound_SNDHorn.mp3")]
+      private static const §_-G0§:Class;
       
       public static var §_-Bn§:Number = 1;
       

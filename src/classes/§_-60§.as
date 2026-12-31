@@ -8,7 +8,8 @@ package classes
    public class §_-60§ extends Object3DContainer
    {
       
-      private static const §_-5S§:Class = §_-9k§;
+      [Embed(source="/_assets/35_classes.§_-9k§.png")]
+      private static const §_-5S§:Class;
       
       private var §_-JK§:§_-Bo§;
       

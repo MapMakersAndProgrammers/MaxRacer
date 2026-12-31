@@ -19,29 +19,41 @@ package classes
    public class §_-3d§ extends Sprite
    {
       
-      private static const §_-2k§:Class = §_-Fc§;
+      [Embed(source="/_assets/18_classes.§_-Fc§_Square.ttf", fontName="Square", fontFamily="Square721 BdEx BT", mimeType="application/x-font", fontWeight="bold", fontStyle="normal", unicodeRange="U+0020-0021,U+002D-002E,U+0030-003A,U+0041-005A,U+005F,U+0061-007A,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026-2026,U+2030-2030,U+2039-203A,U+20A3-20A3,U+2122-2122,U+2202-2202,U+2206-2206,U+220F-220F,U+2211-2212,U+2215-2215,U+2219-221A,U+221E-221E,U+222B-222B,U+2248-2248,U+2260-2260,U+2264-2265,U+25CA-25CA,U+F000-F002", advancedAntiAliasing="true", embedAsCFF="false")]
+      private static const §_-2k§:Class;
       
-      private static const §_-Je§:Class = §_-JR§;
+      [Embed(source="/_assets/5_classes.§_-JR§.jpg")]
+      private static const §_-Je§:Class;
       
-      private static const §_-2g§:Class = §_-Ae§;
+      [Embed(source="/_assets/7_classes.§_-Ae§.jpg")]
+      private static const §_-2g§:Class;
       
-      private static const §_-39§:Class = §_-MI§;
+      [Embed(source="/_assets/42_classes.§_-MI§.jpg")]
+      private static const §_-39§:Class;
       
-      private static const §_-NC§:Class = §_-A0§;
+      [Embed(source="/_assets/45_classes.§_-A0§.png")]
+      private static const §_-NC§:Class;
       
-      private static const §_-Gc§:Class = §_-MY§;
+      [Embed(source="/_assets/8_classes.§_-MY§.png")]
+      private static const §_-Gc§:Class;
       
-      private static const §_-4J§:Class = §_-65§;
+      [Embed(source="/_assets/25_classes.§_-65§.png")]
+      private static const §_-4J§:Class;
       
-      private static const §_-5l§:Class = §_-AM§;
+      [Embed(source="/_assets/28_classes.§_-AM§.png")]
+      private static const §_-5l§:Class;
       
-      private static const §_-0g§:Class = §_-4t§;
+      [Embed(source="/_assets/19_classes.§_-4t§.png")]
+      private static const §_-0g§:Class;
       
-      private static const §_-M1§:Class = §_-ER§;
+      [Embed(source="/_assets/43_classes.§_-ER§.png")]
+      private static const §_-M1§:Class;
       
-      private static const §_-8U§:Class = § use§;
+      [Embed(source="/_assets/44_classes.§ use§.png")]
+      private static const §_-8U§:Class;
       
-      private static const §_-K6§:Class = §_-Ap§;
+      [Embed(source="/_assets/27_classes.§_-Ap§.png")]
+      private static const §_-K6§:Class;
       
       private var §_-F8§:Sprite;
       

@@ -41,7 +41,8 @@ package classes
       
       public static var §_-CM§:Texture;
       
-      private static const §_-Dy§:Class = set;
+      [Embed(source="/_assets/17_classes.set.bin", mimeType="application/octet-stream")]
+      private static const §_-Dy§:Class;
       
       private static var position:Vector3 = new Vector3();
       

@@ -25,7 +25,8 @@ package
    public class MaxRacer extends Sprite
    {
       
-      private static const §_-AN§:Class = §_-Mj§;
+      [Embed(source="/_assets/40_§_-Mj§.png")]
+      private static const §_-AN§:Class;
       
       private var §_-G1§:§_-3d§;
       

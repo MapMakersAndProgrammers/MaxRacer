@@ -28,17 +28,23 @@ package classes
       
       private static var §_-EY§:CubeTexture;
       
-      private static const §_-Eu§:Class = §_-BV§;
+      [Embed(source="/_assets/6_classes.§_-BV§.jpg")]
+      private static const §_-Eu§:Class;
       
-      private static const §_-DY§:Class = §_-78§;
+      [Embed(source="/_assets/22_classes.§_-78§.jpg")]
+      private static const §_-DY§:Class;
       
-      private static const §_-Mg§:Class = §_-2C§;
+      [Embed(source="/_assets/2_classes.§_-2C§.jpg")]
+      private static const §_-Mg§:Class;
       
-      private static const §_-8F§:Class = §true §;
+      [Embed(source="/_assets/46_classes.§true §.jpg")]
+      private static const §_-8F§:Class;
       
-      private static const §_-44§:Class = §_-Fr§;
+      [Embed(source="/_assets/29_classes.§_-Fr§.jpg")]
+      private static const §_-44§:Class;
       
-      private static const §_-ML§:Class = §_-13§;
+      [Embed(source="/_assets/38_classes.§_-13§.jpg")]
+      private static const §_-ML§:Class;
       
       private static var globalMatrix:Matrix3D = new Matrix3D();
       

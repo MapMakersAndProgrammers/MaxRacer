@@ -40,15 +40,20 @@ package classes
       
       private static var debugMaterial2:§_-3k§;
       
-      private static const BMP0:Class = Map_BMP0;
+      [Embed(source="/_assets/34_classes.Map_BMP0.jpg")]
+      private static const BMP0:Class;
       
-      private static const BMP0_alpha:Class = Map_BMP0_alpha;
+      [Embed(source="/_assets/24_classes.Map_BMP0_alpha.jpg")]
+      private static const BMP0_alpha:Class;
       
-      private static const BMP3:Class = Map_BMP3;
+      [Embed(source="/_assets/23_classes.Map_BMP3.jpg")]
+      private static const BMP3:Class;
       
-      private static const BMP3_alpha:Class = Map_BMP3_alpha;
+      [Embed(source="/_assets/12_classes.Map_BMP3_alpha.jpg")]
+      private static const BMP3_alpha:Class;
       
-      private static const §_-3J§:Class = §_-9Q§;
+      [Embed(source="/_assets/15_classes.§_-9Q§.jpg")]
+      private static const §_-3J§:Class;
       
       public var §_-06§:Object3DContainer = new Object3DContainer();
       

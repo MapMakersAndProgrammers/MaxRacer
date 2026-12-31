@@ -37,41 +37,59 @@ package classes
       
       public static var shadowMap3D3:Texture;
       
-      private static const §_-Eu§:Class = §_-1O§;
+      [Embed(source="/_assets/10_classes.§_-1O§.jpg")]
+      private static const §_-Eu§:Class;
       
-      private static const §_-DY§:Class = §_-BL§;
+      [Embed(source="/_assets/36_classes.§_-BL§.jpg")]
+      private static const §_-DY§:Class;
       
-      private static const §_-Mg§:Class = §_-M2§;
+      [Embed(source="/_assets/3_classes.§_-M2§.jpg")]
+      private static const §_-Mg§:Class;
       
-      private static const §_-8F§:Class = §_-7J§;
+      [Embed(source="/_assets/31_classes.§_-7J§.jpg")]
+      private static const §_-8F§:Class;
       
-      private static const §_-44§:Class = §_-84§;
+      [Embed(source="/_assets/20_classes.§_-84§.jpg")]
+      private static const §_-44§:Class;
       
-      private static const §_-ML§:Class = §_-Cz§;
+      [Embed(source="/_assets/39_classes.§_-Cz§.jpg")]
+      private static const §_-ML§:Class;
       
-      private static const §_-Q§:Class = §_-2t§;
+      [Embed(source="/_assets/9_classes.§_-2t§.jpg")]
+      private static const §_-Q§:Class;
       
-      private static const §_-2X§:Class = §_-8S§;
+      [Embed(source="/_assets/41_classes.§_-8S§.jpg")]
+      private static const §_-2X§:Class;
       
-      private static const §_-50§:Class = §_-LV§;
+      [Embed(source="/_assets/26_classes.§_-LV§.jpg")]
+      private static const §_-50§:Class;
       
-      private static const §_-4A§:Class = §_-6r§;
+      [Embed(source="/_assets/33_classes.§_-6r§.jpg")]
+      private static const §_-4A§:Class;
       
-      private static const §_-3V§:Class = §_-NG§;
+      [Embed(source="/_assets/14_classes.§_-NG§.jpg")]
+      private static const §_-3V§:Class;
       
-      private static const §_-1N§:Class = §_-Dx§;
+      [Embed(source="/_assets/16_classes.§_-Dx§.jpg")]
+      private static const §_-1N§:Class;
       
-      private static const §_-Ek§:Class = §_-Ij§;
+      [Embed(source="/_assets/32_classes.§_-Ij§.jpg")]
+      private static const §_-Ek§:Class;
       
-      private static const §_-GY§:Class = §_-AG§;
+      [Embed(source="/_assets/30_classes.§_-AG§.jpg")]
+      private static const §_-GY§:Class;
       
-      private static const §_-9L§:Class = §_-OX§;
+      [Embed(source="/_assets/11_classes.§_-OX§.jpg")]
+      private static const §_-9L§:Class;
       
-      private static const §_-Ly§:Class = §_-O3§;
+      [Embed(source="/_assets/37_classes.§_-O3§.jpg")]
+      private static const §_-Ly§:Class;
       
-      private static const §_-Dh§:Class = §_-2-§;
+      [Embed(source="/_assets/13_classes.§_-2-§.jpg")]
+      private static const §_-Dh§:Class;
       
-      private static const §_-5v§:Class = §_-5e§;
+      [Embed(source="/_assets/21_classes.§_-5e§.jpg")]
+      private static const §_-5v§:Class;
       
       private static var globalMatrix:Matrix3D = new Matrix3D();
       
