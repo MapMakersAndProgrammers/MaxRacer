@@ -385,7 +385,7 @@ package alternativa.engine3d.animation
       {
          if(param1 is Joint)
          {
-            return Joint(param1).§_-Mv§;
+            return Joint(param1).numJoints;
          }
          if(param1 is Object3DContainer)
          {
@@ -393,7 +393,7 @@ package alternativa.engine3d.animation
          }
          if(param1 is Skin)
          {
-            return Skin(param1).§_-Mv§;
+            return Skin(param1).numJoints;
          }
          return 0;
       }
@@ -407,7 +407,7 @@ package alternativa.engine3d.animation
       {
          if(param1 is Joint)
          {
-            return Joint(param1).§_-6x§(param2);
+            return Joint(param1).getJointAt(param2);
          }
          if(param1 is Object3DContainer)
          {
@@ -415,7 +415,7 @@ package alternativa.engine3d.animation
          }
          if(param1 is Skin)
          {
-            return Skin(param1).§_-6x§(param2);
+            return Skin(param1).getJointAt(param2);
          }
          return null;
       }

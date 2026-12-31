@@ -26,7 +26,7 @@ package classes
       
       public var globalMatrix:Matrix3 = new Matrix3();
       
-      public var §_-DQ§:Matrix3 = new Matrix3();
+      public var localMatrix:Matrix3 = new Matrix3();
       
       private var §_-N1§:Number = 0;
       
@@ -75,17 +75,17 @@ package classes
       {
          if(param2 == 0)
          {
-            this.§_-DQ§.a = 1;
-            this.§_-DQ§.b = 0;
-            this.§_-DQ§.e = 0;
-            this.§_-DQ§.f = 1;
+            this.localMatrix.a = 1;
+            this.localMatrix.b = 0;
+            this.localMatrix.e = 0;
+            this.localMatrix.f = 1;
          }
          else
          {
-            this.§_-DQ§.a = param1;
-            this.§_-DQ§.b = -param2;
-            this.§_-DQ§.e = param2;
-            this.§_-DQ§.f = param1;
+            this.localMatrix.a = param1;
+            this.localMatrix.b = -param2;
+            this.localMatrix.e = param2;
+            this.localMatrix.f = param1;
          }
       }
       
@@ -134,7 +134,7 @@ package classes
             this.§_-8B§ = this.§_-9e§ * _loc5_;
             this.§_-6e§.§_-9a§.visible = false;
          }
-         this.globalMatrix.copy(this.§_-DQ§).append(this.§_-6e§.baseMatrix);
+         this.globalMatrix.copy(this.localMatrix).append(this.§_-6e§.baseMatrix);
          §_-LS§ = this.§_-MT§.normal;
          var _loc6_:Number = this.globalMatrix.b;
          var _loc7_:Number = this.globalMatrix.f;

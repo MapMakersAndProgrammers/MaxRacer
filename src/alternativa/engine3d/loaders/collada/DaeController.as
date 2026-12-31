@@ -79,7 +79,7 @@ package alternativa.engine3d.loaders.collada
          {
             _loc4_ = param1[_loc2_];
             _loc5_ = this.jointsBindMatrices[_loc2_];
-            Joint(_loc4_.object).§_-FW§(new Matrix3D(Vector.<Number>([_loc5_[0],_loc5_[4],_loc5_[8],_loc5_[12],_loc5_[1],_loc5_[5],_loc5_[9],_loc5_[13],_loc5_[2],_loc5_[6],_loc5_[10],_loc5_[14],_loc5_[3],_loc5_[7],_loc5_[11],_loc5_[15]])));
+            Joint(_loc4_.object).setBindingMatrix(new Matrix3D(Vector.<Number>([_loc5_[0],_loc5_[4],_loc5_[8],_loc5_[12],_loc5_[1],_loc5_[5],_loc5_[9],_loc5_[13],_loc5_[2],_loc5_[6],_loc5_[10],_loc5_[14],_loc5_[3],_loc5_[7],_loc5_[11],_loc5_[15]])));
             _loc2_++;
          }
       }
@@ -107,7 +107,7 @@ package alternativa.engine3d.loaders.collada
                this.linkVerticesToJoints(_loc9_,_loc8_);
                _loc6_.cleanVertices(_loc7_);
                _loc5_.geometry = _loc7_;
-               _loc5_.§_-3u§ = this.collectRenderedJoints(_loc9_,this.jointsBindMatrices.length);
+               _loc5_.renderedJoints = this.collectRenderedJoints(_loc9_,this.jointsBindMatrices.length);
                _loc5_.material = _loc6_.getAnyMaterial(param1);
                _loc5_.calculateBounds();
                return new DaeObject(_loc5_,this.mergeJointsClips(_loc5_,_loc9_));
@@ -180,7 +180,7 @@ package alternativa.engine3d.loaders.collada
                _loc5_ = _loc9_.applyAnimation(_loc9_.applyTransformations(_loc10_));
                _loc5_.jointNode = _loc9_;
                param2[param4[_loc9_]] = _loc5_;
-               param1.§_-A3§(_loc10_);
+               param1.addJoint(_loc10_);
                this.addJointChildren(_loc10_,param2,_loc9_,param4);
             }
             else if(this.hasJointInDescendants(_loc9_,param4))
@@ -190,7 +190,7 @@ package alternativa.engine3d.loaders.collada
                _loc5_ = _loc9_.applyAnimation(_loc9_.applyTransformations(_loc10_));
                _loc5_.jointNode = _loc9_;
                param2.push(_loc5_);
-               param1.§_-A3§(_loc10_);
+               param1.addJoint(_loc10_);
                this.addJointChildren(_loc10_,param2,_loc9_,param4);
             }
             _loc7_++;
@@ -252,7 +252,7 @@ package alternativa.engine3d.loaders.collada
       {
          var _loc5_:Joint = new Joint();
          _loc5_.name = param2.name;
-         param1.§_-A3§(_loc5_);
+         param1.addJoint(_loc5_);
          var _loc6_:DaeObject = param2.applyAnimation(param2.applyTransformations(_loc5_));
          _loc6_.jointNode = param2;
          if(param2 in param4)

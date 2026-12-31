@@ -31,11 +31,11 @@ package alternativa.engine3d.objects
       
       public var material:Material;
       
-      alternativa3d var §_-JU§:int = 0;
+      alternativa3d var omniesLength:int = 0;
       
       public var geometry:Geometry;
       
-      alternativa3d var §_-KL§:Vector.<Number> = new Vector.<Number>();
+      alternativa3d var omnies:Vector.<Number> = new Vector.<Number>();
       
       public function Mesh()
       {
@@ -190,7 +190,7 @@ package alternativa.engine3d.objects
          }
          if(param1.omniLights != null && param1.omniLights.length > 0)
          {
-            this.§_-1-§(param1);
+            this.calculateOmnies(param1);
          }
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
@@ -226,7 +226,7 @@ package alternativa.engine3d.objects
          this.material.drawMeshInShadowMap(this,param1,param2);
       }
       
-      alternativa3d function §_-1-§(param1:Camera3D) : void
+      alternativa3d function calculateOmnies(param1:Camera3D) : void
       {
          var _loc7_:OmniLight = null;
          var _loc8_:Number = NaN;
@@ -240,7 +240,7 @@ package alternativa.engine3d.objects
          var _loc3_:Number = §_-KV§[1] - §_-KV§[4];
          var _loc4_:Number = §_-KV§[2] - §_-KV§[5];
          var _loc5_:Number = Math.sqrt(_loc2_ * _loc2_ + _loc3_ * _loc3_ + _loc4_ * _loc4_);
-         this.§_-JU§ = 0;
+         this.omniesLength = 0;
          var _loc6_:int = 0;
          for each(_loc7_ in param1.omniLights)
          {
@@ -251,29 +251,29 @@ package alternativa.engine3d.objects
             if(_loc8_ + _loc7_.radius > boundMinX && _loc8_ - _loc7_.radius < boundMaxX && _loc9_ + _loc7_.radius > boundMinY && _loc9_ - _loc7_.radius < boundMaxY && _loc10_ + _loc7_.radius > boundMinZ && _loc10_ - _loc7_.radius < boundMaxZ)
             {
                var _loc13_:Number;
-               this.§_-KL§[_loc13_ = this.§_-JU§++] = _loc8_;
+               this.omnies[_loc13_ = this.omniesLength++] = _loc8_;
                var _loc14_:Number;
-               this.§_-KL§[_loc14_ = this.§_-JU§++] = _loc9_;
+               this.omnies[_loc14_ = this.omniesLength++] = _loc9_;
                var _loc15_:Number;
-               this.§_-KL§[_loc15_ = this.§_-JU§++] = _loc10_;
+               this.omnies[_loc15_ = this.omniesLength++] = _loc10_;
                var _loc16_:Number;
-               this.§_-KL§[_loc16_ = this.§_-JU§++] = 1 / _loc7_.radius / _loc5_;
+               this.omnies[_loc16_ = this.omniesLength++] = 1 / _loc7_.radius / _loc5_;
                var _loc17_:Number;
-               this.§_-KL§[_loc17_ = this.§_-JU§++] = (_loc7_.color >> 16 & 0xFF) / 255;
+               this.omnies[_loc17_ = this.omniesLength++] = (_loc7_.color >> 16 & 0xFF) / 255;
                var _loc18_:Number;
-               this.§_-KL§[_loc18_ = this.§_-JU§++] = (_loc7_.color >> 8 & 0xFF) / 255;
+               this.omnies[_loc18_ = this.omniesLength++] = (_loc7_.color >> 8 & 0xFF) / 255;
                var _loc19_:Number;
-               this.§_-KL§[_loc19_ = this.§_-JU§++] = (_loc7_.color & 0xFF) / 255;
+               this.omnies[_loc19_ = this.omniesLength++] = (_loc7_.color & 0xFF) / 255;
                var _loc20_:Number;
-               this.§_-KL§[_loc20_ = this.§_-JU§++] = _loc7_.strength;
+               this.omnies[_loc20_ = this.omniesLength++] = _loc7_.strength;
                var _loc21_:Number;
-               this.§_-KL§[_loc21_ = this.§_-JU§++] = _loc7_.§_-LT§[0];
+               this.omnies[_loc21_ = this.omniesLength++] = _loc7_.§_-LT§[0];
                var _loc22_:Number;
-               this.§_-KL§[_loc22_ = this.§_-JU§++] = _loc7_.§_-LT§[1];
+               this.omnies[_loc22_ = this.omniesLength++] = _loc7_.§_-LT§[1];
                var _loc23_:Number;
-               this.§_-KL§[_loc23_ = this.§_-JU§++] = _loc7_.§_-LT§[2];
+               this.omnies[_loc23_ = this.omniesLength++] = _loc7_.§_-LT§[2];
                var _loc24_:Number;
-               this.§_-KL§[_loc24_ = this.§_-JU§++] = 255 / _loc7_.radius / _loc7_.radius;
+               this.omnies[_loc24_ = this.omniesLength++] = 255 / _loc7_.radius / _loc7_.radius;
                this.omniLights[_loc6_] = _loc7_;
                if(++_loc6_ >= 7)
                {

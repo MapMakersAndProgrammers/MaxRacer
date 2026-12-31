@@ -69,7 +69,7 @@ package alternativa.engine3d.materials
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          }
-         if(param1.§_-JU§ == 0)
+         if(param1.omniesLength == 0)
          {
             _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
             meshProjectionShaderSetup(_loc3_,param1);
@@ -87,10 +87,10 @@ package alternativa.engine3d.materials
             _loc3_.setVertexBufferAt(2,param1.geometry.vertexBuffer,5,Context3DVertexBufferFormat.FLOAT_3);
             _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
             _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,Vector.<Number>([0,0,0,1]),1);
-            _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,5,param1.§_-KL§,param1.§_-JU§ / 4);
+            _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,5,param1.omnies,param1.omniesLength / 4);
             _loc6_ = "dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov vt3, vc4.x \n";
             _loc7_ = 0;
-            while(_loc7_ < param1.§_-JU§ / 8)
+            while(_loc7_ < param1.omniesLength / 8)
             {
                _loc6_ += "sub vt0, vc" + int(5 + 2 * _loc7_) + ", va0 \n" + "dp3 vt1.x, vt0, vt0 \n" + "rsq vt1.x, vt1.x \n" + "div vt2.x, vc4.w, vt1.x \n" + "mul vt1, vt0, vt1.x \n" + "dp3 vt1.x, va2, vt1 \n" + "sat vt1.x, vt1.x \n" + "mul vt2.x, vt2.x, vc" + int(5 + 2 * _loc7_) + ".w \n" + "sub vt2.x, vc4.w, vt2.x \n" + "sat vt2.x, vt2.x \n" + "mul vt1.x, vt1.x, vt2.x \n" + "mul vt1.xyz, vc" + int(6 + 2 * _loc7_) + ".xyz, vt1.x \n" + "mul vt1.xyz, vc" + int(6 + 2 * _loc7_) + ".w, vt1.xyz \n" + "add vt3.xyz, vt3.xyz, vt1.xyz \n";
                _loc7_++;

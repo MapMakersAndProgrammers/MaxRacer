@@ -19,21 +19,21 @@ package alternativa.engine3d.objects
    public class Skin extends Mesh
    {
       
-      alternativa3d var §_-3X§:Vector.<IndexBuffer3D>;
+      alternativa3d var indexBuffers:Vector.<IndexBuffer3D>;
       
-      alternativa3d var §_-Nj§:Vector.<int>;
+      alternativa3d var numsTriangles:Vector.<int>;
       
       alternativa3d var rootJoint:Joint = new Joint();
       
-      alternativa3d var §_-JI§:Vector.<int>;
+      alternativa3d var maxesJoints:Vector.<int>;
       
-      alternativa3d var §_-Nf§:Vector.<Vector.<Joint>>;
+      alternativa3d var jointLists:Vector.<Vector.<Joint>>;
       
-      alternativa3d var §_-Df§:Vector.<VertexBuffer3D>;
+      alternativa3d var vertexBuffers:Vector.<VertexBuffer3D>;
       
       public var §_-LZ§:int = 27;
       
-      public var §_-3u§:Vector.<Joint>;
+      public var renderedJoints:Vector.<Joint>;
       
       public function Skin()
       {
@@ -44,33 +44,33 @@ package alternativa.engine3d.objects
       {
          var _loc3_:int = 0;
          var _loc4_:int = 0;
-         if(geometry == null || material == null || this.§_-3u§ == null)
+         if(geometry == null || material == null || this.renderedJoints == null)
          {
             return;
          }
-         §_-1-§(param1);
+         calculateOmnies(param1);
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
          projectionMatrix.append(param1.projectionMatrix);
          material.update(param1.view._context3d);
          this.rootJoint.projectionMatrix.identity();
          this.rootJoint.projectionMatrix.append(projectionMatrix);
-         this.rootJoint.§_-DQ§.identity();
-         this.rootJoint.§_-LD§();
-         var _loc2_:uint = this.§_-3u§.length;
-         if(this.§_-3X§ == null)
+         this.rootJoint.localMatrix.identity();
+         this.rootJoint.calculateMatrix();
+         var _loc2_:uint = this.renderedJoints.length;
+         if(this.indexBuffers == null)
          {
-            this.§_-NL§(param1.view._context3d,this.§_-LZ§);
+            this.divide(param1.view._context3d,this.§_-LZ§);
          }
-         if(this.§_-3X§ != null)
+         if(this.indexBuffers != null)
          {
-            _loc3_ = int(this.§_-3X§.length);
+            _loc3_ = int(this.indexBuffers.length);
             _loc4_ = 0;
             while(_loc4_ < _loc3_)
             {
-               material.drawSkin(this,param1,this.§_-Nf§[_loc4_],this.§_-Nf§[_loc4_].length,this.§_-JI§[_loc4_],this.§_-Df§[_loc4_],this.§_-3X§[_loc4_],this.§_-Nj§[_loc4_]);
+               material.drawSkin(this,param1,this.jointLists[_loc4_],this.jointLists[_loc4_].length,this.maxesJoints[_loc4_],this.vertexBuffers[_loc4_],this.indexBuffers[_loc4_],this.numsTriangles[_loc4_]);
                ++param1.numDraws;
-               param1.numTriangles += this.§_-Nj§[_loc4_];
+               param1.numTriangles += this.numsTriangles[_loc4_];
                _loc4_++;
             }
          }
@@ -78,7 +78,7 @@ package alternativa.engine3d.objects
          {
             geometry.update(param1.view._context3d);
             _loc2_ = _loc2_ <= geometry.numJointsInGeometry ? _loc2_ : geometry.numJointsInGeometry;
-            material.drawSkin(this,param1,this.§_-3u§,_loc2_,0,geometry.vertexBuffer,geometry.indexBuffer,geometry.numTriangles);
+            material.drawSkin(this,param1,this.renderedJoints,_loc2_,0,geometry.vertexBuffer,geometry.indexBuffer,geometry.numTriangles);
             ++param1.numDraws;
             param1.numTriangles += geometry.numTriangles;
          }
@@ -131,7 +131,7 @@ package alternativa.engine3d.objects
             return null;
          }
          this.rootJoint.composeMatrix();
-         this.rootJoint.§_-LD§();
+         this.rootJoint.calculateMatrix();
          var _loc7_:Dictionary = new Dictionary();
          var _loc8_:Vector.<Number> = new Vector.<Number>(3);
          var _loc9_:Vector.<Number> = new Vector.<Number>(3);
@@ -154,7 +154,7 @@ package alternativa.engine3d.objects
             while(_loc5_ < _loc21_)
             {
                _loc23_ = int(_loc6_._jointsIndices[_loc5_]);
-               _loc24_ = this.§_-3u§[_loc23_];
+               _loc24_ = this.renderedJoints[_loc23_];
                _loc24_.cameraMatrix.transformVectors(_loc8_,_loc9_);
                _loc25_ = _loc6_._jointsWeights[_loc5_] / _loc22_;
                _loc20_.x += _loc9_[0] * _loc25_;
@@ -255,9 +255,9 @@ package alternativa.engine3d.objects
          return null;
       }
       
-      public function get §_-Mv§() : int
+      public function get numJoints() : int
       {
-         return this.rootJoint.§_-Mv§;
+         return this.rootJoint.numJoints;
       }
       
       override public function clone() : Object3D
@@ -288,7 +288,7 @@ package alternativa.engine3d.objects
             {
                this.rootJoint.cameraMatrix.append(param2);
             }
-            this.rootJoint.§_-LD§();
+            this.rootJoint.calculateMatrix();
             _loc4_ = new Vector.<Number>(3);
             _loc5_ = new Vector.<Number>(3);
             for each(_loc6_ in geometry._vertices)
@@ -311,7 +311,7 @@ package alternativa.engine3d.objects
                while(_loc3_ < _loc10_)
                {
                   _loc12_ = int(_loc6_._jointsIndices[_loc3_]);
-                  _loc13_ = this.§_-3u§[_loc12_];
+                  _loc13_ = this.renderedJoints[_loc12_];
                   _loc13_.cameraMatrix.transformVectors(_loc4_,_loc5_);
                   _loc14_ = _loc6_._jointsWeights[_loc3_] / _loc11_;
                   _loc7_ += _loc5_[0] * _loc14_;
@@ -353,50 +353,50 @@ package alternativa.engine3d.objects
          var _loc2_:Skin = Skin(param1);
          this.rootJoint = Joint(_loc2_.rootJoint.clone());
          this.§_-LZ§ = _loc2_.§_-LZ§;
-         if(_loc2_.§_-3u§ != null)
+         if(_loc2_.renderedJoints != null)
          {
-            this.§_-3u§ = new Vector.<Joint>().concat(_loc2_.§_-3u§);
-            this.§_-1D§(this.rootJoint,_loc2_.rootJoint);
+            this.renderedJoints = new Vector.<Joint>().concat(_loc2_.renderedJoints);
+            this.remapRenderedJoints(this.rootJoint,_loc2_.rootJoint);
          }
       }
       
-      public function §return§(param1:Joint) : Joint
+      public function removeJoint(param1:Joint) : Joint
       {
-         return this.rootJoint.§return§(param1);
+         return this.rootJoint.removeJoint(param1);
       }
       
-      public function §_-6x§(param1:int) : Joint
+      public function getJointAt(param1:int) : Joint
       {
-         return this.rootJoint.§_-6x§(param1);
+         return this.rootJoint.getJointAt(param1);
       }
       
-      public function §_-A3§(param1:Joint) : Joint
+      public function addJoint(param1:Joint) : Joint
       {
-         return this.rootJoint.§_-A3§(param1);
+         return this.rootJoint.addJoint(param1);
       }
       
-      private function §_-1D§(param1:Joint, param2:Joint) : void
+      private function remapRenderedJoints(param1:Joint, param2:Joint) : void
       {
          var _loc5_:Joint = null;
          var _loc6_:Joint = null;
          var _loc7_:int = 0;
          var _loc3_:int = 0;
-         var _loc4_:int = param1.§_-Mv§;
+         var _loc4_:int = param1.numJoints;
          while(_loc3_ < _loc4_)
          {
-            _loc5_ = param1.§_-6x§(_loc3_);
-            _loc6_ = param2.§_-6x§(_loc3_);
-            _loc7_ = this.§_-3u§.indexOf(_loc6_);
+            _loc5_ = param1.getJointAt(_loc3_);
+            _loc6_ = param2.getJointAt(_loc3_);
+            _loc7_ = this.renderedJoints.indexOf(_loc6_);
             if(_loc7_ >= 0)
             {
-               this.§_-3u§[_loc7_] = _loc5_;
+               this.renderedJoints[_loc7_] = _loc5_;
             }
-            this.§_-1D§(_loc5_,_loc6_);
+            this.remapRenderedJoints(_loc5_,_loc6_);
             _loc3_++;
          }
       }
       
-      alternativa3d function §_-NL§(param1:Context3D, param2:int) : void
+      alternativa3d function divide(param1:Context3D, param2:int) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = 0;
@@ -440,11 +440,11 @@ package alternativa.engine3d.objects
          var _loc15_:Vector.<Dictionary> = new Vector.<Dictionary>();
          var _loc16_:Vector.<Dictionary> = new Vector.<Dictionary>();
          geometry.calculateTBNs(true,false);
-         var _loc17_:int = int(this.§_-3u§.length);
+         var _loc17_:int = int(this.renderedJoints.length);
          _loc3_ = 0;
          while(_loc3_ < _loc17_)
          {
-            _loc7_ = this.§_-3u§[_loc3_];
+            _loc7_ = this.renderedJoints[_loc3_];
             _loc12_[_loc7_] = new Dictionary();
             _loc13_[_loc7_] = new Dictionary();
             _loc14_[_loc7_] = true;
@@ -457,7 +457,7 @@ package alternativa.engine3d.objects
             {
                for each(_loc9_ in _loc11_.vertex._jointsIndices)
                {
-                  _loc7_ = this.§_-3u§[_loc9_];
+                  _loc7_ = this.renderedJoints[_loc9_];
                   _loc13_[_loc7_][_loc10_] = true;
                   _loc19_ = _loc12_[_loc7_];
                   _loc20_ = _loc10_.wrapper;
@@ -465,7 +465,7 @@ package alternativa.engine3d.objects
                   {
                      for each(_loc21_ in _loc20_.vertex._jointsIndices)
                      {
-                        _loc19_[this.§_-3u§[_loc21_]] = true;
+                        _loc19_[this.renderedJoints[_loc21_]] = true;
                      }
                      _loc20_ = _loc20_.next;
                   }
@@ -555,11 +555,11 @@ package alternativa.engine3d.objects
             while(_loc25_);
          }
          var _loc18_:int = 0;
-         this.§_-Nf§ = new Vector.<Vector.<Joint>>();
-         this.§_-Df§ = new Vector.<VertexBuffer3D>();
-         this.§_-3X§ = new Vector.<IndexBuffer3D>();
-         this.§_-Nj§ = new Vector.<int>();
-         this.§_-JI§ = new Vector.<int>();
+         this.jointLists = new Vector.<Vector.<Joint>>();
+         this.vertexBuffers = new Vector.<VertexBuffer3D>();
+         this.indexBuffers = new Vector.<IndexBuffer3D>();
+         this.numsTriangles = new Vector.<int>();
+         this.maxesJoints = new Vector.<int>();
          _loc3_ = 0;
          while(_loc3_ < _loc15_.length)
          {
@@ -609,7 +609,7 @@ package alternativa.engine3d.objects
                _loc4_ = 0;
                while(_loc4_ < _loc40_)
                {
-                  _loc33_[this.§_-3u§[_loc30_._jointsIndices[_loc4_]]] = true;
+                  _loc33_[this.renderedJoints[_loc30_._jointsIndices[_loc4_]]] = true;
                   _loc4_++;
                }
             }
@@ -676,7 +676,7 @@ package alternativa.engine3d.objects
                   _loc4_ = 0;
                   while(_loc4_ < _loc42_)
                   {
-                     _loc36_[int(_loc9_++)] = this.§_-3u§[_loc30_._jointsIndices[_loc4_]].index * 4;
+                     _loc36_[int(_loc9_++)] = this.renderedJoints[_loc30_._jointsIndices[_loc4_]].index * 4;
                      _loc36_[int(_loc9_++)] = _loc30_._jointsWeights[_loc4_] / _loc41_;
                      _loc4_++;
                   }
@@ -711,13 +711,13 @@ package alternativa.engine3d.objects
             }
             if(_loc39_ > 0)
             {
-               this.§_-Nf§[_loc18_] = _loc29_;
-               this.§_-Nj§[_loc18_] = _loc39_;
-               this.§_-JI§[_loc18_] = _loc34_;
-               this.§_-Df§[_loc18_] = param1.createVertexBuffer(_loc32_,_loc31_);
-               this.§_-Df§[_loc18_].uploadFromVector(_loc36_,0,_loc32_);
-               this.§_-3X§[_loc18_] = param1.createIndexBuffer(_loc38_.length);
-               this.§_-3X§[_loc18_].uploadFromVector(_loc38_,0,_loc38_.length);
+               this.jointLists[_loc18_] = _loc29_;
+               this.numsTriangles[_loc18_] = _loc39_;
+               this.maxesJoints[_loc18_] = _loc34_;
+               this.vertexBuffers[_loc18_] = param1.createVertexBuffer(_loc32_,_loc31_);
+               this.vertexBuffers[_loc18_].uploadFromVector(_loc36_,0,_loc32_);
+               this.indexBuffers[_loc18_] = param1.createIndexBuffer(_loc38_.length);
+               this.indexBuffers[_loc18_].uploadFromVector(_loc38_,0,_loc38_.length);
                _loc18_++;
             }
             _loc3_++;

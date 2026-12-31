@@ -9,13 +9,13 @@ package alternativa.engine3d.objects
    public class Joint extends Object3D
    {
       
-      private var §_-7R§:Matrix3D;
+      private var bindingMatrix:Matrix3D;
       
-      private var §_-N3§:Vector.<Joint>;
+      private var _joints:Vector.<Joint>;
       
-      alternativa3d var §_-DQ§:Matrix3D = new Matrix3D();
+      alternativa3d var localMatrix:Matrix3D = new Matrix3D();
       
-      private var §_-8L§:int = 0;
+      private var _numJoints:int = 0;
       
       alternativa3d var index:int;
       
@@ -29,100 +29,100 @@ package alternativa.engine3d.objects
          var _loc3_:int = 0;
          super.cloneBaseProperties(param1);
          var _loc2_:Joint = Joint(param1);
-         this.§_-8L§ = _loc2_.§_-8L§;
-         if(this.§_-8L§ > 0)
+         this._numJoints = _loc2_._numJoints;
+         if(this._numJoints > 0)
          {
-            this.§_-N3§ = new Vector.<Joint>(this.§_-8L§);
+            this._joints = new Vector.<Joint>(this._numJoints);
             _loc3_ = 0;
-            while(_loc3_ < this.§_-8L§)
+            while(_loc3_ < this._numJoints)
             {
-               this.§_-N3§[_loc3_] = Joint(_loc2_.§_-N3§[_loc3_].clone());
+               this._joints[_loc3_] = Joint(_loc2_._joints[_loc3_].clone());
                _loc3_++;
             }
          }
-         if(_loc2_.§_-7R§ != null)
+         if(_loc2_.bindingMatrix != null)
          {
-            this.§_-7R§ = _loc2_.§_-7R§.clone();
+            this.bindingMatrix = _loc2_.bindingMatrix.clone();
          }
       }
       
-      public function §_-LD§() : void
+      public function calculateMatrix() : void
       {
          var _loc2_:Joint = null;
          var _loc1_:int = 0;
-         while(_loc1_ < this.§_-8L§)
+         while(_loc1_ < this._numJoints)
          {
-            _loc2_ = this.§_-N3§[_loc1_];
+            _loc2_ = this._joints[_loc1_];
             _loc2_.composeMatrix();
             _loc2_.projectionMatrix.identity();
             _loc2_.projectionMatrix.append(_loc2_.cameraMatrix);
             _loc2_.projectionMatrix.append(projectionMatrix);
-            _loc2_.§_-DQ§.identity();
-            _loc2_.§_-DQ§.append(_loc2_.cameraMatrix);
-            _loc2_.§_-DQ§.append(this.§_-DQ§);
-            _loc2_.§_-LD§();
-            if(_loc2_.§_-7R§ != null)
+            _loc2_.localMatrix.identity();
+            _loc2_.localMatrix.append(_loc2_.cameraMatrix);
+            _loc2_.localMatrix.append(this.localMatrix);
+            _loc2_.calculateMatrix();
+            if(_loc2_.bindingMatrix != null)
             {
-               _loc2_.projectionMatrix.prepend(_loc2_.§_-7R§);
-               _loc2_.§_-DQ§.prepend(_loc2_.§_-7R§);
+               _loc2_.projectionMatrix.prepend(_loc2_.bindingMatrix);
+               _loc2_.localMatrix.prepend(_loc2_.bindingMatrix);
             }
             _loc1_++;
          }
       }
       
-      public function §_-A3§(param1:Joint) : Joint
+      public function addJoint(param1:Joint) : Joint
       {
          if(param1 == null)
          {
             throw new Error("Joint cannot be null");
          }
-         if(this.§_-N3§ == null)
+         if(this._joints == null)
          {
-            this.§_-N3§ = new Vector.<Joint>();
+            this._joints = new Vector.<Joint>();
          }
-         this.§_-N3§[this.§_-8L§++] = param1;
+         this._joints[this._numJoints++] = param1;
          return param1;
       }
       
-      public function §_-FW§(param1:Matrix3D) : void
+      public function setBindingMatrix(param1:Matrix3D) : void
       {
-         this.§_-7R§ = param1;
+         this.bindingMatrix = param1;
       }
       
-      public function §return§(param1:Joint) : Joint
+      public function removeJoint(param1:Joint) : Joint
       {
-         var _loc2_:int = this.§_-N3§.indexOf(param1);
+         var _loc2_:int = this._joints.indexOf(param1);
          if(_loc2_ < 0)
          {
             throw new ArgumentError("Joint not found");
          }
-         --this.§_-8L§;
+         --this._numJoints;
          var _loc3_:int = _loc2_ + 1;
-         while(_loc2_ < this.§_-8L§)
+         while(_loc2_ < this._numJoints)
          {
-            this.§_-N3§[_loc2_] = this.§_-N3§[_loc3_];
+            this._joints[_loc2_] = this._joints[_loc3_];
             _loc2_++;
             _loc3_++;
          }
-         if(this.§_-8L§ <= 0)
+         if(this._numJoints <= 0)
          {
-            this.§_-N3§ = null;
+            this._joints = null;
          }
          else
          {
-            this.§_-N3§.length = this.§_-8L§;
+            this._joints.length = this._numJoints;
          }
          return param1;
       }
       
-      public function §_-6x§(param1:int) : Joint
+      public function getJointAt(param1:int) : Joint
       {
-         return this.§_-N3§[param1];
+         return this._joints[param1];
       }
       
-      public function get §_-Mv§() : int
+      public function get numJoints() : int
       {
-         return this.§_-8L§;
+         return this._numJoints;
       }
       
       override public function clone() : Object3D
