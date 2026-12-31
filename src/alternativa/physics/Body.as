@@ -294,7 +294,7 @@ package alternativa.physics
          this.invInertiaWorld.copy(this.invInertia).append(this.baseMatrix).prependTransposed(this.baseMatrix);
          if(this.collisionPrimitives != null)
          {
-            this.aabb.§_-8b§();
+            this.aabb.infinity();
             _loc1_ = this.collisionPrimitives.head;
             while(_loc1_ != null)
             {
@@ -305,7 +305,7 @@ package alternativa.physics
                   _loc2_.transform.prepend(_loc2_.localTransform);
                }
                _loc2_.calculateAABB();
-               this.aabb.§_-BG§(_loc2_.aabb);
+               this.aabb.addBoundBox(_loc2_.aabb);
                _loc1_ = _loc1_.next;
             }
          }

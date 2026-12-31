@@ -86,7 +86,7 @@ package classes
                while(_loc6_ != null)
                {
                   _loc7_ = _loc6_.body;
-                  if(_loc4_.frozen && _loc7_.frozen || !_loc4_.aabb.§_-Bh§(_loc7_.aabb,0.1))
+                  if(_loc4_.frozen && _loc7_.frozen || !_loc4_.aabb.intersects(_loc7_.aabb,0.1))
                   {
                      _loc6_ = _loc6_.next;
                   }
@@ -212,7 +212,7 @@ package classes
          {
             return false;
          }
-         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
+         if(!param1.aabb.intersects(param2.aabb,0.01))
          {
             return false;
          }
@@ -580,7 +580,7 @@ package classes
          {
             return false;
          }
-         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
+         if(!param1.aabb.intersects(param2.aabb,0.01))
          {
             return false;
          }

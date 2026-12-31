@@ -20,7 +20,7 @@ package alternativa.physics.collision.types
          super();
       }
       
-      public function §_-t§(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Number) : void
+      public function setSize(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Number) : void
       {
          this.minX = param1;
          this.minY = param2;
@@ -30,7 +30,7 @@ package alternativa.physics.collision.types
          this.maxZ = param6;
       }
       
-      public function §_-BG§(param1:BoundBox) : void
+      public function addBoundBox(param1:BoundBox) : void
       {
          this.minX = param1.minX < this.minX ? param1.minX : this.minX;
          this.minY = param1.minY < this.minY ? param1.minY : this.minY;
@@ -40,7 +40,7 @@ package alternativa.physics.collision.types
          this.maxZ = param1.maxZ > this.maxZ ? param1.maxZ : this.maxZ;
       }
       
-      public function §_-K7§(param1:Number, param2:Number, param3:Number) : void
+      public function addPoint(param1:Number, param2:Number, param3:Number) : void
       {
          if(param1 < this.minX)
          {
@@ -68,7 +68,7 @@ package alternativa.physics.collision.types
          }
       }
       
-      public function §_-8b§() : void
+      public function infinity() : void
       {
          this.minX = 1e+308;
          this.minY = 1e+308;
@@ -78,7 +78,7 @@ package alternativa.physics.collision.types
          this.maxZ = -1e+308;
       }
       
-      public function §_-Bh§(param1:BoundBox, param2:Number) : Boolean
+      public function intersects(param1:BoundBox, param2:Number) : Boolean
       {
          return !(this.minX > param1.maxX + param2 || this.maxX < param1.minX - param2 || this.minY > param1.maxY + param2 || this.maxY < param1.minY - param2 || this.minZ > param1.maxZ + param2 || this.maxZ < param1.minZ - param2);
       }

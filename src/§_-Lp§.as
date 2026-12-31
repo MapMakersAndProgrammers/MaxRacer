@@ -440,7 +440,7 @@ package
          this.§_-Em§.collisionDetector = this.collisionDetector;
          this.§_-Em§.maxPenResolutionSpeed = 2;
          var _loc3_:BoundBox = new BoundBox();
-         _loc3_.§_-t§(-10000,-10000,-10000,10000,10000,10000);
+         _loc3_.setSize(-10000,-10000,-10000,10000,10000,10000);
          this.§_-3z§.collisionPrimitives.push(new CollisionRect(new Vector3(3000,3000,0),1));
          this.collisionDetector.§extends§(this.§_-3z§.collisionPrimitives,_loc3_);
          if(this.§_-EG§)

@@ -76,7 +76,7 @@ package alternativa.physics.collision
          {
             return false;
          }
-         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
+         if(!param1.aabb.intersects(param2.aabb,0.01))
          {
             return false;
          }
@@ -106,7 +106,7 @@ package alternativa.physics.collision
          {
             return false;
          }
-         if(!param1.aabb.§_-Bh§(param2.aabb,0.01))
+         if(!param1.aabb.intersects(param2.aabb,0.01))
          {
             return false;
          }

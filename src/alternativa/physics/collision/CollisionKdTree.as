@@ -54,7 +54,7 @@ package alternativa.physics.collision
          {
             _loc5_ = this.staticChildren[_loc4_];
             _loc6_ = this.staticBoundBoxes[_loc4_] = _loc5_.calculateAABB();
-            _loc3_.§_-BG§(_loc6_);
+            _loc3_.addBoundBox(_loc6_);
             this.rootNode.indices[_loc4_] = _loc4_;
             _loc4_++;
          }
