@@ -28,9 +28,9 @@ package alternativa.engine3d.loaders.collada
       
       private var indices:Array;
       
-      public function DaeController(param1:XML, param2:DaeDocument)
+      public function DaeController(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       override protected function parseImplementation() : Boolean
@@ -57,19 +57,19 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function collectRenderedJoints(param1:Vector.<DaeObject>, param2:int) : Vector.<Joint>
+      private function collectRenderedJoints(joints:Vector.<DaeObject>, numJoints:int) : Vector.<Joint>
       {
          var _loc3_:Vector.<Joint> = new Vector.<Joint>();
          var _loc4_:int = 0;
-         while(_loc4_ < param2)
+         while(_loc4_ < numJoints)
          {
-            _loc3_[_loc4_] = Joint(param1[_loc4_].object);
+            _loc3_[_loc4_] = Joint(joints[_loc4_].object);
             _loc4_++;
          }
          return _loc3_;
       }
       
-      private function setJointsBindMatrices(param1:Vector.<DaeObject>) : void
+      private function setJointsBindMatrices(animatedJoints:Vector.<DaeObject>) : void
       {
          var _loc4_:DaeObject = null;
          var _loc5_:Vector.<Number> = null;
@@ -77,14 +77,14 @@ package alternativa.engine3d.loaders.collada
          var _loc3_:int = int(this.jointsBindMatrices.length);
          while(_loc2_ < _loc3_)
          {
-            _loc4_ = param1[_loc2_];
+            _loc4_ = animatedJoints[_loc2_];
             _loc5_ = this.jointsBindMatrices[_loc2_];
             Joint(_loc4_.object).setBindingMatrix(new Matrix3D(Vector.<Number>([_loc5_[0],_loc5_[4],_loc5_[8],_loc5_[12],_loc5_[1],_loc5_[5],_loc5_[9],_loc5_[13],_loc5_[2],_loc5_[6],_loc5_[10],_loc5_[14],_loc5_[3],_loc5_[7],_loc5_[11],_loc5_[15]])));
             _loc2_++;
          }
       }
       
-      public function parseSkin(param1:Object, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : DaeObject
+      public function parseSkin(materials:Object, topmostJoints:Vector.<DaeNode>, skeletons:Vector.<DaeNode>) : DaeObject
       {
          var _loc5_:Skin = null;
          var _loc6_:DaeGeometry = null;
@@ -100,15 +100,15 @@ package alternativa.engine3d.loaders.collada
             {
                _loc6_.parse();
                _loc7_ = new Geometry();
-               _loc8_ = _loc6_.fillInMesh(_loc7_,param1);
+               _loc8_ = _loc6_.fillInMesh(_loc7_,materials);
                this.applyBindShapeMatrix(_loc7_);
-               _loc9_ = this.addJointsToSkin(_loc5_,param2,this.findNodes(param3));
+               _loc9_ = this.addJointsToSkin(_loc5_,topmostJoints,this.findNodes(skeletons));
                this.setJointsBindMatrices(_loc9_);
                this.linkVerticesToJoints(_loc9_,_loc8_);
                _loc6_.cleanVertices(_loc7_);
                _loc5_.geometry = _loc7_;
                _loc5_.renderedJoints = this.collectRenderedJoints(_loc9_,this.jointsBindMatrices.length);
-               _loc5_.material = _loc6_.getAnyMaterial(param1);
+               _loc5_.material = _loc6_.getAnyMaterial(materials);
                _loc5_.calculateBounds();
                return new DaeObject(_loc5_,this.mergeJointsClips(_loc5_,_loc9_));
             }
@@ -162,51 +162,51 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      private function addJointChildren(param1:Joint, param2:Vector.<DaeObject>, param3:DaeNode, param4:Dictionary) : void
+      private function addJointChildren(parent:Joint, animatedJoints:Vector.<DaeObject>, parentNode:DaeNode, nodes:Dictionary) : void
       {
          var _loc5_:DaeObject = null;
          var _loc9_:DaeNode = null;
          var _loc10_:Joint = null;
-         var _loc6_:Vector.<DaeNode> = param3.nodes;
+         var _loc6_:Vector.<DaeNode> = parentNode.nodes;
          var _loc7_:int = 0;
          var _loc8_:int = int(_loc6_.length);
          while(_loc7_ < _loc8_)
          {
             _loc9_ = _loc6_[_loc7_];
-            if(_loc9_ in param4)
+            if(_loc9_ in nodes)
             {
                _loc10_ = new Joint();
                _loc10_.name = _loc9_.name;
                _loc5_ = _loc9_.applyAnimation(_loc9_.applyTransformations(_loc10_));
                _loc5_.jointNode = _loc9_;
-               param2[param4[_loc9_]] = _loc5_;
-               param1.addJoint(_loc10_);
-               this.addJointChildren(_loc10_,param2,_loc9_,param4);
+               animatedJoints[nodes[_loc9_]] = _loc5_;
+               parent.addJoint(_loc10_);
+               this.addJointChildren(_loc10_,animatedJoints,_loc9_,nodes);
             }
-            else if(this.hasJointInDescendants(_loc9_,param4))
+            else if(this.hasJointInDescendants(_loc9_,nodes))
             {
                _loc10_ = new Joint();
                _loc10_.name = _loc9_.name;
                _loc5_ = _loc9_.applyAnimation(_loc9_.applyTransformations(_loc10_));
                _loc5_.jointNode = _loc9_;
-               param2.push(_loc5_);
-               param1.addJoint(_loc10_);
-               this.addJointChildren(_loc10_,param2,_loc9_,param4);
+               animatedJoints.push(_loc5_);
+               parent.addJoint(_loc10_);
+               this.addJointChildren(_loc10_,animatedJoints,_loc9_,nodes);
             }
             _loc7_++;
          }
       }
       
-      private function hasJointInDescendants(param1:DaeNode, param2:Dictionary) : Boolean
+      private function hasJointInDescendants(parentNode:DaeNode, nodes:Dictionary) : Boolean
       {
          var _loc6_:DaeNode = null;
-         var _loc3_:Vector.<DaeNode> = param1.nodes;
+         var _loc3_:Vector.<DaeNode> = parentNode.nodes;
          var _loc4_:int = 0;
          var _loc5_:int = int(_loc3_.length);
          while(_loc4_ < _loc5_)
          {
             _loc6_ = _loc3_[_loc4_];
-            if(_loc6_ in param2 || this.hasJointInDescendants(_loc6_,param2))
+            if(_loc6_ in nodes || this.hasJointInDescendants(_loc6_,nodes))
             {
                return true;
             }
@@ -215,12 +215,12 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      public function findRootJointNodes(param1:Vector.<DaeNode>) : Vector.<DaeNode>
+      public function findRootJointNodes(skeletons:Vector.<DaeNode>) : Vector.<DaeNode>
       {
          var _loc5_:Dictionary = null;
          var _loc6_:Vector.<DaeNode> = null;
          var _loc7_:DaeNode = null;
-         var _loc2_:Vector.<DaeNode> = this.findNodes(param1);
+         var _loc2_:Vector.<DaeNode> = this.findNodes(skeletons);
          var _loc3_:int = 0;
          var _loc4_:int = int(_loc2_.length);
          if(_loc4_ > 0)
@@ -248,30 +248,30 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function addRootJointToSkin(param1:Skin, param2:DaeNode, param3:Vector.<DaeObject>, param4:Dictionary) : DaeObject
+      private function addRootJointToSkin(skin:Skin, node:DaeNode, animatedJoints:Vector.<DaeObject>, nodes:Dictionary) : DaeObject
       {
          var _loc5_:Joint = new Joint();
-         _loc5_.name = param2.name;
-         param1.addJoint(_loc5_);
-         var _loc6_:DaeObject = param2.applyAnimation(param2.applyTransformations(_loc5_));
-         _loc6_.jointNode = param2;
-         if(param2 in param4)
+         _loc5_.name = node.name;
+         skin.addJoint(_loc5_);
+         var _loc6_:DaeObject = node.applyAnimation(node.applyTransformations(_loc5_));
+         _loc6_.jointNode = node;
+         if(node in nodes)
          {
-            param3[param4[param2]] = _loc6_;
+            animatedJoints[nodes[node]] = _loc6_;
          }
          else
          {
-            param3.push(_loc6_);
+            animatedJoints.push(_loc6_);
          }
          return _loc6_;
       }
       
-      private function isRootJointNode(param1:DaeNode, param2:Dictionary) : Boolean
+      private function isRootJointNode(node:DaeNode, nodes:Dictionary) : Boolean
       {
-         var _loc3_:DaeNode = param1.parent;
+         var _loc3_:DaeNode = node.parent;
          while(_loc3_ != null)
          {
-            if(_loc3_ in param2)
+            if(_loc3_ in nodes)
             {
                return false;
             }
@@ -280,14 +280,14 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function hasJointsAnimation(param1:Vector.<DaeObject>) : Boolean
+      private function hasJointsAnimation(joints:Vector.<DaeObject>) : Boolean
       {
          var _loc4_:DaeObject = null;
          var _loc2_:int = 0;
-         var _loc3_:int = int(param1.length);
+         var _loc3_:int = int(joints.length);
          while(_loc2_ < _loc3_)
          {
-            _loc4_ = param1[_loc2_];
+            _loc4_ = joints[_loc2_];
             if(_loc4_.animation != null)
             {
                return true;
@@ -297,23 +297,23 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      private function mergeJointsClips(param1:Skin, param2:Vector.<DaeObject>) : AnimationClip
+      private function mergeJointsClips(skin:Skin, joints:Vector.<DaeObject>) : AnimationClip
       {
          var _loc7_:DaeObject = null;
          var _loc8_:AnimationClip = null;
          var _loc9_:Object3D = null;
          var _loc10_:int = 0;
-         if(!this.hasJointsAnimation(param2))
+         if(!this.hasJointsAnimation(joints))
          {
             return null;
          }
          var _loc3_:AnimationClip = new AnimationClip();
-         var _loc4_:Array = [param1];
+         var _loc4_:Array = [skin];
          var _loc5_:int = 0;
-         var _loc6_:int = int(param2.length);
+         var _loc6_:int = int(joints.length);
          while(_loc5_ < _loc6_)
          {
-            _loc7_ = param2[_loc5_];
+            _loc7_ = joints[_loc5_];
             _loc8_ = _loc7_.animation;
             if(_loc8_ != null)
             {
@@ -337,14 +337,14 @@ package alternativa.engine3d.loaders.collada
          return _loc3_;
       }
       
-      private function findNode(param1:String, param2:Vector.<DaeNode>) : DaeNode
+      private function findNode(nodeName:String, skeletons:Vector.<DaeNode>) : DaeNode
       {
          var _loc5_:DaeNode = null;
-         var _loc3_:int = int(param2.length);
+         var _loc3_:int = int(skeletons.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
-            _loc5_ = param2[_loc4_].getNodeBySid(param1);
+            _loc5_ = skeletons[_loc4_].getNodeBySid(nodeName);
             if(_loc5_ != null)
             {
                return _loc5_;
@@ -354,29 +354,29 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function linkVertexToJoint(param1:int, param2:Vertex, param3:Number) : void
+      private function linkVertexToJoint(jointIndex:int, vertex:Vertex, weight:Number) : void
       {
-         if(param2._jointsIndices == null)
+         if(vertex._jointsIndices == null)
          {
-            param2._jointsIndices = new Vector.<uint>();
-            param2._jointsWeights = new Vector.<Number>();
+            vertex._jointsIndices = new Vector.<uint>();
+            vertex._jointsWeights = new Vector.<Number>();
          }
-         param2._jointsIndices.push(param1);
-         param2._jointsWeights.push(param3);
+         vertex._jointsIndices.push(jointIndex);
+         vertex._jointsWeights.push(weight);
          while(true)
          {
-            param2 = param2.value;
-            if(param2 == null)
+            vertex = vertex.value;
+            if(vertex == null)
             {
                break;
             }
-            if(param2._jointsIndices == null)
+            if(vertex._jointsIndices == null)
             {
-               param2._jointsIndices = new Vector.<uint>();
-               param2._jointsWeights = new Vector.<Number>();
+               vertex._jointsIndices = new Vector.<uint>();
+               vertex._jointsWeights = new Vector.<Number>();
             }
-            param2._jointsIndices.push(param1);
-            param2._jointsWeights.push(param3);
+            vertex._jointsIndices.push(jointIndex);
+            vertex._jointsWeights.push(weight);
          }
       }
       
@@ -390,7 +390,7 @@ package alternativa.engine3d.loaders.collada
          return _loc1_;
       }
       
-      private function linkVerticesToJoints(param1:Vector.<DaeObject>, param2:Vector.<Vertex>) : void
+      private function linkVerticesToJoints(animatedJoints:Vector.<DaeObject>, vertices:Vector.<Vertex>) : void
       {
          var _loc11_:Vertex = null;
          var _loc12_:int = 0;
@@ -406,10 +406,10 @@ package alternativa.engine3d.loaders.collada
          var _loc7_:int = _loc5_.stride;
          var _loc8_:int = 0;
          var _loc9_:int = 0;
-         var _loc10_:int = int(param2.length);
+         var _loc10_:int = int(vertices.length);
          while(_loc9_ < _loc10_)
          {
-            _loc11_ = param2[_loc9_];
+            _loc11_ = vertices[_loc9_];
             _loc12_ = int(this.vcounts[_loc9_]);
             _loc13_ = 0;
             while(_loc13_ < _loc12_)
@@ -471,26 +471,26 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function addJointsToSkin(param1:Skin, param2:Vector.<DaeNode>, param3:Vector.<DaeNode>) : Vector.<DaeObject>
+      private function addJointsToSkin(skin:Skin, topmostJoints:Vector.<DaeNode>, nodes:Vector.<DaeNode>) : Vector.<DaeObject>
       {
          var _loc6_:int = 0;
          var _loc9_:DaeNode = null;
          var _loc10_:DaeObject = null;
          var _loc4_:Dictionary = new Dictionary();
-         var _loc5_:int = int(param3.length);
+         var _loc5_:int = int(nodes.length);
          _loc6_ = 0;
          while(_loc6_ < _loc5_)
          {
-            _loc4_[param3[_loc6_]] = _loc6_;
+            _loc4_[nodes[_loc6_]] = _loc6_;
             _loc6_++;
          }
          var _loc7_:Vector.<DaeObject> = new Vector.<DaeObject>(_loc5_);
-         var _loc8_:int = int(param2.length);
+         var _loc8_:int = int(topmostJoints.length);
          _loc6_ = 0;
          while(_loc6_ < _loc8_)
          {
-            _loc9_ = param2[_loc6_];
-            _loc10_ = this.addRootJointToSkin(param1,_loc9_,_loc7_,_loc4_);
+            _loc9_ = topmostJoints[_loc6_];
+            _loc10_ = this.addRootJointToSkin(skin,_loc9_,_loc7_,_loc4_);
             this.addJointChildren(Joint(_loc10_.object),_loc7_,_loc9_,_loc4_);
             _loc6_++;
          }
@@ -532,7 +532,7 @@ package alternativa.engine3d.loaders.collada
          this.inputsStride = _loc2_ + 1;
       }
       
-      private function applyBindShapeMatrix(param1:Geometry) : void
+      private function applyBindShapeMatrix(geometry:Geometry) : void
       {
          var _loc3_:Array = null;
          var _loc2_:XML = data.skin.bind_shape_matrix[0];
@@ -541,7 +541,7 @@ package alternativa.engine3d.loaders.collada
             _loc3_ = parseNumbersArray(_loc2_);
             if(_loc3_.length >= 16)
             {
-               param1.transform(new Matrix3D(Vector.<Number>([_loc3_[0],_loc3_[4],_loc3_[8],_loc3_[12],_loc3_[1],_loc3_[5],_loc3_[9],_loc3_[13],_loc3_[2],_loc3_[6],_loc3_[10],_loc3_[14],_loc3_[3],_loc3_[7],_loc3_[11],_loc3_[15]])));
+               geometry.transform(new Matrix3D(Vector.<Number>([_loc3_[0],_loc3_[4],_loc3_[8],_loc3_[12],_loc3_[1],_loc3_[5],_loc3_[9],_loc3_[13],_loc3_[2],_loc3_[6],_loc3_[10],_loc3_[14],_loc3_[3],_loc3_[7],_loc3_[11],_loc3_[15]])));
             }
          }
       }

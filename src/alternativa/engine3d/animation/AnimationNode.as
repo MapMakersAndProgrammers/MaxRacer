@@ -20,24 +20,24 @@ package alternativa.engine3d.animation
          super();
       }
       
-      alternativa3d function addNode(param1:AnimationNode) : void
+      alternativa3d function addNode(node:AnimationNode) : void
       {
-         if(param1._parent != null)
+         if(node._parent != null)
          {
-            param1._parent.removeNode(param1);
+            node._parent.removeNode(node);
          }
-         param1._parent = this;
-         param1.setController(this.controller);
+         node._parent = this;
+         node.setController(this.controller);
       }
       
-      alternativa3d function removeNode(param1:AnimationNode) : void
+      alternativa3d function removeNode(node:AnimationNode) : void
       {
-         param1.setController(null);
-         param1._isActive = false;
-         param1._parent = null;
+         node.setController(null);
+         node._isActive = false;
+         node._parent = null;
       }
       
-      alternativa3d function update(param1:Number, param2:Number) : void
+      alternativa3d function update(elapsed:Number, weight:Number) : void
       {
       }
       
@@ -51,9 +51,9 @@ package alternativa.engine3d.animation
          return this._isActive && this.controller != null;
       }
       
-      alternativa3d function setController(param1:AnimationController) : void
+      alternativa3d function setController(value:AnimationController) : void
       {
-         this.controller = param1;
+         this.controller = value;
       }
    }
 }

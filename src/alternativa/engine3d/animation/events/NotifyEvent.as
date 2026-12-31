@@ -8,7 +8,7 @@ package alternativa.engine3d.animation.events
       
       public static const NOTIFY:String = "notify";
       
-      public function NotifyEvent(param1:AnimationNotify)
+      public function NotifyEvent(notify:AnimationNotify)
       {
          super(NOTIFY);
       }

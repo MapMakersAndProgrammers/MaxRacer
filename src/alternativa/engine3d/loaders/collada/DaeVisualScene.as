@@ -7,9 +7,9 @@ package alternativa.engine3d.loaders.collada
       
       public var nodes:Vector.<DaeNode>;
       
-      public function DaeVisualScene(param1:XML, param2:DaeDocument)
+      public function DaeVisualScene(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
          this.constructNodes();
       }
       

@@ -42,9 +42,9 @@ package alternativa.engine3d.loaders.collada
       
       public var animName:String;
       
-      public function DaeChannel(param1:XML, param2:DaeDocument)
+      public function DaeChannel(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       public function get node() : DaeNode

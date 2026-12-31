@@ -95,17 +95,17 @@ package alternativa.engine3d.materials
          alternativa3d::§_-CS§ = true;
       }
       
-      public static function uploadTextureWithMipmaps(param1:Texture, param2:BitmapData) : void
+      public static function uploadTextureWithMipmaps(dest:Texture, src:BitmapData) : void
       {
-         var _loc3_:int = param2.width;
-         var _loc4_:int = param2.height;
+         var _loc3_:int = src.width;
+         var _loc4_:int = src.height;
          var _loc5_:int = 0;
-         var _loc6_:BitmapData = new BitmapData(param2.width,param2.height);
+         var _loc6_:BitmapData = new BitmapData(src.width,src.height);
          var _loc7_:Matrix = new Matrix();
          while(_loc3_ > 1 && _loc4_ > 1)
          {
-            _loc6_.draw(param2,_loc7_,null,null,null,true);
-            param1.uploadFromBitmapData(_loc6_,_loc5_);
+            _loc6_.draw(src,_loc7_,null,null,null,true);
+            dest.uploadFromBitmapData(_loc6_,_loc5_);
             _loc7_.scale(0.5,0.5);
             _loc5_++;
             _loc3_ >>= 1;
@@ -363,7 +363,7 @@ package alternativa.engine3d.materials
          return _loc4_ + "mov oc, ft0";
       }
       
-      override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
+      override alternativa3d function drawMesh(mesh:Mesh, camera:Camera3D) : void
       {
          var _loc5_:DirectionalLight = null;
          var _loc6_:DirectionalLight = null;
@@ -375,39 +375,39 @@ package alternativa.engine3d.materials
          {
             return;
          }
-         var _loc3_:Context3D = param2.view._context3d;
-         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow && this.shadows;
-         _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
+         var _loc3_:Context3D = camera.view._context3d;
+         var _loc4_:Boolean = mesh.useShadows && camera.shadowCaster != null && camera.shadowCaster.currentSplitHaveShadow && this.shadows;
+         _loc3_.setProgram(this.getMeshProgram(camera,_loc3_,_loc4_));
          if(this.opacity3D != null)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
             _loc3_.setDepthTest(false,Context3DCompareMode.LESS);
          }
-         meshProjectionShaderSetup(_loc3_,param1);
-         _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
+         meshProjectionShaderSetup(_loc3_,mesh);
+         _loc3_.setVertexBufferAt(1,mesh.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
          if(this.useTangents)
          {
-            _loc3_.setVertexBufferAt(2,param1.geometry.vertexBuffer,5,Context3DVertexBufferFormat.FLOAT_4);
-            _loc3_.setVertexBufferAt(3,param1.geometry.vertexBuffer,9,Context3DVertexBufferFormat.FLOAT_3);
+            _loc3_.setVertexBufferAt(2,mesh.geometry.vertexBuffer,5,Context3DVertexBufferFormat.FLOAT_4);
+            _loc3_.setVertexBufferAt(3,mesh.geometry.vertexBuffer,9,Context3DVertexBufferFormat.FLOAT_3);
          }
          if(this.emissionChannel > 0)
          {
-            _loc3_.setVertexBufferAt(4,param1.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
+            _loc3_.setVertexBufferAt(4,mesh.geometry.additionalUVChannels,0,Context3DVertexBufferFormat.FLOAT_2);
          }
          _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,Vector.<Number>([0.5,this.glossiness,this.ambient,1]),1);
          if(_loc4_)
          {
-            _loc5_ = param2.shadowCaster;
-            _loc5_.attenuateProgramSetup(_loc3_,param1,12,5,2);
+            _loc5_ = camera.shadowCaster;
+            _loc5_.attenuateProgramSetup(_loc3_,mesh,12,5,2);
          }
          else
          {
             _loc3_.setTextureAt(5,null);
          }
-         if(param2.numDirectionalLights > 0)
+         if(camera.numDirectionalLights > 0)
          {
-            _loc6_ = param2.directionalLights[0];
-            _loc7_ = param1.cameraMatrix.clone();
+            _loc6_ = camera.directionalLights[0];
+            _loc7_ = mesh.cameraMatrix.clone();
             _loc7_.append(_loc6_.lightMatrix);
             _loc7_.invert();
             _loc8_ = _loc7_.deltaTransformVector(Vector3D.Z_AXIS);
@@ -421,7 +421,7 @@ package alternativa.engine3d.materials
                _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,1,Vector.<Number>([-_loc8_.x,-_loc8_.y,-_loc8_.z,1]),1);
             }
             _loc7_.identity();
-            _loc7_.append(param1.cameraMatrix);
+            _loc7_.append(mesh.cameraMatrix);
             _loc7_.invert();
             _loc9_ = _loc7_.position;
             _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,Vector.<Number>([_loc9_.x,_loc9_.y,_loc9_.z,1]),1);
@@ -432,9 +432,9 @@ package alternativa.engine3d.materials
          {
             _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,1,Vector.<Number>([0,0,1,1]),1);
          }
-         if(param2.fog != null)
+         if(camera.fog != null)
          {
-            param2.fog.evaluateProgramSetup(_loc3_,param1,16,17,4);
+            camera.fog.evaluateProgramSetup(_loc3_,mesh,16,17,4);
          }
          _loc3_.setTextureAt(0,this.diffuse3D);
          if(§_-Cb§ != §_-BP§)
@@ -450,8 +450,8 @@ package alternativa.engine3d.materials
             }
             if(this.ambientCube != null)
             {
-               _loc10_ = param1.cameraMatrix.clone();
-               _loc10_.append(param2.globalMatrix);
+               _loc10_ = mesh.cameraMatrix.clone();
+               _loc10_.append(camera.globalMatrix);
                _loc10_.invert();
                _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,8,_loc10_);
                _loc3_.setTextureAt(6,this.ambientCube);
@@ -471,12 +471,12 @@ package alternativa.engine3d.materials
          }
          _loc3_.setTextureAt(2,this.opacity3D);
          _loc3_.setCulling(Context3DTriangleFace.FRONT);
-         _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
+         _loc3_.drawTriangles(mesh.geometry.indexBuffer,0,mesh.geometry.numTriangles);
          if(_loc4_)
          {
             _loc5_.attenuateProgramClean(_loc3_,5);
          }
-         param2.view.§_-2d§(7);
+         camera.view.§_-2d§(7);
          _loc3_.setVertexBufferAt(1,null);
          if(this.useTangents)
          {
@@ -494,12 +494,12 @@ package alternativa.engine3d.materials
          }
       }
       
-      private function initMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function initMeshProgram(camera:Camera3D, context3d:Context3D, makeShadows:Boolean) : Program3D
       {
          var _loc4_:DirectionalLight = null;
-         if(param3)
+         if(makeShadows)
          {
-            _loc4_ = param1.shadowCaster;
+            _loc4_ = camera.shadowCaster;
          }
          var _loc5_:String = meshProjectionShader("op") + "mov v0, va1 \n";
          if(this.useTangents)
@@ -514,7 +514,7 @@ package alternativa.engine3d.materials
          {
             _loc5_ += "mov v4, va4 \n";
          }
-         if(param3)
+         if(makeShadows)
          {
             _loc5_ += _loc4_.attenuateVertexShader("v3",12);
          }
@@ -522,27 +522,27 @@ package alternativa.engine3d.materials
          {
             _loc5_ += "dp3 vt0.x, va3, vc8 \ndp3 vt0.y, va3, vc9 \ndp3 vt0.z, va3, vc10 \ndp3 vt0.w, va3, vc11 \nneg vt0.y, vt0.y\nmov v5, vt0 \n";
          }
-         var _loc6_:§_-Bm§ = param1.fog;
+         var _loc6_:§_-Bm§ = camera.fog;
          if(_loc6_ != null)
          {
             _loc5_ += _loc6_.§_-Ih§("v6","vt0",16,17);
          }
-         var _loc7_:String = this.§_-JF§(_loc6_,param3,_loc4_);
+         var _loc7_:String = this.§_-JF§(_loc6_,makeShadows,_loc4_);
          var _loc8_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc5_,false);
          var _loc9_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc7_,false);
-         var _loc10_:Program3D = param2.createProgram();
+         var _loc10_:Program3D = context3d.createProgram();
          _loc10_.upload(_loc8_,_loc9_);
          return _loc10_;
       }
       
-      private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function getMeshProgram(camera:Camera3D, context3d:Context3D, makeShadows:Boolean) : Program3D
       {
-         var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.useTangents ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.emission3D != null ? "E" : "e") + (this.useSpecularMap && this.specular3D != null ? "S" : "s") + (this.flipX ? "X" : "x") + (this.flipY ? "Y" : "y") + (this.emissionChannel > 0 ? "E" : "e") + (this.ambientCube != null ? "A" : "a") + (param3 ? "1" : "0") + (param1.fog != null ? "F" : "f");
-         var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
+         var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.useTangents ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.emission3D != null ? "E" : "e") + (this.useSpecularMap && this.specular3D != null ? "S" : "s") + (this.flipX ? "X" : "x") + (this.flipY ? "Y" : "y") + (this.emissionChannel > 0 ? "E" : "e") + (this.ambientCube != null ? "A" : "a") + (makeShadows ? "1" : "0") + (camera.fog != null ? "F" : "f");
+         var _loc5_:Program3D = camera.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
-            _loc5_ = this.initMeshProgram(param1,param2,param3);
-            param1.context3dCachedPrograms[_loc4_] = _loc5_;
+            _loc5_ = this.initMeshProgram(camera,context3d,makeShadows);
+            camera.context3dCachedPrograms[_loc4_] = _loc5_;
          }
          return _loc5_;
       }

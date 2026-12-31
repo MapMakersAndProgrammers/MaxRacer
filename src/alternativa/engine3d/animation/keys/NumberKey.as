@@ -21,9 +21,9 @@ package alternativa.engine3d.animation.keys
          return this.next;
       }
       
-      public function interpolate(param1:NumberKey, param2:NumberKey, param3:Number) : void
+      public function interpolate(a:NumberKey, b:NumberKey, c:Number) : void
       {
-         this._value = (1 - param3) * param1._value + param3 * param2._value;
+         this._value = (1 - c) * a._value + c * b._value;
       }
       
       override public function get value() : Object
@@ -31,14 +31,14 @@ package alternativa.engine3d.animation.keys
          return this._value;
       }
       
-      override public function set value(param1:Object) : void
+      override public function set value(v:Object) : void
       {
-         this._value = Number(param1);
+         this._value = Number(v);
       }
       
-      override alternativa3d function set nextKeyFrame(param1:Keyframe) : void
+      override alternativa3d function set nextKeyFrame(value:Keyframe) : void
       {
-         this.next = NumberKey(param1);
+         this.next = NumberKey(value);
       }
    }
 }

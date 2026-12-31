@@ -5,9 +5,9 @@ package alternativa.engine3d.loaders.collada
    public class DaeImage extends DaeElement
    {
       
-      public function DaeImage(param1:XML, param2:DaeDocument)
+      public function DaeImage(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       public function get init_from() : String

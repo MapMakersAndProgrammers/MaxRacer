@@ -25,24 +25,24 @@ package alternativa.engine3d.materials
       
       private var _colorVector:Vector.<Number> = new Vector.<Number>(4);
       
-      public function FillMaterial(param1:int = 8355711, param2:Number = 1, param3:Number = -1, param4:int = 16777215)
+      public function FillMaterial(color:int = 8355711, alpha:Number = 1, lineThickness:Number = -1, lineColor:int = 16777215)
       {
          super();
-         this._color = param1;
-         this._colorVector[0] = (param1 >> 16 & 0xFF) / 255;
-         this._colorVector[1] = (param1 >> 8 & 0xFF) / 255;
-         this._colorVector[2] = (param1 & 0xFF) / 255;
-         this._colorVector[3] = param2;
+         this._color = color;
+         this._colorVector[0] = (color >> 16 & 0xFF) / 255;
+         this._colorVector[1] = (color >> 8 & 0xFF) / 255;
+         this._colorVector[2] = (color & 0xFF) / 255;
+         this._colorVector[3] = alpha;
       }
       
-      override alternativa3d function drawSkin(param1:Skin, param2:Camera3D, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      override alternativa3d function drawSkin(skin:Skin, camera:Camera3D, joints:Vector.<Joint>, numJoints:int, maxJoints:int, vertexBuffer:VertexBuffer3D, indexBuffer:IndexBuffer3D, numTriangles:int) : void
       {
-         if(param4 < 1)
+         if(numJoints < 1)
          {
             return;
          }
-         var _loc9_:Context3D = param2.view._context3d;
-         _loc9_.setProgram(this.getSkinProgram(param2,_loc9_,param4));
+         var _loc9_:Context3D = camera.view._context3d;
+         _loc9_.setProgram(this.getSkinProgram(camera,_loc9_,numJoints));
          if(this._colorVector[3] < 1)
          {
             _loc9_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
@@ -52,11 +52,11 @@ package alternativa.engine3d.materials
          {
             _loc9_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          }
-         skinProjectionShaderSetup(_loc9_,param3,param4,param6);
+         skinProjectionShaderSetup(_loc9_,joints,numJoints,vertexBuffer);
          _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,this._colorVector,1);
          _loc9_.setCulling(Context3DTriangleFace.FRONT);
-         _loc9_.drawTriangles(param7,0,param8);
-         skinProjectionShaderClean(_loc9_,param4);
+         _loc9_.drawTriangles(indexBuffer,0,numTriangles);
+         skinProjectionShaderClean(_loc9_,numJoints);
          if(this._colorVector[3] < 1)
          {
             _loc9_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
@@ -69,9 +69,9 @@ package alternativa.engine3d.materials
          return this._color;
       }
       
-      public function set color(param1:int) : void
+      public function set color(value:int) : void
       {
-         this._color = param1;
+         this._color = value;
          this._colorVector[0] = (this.color >> 16 & 0xFF) / 255;
          this._colorVector[1] = (this.color >> 8 & 0xFF) / 255;
          this._colorVector[2] = (this.color & 0xFF) / 255;
@@ -82,46 +82,46 @@ package alternativa.engine3d.materials
          return this._colorVector[3] < 1;
       }
       
-      private function getMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function getMeshProgram(camera:Camera3D, context3d:Context3D, makeShadows:Boolean) : Program3D
       {
          var _loc4_:String = null;
-         if(param3)
+         if(makeShadows)
          {
-            _loc4_ = "Fmesh" + param1.shadowCaster.getKey();
+            _loc4_ = "Fmesh" + camera.shadowCaster.getKey();
          }
          else
          {
             _loc4_ = "Fmesh";
          }
-         var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
+         var _loc5_:Program3D = camera.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
-            _loc5_ = this.initMeshProgram(param1,param2,param3);
-            param1.context3dCachedPrograms[_loc4_] = _loc5_;
+            _loc5_ = this.initMeshProgram(camera,context3d,makeShadows);
+            camera.context3dCachedPrograms[_loc4_] = _loc5_;
          }
          return _loc5_;
       }
       
-      private function getSkinProgram(param1:Camera3D, param2:Context3D, param3:uint) : Program3D
+      private function getSkinProgram(camera:Camera3D, context3d:Context3D, numJoints:uint) : Program3D
       {
-         var _loc4_:String = "Fskin" + param3.toString() + ":" + param1.numDirectionalLights.toString();
-         var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];
+         var _loc4_:String = "Fskin" + numJoints.toString() + ":" + camera.numDirectionalLights.toString();
+         var _loc5_:Program3D = camera.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {
-            _loc5_ = this.initSkinProgram(param1,param2,param3);
-            param1.context3dCachedPrograms[_loc4_] = _loc5_;
+            _loc5_ = this.initSkinProgram(camera,context3d,numJoints);
+            camera.context3dCachedPrograms[_loc4_] = _loc5_;
          }
          return _loc5_;
       }
       
-      private function initMeshProgram(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
+      private function initMeshProgram(camera:Camera3D, context3d:Context3D, makeShadows:Boolean) : Program3D
       {
          var _loc5_:String = null;
          var _loc9_:DirectionalLight = null;
          var _loc4_:String = meshProjectionShader("op");
-         if(param3)
+         if(makeShadows)
          {
-            _loc9_ = param1.shadowCaster;
+            _loc9_ = camera.shadowCaster;
             _loc4_ += _loc9_.attenuateVertexShader("v0",4);
             _loc5_ = _loc9_.attenuateFragmentShader("ft0","v0",0,1);
             _loc5_ = _loc5_ + "mul ft0, ft0, fc0 \nmov oc, ft0";
@@ -132,29 +132,29 @@ package alternativa.engine3d.materials
          }
          var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc4_,false);
          var _loc7_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
-         var _loc8_:Program3D = param2.createProgram();
+         var _loc8_:Program3D = context3d.createProgram();
          _loc8_.upload(_loc6_,_loc7_);
          return _loc8_;
       }
       
-      private function initSkinProgram(param1:Camera3D, param2:Context3D, param3:uint) : Program3D
+      private function initSkinProgram(camera:Camera3D, context3d:Context3D, numJoints:uint) : Program3D
       {
          var _loc5_:String = null;
-         var _loc4_:String = skinProjectionShader(param3,"op","vt0","vt1");
+         var _loc4_:String = skinProjectionShader(numJoints,"op","vt0","vt1");
          _loc5_ = "mov oc, fc0";
          var _loc6_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc4_,false);
          var _loc7_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc5_,false);
-         var _loc8_:Program3D = param2.createProgram();
+         var _loc8_:Program3D = context3d.createProgram();
          _loc8_.upload(_loc6_,_loc7_);
          return _loc8_;
       }
       
-      override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
+      override alternativa3d function drawMesh(mesh:Mesh, camera:Camera3D) : void
       {
          var _loc5_:DirectionalLight = null;
-         var _loc3_:Context3D = param2.view._context3d;
-         var _loc4_:Boolean = param1.useShadows && param2.shadowCaster != null && param2.shadowCaster.currentSplitHaveShadow;
-         _loc3_.setProgram(this.getMeshProgram(param2,_loc3_,_loc4_));
+         var _loc3_:Context3D = camera.view._context3d;
+         var _loc4_:Boolean = mesh.useShadows && camera.shadowCaster != null && camera.shadowCaster.currentSplitHaveShadow;
+         _loc3_.setProgram(this.getMeshProgram(camera,_loc3_,_loc4_));
          if(this._colorVector[3] < 1)
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.SOURCE_ALPHA,Context3DBlendFactor.ONE_MINUS_SOURCE_ALPHA);
@@ -164,15 +164,15 @@ package alternativa.engine3d.materials
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          }
-         meshProjectionShaderSetup(_loc3_,param1);
+         meshProjectionShaderSetup(_loc3_,mesh);
          if(_loc4_)
          {
-            _loc5_ = param2.shadowCaster;
-            _loc5_.attenuateProgramSetup(_loc3_,param1,4,0,1);
+            _loc5_ = camera.shadowCaster;
+            _loc5_.attenuateProgramSetup(_loc3_,mesh,4,0,1);
          }
          _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,this._colorVector,1);
          _loc3_.setCulling(Context3DTriangleFace.FRONT);
-         _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
+         _loc3_.drawTriangles(mesh.geometry.indexBuffer,0,mesh.geometry.numTriangles);
          if(_loc4_)
          {
             _loc5_.attenuateProgramClean(_loc3_,0);
@@ -184,9 +184,9 @@ package alternativa.engine3d.materials
          }
       }
       
-      public function set alpha(param1:Number) : void
+      public function set alpha(value:Number) : void
       {
-         this._colorVector[3] = param1;
+         this._colorVector[3] = value;
       }
       
       public function get alpha() : Number

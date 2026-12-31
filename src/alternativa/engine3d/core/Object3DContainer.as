@@ -42,7 +42,7 @@ package alternativa.engine3d.core
          }
       }
       
-      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:DirectionalLight) : void
+      override alternativa3d function drawInShadowMap(camera:Camera3D, light:DirectionalLight) : void
       {
          var _loc3_:Object3D = this.childrenList;
          while(_loc3_ != null)
@@ -51,26 +51,26 @@ package alternativa.engine3d.core
             {
                _loc3_.composeMatrix();
                _loc3_.cameraMatrix.append(cameraMatrix);
-               if(_loc3_.cullingInLight(param2,culling) >= 0)
+               if(_loc3_.cullingInLight(light,culling) >= 0)
                {
-                  _loc3_.drawInShadowMap(param1,param2);
+                  _loc3_.drawInShadowMap(camera,light);
                }
             }
             _loc3_ = _loc3_.next;
          }
       }
       
-      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
+      override public function intersectRay(origin:Vector3D, direction:Vector3D, exludedObjects:Dictionary = null, camera:Camera3D = null) : RayIntersectionData
       {
          var _loc5_:RayIntersectionData = null;
          var _loc8_:Vector3D = null;
          var _loc9_:Vector3D = null;
          var _loc10_:RayIntersectionData = null;
-         if(param3 != null && Boolean(param3[this]))
+         if(exludedObjects != null && Boolean(exludedObjects[this]))
          {
             return null;
          }
-         if(!boundIntersectRay(param1,param2,boundMinX,boundMinY,boundMinZ,boundMaxX,boundMaxY,boundMaxZ))
+         if(!boundIntersectRay(origin,direction,boundMinX,boundMinY,boundMinZ,boundMaxX,boundMaxY,boundMaxZ))
          {
             return null;
          }
@@ -80,9 +80,9 @@ package alternativa.engine3d.core
          {
             _loc7_.composeMatrix();
             _loc7_.cameraMatrix.invert();
-            _loc8_ = _loc7_.cameraMatrix.transformVector(param1);
-            _loc9_ = _loc7_.cameraMatrix.deltaTransformVector(param2);
-            _loc10_ = _loc7_.intersectRay(_loc8_,_loc9_,param3,param4);
+            _loc8_ = _loc7_.cameraMatrix.transformVector(origin);
+            _loc9_ = _loc7_.cameraMatrix.deltaTransformVector(direction);
+            _loc10_ = _loc7_.intersectRay(_loc8_,_loc9_,exludedObjects,camera);
             if(_loc10_ != null && _loc10_.time < _loc6_)
             {
                _loc6_ = _loc10_.time;
@@ -100,21 +100,21 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function swapChildrenAt(param1:int, param2:int) : void
+      public function swapChildrenAt(index1:int, index2:int) : void
       {
          var _loc3_:int = 0;
          var _loc4_:Object3D = null;
          var _loc5_:Object3D = null;
          var _loc6_:Object3D = null;
-         if(param1 < 0 || param2 < 0)
+         if(index1 < 0 || index2 < 0)
          {
             throw new RangeError("The supplied index is out of bounds.");
          }
-         if(param1 != param2)
+         if(index1 != index2)
          {
             _loc4_ = this.childrenList;
             _loc3_ = 0;
-            while(_loc3_ < param1)
+            while(_loc3_ < index1)
             {
                if(_loc4_ == null)
                {
@@ -129,7 +129,7 @@ package alternativa.engine3d.core
             }
             _loc5_ = this.childrenList;
             _loc3_ = 0;
-            while(_loc3_ < param2)
+            while(_loc3_ < index2)
             {
                if(_loc5_ == null)
                {
@@ -166,13 +166,13 @@ package alternativa.engine3d.core
          }
       }
       
-      public function contains(param1:Object3D) : Boolean
+      public function contains(child:Object3D) : Boolean
       {
-         if(param1 == null)
+         if(child == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1 == this)
+         if(child == this)
          {
             return true;
          }
@@ -181,12 +181,12 @@ package alternativa.engine3d.core
          {
             if(_loc2_ is Object3DContainer)
             {
-               if((_loc2_ as Object3DContainer).contains(param1))
+               if((_loc2_ as Object3DContainer).contains(child))
                {
                   return true;
                }
             }
-            else if(_loc2_ == param1)
+            else if(_loc2_ == child)
             {
                return true;
             }
@@ -195,16 +195,16 @@ package alternativa.engine3d.core
          return false;
       }
       
-      public function getChildByName(param1:String) : Object3D
+      public function getChildByName(name:String) : Object3D
       {
-         if(param1 == null)
+         if(name == null)
          {
             throw new TypeError("Parameter name must be non-null.");
          }
          var _loc2_:Object3D = this.childrenList;
          while(_loc2_ != null)
          {
-            if(_loc2_.name == param1)
+            if(_loc2_.name == name)
             {
                return _loc2_;
             }
@@ -213,23 +213,23 @@ package alternativa.engine3d.core
          return null;
       }
       
-      alternativa3d function addToList(param1:Object3D, param2:Object3D = null) : void
+      alternativa3d function addToList(child:Object3D, item:Object3D = null) : void
       {
          var _loc3_:Object3D = null;
-         param1.next = param2;
-         param1._parent = this;
-         if(param2 == this.childrenList)
+         child.next = item;
+         child._parent = this;
+         if(item == this.childrenList)
          {
-            this.childrenList = param1;
+            this.childrenList = child;
          }
          else
          {
             _loc3_ = this.childrenList;
             while(_loc3_ != null)
             {
-               if(_loc3_.next == param2)
+               if(_loc3_.next == item)
                {
-                  _loc3_.next = param1;
+                  _loc3_.next = child;
                   break;
                }
                _loc3_ = _loc3_.next;
@@ -237,15 +237,15 @@ package alternativa.engine3d.core
          }
       }
       
-      public function removeChildAt(param1:int) : Object3D
+      public function removeChildAt(index:int) : Object3D
       {
-         if(param1 < 0)
+         if(index < 0)
          {
             throw new RangeError("The supplied index is out of bounds.");
          }
          var _loc2_:Object3D = this.childrenList;
          var _loc3_:int = 0;
-         while(_loc3_ < param1)
+         while(_loc3_ < index)
          {
             if(_loc2_ == null)
             {
@@ -262,13 +262,13 @@ package alternativa.engine3d.core
          return _loc2_;
       }
       
-      public function getChildIndex(param1:Object3D) : int
+      public function getChildIndex(child:Object3D) : int
       {
-         if(param1 == null)
+         if(child == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1._parent != this)
+         if(child._parent != this)
          {
             throw new ArgumentError("The supplied Object3D must be a child of the caller.");
          }
@@ -276,7 +276,7 @@ package alternativa.engine3d.core
          var _loc3_:Object3D = this.childrenList;
          while(_loc3_ != null)
          {
-            if(_loc3_ == param1)
+            if(_loc3_ == child)
             {
                return _loc2_;
             }
@@ -286,24 +286,24 @@ package alternativa.engine3d.core
          throw new ArgumentError("Cannot get child index.");
       }
       
-      public function addChildAt(param1:Object3D, param2:int) : Object3D
+      public function addChildAt(child:Object3D, index:int) : Object3D
       {
-         if(param1 == null)
+         if(child == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1 == this)
+         if(child == this)
          {
             throw new ArgumentError("An object cannot be added as a child of itself.");
          }
-         if(param2 < 0)
+         if(index < 0)
          {
             throw new RangeError("The supplied index is out of bounds.");
          }
          var _loc3_:Object3DContainer = _parent;
          while(_loc3_ != null)
          {
-            if(_loc3_ == param1)
+            if(_loc3_ == child)
             {
                throw new ArgumentError("An object cannot be added as a child to one of it\'s children (or children\'s children, etc.).");
             }
@@ -311,7 +311,7 @@ package alternativa.engine3d.core
          }
          var _loc4_:Object3D = this.childrenList;
          var _loc5_:int = 0;
-         while(_loc5_ < param2)
+         while(_loc5_ < index)
          {
             if(_loc4_ == null)
             {
@@ -320,49 +320,49 @@ package alternativa.engine3d.core
             _loc4_ = _loc4_.next;
             _loc5_++;
          }
-         if(param1._parent != null)
+         if(child._parent != null)
          {
-            param1._parent.removeChild(param1);
+            child._parent.removeChild(child);
          }
-         this.addToList(param1,_loc4_);
-         return param1;
+         this.addToList(child,_loc4_);
+         return child;
       }
       
-      public function swapChildren(param1:Object3D, param2:Object3D) : void
+      public function swapChildren(child1:Object3D, child2:Object3D) : void
       {
          var _loc3_:Object3D = null;
-         if(param1 == null || param2 == null)
+         if(child1 == null || child2 == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1._parent != this || param2._parent != this)
+         if(child1._parent != this || child2._parent != this)
          {
             throw new ArgumentError("The supplied Object3D must be a child of the caller.");
          }
-         if(param1 != param2)
+         if(child1 != child2)
          {
-            if(param1.next == param2)
+            if(child1.next == child2)
             {
-               this.removeChild(param2);
-               this.addToList(param2,param1);
+               this.removeChild(child2);
+               this.addToList(child2,child1);
             }
-            else if(param2.next == param1)
+            else if(child2.next == child1)
             {
-               this.removeChild(param1);
-               this.addToList(param1,param2);
+               this.removeChild(child1);
+               this.addToList(child1,child2);
             }
             else
             {
-               _loc3_ = param1.next;
-               this.removeChild(param1);
-               this.addToList(param1,param2);
-               this.removeChild(param2);
-               this.addToList(param2,_loc3_);
+               _loc3_ = child1.next;
+               this.removeChild(child1);
+               this.addToList(child1,child2);
+               this.removeChild(child2);
+               this.addToList(child2,_loc3_);
             }
          }
       }
       
-      override alternativa3d function draw(param1:Camera3D) : void
+      override alternativa3d function draw(camera:Camera3D) : void
       {
          var _loc2_:Object3D = this.childrenList;
          while(_loc2_ != null)
@@ -371,15 +371,15 @@ package alternativa.engine3d.core
             {
                _loc2_.composeMatrix();
                _loc2_.cameraMatrix.append(cameraMatrix);
-               if(_loc2_.cullingInCamera(param1,culling) >= 0)
+               if(_loc2_.cullingInCamera(camera,culling) >= 0)
                {
                   if(_loc2_.isTransparent)
                   {
-                     param1.transparentObjects[int(param1.numTransparent++)] = _loc2_;
+                     camera.transparentObjects[int(camera.numTransparent++)] = _loc2_;
                   }
                   else
                   {
-                     _loc2_.draw(param1);
+                     _loc2_.draw(camera);
                   }
                }
             }
@@ -399,22 +399,22 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function removeChild(param1:Object3D) : Object3D
+      public function removeChild(child:Object3D) : Object3D
       {
          var _loc2_:Object3D = null;
          var _loc3_:Object3D = null;
-         if(param1 == null)
+         if(child == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1._parent != this)
+         if(child._parent != this)
          {
             throw new ArgumentError("The supplied Object3D must be a child of the caller.");
          }
          _loc3_ = this.childrenList;
          while(_loc3_ != null)
          {
-            if(_loc3_ == param1)
+            if(_loc3_ == child)
             {
                if(_loc2_ != null)
                {
@@ -426,7 +426,7 @@ package alternativa.engine3d.core
                }
                _loc3_.next = null;
                _loc3_._parent = null;
-               return param1;
+               return child;
             }
             _loc2_ = _loc3_;
             _loc3_ = _loc3_.next;
@@ -434,15 +434,15 @@ package alternativa.engine3d.core
          throw new ArgumentError("Cannot remove child.");
       }
       
-      public function getChildAt(param1:int) : Object3D
+      public function getChildAt(index:int) : Object3D
       {
-         if(param1 < 0)
+         if(index < 0)
          {
             throw new RangeError("The supplied index is out of bounds.");
          }
          var _loc2_:Object3D = this.childrenList;
          var _loc3_:int = 0;
-         while(_loc3_ < param1)
+         while(_loc3_ < index)
          {
             if(_loc2_ == null)
             {
@@ -458,31 +458,31 @@ package alternativa.engine3d.core
          return _loc2_;
       }
       
-      public function addChild(param1:Object3D) : Object3D
+      public function addChild(child:Object3D) : Object3D
       {
-         if(param1 == null)
+         if(child == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1 == this)
+         if(child == this)
          {
             throw new ArgumentError("An object cannot be added as a child of itself.");
          }
          var _loc2_:Object3DContainer = _parent;
          while(_loc2_ != null)
          {
-            if(_loc2_ == param1)
+            if(_loc2_ == child)
             {
                throw new ArgumentError("An object cannot be added as a child to one of it\'s children (or children\'s children, etc.).");
             }
             _loc2_ = _loc2_._parent;
          }
-         if(param1._parent != null)
+         if(child._parent != null)
          {
-            param1._parent.removeChild(param1);
+            child._parent.removeChild(child);
          }
-         this.addToList(param1);
-         return param1;
+         this.addToList(child);
+         return child;
       }
       
       override alternativa3d function drawToOmniShadowMap(param1:Camera3D) : void
@@ -503,38 +503,38 @@ package alternativa.engine3d.core
          }
       }
       
-      override alternativa3d function updateBounds(param1:Object3D, param2:Matrix3D = null) : void
+      override alternativa3d function updateBounds(bounds:Object3D, matrix:Matrix3D = null) : void
       {
          var _loc3_:Object3D = this.childrenList;
          while(_loc3_ != null)
          {
             _loc3_.composeMatrix();
-            if(param2 != null)
+            if(matrix != null)
             {
-               _loc3_.cameraMatrix.append(param2);
+               _loc3_.cameraMatrix.append(matrix);
             }
-            _loc3_.updateBounds(param1,_loc3_.cameraMatrix);
+            _loc3_.updateBounds(bounds,_loc3_.cameraMatrix);
             _loc3_ = _loc3_.next;
          }
       }
       
-      public function setChildIndex(param1:Object3D, param2:int) : void
+      public function setChildIndex(child:Object3D, index:int) : void
       {
-         if(param1 == null)
+         if(child == null)
          {
             throw new TypeError("Parameter child must be non-null.");
          }
-         if(param1._parent != this)
+         if(child._parent != this)
          {
             throw new ArgumentError("The supplied Object3D must be a child of the caller.");
          }
-         if(param2 < 0)
+         if(index < 0)
          {
             throw new RangeError("The supplied index is out of bounds.");
          }
          var _loc3_:Object3D = this.childrenList;
          var _loc4_:int = 0;
-         while(_loc4_ < param2)
+         while(_loc4_ < index)
          {
             if(_loc3_ == null)
             {
@@ -543,8 +543,8 @@ package alternativa.engine3d.core
             _loc3_ = _loc3_.next;
             _loc4_++;
          }
-         this.removeChild(param1);
-         this.addToList(param1,_loc3_);
+         this.removeChild(child);
+         this.addToList(child,_loc3_);
       }
    }
 }

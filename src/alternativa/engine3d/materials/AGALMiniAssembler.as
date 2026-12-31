@@ -198,10 +198,10 @@ package alternativa.engine3d.materials
       
       private var debugEnabled:Boolean = false;
       
-      public function AGALMiniAssembler(param1:Boolean = false)
+      public function AGALMiniAssembler(debugging:Boolean = false)
       {
          super();
-         this.debugEnabled = param1;
+         this.debugEnabled = debugging;
          if(!initialized)
          {
             init();
@@ -281,7 +281,7 @@ package alternativa.engine3d.materials
          SAMPLEMAP[CLAMP] = new Sampler(CLAMP,SAMPLER_REPEAT_SHIFT,0);
       }
       
-      public function assemble(param1:String, param2:String, param3:Boolean = false) : ByteArray
+      public function assemble(mode:String, source:String, verbose:Boolean = false) : ByteArray
       {
          var _loc9_:int = 0;
          var _loc11_:String = null;
@@ -326,20 +326,20 @@ package alternativa.engine3d.materials
          this.agalcode.length = 0;
          this._error = "";
          var _loc5_:Boolean = false;
-         if(param1 == FRAGMENT)
+         if(mode == FRAGMENT)
          {
             _loc5_ = true;
          }
-         else if(param1 != VERTEX)
+         else if(mode != VERTEX)
          {
-            this._error = "ERROR: mode needs to be \"" + FRAGMENT + "\" or \"" + VERTEX + "\" but is \"" + param1 + "\".";
+            this._error = "ERROR: mode needs to be \"" + FRAGMENT + "\" or \"" + VERTEX + "\" but is \"" + mode + "\".";
          }
          this.agalcode.endian = Endian.LITTLE_ENDIAN;
          this.agalcode.writeByte(160);
          this.agalcode.writeUnsignedInt(1);
          this.agalcode.writeByte(161);
          this.agalcode.writeByte(_loc5_ ? 1 : 0);
-         var _loc6_:Array = param2.replace(/[\f\n\r\v]+/g,"\n").split("\n");
+         var _loc6_:Array = source.replace(/[\f\n\r\v]+/g,"\n").split("\n");
          var _loc7_:int = 0;
          var _loc8_:int = 0;
          var _loc10_:int = int(_loc6_.length);
@@ -395,7 +395,7 @@ package alternativa.engine3d.materials
                   this._error = "error: opcode is only allowed in fragment programs.";
                   break;
                }
-               if(param3)
+               if(verbose)
                {
                   trace("emit opcode=" + _loc16_);
                }
@@ -422,7 +422,7 @@ package alternativa.engine3d.materials
                   if(_loc23_.length > 0)
                   {
                      _loc17_[_loc21_] = _loc17_[_loc21_].replace(_loc23_[0],"0");
-                     if(param3)
+                     if(verbose)
                      {
                         trace("IS REL");
                      }
@@ -556,12 +556,12 @@ package alternativa.engine3d.materials
                         _loc18_ = true;
                         break;
                      }
-                     if(param3)
+                     if(verbose)
                      {
                         trace("RELATIVE: type=" + _loc32_ + "==" + _loc38_[0] + " sel=" + _loc33_ + "==" + _loc40_[0] + " idx=" + _loc27_ + " offset=" + _loc34_);
                      }
                   }
-                  if(param3)
+                  if(verbose)
                   {
                      trace("  emit argcode=" + _loc25_ + "[" + _loc27_ + "][" + _loc28_ + "]");
                   }
@@ -574,7 +574,7 @@ package alternativa.engine3d.materials
                   }
                   else if(_loc31_)
                   {
-                     if(param3)
+                     if(verbose)
                      {
                         trace("  emit sampler");
                      }
@@ -583,7 +583,7 @@ package alternativa.engine3d.materials
                      _loc37_ = 0;
                      while(_loc37_ < _loc43_)
                      {
-                        if(param3)
+                        if(verbose)
                         {
                            trace("    opt: " + _loc14_[_loc37_]);
                         }
@@ -605,7 +605,7 @@ package alternativa.engine3d.materials
                      this.agalcode.writeShort(_loc27_);
                      this.agalcode.writeShort(0);
                      this.agalcode.writeUnsignedInt(_loc42_);
-                     if(param3)
+                     if(verbose)
                      {
                         trace("    bits: " + (_loc42_ - 5));
                      }
@@ -672,7 +672,7 @@ package alternativa.engine3d.materials
             }
             trace(_loc45_);
          }
-         if(param3)
+         if(verbose)
          {
             trace("AGALMiniAssembler.assemble time: " + (getTimer() - _loc4_) / 1000 + "s");
          }
@@ -702,13 +702,13 @@ class OpCode
    
    private var _emitCode:uint;
    
-   public function OpCode(param1:String, param2:uint, param3:uint, param4:uint)
+   public function OpCode(name:String, numRegister:uint, emitCode:uint, flags:uint)
    {
       super();
-      this._name = param1;
-      this._numRegister = param2;
-      this._emitCode = param3;
-      this._flags = param4;
+      this._name = name;
+      this._numRegister = numRegister;
+      this._emitCode = emitCode;
+      this._flags = flags;
    }
    
    public function get emitCode() : uint
@@ -750,14 +750,14 @@ class Register
    
    private var _emitCode:uint;
    
-   public function Register(param1:String, param2:String, param3:uint, param4:uint, param5:uint)
+   public function Register(name:String, longName:String, emitCode:uint, range:uint, flags:uint)
    {
       super();
-      this._name = param1;
-      this._longName = param2;
-      this._emitCode = param3;
-      this._range = param4;
-      this._flags = param5;
+      this._name = name;
+      this._longName = longName;
+      this._emitCode = emitCode;
+      this._range = range;
+      this._flags = flags;
    }
    
    public function get emitCode() : uint
@@ -800,12 +800,12 @@ class Sampler
    
    private var _mask:uint;
    
-   public function Sampler(param1:String, param2:uint, param3:uint)
+   public function Sampler(name:String, flag:uint, mask:uint)
    {
       super();
-      this._name = param1;
-      this._flag = param2;
-      this._mask = param3;
+      this._name = name;
+      this._flag = flag;
+      this._mask = mask;
    }
    
    public function get mask() : uint

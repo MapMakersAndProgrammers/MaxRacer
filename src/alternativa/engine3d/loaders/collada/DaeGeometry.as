@@ -16,34 +16,34 @@ package alternativa.engine3d.loaders.collada
       
       private var vertices:DaeVertices;
       
-      public function DaeGeometry(param1:XML, param2:DaeDocument)
+      public function DaeGeometry(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
          this.constructVertices();
       }
       
-      public function parseMesh(param1:Object) : Mesh
+      public function parseMesh(materials:Object) : Mesh
       {
          var _loc2_:Geometry = null;
          var _loc3_:Mesh = null;
          if(data.mesh.length() > 0)
          {
             _loc2_ = new Geometry();
-            this.fillInMesh(_loc2_,param1);
+            this.fillInMesh(_loc2_,materials);
             this.cleanVertices(_loc2_);
             _loc3_ = new Mesh();
             _loc3_.geometry = _loc2_;
-            _loc3_.material = this.getAnyMaterial(param1);
+            _loc3_.material = this.getAnyMaterial(materials);
             _loc3_.calculateBounds();
             return _loc3_;
          }
          return null;
       }
       
-      public function cleanVertices(param1:Geometry) : void
+      public function cleanVertices(geometry:Geometry) : void
       {
          var _loc2_:Vertex = null;
-         for each(_loc2_ in param1._vertices)
+         for each(_loc2_ in geometry._vertices)
          {
             _loc2_.index = 0;
             _loc2_._attributes = null;
@@ -70,11 +70,11 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function fillInMesh(param1:Geometry, param2:Object) : Vector.<Vertex>
+      public function fillInMesh(geometry:Geometry, materials:Object) : Vector.<Vertex>
       {
          var _loc7_:DaePrimitive = null;
          this.vertices.parse();
-         var _loc3_:Vector.<Vertex> = this.vertices.fillInMesh(param1);
+         var _loc3_:Vector.<Vertex> = this.vertices.fillInMesh(geometry);
          var _loc4_:Vector.<DaeVertex> = new Vector.<DaeVertex>(_loc3_.length);
          var _loc5_:int = 0;
          var _loc6_:int = int(this.primitives.length);
@@ -84,14 +84,14 @@ package alternativa.engine3d.loaders.collada
             _loc7_.parse();
             if(_loc7_.verticesEquals(this.vertices))
             {
-               _loc7_.fillInMesh(param1,_loc3_,_loc4_,param2[_loc7_.materialSymbol]);
+               _loc7_.fillInMesh(geometry,_loc3_,_loc4_,materials[_loc7_.materialSymbol]);
             }
             _loc5_++;
          }
          return _loc3_;
       }
       
-      public function parseByPrimitives(param1:Object) : Vector.<Mesh>
+      public function parseByPrimitives(materials:Object) : Vector.<Mesh>
       {
          var _loc2_:Vector.<Mesh> = null;
          var _loc3_:int = 0;
@@ -118,7 +118,7 @@ package alternativa.engine3d.loaders.collada
                _loc9_ = null;
                if(_loc8_.verticesEquals(this.vertices))
                {
-                  _loc9_ = param1[_loc8_.materialSymbol];
+                  _loc9_ = materials[_loc8_.materialSymbol];
                   _loc8_.fillInMesh(_loc5_,_loc6_,_loc7_,_loc9_);
                   this.cleanVertices(_loc5_);
                   _loc10_ = new Mesh();
@@ -134,13 +134,13 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function getAnyMaterial(param1:Object) : Material
+      public function getAnyMaterial(materials:Object) : Material
       {
          var _loc2_:DaeInstanceMaterial = null;
          var _loc3_:DaeMaterial = null;
          if(this.primitives.length > 0)
          {
-            _loc2_ = param1[this.primitives[0].materialSymbol];
+            _loc2_ = materials[this.primitives[0].materialSymbol];
             _loc3_ = _loc2_ == null ? null : _loc2_.material;
             if(_loc3_ != null)
             {

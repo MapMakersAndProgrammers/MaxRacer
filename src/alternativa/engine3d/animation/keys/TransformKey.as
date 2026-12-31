@@ -31,21 +31,21 @@ package alternativa.engine3d.animation.keys
          super();
       }
       
-      public function interpolate(param1:TransformKey, param2:TransformKey, param3:Number) : void
+      public function interpolate(a:TransformKey, b:TransformKey, c:Number) : void
       {
-         var _loc4_:Number = 1 - param3;
-         this.x = _loc4_ * param1.x + param3 * param2.x;
-         this.y = _loc4_ * param1.y + param3 * param2.y;
-         this.z = _loc4_ * param1.z + param3 * param2.z;
-         this.slerp(param1.rotation,param2.rotation,param3,this.rotation);
-         this.scaleX = _loc4_ * param1.scaleX + param3 * param2.scaleX;
-         this.scaleY = _loc4_ * param1.scaleY + param3 * param2.scaleY;
-         this.scaleZ = _loc4_ * param1.scaleZ + param3 * param2.scaleZ;
+         var _loc4_:Number = 1 - c;
+         this.x = _loc4_ * a.x + c * b.x;
+         this.y = _loc4_ * a.y + c * b.y;
+         this.z = _loc4_ * a.z + c * b.z;
+         this.slerp(a.rotation,b.rotation,c,this.rotation);
+         this.scaleX = _loc4_ * a.scaleX + c * b.scaleX;
+         this.scaleY = _loc4_ * a.scaleY + c * b.scaleY;
+         this.scaleZ = _loc4_ * a.scaleZ + c * b.scaleZ;
       }
       
-      override alternativa3d function set nextKeyFrame(param1:Keyframe) : void
+      override alternativa3d function set nextKeyFrame(value:Keyframe) : void
       {
-         this.next = TransformKey(param1);
+         this.next = TransformKey(value);
       }
       
       override alternativa3d function get nextKeyFrame() : Keyframe
@@ -53,9 +53,9 @@ package alternativa.engine3d.animation.keys
          return this.next;
       }
       
-      override public function set value(param1:Object) : void
+      override public function set value(v:Object) : void
       {
-         var _loc2_:Matrix3D = Matrix3D(param1);
+         var _loc2_:Matrix3D = Matrix3D(v);
          var _loc3_:Vector.<Vector3D> = _loc2_.decompose(Orientation3D.QUATERNION);
          this.x = _loc3_[0].x;
          this.y = _loc3_[0].y;
@@ -66,7 +66,7 @@ package alternativa.engine3d.animation.keys
          this.scaleZ = _loc3_[2].z;
       }
       
-      private function slerp(param1:Vector3D, param2:Vector3D, param3:Number, param4:Vector3D) : void
+      private function slerp(a:Vector3D, b:Vector3D, t:Number, result:Vector3D) : void
       {
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
@@ -76,7 +76,7 @@ package alternativa.engine3d.animation.keys
          var _loc12_:Number = NaN;
          var _loc13_:Number = NaN;
          var _loc5_:Number = 1;
-         var _loc6_:Number = param1.w * param2.w + param1.x * param2.x + param1.y * param2.y + param1.z * param2.z;
+         var _loc6_:Number = a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
@@ -84,32 +84,32 @@ package alternativa.engine3d.animation.keys
          }
          if(1 - _loc6_ < 0.001)
          {
-            _loc7_ = 1 - param3;
-            _loc8_ = param3 * _loc5_;
-            param4.w = param1.w * _loc7_ + param2.w * _loc8_;
-            param4.x = param1.x * _loc7_ + param2.x * _loc8_;
-            param4.y = param1.y * _loc7_ + param2.y * _loc8_;
-            param4.z = param1.z * _loc7_ + param2.z * _loc8_;
-            _loc9_ = param4.w * param4.w + param4.x * param4.x + param4.y * param4.y + param4.z * param4.z;
+            _loc7_ = 1 - t;
+            _loc8_ = t * _loc5_;
+            result.w = a.w * _loc7_ + b.w * _loc8_;
+            result.x = a.x * _loc7_ + b.x * _loc8_;
+            result.y = a.y * _loc7_ + b.y * _loc8_;
+            result.z = a.z * _loc7_ + b.z * _loc8_;
+            _loc9_ = result.w * result.w + result.x * result.x + result.y * result.y + result.z * result.z;
             if(_loc9_ == 0)
             {
-               param4.w = 1;
+               result.w = 1;
             }
             else
             {
-               param4.scaleBy(1 / Math.sqrt(_loc9_));
+               result.scaleBy(1 / Math.sqrt(_loc9_));
             }
          }
          else
          {
             _loc10_ = Math.acos(_loc6_);
             _loc11_ = Math.sin(_loc10_);
-            _loc12_ = Math.sin((1 - param3) * _loc10_) / _loc11_;
-            _loc13_ = Math.sin(param3 * _loc10_) / _loc11_ * _loc5_;
-            param4.w = param1.w * _loc12_ + param2.w * _loc13_;
-            param4.x = param1.x * _loc12_ + param2.x * _loc13_;
-            param4.y = param1.y * _loc12_ + param2.y * _loc13_;
-            param4.z = param1.z * _loc12_ + param2.z * _loc13_;
+            _loc12_ = Math.sin((1 - t) * _loc10_) / _loc11_;
+            _loc13_ = Math.sin(t * _loc10_) / _loc11_ * _loc5_;
+            result.w = a.w * _loc12_ + b.w * _loc13_;
+            result.x = a.x * _loc12_ + b.x * _loc13_;
+            result.y = a.y * _loc12_ + b.y * _loc13_;
+            result.z = a.z * _loc12_ + b.z * _loc13_;
          }
       }
       

@@ -86,14 +86,14 @@ package alternativa.engine3d.controllers
       
       private var _accelerate:Boolean;
       
-      public function SimpleObjectController(param1:InteractiveObject, param2:Object3D, param3:Number, param4:Number = 3, param5:Number = 1)
+      public function SimpleObjectController(eventSource:InteractiveObject, object:Object3D, speed:Number, speedMultiplier:Number = 3, mouseSensitivity:Number = 1)
       {
          super();
-         this.eventSource = param1;
-         this.object = param2;
-         this.speed = param3;
-         this.speedMultiplier = param4;
-         this.mouseSensitivity = param5;
+         this.eventSource = eventSource;
+         this.object = object;
+         this.speed = speed;
+         this.speedMultiplier = speedMultiplier;
+         this.mouseSensitivity = mouseSensitivity;
          this.actionBindings[ACTION_FORWARD] = this.moveForward;
          this.actionBindings[ACTION_BACK] = this.moveBack;
          this.actionBindings[ACTION_LEFT] = this.moveLeft;
@@ -105,12 +105,12 @@ package alternativa.engine3d.controllers
          this.enable();
       }
       
-      private function onKey(param1:KeyboardEvent) : void
+      private function onKey(e:KeyboardEvent) : void
       {
-         var _loc2_:Function = this.keyBindings[param1.keyCode];
+         var _loc2_:Function = this.keyBindings[e.keyCode];
          if(_loc2_ != null)
          {
-            _loc2_.call(this,param1.type == KeyboardEvent.KEY_DOWN);
+            _loc2_.call(this,e.type == KeyboardEvent.KEY_DOWN);
          }
       }
       
@@ -122,16 +122,16 @@ package alternativa.engine3d.controllers
          this.eventSource.addEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
       }
       
-      public function lookAtXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function lookAtXYZ(x:Number, y:Number, z:Number) : void
       {
          if(this._object == null)
          {
             return;
          }
          var _loc4_:Vector3D = this.objectTransform[0];
-         var _loc5_:Number = param1 - _loc4_.x;
-         var _loc6_:Number = param2 - _loc4_.y;
-         var _loc7_:Number = param3 - _loc4_.z;
+         var _loc5_:Number = x - _loc4_.x;
+         var _loc6_:Number = y - _loc4_.y;
+         var _loc7_:Number = z - _loc4_.z;
          _loc4_ = this.objectTransform[1];
          _loc4_.x = Math.atan2(_loc7_,Math.sqrt(_loc5_ * _loc5_ + _loc6_ * _loc6_));
          if(this._object is Camera3D)
@@ -150,9 +150,9 @@ package alternativa.engine3d.controllers
          this.mouseLook = false;
       }
       
-      public function moveLeft(param1:Boolean) : void
+      public function moveLeft(value:Boolean) : void
       {
-         this._left = param1;
+         this._left = value;
       }
       
       public function updateObjectTransform() : void
@@ -163,18 +163,18 @@ package alternativa.engine3d.controllers
          }
       }
       
-      private function deltaTransformVector(param1:Vector3D) : void
+      private function deltaTransformVector(v:Vector3D) : void
       {
-         this._vin[0] = param1.x;
-         this._vin[1] = param1.y;
-         this._vin[2] = param1.z;
+         this._vin[0] = v.x;
+         this._vin[1] = v.y;
+         this._vin[2] = v.z;
          var _loc2_:Matrix3D = new Matrix3D();
          _loc2_.recompose(this.objectTransform);
          _loc2_.transformVectors(this._vin,this._vout);
          var _loc3_:Vector3D = this.objectTransform[0];
-         param1.x = this._vout[0] - _loc3_.x;
-         param1.y = this._vout[1] - _loc3_.y;
-         param1.z = this._vout[2] - _loc3_.z;
+         v.x = this._vout[0] - _loc3_.x;
+         v.y = this._vout[1] - _loc3_.y;
+         v.z = this._vout[2] - _loc3_.z;
       }
       
       public function startMouseLook() : void
@@ -184,21 +184,21 @@ package alternativa.engine3d.controllers
          this.mouseLook = true;
       }
       
-      public function setObjectPosXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function setObjectPosXYZ(x:Number, y:Number, z:Number) : void
       {
          var _loc4_:Vector3D = null;
          if(this._object != null)
          {
             _loc4_ = this.objectTransform[0];
-            _loc4_.x = param1;
-            _loc4_.y = param2;
-            _loc4_.z = param3;
+            _loc4_.x = x;
+            _loc4_.y = y;
+            _loc4_.z = z;
          }
       }
       
-      public function moveDown(param1:Boolean) : void
+      public function moveDown(value:Boolean) : void
       {
-         this._down = param1;
+         this._down = value;
       }
       
       public function setDefaultBindings() : void
@@ -216,19 +216,19 @@ package alternativa.engine3d.controllers
          this.bindKey(Keyboard.RIGHT,ACTION_RIGHT);
       }
       
-      public function unbindKey(param1:uint) : void
+      public function unbindKey(keyCode:uint) : void
       {
-         delete this.keyBindings[param1];
+         delete this.keyBindings[keyCode];
       }
       
-      public function lookAt(param1:Vector3D) : void
+      public function lookAt(point:Vector3D) : void
       {
-         this.lookAtXYZ(param1.x,param1.y,param1.z);
+         this.lookAtXYZ(point.x,point.y,point.z);
       }
       
-      public function moveForward(param1:Boolean) : void
+      public function moveForward(value:Boolean) : void
       {
-         this._forward = param1;
+         this._forward = value;
       }
       
       public function get object() : Object3D
@@ -236,34 +236,34 @@ package alternativa.engine3d.controllers
          return this._object;
       }
       
-      public function moveRight(param1:Boolean) : void
+      public function moveRight(value:Boolean) : void
       {
-         this._right = param1;
+         this._right = value;
       }
       
-      public function bindKeys(param1:Array) : void
+      public function bindKeys(bindings:Array) : void
       {
          var _loc2_:int = 0;
-         while(_loc2_ < param1.length)
+         while(_loc2_ < bindings.length)
          {
-            this.bindKey(param1[_loc2_],param1[_loc2_ + 1]);
+            this.bindKey(bindings[_loc2_],bindings[_loc2_ + 1]);
             _loc2_ += 2;
          }
       }
       
-      public function setObjectPos(param1:Vector3D) : void
+      public function setObjectPos(pos:Vector3D) : void
       {
          var _loc2_:Vector3D = null;
          if(this._object != null)
          {
             _loc2_ = this.objectTransform[0];
-            _loc2_.x = param1.x;
-            _loc2_.y = param1.y;
-            _loc2_.z = param1.z;
+            _loc2_.x = pos.x;
+            _loc2_.y = pos.y;
+            _loc2_.z = pos.z;
          }
       }
       
-      private function onMouseDown(param1:MouseEvent) : void
+      private function onMouseDown(e:MouseEvent) : void
       {
          this.startMouseLook();
       }
@@ -366,32 +366,32 @@ package alternativa.engine3d.controllers
          }
       }
       
-      private function onMouseUp(param1:MouseEvent) : void
+      private function onMouseUp(e:MouseEvent) : void
       {
          this.stopMouseLook();
       }
       
-      public function moveUp(param1:Boolean) : void
+      public function moveUp(value:Boolean) : void
       {
-         this._up = param1;
+         this._up = value;
       }
       
-      public function accelerate(param1:Boolean) : void
+      public function accelerate(value:Boolean) : void
       {
-         this._accelerate = param1;
+         this._accelerate = value;
       }
       
-      public function moveBack(param1:Boolean) : void
+      public function moveBack(value:Boolean) : void
       {
-         this._back = param1;
+         this._back = value;
       }
       
-      public function bindKey(param1:uint, param2:String) : void
+      public function bindKey(keyCode:uint, action:String) : void
       {
-         var _loc3_:Function = this.actionBindings[param2];
+         var _loc3_:Function = this.actionBindings[action];
          if(_loc3_ != null)
          {
-            this.keyBindings[param1] = _loc3_;
+            this.keyBindings[keyCode] = _loc3_;
          }
       }
       
@@ -413,9 +413,9 @@ package alternativa.engine3d.controllers
          this.stopMouseLook();
       }
       
-      public function set object(param1:Object3D) : void
+      public function set object(value:Object3D) : void
       {
-         this._object = param1;
+         this._object = value;
          this.updateObjectTransform();
       }
    }

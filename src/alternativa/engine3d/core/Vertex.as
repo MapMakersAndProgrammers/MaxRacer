@@ -45,27 +45,27 @@ package alternativa.engine3d.core
          super();
       }
       
-      alternativa3d static function createList(param1:int) : Vertex
+      alternativa3d static function createList(num:int) : Vertex
       {
          var _loc3_:Vertex = null;
          var _loc2_:Vertex = alternativa3d::collector;
          if(_loc2_ != null)
          {
             _loc3_ = _loc2_;
-            while(param1 > 1)
+            while(num > 1)
             {
                if(_loc3_.next == null)
                {
-                  while(param1 > 1)
+                  while(num > 1)
                   {
                      _loc3_.next = new Vertex();
                      _loc3_ = _loc3_.next;
-                     param1--;
+                     num--;
                   }
                   break;
                }
                _loc3_ = _loc3_.next;
-               param1--;
+               num--;
             }
             collector = _loc3_.next;
             _loc3_.next = null;
@@ -74,11 +74,11 @@ package alternativa.engine3d.core
          {
             _loc2_ = new Vertex();
             _loc3_ = _loc2_;
-            while(param1 > 1)
+            while(num > 1)
             {
                _loc3_.next = new Vertex();
                _loc3_ = _loc3_.next;
-               param1--;
+               num--;
             }
          }
          return _loc2_;
@@ -89,21 +89,21 @@ package alternativa.engine3d.core
          return this._y;
       }
       
-      public function set z(param1:Number) : void
+      public function set z(value:Number) : void
       {
-         this._z = param1;
+         this._z = value;
          this.geometry.reset();
       }
       
-      public function set v(param1:Number) : void
+      public function set v(value:Number) : void
       {
-         this._v = param1;
+         this._v = value;
          this.geometry.reset();
       }
       
-      public function set jointsWeights(param1:Vector.<Number>) : void
+      public function set jointsWeights(value:Vector.<Number>) : void
       {
-         this._jointsWeights = param1;
+         this._jointsWeights = value;
          this.geometry.reset();
       }
       
@@ -112,9 +112,9 @@ package alternativa.engine3d.core
          return this._z;
       }
       
-      public function set jointsIndices(param1:Vector.<uint>) : void
+      public function set jointsIndices(value:Vector.<uint>) : void
       {
-         this._jointsIndices = param1;
+         this._jointsIndices = value;
          this.geometry.reset();
       }
       
@@ -123,15 +123,15 @@ package alternativa.engine3d.core
          return this._jointsIndices;
       }
       
-      public function set attributes(param1:Vector.<Number>) : void
+      public function set attributes(value:Vector.<Number>) : void
       {
-         this._attributes = param1;
+         this._attributes = value;
          this.geometry.reset();
       }
       
-      public function set y(param1:Number) : void
+      public function set y(value:Number) : void
       {
-         this._y = param1;
+         this._y = value;
          this.geometry.reset();
       }
       
@@ -209,15 +209,15 @@ package alternativa.engine3d.core
          return this._v;
       }
       
-      public function set u(param1:Number) : void
+      public function set u(value:Number) : void
       {
-         this._u = param1;
+         this._u = value;
          this.geometry.reset();
       }
       
-      public function set x(param1:Number) : void
+      public function set x(value:Number) : void
       {
-         this._x = param1;
+         this._x = value;
          this.geometry.reset();
       }
       

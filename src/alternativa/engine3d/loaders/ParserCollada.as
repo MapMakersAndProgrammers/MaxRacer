@@ -41,15 +41,15 @@ package alternativa.engine3d.loaders
          super();
       }
       
-      public static function parseAnimation(param1:XML) : AnimationClip
+      public static function parseAnimation(data:XML) : AnimationClip
       {
-         var _loc2_:DaeDocument = new DaeDocument(param1);
+         var _loc2_:DaeDocument = new DaeDocument(data);
          var _loc3_:AnimationClip = new AnimationClip();
          collectAnimation(_loc3_,_loc2_.scene.nodes);
          return _loc3_.numTracks > 0 ? _loc3_ : null;
       }
       
-      private static function collectAnimation(param1:AnimationClip, param2:Vector.<DaeNode>) : void
+      private static function collectAnimation(clip:AnimationClip, nodes:Vector.<DaeNode>) : void
       {
          var _loc5_:DaeNode = null;
          var _loc6_:AnimationClip = null;
@@ -57,10 +57,10 @@ package alternativa.engine3d.loaders
          var _loc8_:int = 0;
          var _loc9_:Track = null;
          var _loc3_:int = 0;
-         var _loc4_:int = int(param2.length);
+         var _loc4_:int = int(nodes.length);
          while(_loc3_ < _loc4_)
          {
-            _loc5_ = param2[_loc3_];
+            _loc5_ = nodes[_loc3_];
             _loc6_ = _loc5_.parseAnimation();
             if(_loc6_ != null)
             {
@@ -69,29 +69,29 @@ package alternativa.engine3d.loaders
                while(_loc7_ < _loc8_)
                {
                   _loc9_ = _loc6_.getTrackAt(_loc7_);
-                  param1.addTrack(_loc9_);
+                  clip.addTrack(_loc9_);
                   _loc7_++;
                }
             }
             else
             {
-               param1.addTrack(_loc5_.createStaticTransformTrack());
+               clip.addTrack(_loc5_.createStaticTransformTrack());
             }
-            collectAnimation(param1,_loc5_.nodes);
+            collectAnimation(clip,_loc5_.nodes);
             _loc3_++;
          }
       }
       
-      private function addObject(param1:DaeObject, param2:Object3D, param3:String) : Object3D
+      private function addObject(animatedObject:DaeObject, parent:Object3D, layer:String) : Object3D
       {
-         var _loc4_:Object3D = param1.object as Object3D;
+         var _loc4_:Object3D = animatedObject.object as Object3D;
          this.objects.push(_loc4_);
-         this.parents.push(param2);
-         if(param2 == null)
+         this.parents.push(parent);
+         if(parent == null)
          {
             this.hierarchy.push(_loc4_);
          }
-         var _loc5_:Object3DContainer = param2 as Object3DContainer;
+         var _loc5_:Object3DContainer = parent as Object3DContainer;
          if(_loc5_ != null)
          {
             _loc5_.addChild(_loc4_);
@@ -100,25 +100,25 @@ package alternativa.engine3d.loaders
          {
             this.lights.push(Light3D(_loc4_));
          }
-         if(param1.animation != null)
+         if(animatedObject.animation != null)
          {
-            this.animations.push(param1.animation);
+            this.animations.push(animatedObject.animation);
          }
-         if(param3)
+         if(layer)
          {
-            this.layers[_loc4_] = param3;
+            this.layers[_loc4_] = layer;
          }
          return _loc4_;
       }
       
-      private function addObjects(param1:Vector.<DaeObject>, param2:Object3D, param3:String) : Object3D
+      private function addObjects(animatedObjects:Vector.<DaeObject>, parent:Object3D, layer:String) : Object3D
       {
-         var _loc4_:Object3D = this.addObject(param1[0],param2,param3);
+         var _loc4_:Object3D = this.addObject(animatedObjects[0],parent,layer);
          var _loc5_:int = 1;
-         var _loc6_:int = int(param1.length);
+         var _loc6_:int = int(animatedObjects.length);
          while(_loc5_ < _loc6_)
          {
-            this.addObject(param1[_loc5_],param2,param3);
+            this.addObject(animatedObjects[_loc5_],parent,layer);
             _loc5_++;
          }
          return _loc4_;
@@ -166,7 +166,7 @@ package alternativa.engine3d.loaders
          return false;
       }
       
-      private function init(param1:XML) : DaeDocument
+      private function init(data:XML) : DaeDocument
       {
          this.clean();
          this.objects = new Vector.<Object3D>();
@@ -177,35 +177,35 @@ package alternativa.engine3d.loaders
          this.materials = new Vector.<Material>();
          this.textureMaterials = new Vector.<TextureMaterial>();
          this.layers = new Dictionary();
-         return new DaeDocument(param1);
+         return new DaeDocument(data);
       }
       
-      private function fixURL(param1:String) : String
+      private function fixURL(url:String) : String
       {
-         var _loc2_:int = param1.indexOf("://");
+         var _loc2_:int = url.indexOf("://");
          _loc2_ = _loc2_ < 0 ? 0 : int(_loc2_ + 3);
-         var _loc3_:int = param1.indexOf("?",_loc2_);
-         _loc3_ = _loc3_ < 0 ? param1.indexOf("#",_loc2_) : _loc3_;
-         var _loc4_:String = param1.substring(_loc2_,_loc3_ < 0 ? 2147483647 : _loc3_);
+         var _loc3_:int = url.indexOf("?",_loc2_);
+         _loc3_ = _loc3_ < 0 ? url.indexOf("#",_loc2_) : _loc3_;
+         var _loc4_:String = url.substring(_loc2_,_loc3_ < 0 ? 2147483647 : _loc3_);
          _loc4_ = _loc4_.replace(/\\/g,"/");
-         var _loc5_:int = param1.indexOf("file://");
+         var _loc5_:int = url.indexOf("file://");
          if(_loc5_ >= 0)
          {
-            if(param1.charAt(_loc2_) == "/")
+            if(url.charAt(_loc2_) == "/")
             {
-               return "file://" + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
+               return "file://" + _loc4_ + (_loc3_ >= 0 ? url.substring(_loc3_) : "");
             }
-            return "file:///" + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
+            return "file:///" + _loc4_ + (_loc3_ >= 0 ? url.substring(_loc3_) : "");
          }
-         return param1.substring(0,_loc2_) + _loc4_ + (_loc3_ >= 0 ? param1.substring(_loc3_) : "");
+         return url.substring(0,_loc2_) + _loc4_ + (_loc3_ >= 0 ? url.substring(_loc3_) : "");
       }
       
-      public function getObjectLayer(param1:Object3D) : String
+      public function getObjectLayer(object:Object3D) : String
       {
-         return this.layers[param1];
+         return this.layers[object];
       }
       
-      private function resolveURL(param1:String, param2:String) : String
+      private function resolveURL(url:String, base:String) : String
       {
          var _loc5_:int = 0;
          var _loc6_:String = null;
@@ -216,80 +216,80 @@ package alternativa.engine3d.loaders
          var _loc11_:int = 0;
          var _loc12_:String = null;
          var _loc13_:String = null;
-         if(param2 == "")
+         if(base == "")
          {
-            return param1;
+            return url;
          }
-         if(param1.charAt(0) == "." && param1.charAt(1) == "/")
+         if(url.charAt(0) == "." && url.charAt(1) == "/")
          {
-            return param2 + param1.substr(1);
+            return base + url.substr(1);
          }
-         if(param1.charAt(0) == "/")
+         if(url.charAt(0) == "/")
          {
-            return param1;
+            return url;
          }
-         if(param1.charAt(0) == "." && param1.charAt(1) == ".")
+         if(url.charAt(0) == "." && url.charAt(1) == ".")
          {
-            _loc5_ = param1.indexOf("?");
-            _loc5_ = _loc5_ < 0 ? param1.indexOf("#") : _loc5_;
+            _loc5_ = url.indexOf("?");
+            _loc5_ = _loc5_ < 0 ? url.indexOf("#") : _loc5_;
             if(_loc5_ < 0)
             {
                _loc7_ = "";
-               _loc6_ = param1;
+               _loc6_ = url;
             }
             else
             {
-               _loc7_ = param1.substring(_loc5_);
-               _loc6_ = param1.substring(0,_loc5_);
+               _loc7_ = url.substring(_loc5_);
+               _loc6_ = url.substring(0,_loc5_);
             }
-            _loc9_ = param2.indexOf("/");
-            _loc10_ = param2.indexOf(":");
-            _loc11_ = param2.indexOf("//");
+            _loc9_ = base.indexOf("/");
+            _loc10_ = base.indexOf(":");
+            _loc11_ = base.indexOf("//");
             if(_loc11_ < 0 || _loc11_ > _loc9_)
             {
                if(_loc10_ >= 0 && _loc10_ < _loc9_)
                {
-                  _loc12_ = param2.substring(0,_loc10_ + 1);
-                  _loc8_ = param2.substring(_loc10_ + 1);
+                  _loc12_ = base.substring(0,_loc10_ + 1);
+                  _loc8_ = base.substring(_loc10_ + 1);
                   if(_loc8_.charAt(0) == "/")
                   {
                      return _loc12_ + "/" + this.mergePath(_loc6_,_loc8_.substring(1),false) + _loc7_;
                   }
                   return _loc12_ + this.mergePath(_loc6_,_loc8_,false) + _loc7_;
                }
-               if(param2.charAt(0) == "/")
+               if(base.charAt(0) == "/")
                {
-                  return "/" + this.mergePath(_loc6_,param2.substring(1),false) + _loc7_;
+                  return "/" + this.mergePath(_loc6_,base.substring(1),false) + _loc7_;
                }
-               return this.mergePath(_loc6_,param2,true) + _loc7_;
+               return this.mergePath(_loc6_,base,true) + _loc7_;
             }
-            _loc9_ = param2.indexOf("/",_loc11_ + 2);
+            _loc9_ = base.indexOf("/",_loc11_ + 2);
             if(_loc9_ >= 0)
             {
-               _loc13_ = param2.substring(0,_loc9_ + 1);
-               _loc8_ = param2.substring(_loc9_ + 1);
+               _loc13_ = base.substring(0,_loc9_ + 1);
+               _loc8_ = base.substring(_loc9_ + 1);
                return _loc13_ + this.mergePath(_loc6_,_loc8_,false) + _loc7_;
             }
-            _loc13_ = param2;
+            _loc13_ = base;
             return _loc13_ + "/" + this.mergePath(_loc6_,"",false);
          }
-         var _loc3_:int = param1.indexOf(":");
-         var _loc4_:int = param1.indexOf("/");
+         var _loc3_:int = url.indexOf(":");
+         var _loc4_:int = url.indexOf("/");
          if(_loc3_ >= 0 && (_loc3_ < _loc4_ || _loc4_ < 0))
          {
-            return param1;
+            return url;
          }
-         return param2 + "/" + param1;
+         return base + "/" + url;
       }
       
-      public function getAnimationByObject(param1:Object) : AnimationClip
+      public function getAnimationByObject(object:Object) : AnimationClip
       {
          var _loc2_:AnimationClip = null;
          var _loc3_:Array = null;
          for each(_loc2_ in this.animations)
          {
             _loc3_ = _loc2_._objects;
-            if(_loc3_.indexOf(param1) >= 0)
+            if(_loc3_.indexOf(object) >= 0)
             {
                return _loc2_;
             }
@@ -297,12 +297,12 @@ package alternativa.engine3d.loaders
          return null;
       }
       
-      public function getObjectByName(param1:String) : Object3D
+      public function getObjectByName(name:String) : Object3D
       {
          var _loc2_:Object3D = null;
          for each(_loc2_ in this.objects)
          {
-            if(_loc2_.name == param1)
+            if(_loc2_.name == name)
             {
                return _loc2_;
             }
@@ -310,23 +310,23 @@ package alternativa.engine3d.loaders
          return null;
       }
       
-      private function trimPath(param1:String) : String
+      private function trimPath(path:String) : String
       {
-         var _loc2_:int = param1.lastIndexOf("/");
-         return _loc2_ < 0 ? param1 : param1.substr(_loc2_ + 1);
+         var _loc2_:int = path.lastIndexOf("/");
+         return _loc2_ < 0 ? path : path.substr(_loc2_ + 1);
       }
       
-      public function parse(param1:XML, param2:String = null, param3:Boolean = false) : void
+      public function parse(data:XML, baseURL:String = null, skipEmptyObjects:Boolean = false) : void
       {
-         var _loc4_:DaeDocument = this.init(param1);
+         var _loc4_:DaeDocument = this.init(data);
          if(_loc4_.scene != null)
          {
             this.parseNodes(_loc4_.scene.nodes,null,false);
-            this.parseMaterials(_loc4_.materials,param2,param3);
+            this.parseMaterials(_loc4_.materials,baseURL,skipEmptyObjects);
          }
       }
       
-      private function parseMaterials(param1:Object, param2:String, param3:Boolean) : void
+      private function parseMaterials(materials:Object, baseURL:String, trimPaths:Boolean) : void
       {
          var _loc4_:TextureMaterial = null;
          var _loc5_:CommonMaterial = null;
@@ -334,7 +334,7 @@ package alternativa.engine3d.loaders
          var _loc7_:DaeMaterial = null;
          var _loc8_:String = null;
          var _loc9_:int = 0;
-         for each(_loc7_ in param1)
+         for each(_loc7_ in materials)
          {
             if(_loc7_.used)
             {
@@ -347,7 +347,7 @@ package alternativa.engine3d.loaders
                }
             }
          }
-         if(param3)
+         if(trimPaths)
          {
             for each(_loc4_ in this.textureMaterials)
             {
@@ -429,11 +429,11 @@ package alternativa.engine3d.loaders
                }
             }
          }
-         if(param2 != null)
+         if(baseURL != null)
          {
-            param2 = this.fixURL(param2);
-            _loc9_ = param2.lastIndexOf("/");
-            _loc8_ = _loc9_ < 0 ? "" : param2.substr(0,_loc9_);
+            baseURL = this.fixURL(baseURL);
+            _loc9_ = baseURL.lastIndexOf("/");
+            _loc8_ = _loc9_ < 0 ? "" : baseURL.substr(0,_loc9_);
             for each(_loc4_ in this.textureMaterials)
             {
                if(_loc4_.diffuseMapURL != null)
@@ -475,12 +475,12 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function mergePath(param1:String, param2:String, param3:Boolean = false) : String
+      private function mergePath(path:String, base:String, relative:Boolean = false) : String
       {
          var _loc8_:String = null;
          var _loc9_:String = null;
-         var _loc4_:Array = param2.split("/");
-         var _loc5_:Array = param1.split("/");
+         var _loc4_:Array = base.split("/");
+         var _loc5_:Array = path.split("/");
          var _loc6_:int = 0;
          var _loc7_:int = int(_loc5_.length);
          while(_loc6_ < _loc7_)
@@ -493,7 +493,7 @@ package alternativa.engine3d.loaders
                {
                   _loc9_ = _loc4_.pop();
                }
-               if(param3)
+               if(relative)
                {
                   if(_loc9_ == "..")
                   {

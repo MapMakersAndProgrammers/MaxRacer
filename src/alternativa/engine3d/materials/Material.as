@@ -46,36 +46,36 @@ package alternativa.engine3d.materials
          return false;
       }
       
-      alternativa3d function drawSkin(param1:Skin, param2:Camera3D, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      alternativa3d function drawSkin(skin:Skin, camera:Camera3D, joints:Vector.<Joint>, numJoints:int, maxJoints:int, vertexBuffer:VertexBuffer3D, indexBuffer:IndexBuffer3D, numTriangles:int) : void
       {
       }
       
-      alternativa3d function drawMeshInShadowMap(param1:Mesh, param2:Camera3D, param3:DirectionalLight) : void
+      alternativa3d function drawMeshInShadowMap(mesh:Mesh, camera:Camera3D, light:DirectionalLight) : void
       {
-         var _loc4_:Context3D = param2.view._context3d;
+         var _loc4_:Context3D = camera.view._context3d;
          var _loc5_:String = "Smesh" + (DirectionalLight.§_-K9§ ? "M" : "m");
-         var _loc6_:Program3D = param2.context3dCachedPrograms[_loc5_];
+         var _loc6_:Program3D = camera.context3dCachedPrograms[_loc5_];
          if(_loc6_ == null)
          {
-            _loc6_ = this.initMeshInShadowMapProgram(_loc4_,param3);
-            param2.context3dCachedPrograms[_loc5_] = _loc6_;
+            _loc6_ = this.initMeshInShadowMapProgram(_loc4_,light);
+            camera.context3dCachedPrograms[_loc5_] = _loc6_;
          }
          _loc4_.setProgram(_loc6_);
-         this.meshProjectionShaderSetup(_loc4_,param1);
-         _loc4_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,param3.options,1);
-         param2.view.§_-2d§(0);
+         this.meshProjectionShaderSetup(_loc4_,mesh);
+         _loc4_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,light.options,1);
+         camera.view.§_-2d§(0);
          _loc4_.setCulling(Context3DTriangleFace.BACK);
-         _loc4_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
-         ++param2.numDraws;
-         param2.numTriangles += param1.geometry.numTriangles;
+         _loc4_.drawTriangles(mesh.geometry.indexBuffer,0,mesh.geometry.numTriangles);
+         ++camera.numDraws;
+         camera.numTriangles += mesh.geometry.numTriangles;
       }
       
-      alternativa3d function meshProjectionShader(param1:String) : String
+      alternativa3d function meshProjectionShader(result4:String) : String
       {
-         return "dp4 " + param1 + ".x, va0, vc0 \n" + "dp4 " + param1 + ".y, va0, vc1 \n" + "dp4 " + param1 + ".z, va0, vc2 \n" + "dp4 " + param1 + ".w, va0, vc3 \n";
+         return "dp4 " + result4 + ".x, va0, vc0 \n" + "dp4 " + result4 + ".y, va0, vc1 \n" + "dp4 " + result4 + ".z, va0, vc2 \n" + "dp4 " + result4 + ".w, va0, vc3 \n";
       }
       
-      alternativa3d function update(param1:Context3D) : void
+      alternativa3d function update(context3d:Context3D) : void
       {
       }
       
@@ -98,22 +98,22 @@ package alternativa.engine3d.materials
          return _loc6_;
       }
       
-      alternativa3d function skinProjectionShaderSetup(param1:Context3D, param2:Vector.<Joint>, param3:uint, param4:VertexBuffer3D) : void
+      alternativa3d function skinProjectionShaderSetup(context3d:Context3D, joints:Vector.<Joint>, numJoints:uint, vertexBuffer:VertexBuffer3D) : void
       {
          var _loc5_:int = 0;
          var _loc7_:String = null;
          var _loc8_:Joint = null;
-         param1.setVertexBufferAt(0,param4,0,Context3DVertexBufferFormat.FLOAT_3);
-         var _loc6_:int = int(param3 / 4);
+         context3d.setVertexBufferAt(0,vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
+         var _loc6_:int = int(numJoints / 4);
          _loc5_ = 0;
          while(_loc5_ < _loc6_)
          {
-            param1.setVertexBufferAt(2 + _loc5_,param4,5 + 4 * _loc5_,Context3DVertexBufferFormat.FLOAT_4);
+            context3d.setVertexBufferAt(2 + _loc5_,vertexBuffer,5 + 4 * _loc5_,Context3DVertexBufferFormat.FLOAT_4);
             _loc5_++;
          }
-         if(4 * _loc6_ < param3)
+         if(4 * _loc6_ < numJoints)
          {
-            switch(param3 - 4 * _loc6_)
+            switch(numJoints - 4 * _loc6_)
             {
                case 1:
                   _loc7_ = Context3DVertexBufferFormat.FLOAT_1;
@@ -124,13 +124,13 @@ package alternativa.engine3d.materials
                case 3:
                   _loc7_ = Context3DVertexBufferFormat.FLOAT_3;
             }
-            param1.setVertexBufferAt(2 + _loc6_,param4,5 + 4 * _loc6_,_loc7_);
+            context3d.setVertexBufferAt(2 + _loc6_,vertexBuffer,5 + 4 * _loc6_,_loc7_);
          }
          _loc5_ = 0;
-         while(_loc5_ < param3)
+         while(_loc5_ < numJoints)
          {
-            _loc8_ = param2[_loc5_];
-            param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,4 * _loc5_,_loc8_.cameraMatrix,true);
+            _loc8_ = joints[_loc5_];
+            context3d.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,4 * _loc5_,_loc8_.cameraMatrix,true);
             _loc5_++;
          }
       }
@@ -139,24 +139,24 @@ package alternativa.engine3d.materials
       {
       }
       
-      alternativa3d function skinProjectionShader(param1:uint, param2:String, param3:String, param4:String) : String
+      alternativa3d function skinProjectionShader(numJoints:uint, result4:String, vt4_1:String, vt4_2:String) : String
       {
          var _loc9_:int = 0;
-         var _loc5_:String = "dp4 " + param3 + ".x, va0, vc0 \n" + "dp4 " + param3 + ".y, va0, vc1 \n" + "dp4 " + param3 + ".z, va0, vc2 \n" + "dp4 " + param3 + ".w, va0, vc3 \n" + "mul " + param4 + ", vt0, va2.x \n";
+         var _loc5_:String = "dp4 " + vt4_1 + ".x, va0, vc0 \n" + "dp4 " + vt4_1 + ".y, va0, vc1 \n" + "dp4 " + vt4_1 + ".z, va0, vc2 \n" + "dp4 " + vt4_1 + ".w, va0, vc3 \n" + "mul " + vt4_2 + ", vt0, va2.x \n";
          var _loc6_:Array = ["x","y","z","w"];
          var _loc8_:int = 1;
-         while(_loc8_ < param1)
+         while(_loc8_ < numJoints)
          {
             _loc9_ = 4 * _loc8_;
-            _loc5_ += "dp4 " + param3 + ".x, va0, vc" + _loc9_ + " \n";
-            _loc5_ = _loc5_ + ("dp4 " + param3 + ".y, va0, vc" + int(_loc9_ + 1) + " \n");
-            _loc5_ = _loc5_ + ("dp4 " + param3 + ".z, va0, vc" + int(_loc9_ + 2) + " \n");
-            _loc5_ = _loc5_ + ("dp4 " + param3 + ".w, va0, vc" + int(_loc9_ + 3) + " \n");
-            _loc5_ = _loc5_ + ("mul " + param3 + ", vt0, va" + int(int(_loc8_ / 4) + 2) + "." + _loc6_[int(_loc8_ % 4)] + " \n");
-            _loc5_ = _loc5_ + ("add " + param4 + ", vt1, vt0 \n");
+            _loc5_ += "dp4 " + vt4_1 + ".x, va0, vc" + _loc9_ + " \n";
+            _loc5_ = _loc5_ + ("dp4 " + vt4_1 + ".y, va0, vc" + int(_loc9_ + 1) + " \n");
+            _loc5_ = _loc5_ + ("dp4 " + vt4_1 + ".z, va0, vc" + int(_loc9_ + 2) + " \n");
+            _loc5_ = _loc5_ + ("dp4 " + vt4_1 + ".w, va0, vc" + int(_loc9_ + 3) + " \n");
+            _loc5_ = _loc5_ + ("mul " + vt4_1 + ", vt0, va" + int(int(_loc8_ / 4) + 2) + "." + _loc6_[int(_loc8_ % 4)] + " \n");
+            _loc5_ = _loc5_ + ("add " + vt4_2 + ", vt1, vt0 \n");
             _loc8_++;
          }
-         return _loc5_ + ("mov " + param2 + ", " + param4 + " \n");
+         return _loc5_ + ("mov " + result4 + ", " + vt4_2 + " \n");
       }
       
       alternativa3d function §_-B5§(param1:Mesh, param2:Camera3D) : void
@@ -177,28 +177,28 @@ package alternativa.engine3d.materials
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
       }
       
-      alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
+      alternativa3d function drawMesh(mesh:Mesh, camera:Camera3D) : void
       {
       }
       
-      alternativa3d function meshProjectionShaderSetup(param1:Context3D, param2:Mesh) : void
+      alternativa3d function meshProjectionShaderSetup(context3d:Context3D, mesh:Mesh) : void
       {
-         param1.setVertexBufferAt(0,param2.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
-         param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param2.projectionMatrix,true);
+         context3d.setVertexBufferAt(0,mesh.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
+         context3d.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,mesh.projectionMatrix,true);
       }
       
-      alternativa3d function skinProjectionShaderClean(param1:Context3D, param2:uint) : void
+      alternativa3d function skinProjectionShaderClean(context3d:Context3D, numJoints:uint) : void
       {
-         var _loc3_:int = int(param2 / 4);
+         var _loc3_:int = int(numJoints / 4);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
-            param1.setVertexBufferAt(2 + _loc4_,null);
+            context3d.setVertexBufferAt(2 + _loc4_,null);
             _loc4_++;
          }
-         if(4 * _loc3_ < param2)
+         if(4 * _loc3_ < numJoints)
          {
-            param1.setVertexBufferAt(2 + _loc3_,null);
+            context3d.setVertexBufferAt(2 + _loc3_,null);
          }
       }
    }

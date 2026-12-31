@@ -8,51 +8,51 @@ package alternativa.engine3d.loaders.collada
          super();
       }
       
-      public function logSkewError(param1:XML) : void
+      public function logSkewError(element:XML) : void
       {
-         this.logError("<skew> don\'t supported",param1);
+         this.logError("<skew> don\'t supported",element);
       }
       
-      private function logMessage(param1:String, param2:XML) : void
+      private function logMessage(message:String, element:XML) : void
       {
-         var _loc4_:String = param2.nodeKind() == "attribute" ? "@" + param2.localName() : param2.localName() + "";
-         var _loc5_:* = param2.parent();
+         var _loc4_:String = element.nodeKind() == "attribute" ? "@" + element.localName() : element.localName() + "";
+         var _loc5_:* = element.parent();
          while(_loc5_ != null)
          {
             _loc4_ = _loc5_.localName() + "" + "." + _loc4_;
             _loc5_ = _loc5_.parent();
          }
-         trace(param1,"| \"" + _loc4_ + "\"");
+         trace(message,"| \"" + _loc4_ + "\"");
       }
       
-      private function logError(param1:String, param2:XML) : void
+      private function logError(message:String, element:XML) : void
       {
-         this.logMessage("[ERROR] " + param1,param2);
+         this.logMessage("[ERROR] " + message,element);
       }
       
-      public function logNotFoundError(param1:XML) : void
+      public function logNotFoundError(element:XML) : void
       {
-         this.logError("Element with url \"" + param1.toString() + "\" not found",param1);
+         this.logError("Element with url \"" + element.toString() + "\" not found",element);
       }
       
-      public function logExternalError(param1:XML) : void
+      public function logExternalError(element:XML) : void
       {
-         this.logError("External urls don\'t supported",param1);
+         this.logError("External urls don\'t supported",element);
       }
       
-      public function logJointInAnotherSceneError(param1:XML) : void
+      public function logJointInAnotherSceneError(element:XML) : void
       {
-         this.logError("Joints in different scenes don\'t supported",param1);
+         this.logError("Joints in different scenes don\'t supported",element);
       }
       
-      public function logInstanceNodeError(param1:XML) : void
+      public function logInstanceNodeError(element:XML) : void
       {
-         this.logError("<instance_node> don\'t supported",param1);
+         this.logError("<instance_node> don\'t supported",element);
       }
       
-      public function logNotEnoughDataError(param1:XML) : void
+      public function logNotEnoughDataError(element:XML) : void
       {
-         this.logError("Not enough data",param1);
+         this.logError("Not enough data",element);
       }
    }
 }

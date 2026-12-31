@@ -12,11 +12,11 @@ package alternativa.engine3d.loaders.collada
       
       public var jointNode:DaeNode;
       
-      public function DaeObject(param1:Object3D, param2:AnimationClip = null)
+      public function DaeObject(object:Object3D, animation:AnimationClip = null)
       {
          super();
-         this.object = param1;
-         this.animation = param2;
+         this.object = object;
+         this.animation = animation;
       }
    }
 }

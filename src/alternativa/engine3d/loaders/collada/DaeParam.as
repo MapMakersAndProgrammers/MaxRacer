@@ -5,9 +5,9 @@ package alternativa.engine3d.loaders.collada
    public class DaeParam extends DaeElement
    {
       
-      public function DaeParam(param1:XML, param2:DaeDocument)
+      public function DaeParam(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       public function get surfaceSID() : String

@@ -50,7 +50,7 @@ package alternativa.engine3d.objects
          this.material = _loc2_.material;
       }
       
-      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
+      override public function intersectRay(origin:Vector3D, direction:Vector3D, exludedObjects:Dictionary = null, camera:Camera3D = null) : RayIntersectionData
       {
          var _loc11_:Vector3D = null;
          var _loc12_:Face = null;
@@ -77,20 +77,20 @@ package alternativa.engine3d.objects
          var _loc34_:Number = NaN;
          var _loc35_:Wrapper = null;
          var _loc36_:RayIntersectionData = null;
-         if(param3 != null && Boolean(param3[this]))
+         if(exludedObjects != null && Boolean(exludedObjects[this]))
          {
             return null;
          }
-         if(!boundIntersectRay(param1,param2,boundMinX,boundMinY,boundMinZ,boundMaxX,boundMaxY,boundMaxZ))
+         if(!boundIntersectRay(origin,direction,boundMinX,boundMinY,boundMinZ,boundMaxX,boundMaxY,boundMaxZ))
          {
             return null;
          }
-         var _loc5_:Number = param1.x;
-         var _loc6_:Number = param1.y;
-         var _loc7_:Number = param1.z;
-         var _loc8_:Number = param2.x;
-         var _loc9_:Number = param2.y;
-         var _loc10_:Number = param2.z;
+         var _loc5_:Number = origin.x;
+         var _loc6_:Number = origin.y;
+         var _loc7_:Number = origin.z;
+         var _loc8_:Number = direction.x;
+         var _loc9_:Number = direction.y;
+         var _loc10_:Number = direction.z;
          var _loc13_:Number = 1e+22;
          for each(_loc14_ in this.geometry._faces)
          {
@@ -182,31 +182,31 @@ package alternativa.engine3d.objects
          return this.material == null ? false : this.material.isTransparent;
       }
       
-      override alternativa3d function draw(param1:Camera3D) : void
+      override alternativa3d function draw(camera:Camera3D) : void
       {
          if(this.geometry == null || this.material == null)
          {
             return;
          }
-         if(param1.omniLights != null && param1.omniLights.length > 0)
+         if(camera.omniLights != null && camera.omniLights.length > 0)
          {
-            this.calculateOmnies(param1);
+            this.calculateOmnies(camera);
          }
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
-         projectionMatrix.append(param1.projectionMatrix);
-         this.geometry.update(param1.view._context3d);
+         projectionMatrix.append(camera.projectionMatrix);
+         this.geometry.update(camera.view._context3d);
          if(this.geometry.numTriangles == 0)
          {
             return;
          }
-         this.material.update(param1.view._context3d);
-         this.material.drawMesh(this,param1);
-         ++param1.numDraws;
-         param1.numTriangles += this.geometry.numTriangles;
+         this.material.update(camera.view._context3d);
+         this.material.drawMesh(this,camera);
+         ++camera.numDraws;
+         camera.numTriangles += this.geometry.numTriangles;
       }
       
-      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:DirectionalLight) : void
+      override alternativa3d function drawInShadowMap(camera:Camera3D, light:DirectionalLight) : void
       {
          if(this.geometry == null || this.material == null || !this.material.§_-CS§)
          {
@@ -214,19 +214,19 @@ package alternativa.engine3d.objects
          }
          projectionMatrix.identity();
          projectionMatrix.append(cameraMatrix);
-         projectionMatrix.append(param2.projectionMatrix);
-         var _loc3_:Context3D = param1.view._context3d;
+         projectionMatrix.append(light.projectionMatrix);
+         var _loc3_:Context3D = camera.view._context3d;
          this.geometry.update(_loc3_);
          if(this.geometry.numTriangles == 0)
          {
             return;
          }
          this.material.update(_loc3_);
-         param2.predraw(_loc3_);
-         this.material.drawMeshInShadowMap(this,param1,param2);
+         light.predraw(_loc3_);
+         this.material.drawMeshInShadowMap(this,camera,light);
       }
       
-      alternativa3d function calculateOmnies(param1:Camera3D) : void
+      alternativa3d function calculateOmnies(camera:Camera3D) : void
       {
          var _loc7_:OmniLight = null;
          var _loc8_:Number = NaN;
@@ -242,7 +242,7 @@ package alternativa.engine3d.objects
          var _loc5_:Number = Math.sqrt(_loc2_ * _loc2_ + _loc3_ * _loc3_ + _loc4_ * _loc4_);
          this.omniesLength = 0;
          var _loc6_:int = 0;
-         for each(_loc7_ in param1.omniLights)
+         for each(_loc7_ in camera.omniLights)
          {
             inverseCameraMatrix.transformVectors(_loc7_.cameraCoords,§_-0S§);
             _loc8_ = §_-0S§[0];
@@ -308,7 +308,7 @@ package alternativa.engine3d.objects
          return _loc1_;
       }
       
-      override alternativa3d function updateBounds(param1:Object3D, param2:Matrix3D = null) : void
+      override alternativa3d function updateBounds(bounds:Object3D, matrix:Matrix3D = null) : void
       {
          var _loc3_:Vertex = null;
          var _loc4_:Vector.<Number> = null;
@@ -329,9 +329,9 @@ package alternativa.engine3d.objects
          var _loc19_:Number = NaN;
          if(this.geometry != null)
          {
-            if(param2 != null)
+            if(matrix != null)
             {
-               _loc4_ = param2.rawData;
+               _loc4_ = matrix.rawData;
                _loc5_ = _loc4_[0];
                _loc6_ = _loc4_[4];
                _loc7_ = _loc4_[8];
@@ -349,29 +349,29 @@ package alternativa.engine3d.objects
                   _loc17_ = _loc5_ * _loc3_.x + _loc6_ * _loc3_.y + _loc7_ * _loc3_.z + _loc8_;
                   _loc18_ = _loc9_ * _loc3_.x + _loc10_ * _loc3_.y + _loc11_ * _loc3_.z + _loc12_;
                   _loc19_ = _loc13_ * _loc3_.x + _loc14_ * _loc3_.y + _loc15_ * _loc3_.z + _loc16_;
-                  if(_loc17_ < param1.boundMinX)
+                  if(_loc17_ < bounds.boundMinX)
                   {
-                     param1.boundMinX = _loc17_;
+                     bounds.boundMinX = _loc17_;
                   }
-                  if(_loc17_ > param1.boundMaxX)
+                  if(_loc17_ > bounds.boundMaxX)
                   {
-                     param1.boundMaxX = _loc17_;
+                     bounds.boundMaxX = _loc17_;
                   }
-                  if(_loc18_ < param1.boundMinY)
+                  if(_loc18_ < bounds.boundMinY)
                   {
-                     param1.boundMinY = _loc18_;
+                     bounds.boundMinY = _loc18_;
                   }
-                  if(_loc18_ > param1.boundMaxY)
+                  if(_loc18_ > bounds.boundMaxY)
                   {
-                     param1.boundMaxY = _loc18_;
+                     bounds.boundMaxY = _loc18_;
                   }
-                  if(_loc19_ < param1.boundMinZ)
+                  if(_loc19_ < bounds.boundMinZ)
                   {
-                     param1.boundMinZ = _loc19_;
+                     bounds.boundMinZ = _loc19_;
                   }
-                  if(_loc19_ > param1.boundMaxZ)
+                  if(_loc19_ > bounds.boundMaxZ)
                   {
-                     param1.boundMaxZ = _loc19_;
+                     bounds.boundMaxZ = _loc19_;
                   }
                }
             }
@@ -379,29 +379,29 @@ package alternativa.engine3d.objects
             {
                for each(_loc3_ in this.geometry._vertices)
                {
-                  if(_loc3_.x < param1.boundMinX)
+                  if(_loc3_.x < bounds.boundMinX)
                   {
-                     param1.boundMinX = _loc3_.x;
+                     bounds.boundMinX = _loc3_.x;
                   }
-                  if(_loc3_.x > param1.boundMaxX)
+                  if(_loc3_.x > bounds.boundMaxX)
                   {
-                     param1.boundMaxX = _loc3_.x;
+                     bounds.boundMaxX = _loc3_.x;
                   }
-                  if(_loc3_.y < param1.boundMinY)
+                  if(_loc3_.y < bounds.boundMinY)
                   {
-                     param1.boundMinY = _loc3_.y;
+                     bounds.boundMinY = _loc3_.y;
                   }
-                  if(_loc3_.y > param1.boundMaxY)
+                  if(_loc3_.y > bounds.boundMaxY)
                   {
-                     param1.boundMaxY = _loc3_.y;
+                     bounds.boundMaxY = _loc3_.y;
                   }
-                  if(_loc3_.z < param1.boundMinZ)
+                  if(_loc3_.z < bounds.boundMinZ)
                   {
-                     param1.boundMinZ = _loc3_.z;
+                     bounds.boundMinZ = _loc3_.z;
                   }
-                  if(_loc3_.z > param1.boundMaxZ)
+                  if(_loc3_.z > bounds.boundMaxZ)
                   {
-                     param1.boundMaxZ = _loc3_.z;
+                     bounds.boundMaxZ = _loc3_.z;
                   }
                }
             }

@@ -5,9 +5,9 @@ package alternativa.engine3d.loaders.collada
    public class DaeInstanceMaterial extends DaeElement
    {
       
-      public function DaeInstanceMaterial(param1:XML, param2:DaeDocument)
+      public function DaeInstanceMaterial(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       public function get symbol() : String

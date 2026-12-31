@@ -197,7 +197,7 @@ package alternativa.engine3d.core
          this.offset = _loc2_._x * _loc11_ + _loc2_._y * _loc12_ + _loc2_._z * _loc13_;
       }
       
-      public function getUV(param1:Vector3D) : Point
+      public function getUV(point:Vector3D) : Point
       {
          var _loc32_:Vector3D = null;
          if(this.normalX != this.normalX)
@@ -237,7 +237,7 @@ package alternativa.engine3d.core
          var _loc29_:Number = _loc9_ * _loc17_ + _loc14_ * _loc21_;
          var _loc30_:Number = _loc9_ * _loc18_ + _loc14_ * _loc22_;
          var _loc31_:Number = _loc9_ * _loc19_ + _loc14_ * _loc23_ + _loc2_.v;
-         return new Point(_loc24_ * param1.x + _loc25_ * param1.y + _loc26_ * param1.z + _loc27_,_loc28_ * param1.x + _loc29_ * param1.y + _loc30_ * param1.z + _loc31_);
+         return new Point(_loc24_ * point.x + _loc25_ * point.y + _loc26_ * point.z + _loc27_,_loc28_ * point.x + _loc29_ * point.y + _loc30_ * point.z + _loc31_);
       }
    }
 }

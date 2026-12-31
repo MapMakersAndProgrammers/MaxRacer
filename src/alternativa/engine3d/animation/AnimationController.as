@@ -32,23 +32,23 @@ package alternativa.engine3d.animation
          super();
       }
       
-      alternativa3d function addObject(param1:Object) : void
+      alternativa3d function addObject(object:Object) : void
       {
-         if(param1 in this.objectsUsedCount)
+         if(object in this.objectsUsedCount)
          {
-            ++this.objectsUsedCount[param1];
+            ++this.objectsUsedCount[object];
          }
          else
          {
-            if(param1 is Object3D)
+            if(object is Object3D)
             {
-               this._object3ds.push(param1);
+               this._object3ds.push(object);
             }
             else
             {
-               this._objects.push(param1);
+               this._objects.push(object);
             }
-            this.objectsUsedCount[param1] = 1;
+            this.objectsUsedCount[object] = 1;
          }
       }
       
@@ -118,18 +118,18 @@ package alternativa.engine3d.animation
          return this._root;
       }
       
-      alternativa3d function removeObject(param1:Object) : void
+      alternativa3d function removeObject(object:Object) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
-         var _loc2_:* = int(this.objectsUsedCount[param1]);
+         var _loc2_:* = int(this.objectsUsedCount[object]);
          _loc2_--;
          if(_loc2_ <= 0)
          {
-            if(param1 is Object3D)
+            if(object is Object3D)
             {
-               _loc3_ = this._object3ds.indexOf(param1);
+               _loc3_ = this._object3ds.indexOf(object);
                _loc5_ = this._object3ds.length - 1;
                _loc4_ = _loc3_ + 1;
                while(_loc3_ < _loc5_)
@@ -142,7 +142,7 @@ package alternativa.engine3d.animation
             }
             else
             {
-               _loc3_ = this._objects.indexOf(param1);
+               _loc3_ = this._objects.indexOf(object);
                _loc5_ = this._objects.length - 1;
                _loc4_ = _loc3_ + 1;
                while(_loc3_ < _loc5_)
@@ -153,40 +153,40 @@ package alternativa.engine3d.animation
                }
                this._objects.length = _loc5_;
             }
-            delete this.objectsUsedCount[param1];
+            delete this.objectsUsedCount[object];
          }
          else
          {
-            this.objectsUsedCount[param1] = _loc2_;
+            this.objectsUsedCount[object] = _loc2_;
          }
       }
       
-      alternativa3d function getState(param1:String) : AnimationState
+      alternativa3d function getState(name:String) : AnimationState
       {
-         var _loc2_:AnimationState = this.states[param1];
+         var _loc2_:AnimationState = this.states[name];
          if(_loc2_ == null)
          {
             _loc2_ = new AnimationState();
-            this.states[param1] = _loc2_;
+            this.states[name] = _loc2_;
          }
          return _loc2_;
       }
       
-      public function set root(param1:AnimationNode) : void
+      public function set root(value:AnimationNode) : void
       {
-         if(this._root != param1)
+         if(this._root != value)
          {
             if(this._root != null)
             {
                this._root.setController(null);
                this._root._isActive = false;
             }
-            if(param1 != null)
+            if(value != null)
             {
-               param1.setController(this);
-               param1._isActive = true;
+               value.setController(this);
+               value._isActive = true;
             }
-            this._root = param1;
+            this._root = value;
          }
       }
    }

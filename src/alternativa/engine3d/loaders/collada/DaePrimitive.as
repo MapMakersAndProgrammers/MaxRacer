@@ -27,9 +27,9 @@ package alternativa.engine3d.loaders.collada
       
       private var normalsInput:DaeInput;
       
-      public function DaePrimitive(param1:XML, param2:DaeDocument)
+      public function DaePrimitive(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       private function get type() : String
@@ -448,14 +448,14 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function verticesEquals(param1:DaeVertices) : Boolean
+      public function verticesEquals(otherVertices:DaeVertices) : Boolean
       {
          var _loc2_:DaeVertices = document.findVertices(this.verticesInput.source);
          if(_loc2_ == null)
          {
             document.logger.logNotFoundError(this.verticesInput.source);
          }
-         return _loc2_ == param1;
+         return _loc2_ == otherVertices;
       }
       
       private function fillInPolylist(param1:Geometry, param2:Material, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
@@ -511,13 +511,13 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      private function getTexCoordsDatas(param1:int) : Vector.<VertexChannelData>
+      private function getTexCoordsDatas(mainSetNum:int) : Vector.<VertexChannelData>
       {
          var _loc3_:int = 0;
          var _loc6_:DaeInput = null;
          var _loc7_:DaeSource = null;
          var _loc8_:VertexChannelData = null;
-         var _loc2_:DaeInput = this.findInputBySet(this.texCoordsInputs,param1);
+         var _loc2_:DaeInput = this.findInputBySet(this.texCoordsInputs,mainSetNum);
          var _loc4_:int = int(this.texCoordsInputs.length);
          var _loc5_:Vector.<VertexChannelData> = new Vector.<VertexChannelData>();
          _loc3_ = 0;
@@ -619,17 +619,17 @@ package alternativa.engine3d.loaders.collada
          this.addFaceToGeometry(param1,_loc12_);
       }
       
-      private function addFaceToGeometry(param1:Geometry, param2:Vector.<Vertex>) : void
+      private function addFaceToGeometry(geometry:Geometry, value:Vector.<Vertex>) : void
       {
          var _loc7_:Wrapper = null;
          var _loc3_:Face = new Face();
          var _loc4_:Wrapper = null;
          var _loc5_:int = 0;
-         var _loc6_:int = int(param2.length);
+         var _loc6_:int = int(value.length);
          while(_loc5_ < _loc6_)
          {
             _loc7_ = new Wrapper();
-            _loc7_.vertex = param2[_loc5_];
+            _loc7_.vertex = value[_loc5_];
             if(_loc4_ != null)
             {
                _loc4_.next = _loc7_;
@@ -641,45 +641,45 @@ package alternativa.engine3d.loaders.collada
             _loc4_ = _loc7_;
             _loc5_++;
          }
-         _loc3_.geometry = param1;
-         param1._faces[int(param1.faceIdCounter++)] = _loc3_;
+         _loc3_.geometry = geometry;
+         geometry._faces[int(geometry.faceIdCounter++)] = _loc3_;
       }
       
-      private function addTriFaceToGeometry(param1:Geometry, param2:Vertex, param3:Vertex, param4:Vertex) : void
+      private function addTriFaceToGeometry(geometry:Geometry, a:Vertex, b:Vertex, c:Vertex) : void
       {
          var _loc5_:Face = new Face();
          var _loc6_:Wrapper = new Wrapper();
-         _loc6_.vertex = param2;
+         _loc6_.vertex = a;
          var _loc7_:Wrapper = new Wrapper();
-         _loc7_.vertex = param3;
+         _loc7_.vertex = b;
          var _loc8_:Wrapper = new Wrapper();
-         _loc8_.vertex = param4;
+         _loc8_.vertex = c;
          _loc6_.next = _loc7_;
          _loc7_.next = _loc8_;
          _loc8_.next = null;
          _loc5_.wrapper = _loc6_;
-         _loc5_.geometry = param1;
-         param1._faces[int(param1.faceIdCounter++)] = _loc5_;
+         _loc5_.geometry = geometry;
+         geometry._faces[int(geometry.faceIdCounter++)] = _loc5_;
       }
       
-      private function fillBiNormalDirectional(param1:Vector3D, param2:Vector3D, param3:Number, param4:Number, param5:Number) : void
+      private function fillBiNormalDirectional(normal:Vector3D, tangent:Vector3D, biNormalX:Number, biNormalY:Number, biNormalZ:Number) : void
       {
-         var _loc6_:Number = param1.y * param2.z - param1.z * param2.y;
-         var _loc7_:Number = param1.z * param2.x - param1.x * param2.z;
-         var _loc8_:Number = param1.x * param2.y - param1.y * param2.x;
-         var _loc9_:Number = _loc6_ * param3 + _loc7_ * param4 + _loc8_ * param5;
-         param2.w = _loc9_ < 0 ? -1 : 1;
+         var _loc6_:Number = normal.y * tangent.z - normal.z * tangent.y;
+         var _loc7_:Number = normal.z * tangent.x - normal.x * tangent.z;
+         var _loc8_:Number = normal.x * tangent.y - normal.y * tangent.x;
+         var _loc9_:Number = _loc6_ * biNormalX + _loc7_ * biNormalY + _loc8_ * biNormalZ;
+         tangent.w = _loc9_ < 0 ? -1 : 1;
       }
       
-      private function findInputBySet(param1:Vector.<DaeInput>, param2:int) : DaeInput
+      private function findInputBySet(inputs:Vector.<DaeInput>, setNum:int) : DaeInput
       {
          var _loc5_:DaeInput = null;
          var _loc3_:int = 0;
-         var _loc4_:int = int(param1.length);
+         var _loc4_:int = int(inputs.length);
          while(_loc3_ < _loc4_)
          {
-            _loc5_ = param1[_loc3_];
-            if(_loc5_.setNum == param2)
+            _loc5_ = inputs[_loc3_];
+            if(_loc5_.setNum == setNum)
             {
                return _loc5_;
             }
@@ -707,12 +707,12 @@ class VertexChannelData
    
    public var stride:int;
    
-   public function VertexChannelData(param1:Vector.<Number>, param2:int, param3:int, param4:int = 0)
+   public function VertexChannelData(values:Vector.<Number>, stride:int, offset:int, inputSet:int = 0)
    {
       super();
-      this.values = param1;
-      this.stride = param2;
-      this.offset = param3;
-      this.inputSet = param4;
+      this.values = values;
+      this.stride = stride;
+      this.offset = offset;
+      this.inputSet = inputSet;
    }
 }

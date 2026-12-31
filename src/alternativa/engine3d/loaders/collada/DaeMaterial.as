@@ -13,9 +13,9 @@ package alternativa.engine3d.loaders.collada
       
       public var used:Boolean = false;
       
-      public function DaeMaterial(param1:XML, param2:DaeDocument)
+      public function DaeMaterial(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       override protected function parseImplementation() : Boolean

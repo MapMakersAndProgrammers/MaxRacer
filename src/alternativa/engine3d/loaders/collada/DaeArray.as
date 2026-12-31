@@ -7,9 +7,9 @@ package alternativa.engine3d.loaders.collada
       
       public var array:Array;
       
-      public function DaeArray(param1:XML, param2:DaeDocument)
+      public function DaeArray(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       public function get type() : String

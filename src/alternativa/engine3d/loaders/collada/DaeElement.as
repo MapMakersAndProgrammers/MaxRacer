@@ -15,17 +15,17 @@ package alternativa.engine3d.loaders.collada
       
       public var document:DaeDocument;
       
-      public function DaeElement(param1:XML, param2:DaeDocument)
+      public function DaeElement(data:XML, document:DaeDocument)
       {
          super();
-         this.document = param2;
-         this.data = param1;
+         this.document = document;
+         this.data = data;
       }
       
-      protected function parseIntsArray(param1:XML) : Array
+      protected function parseIntsArray(element:XML) : Array
       {
          var _loc5_:String = null;
-         var _loc2_:Array = param1.text().toString().split(/\s+/);
+         var _loc2_:Array = element.text().toString().split(/\s+/);
          var _loc3_:int = 0;
          var _loc4_:int = int(_loc2_.length);
          while(_loc3_ < _loc4_)
@@ -56,10 +56,10 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      protected function parseNumbersArray(param1:XML) : Array
+      protected function parseNumbersArray(element:XML) : Array
       {
          var _loc5_:String = null;
-         var _loc2_:Array = param1.text().toString().split(/\s+/);
+         var _loc2_:Array = element.text().toString().split(/\s+/);
          var _loc3_:int = 0;
          var _loc4_:int = int(_loc2_.length);
          while(_loc3_ < _loc4_)
@@ -97,14 +97,14 @@ package alternativa.engine3d.loaders.collada
          return this._parsed != 0;
       }
       
-      protected function parseStringArray(param1:XML) : Array
+      protected function parseStringArray(element:XML) : Array
       {
-         return param1.text().toString().split(/\s+/);
+         return element.text().toString().split(/\s+/);
       }
       
-      protected function parseNumber(param1:XML) : Number
+      protected function parseNumber(element:XML) : Number
       {
-         var _loc2_:String = param1.toString().replace(/,/,".");
+         var _loc2_:String = element.toString().replace(/,/,".");
          return parseFloat(_loc2_);
       }
       

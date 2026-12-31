@@ -28,12 +28,12 @@ package alternativa.engine3d.lights
       
       alternativa3d var §_-Gb§:int;
       
-      public function OmniLight(param1:int, param2:Number, param3:Number = 1)
+      public function OmniLight(color:int, radius:Number, strength:Number = 1)
       {
          super();
-         this.color = param1;
-         this.radius = param2;
-         this.strength = param3;
+         this.color = color;
+         this.radius = radius;
+         this.strength = strength;
       }
       
       public function §_-Mq§(param1:Context3D, param2:int) : void

@@ -11,19 +11,19 @@ package alternativa.engine3d.loaders.collada
       
       public var node:DaeNode;
       
-      public function DaeInstanceController(param1:XML, param2:DaeDocument, param3:DaeNode)
+      public function DaeInstanceController(data:XML, document:DaeDocument, node:DaeNode)
       {
-         super(param1,param2);
-         this.node = param3;
+         super(data,document);
+         this.node = node;
       }
       
-      public function parseSkin(param1:Object) : DaeObject
+      public function parseSkin(materials:Object) : DaeObject
       {
          var _loc2_:DaeController = this.controller;
          if(_loc2_ != null)
          {
             _loc2_.parse();
-            return _loc2_.parseSkin(param1,this.topmostJoints,this.skeletons);
+            return _loc2_.parseSkin(materials,this.topmostJoints,this.skeletons);
          }
          return null;
       }
@@ -74,17 +74,17 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function replaceNodesByTopmost(param1:Vector.<DaeNode>) : void
+      private function replaceNodesByTopmost(nodes:Vector.<DaeNode>) : void
       {
          var _loc2_:int = 0;
          var _loc3_:DaeNode = null;
          var _loc4_:DaeNode = null;
-         var _loc5_:int = int(param1.length);
+         var _loc5_:int = int(nodes.length);
          var _loc6_:Dictionary = new Dictionary();
          _loc2_ = 0;
          while(_loc2_ < _loc5_)
          {
-            _loc3_ = param1[_loc2_];
+            _loc3_ = nodes[_loc2_];
             _loc4_ = _loc3_.parent;
             while(_loc4_ != null)
             {
@@ -103,7 +103,7 @@ package alternativa.engine3d.loaders.collada
          _loc2_ = 0;
          while(_loc2_ < _loc5_)
          {
-            _loc3_ = param1[_loc2_];
+            _loc3_ = nodes[_loc2_];
             while(true)
             {
                _loc4_ = _loc3_.parent;
@@ -113,7 +113,7 @@ package alternativa.engine3d.loaders.collada
                }
                _loc3_ = _loc3_.parent;
             }
-            param1[_loc2_] = _loc3_;
+            nodes[_loc2_] = _loc3_;
             _loc2_++;
          }
       }

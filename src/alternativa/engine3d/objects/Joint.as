@@ -24,11 +24,11 @@ package alternativa.engine3d.objects
          super();
       }
       
-      override protected function cloneBaseProperties(param1:Object3D) : void
+      override protected function cloneBaseProperties(source:Object3D) : void
       {
          var _loc3_:int = 0;
-         super.cloneBaseProperties(param1);
-         var _loc2_:Joint = Joint(param1);
+         super.cloneBaseProperties(source);
+         var _loc2_:Joint = Joint(source);
          this._numJoints = _loc2_._numJoints;
          if(this._numJoints > 0)
          {
@@ -70,9 +70,9 @@ package alternativa.engine3d.objects
          }
       }
       
-      public function addJoint(param1:Joint) : Joint
+      public function addJoint(joint:Joint) : Joint
       {
-         if(param1 == null)
+         if(joint == null)
          {
             throw new Error("Joint cannot be null");
          }
@@ -80,18 +80,18 @@ package alternativa.engine3d.objects
          {
             this._joints = new Vector.<Joint>();
          }
-         this._joints[this._numJoints++] = param1;
-         return param1;
+         this._joints[this._numJoints++] = joint;
+         return joint;
       }
       
-      public function setBindingMatrix(param1:Matrix3D) : void
+      public function setBindingMatrix(matrix:Matrix3D) : void
       {
-         this.bindingMatrix = param1;
+         this.bindingMatrix = matrix;
       }
       
-      public function removeJoint(param1:Joint) : Joint
+      public function removeJoint(joint:Joint) : Joint
       {
-         var _loc2_:int = this._joints.indexOf(param1);
+         var _loc2_:int = this._joints.indexOf(joint);
          if(_loc2_ < 0)
          {
             throw new ArgumentError("Joint not found");
@@ -112,12 +112,12 @@ package alternativa.engine3d.objects
          {
             this._joints.length = this._numJoints;
          }
-         return param1;
+         return joint;
       }
       
-      public function getJointAt(param1:int) : Joint
+      public function getJointAt(index:int) : Joint
       {
-         return this._joints[param1];
+         return this._joints[index];
       }
       
       public function get numJoints() : int

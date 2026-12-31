@@ -116,11 +116,11 @@ package alternativa.engine3d.core
       
       private var fpsTextField:TextField;
       
-      public function Camera3D(param1:Number, param2:Number)
+      public function Camera3D(nearClipping:Number, farClipping:Number)
       {
          super();
-         this.nearClipping = param1;
-         this.farClipping = param2;
+         this.nearClipping = nearClipping;
+         this.farClipping = farClipping;
       }
       
       private static function createPlaneMesh() : Mesh
@@ -137,7 +137,7 @@ package alternativa.engine3d.core
          this.timer = getTimer();
       }
       
-      public function projectGlobal(param1:Vector3D) : Vector3D
+      public function projectGlobal(point:Vector3D) : Vector3D
       {
          if(this.view == null)
          {
@@ -152,7 +152,7 @@ package alternativa.engine3d.core
             cameraMatrix.append(_loc2_.cameraMatrix);
          }
          cameraMatrix.invert();
-         var _loc3_:Vector3D = cameraMatrix.transformVector(param1);
+         var _loc3_:Vector3D = cameraMatrix.transformVector(point);
          var _loc4_:Number = this.view._width * 0.5;
          var _loc5_:Number = this.view._height * 0.5;
          this.focalLength = Math.sqrt(_loc4_ * _loc4_ + _loc5_ * _loc5_) / Math.tan(this.fov * 0.5);
@@ -313,7 +313,7 @@ package alternativa.engine3d.core
          return this._diagramVerticalMargin;
       }
       
-      private function resizeDiagram(param1:Event = null) : void
+      private function resizeDiagram(e:Event = null) : void
       {
          var _loc2_:Point = null;
          if(this._diagram.stage != null)
@@ -346,17 +346,17 @@ package alternativa.engine3d.core
          }
       }
       
-      private function formatInt(param1:int) : String
+      private function formatInt(num:int) : String
       {
          var _loc2_:int = 0;
          var _loc3_:String = null;
-         if(param1 < 1000)
+         if(num < 1000)
          {
-            return "" + param1;
+            return "" + num;
          }
-         if(param1 < 1000000)
+         if(num < 1000000)
          {
-            _loc2_ = param1 % 1000;
+            _loc2_ = num % 1000;
             if(_loc2_ < 10)
             {
                _loc3_ = "00" + _loc2_;
@@ -369,9 +369,9 @@ package alternativa.engine3d.core
             {
                _loc3_ = "" + _loc2_;
             }
-            return int(param1 / 1000) + " " + _loc3_;
+            return int(num / 1000) + " " + _loc3_;
          }
-         _loc2_ = param1 % 1000000 / 1000;
+         _loc2_ = num % 1000000 / 1000;
          if(_loc2_ < 10)
          {
             _loc3_ = "00" + _loc2_;
@@ -384,7 +384,7 @@ package alternativa.engine3d.core
          {
             _loc3_ = "" + _loc2_;
          }
-         _loc2_ = param1 % 1000;
+         _loc2_ = num % 1000;
          if(_loc2_ < 10)
          {
             _loc3_ += " 00" + _loc2_;
@@ -397,14 +397,14 @@ package alternativa.engine3d.core
          {
             _loc3_ += " " + _loc2_;
          }
-         return int(param1 / 1000000) + " " + _loc3_;
+         return int(num / 1000000) + " " + _loc3_;
       }
       
-      alternativa3d function drawMaterial(param1:Material) : void
+      alternativa3d function drawMaterial(material:Material) : void
       {
          planeMesh.geometry.update(this.view._context3d);
-         param1.update(this.view._context3d);
-         param1.drawMesh(planeMesh,this);
+         material.update(this.view._context3d);
+         material.drawMesh(planeMesh,this);
       }
       
       public function render() : void
@@ -647,9 +647,9 @@ package alternativa.engine3d.core
          }
       }
       
-      public function set diagramHorizontalMargin(param1:Number) : void
+      public function set diagramHorizontalMargin(value:Number) : void
       {
-         this._diagramHorizontalMargin = param1;
+         this._diagramHorizontalMargin = value;
          this.resizeDiagram();
       }
       
@@ -702,7 +702,7 @@ package alternativa.engine3d.core
          return this._diagram;
       }
       
-      private function updateDiagram(param1:Event) : void
+      private function updateDiagram(e:Event) : void
       {
          var _loc2_:Number = NaN;
          var _loc3_:int = 0;
@@ -763,15 +763,15 @@ package alternativa.engine3d.core
          return this._diagramHorizontalMargin;
       }
       
-      public function set diagramAlign(param1:String) : void
+      public function set diagramAlign(value:String) : void
       {
-         this._diagramAlign = param1;
+         this._diagramAlign = value;
          this.resizeDiagram();
       }
       
-      public function set diagramVerticalMargin(param1:Number) : void
+      public function set diagramVerticalMargin(value:Number) : void
       {
-         this._diagramVerticalMargin = param1;
+         this._diagramVerticalMargin = value;
          this.resizeDiagram();
       }
       
@@ -780,7 +780,7 @@ package alternativa.engine3d.core
          return this._diagramAlign;
       }
       
-      public function calculateRay(param1:Vector3D, param2:Vector3D, param3:Number, param4:Number) : void
+      public function calculateRay(origin:Vector3D, direction:Vector3D, viewX:Number, viewY:Number) : void
       {
          if(this.view == null)
          {
@@ -789,12 +789,12 @@ package alternativa.engine3d.core
          var _loc5_:Number = this.view._width * 0.5;
          var _loc6_:Number = this.view._height * 0.5;
          this.focalLength = Math.sqrt(_loc5_ * _loc5_ + _loc6_ * _loc6_) / Math.tan(this.fov * 0.5);
-         param2.x = param3 - _loc5_;
-         param2.y = param4 - _loc6_;
-         param2.z = this.focalLength;
-         param1.x = param2.x * this.nearClipping / this.focalLength;
-         param1.y = param2.y * this.nearClipping / this.focalLength;
-         param1.z = this.nearClipping;
+         direction.x = viewX - _loc5_;
+         direction.y = viewY - _loc6_;
+         direction.z = this.focalLength;
+         origin.x = direction.x * this.nearClipping / this.focalLength;
+         origin.y = direction.y * this.nearClipping / this.focalLength;
+         origin.z = this.nearClipping;
          composeMatrix();
          var _loc7_:Object3D = this;
          while(_loc7_._parent != null)
@@ -803,44 +803,44 @@ package alternativa.engine3d.core
             _loc7_.composeMatrix();
             cameraMatrix.append(_loc7_.cameraMatrix);
          }
-         var _loc8_:Vector3D = cameraMatrix.transformVector(param1);
-         var _loc9_:Vector3D = cameraMatrix.deltaTransformVector(param2);
+         var _loc8_:Vector3D = cameraMatrix.transformVector(origin);
+         var _loc9_:Vector3D = cameraMatrix.deltaTransformVector(direction);
          _loc9_.normalize();
-         param1.x = _loc8_.x;
-         param1.y = _loc8_.y;
-         param1.z = _loc8_.z;
-         param2.x = _loc9_.x;
-         param2.y = _loc9_.y;
-         param2.z = _loc9_.z;
+         origin.x = _loc8_.x;
+         origin.y = _loc8_.y;
+         origin.z = _loc8_.z;
+         direction.x = _loc9_.x;
+         direction.y = _loc9_.y;
+         direction.z = _loc9_.z;
       }
       
-      private function bytesToString(param1:int) : String
+      private function bytesToString(bytes:int) : String
       {
-         if(param1 < 1024)
+         if(bytes < 1024)
          {
-            return param1 + "b";
+            return bytes + "b";
          }
-         if(param1 < 10240)
+         if(bytes < 10240)
          {
-            return (param1 / 1024).toFixed(2) + "kb";
+            return (bytes / 1024).toFixed(2) + "kb";
          }
-         if(param1 < 102400)
+         if(bytes < 102400)
          {
-            return (param1 / 1024).toFixed(1) + "kb";
+            return (bytes / 1024).toFixed(1) + "kb";
          }
-         if(param1 < 1048576)
+         if(bytes < 1048576)
          {
-            return (param1 >> 10) + "kb";
+            return (bytes >> 10) + "kb";
          }
-         if(param1 < 10485760)
+         if(bytes < 10485760)
          {
-            return (param1 / 1048576).toFixed(2);
+            return (bytes / 1048576).toFixed(2);
          }
-         if(param1 < 104857600)
+         if(bytes < 104857600)
          {
-            return (param1 / 1048576).toFixed(1);
+            return (bytes / 1048576).toFixed(1);
          }
-         return String(param1 >> 20);
+         return String(bytes >> 20);
       }
    }
 }

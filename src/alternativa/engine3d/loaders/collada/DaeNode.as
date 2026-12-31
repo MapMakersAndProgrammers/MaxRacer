@@ -36,34 +36,34 @@ package alternativa.engine3d.loaders.collada
       
       public var skinOrTopmostJoint:Boolean = false;
       
-      public function DaeNode(param1:XML, param2:DaeDocument, param3:DaeVisualScene = null, param4:DaeNode = null)
+      public function DaeNode(data:XML, document:DaeDocument, scene:DaeVisualScene = null, parent:DaeNode = null)
       {
-         super(param1,param2);
-         this.scene = param3;
-         this.parent = param4;
+         super(data,document);
+         this.scene = scene;
+         this.parent = parent;
          this.constructNodes();
       }
       
-      private function addTracksToClip(param1:AnimationClip, param2:Vector.<Track>) : void
+      private function addTracksToClip(clip:AnimationClip, tracks:Vector.<Track>) : void
       {
          var _loc3_:int = 0;
-         var _loc4_:int = int(param2.length);
+         var _loc4_:int = int(tracks.length);
          while(_loc3_ < _loc4_)
          {
-            param1.addTrack(param2[_loc3_]);
+            clip.addTrack(tracks[_loc3_]);
             _loc3_++;
          }
       }
       
-      public function applyTransformations(param1:Object3D, param2:Matrix3D = null, param3:Matrix3D = null) : Object3D
+      public function applyTransformations(object:Object3D, prepend:Matrix3D = null, append:Matrix3D = null) : Object3D
       {
-         var _loc4_:Matrix3D = this.getMatrix(param2);
-         if(param3 != null)
+         var _loc4_:Matrix3D = this.getMatrix(prepend);
+         if(append != null)
          {
-            _loc4_.append(param3);
+            _loc4_.append(append);
          }
-         param1.matrix = _loc4_;
-         return param1;
+         object.matrix = _loc4_;
+         return object;
       }
       
       override protected function parseImplementation() : Boolean
@@ -73,13 +73,13 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function concatTracks(param1:Vector.<Track>, param2:Vector.<Track>) : void
+      private function concatTracks(source:Vector.<Track>, dest:Vector.<Track>) : void
       {
          var _loc3_:int = 0;
-         var _loc4_:int = int(param1.length);
+         var _loc4_:int = int(source.length);
          while(_loc3_ < _loc4_)
          {
-            param2.push(param1[_loc3_]);
+            dest.push(source[_loc3_]);
             _loc3_++;
          }
       }
@@ -102,7 +102,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function parseAnimation(param1:Object3D = null) : AnimationClip
+      public function parseAnimation(object:Object3D = null) : AnimationClip
       {
          if(this.channels == null || !this.hasTransformationAnimation())
          {
@@ -114,7 +114,7 @@ package alternativa.engine3d.loaders.collada
             return this.createClip(_loc2_.tracks);
          }
          var _loc3_:AnimationClip = new AnimationClip();
-         var _loc4_:Vector.<Vector3D> = param1 != null ? null : this.getMatrix().decompose();
+         var _loc4_:Vector.<Vector3D> = object != null ? null : this.getMatrix().decompose();
          _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE);
          if(_loc2_ != null)
          {
@@ -129,7 +129,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.addTrack(this.createValueStaticTrack("x",param1 == null ? _loc4_[0].x : param1.x));
+               _loc3_.addTrack(this.createValueStaticTrack("x",object == null ? _loc4_[0].x : object.x));
             }
             _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE_Y);
             if(_loc2_ != null)
@@ -138,7 +138,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.addTrack(this.createValueStaticTrack("y",param1 == null ? _loc4_[0].y : param1.y));
+               _loc3_.addTrack(this.createValueStaticTrack("y",object == null ? _loc4_[0].y : object.y));
             }
             _loc2_ = this.getChannel(DaeChannel.PARAM_TRANSLATE_Z);
             if(_loc2_ != null)
@@ -147,7 +147,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.addTrack(this.createValueStaticTrack("z",param1 == null ? _loc4_[0].z : param1.z));
+               _loc3_.addTrack(this.createValueStaticTrack("z",object == null ? _loc4_[0].z : object.z));
             }
          }
          _loc2_ = this.getChannel(DaeChannel.PARAM_ROTATION_X);
@@ -157,7 +157,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            _loc3_.addTrack(this.createValueStaticTrack("rotationX",param1 == null ? _loc4_[1].x : param1.rotationX));
+            _loc3_.addTrack(this.createValueStaticTrack("rotationX",object == null ? _loc4_[1].x : object.rotationX));
          }
          _loc2_ = this.getChannel(DaeChannel.PARAM_ROTATION_Y);
          if(_loc2_ != null)
@@ -166,7 +166,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            _loc3_.addTrack(this.createValueStaticTrack("rotationY",param1 == null ? _loc4_[1].y : param1.rotationY));
+            _loc3_.addTrack(this.createValueStaticTrack("rotationY",object == null ? _loc4_[1].y : object.rotationY));
          }
          _loc2_ = this.getChannel(DaeChannel.PARAM_ROTATION_Z);
          if(_loc2_ != null)
@@ -175,7 +175,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            _loc3_.addTrack(this.createValueStaticTrack("rotationZ",param1 == null ? _loc4_[1].z : param1.rotationZ));
+            _loc3_.addTrack(this.createValueStaticTrack("rotationZ",object == null ? _loc4_[1].z : object.rotationZ));
          }
          _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE);
          if(_loc2_ != null)
@@ -191,7 +191,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.addTrack(this.createValueStaticTrack("scaleX",param1 == null ? _loc4_[2].x : param1.scaleX));
+               _loc3_.addTrack(this.createValueStaticTrack("scaleX",object == null ? _loc4_[2].x : object.scaleX));
             }
             _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE_Y);
             if(_loc2_ != null)
@@ -200,7 +200,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.addTrack(this.createValueStaticTrack("scaleY",param1 == null ? _loc4_[2].y : param1.scaleY));
+               _loc3_.addTrack(this.createValueStaticTrack("scaleY",object == null ? _loc4_[2].y : object.scaleY));
             }
             _loc2_ = this.getChannel(DaeChannel.PARAM_SCALE_Z);
             if(_loc2_ != null)
@@ -209,7 +209,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.addTrack(this.createValueStaticTrack("scaleZ",param1 == null ? _loc4_[2].z : param1.scaleZ));
+               _loc3_.addTrack(this.createValueStaticTrack("scaleZ",object == null ? _loc4_[2].z : object.scaleZ));
             }
          }
          if(_loc3_.numTracks > 0)
@@ -219,13 +219,13 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function addInstanceController(param1:DaeInstanceController) : void
+      public function addInstanceController(controller:DaeInstanceController) : void
       {
          if(this.instanceControllers == null)
          {
             this.instanceControllers = new Vector.<DaeInstanceController>();
          }
-         this.instanceControllers.push(param1);
+         this.instanceControllers.push(controller);
       }
       
       private function hasTransformationAnimation() : Boolean
@@ -398,13 +398,13 @@ package alternativa.engine3d.loaders.collada
          return _loc1_.length > 0 ? _loc1_ : null;
       }
       
-      public function addChannel(param1:DaeChannel) : void
+      public function addChannel(channel:DaeChannel) : void
       {
          if(this.channels == null)
          {
             this.channels = new Vector.<DaeChannel>();
          }
-         this.channels.push(param1);
+         this.channels.push(channel);
       }
       
       public function parseSkins() : Vector.<DaeObject>
@@ -435,7 +435,7 @@ package alternativa.engine3d.loaders.collada
          return _loc1_.length > 0 ? _loc1_ : null;
       }
       
-      public function getNodeBySid(param1:String) : DaeNode
+      public function getNodeBySid(sid:String) : DaeNode
       {
          var _loc5_:int = 0;
          var _loc6_:Vector.<Vector.<DaeNode>> = null;
@@ -443,7 +443,7 @@ package alternativa.engine3d.loaders.collada
          var _loc8_:int = 0;
          var _loc9_:int = 0;
          var _loc10_:DaeNode = null;
-         if(param1 == this.sid)
+         if(sid == this.sid)
          {
             return this;
          }
@@ -473,7 +473,7 @@ package alternativa.engine3d.loaders.collada
                while(_loc9_ < _loc8_)
                {
                   _loc10_ = _loc7_[_loc9_];
-                  if(_loc10_.sid == param1)
+                  if(_loc10_.sid == sid)
                   {
                      break loop1;
                   }
@@ -490,11 +490,11 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function parseInstanceMaterials(param1:XML) : Object
+      private function parseInstanceMaterials(geometry:XML) : Object
       {
          var _loc6_:DaeInstanceMaterial = null;
          var _loc2_:Object = new Object();
-         var _loc3_:XMLList = param1.bind_material.technique_common.instance_material;
+         var _loc3_:XMLList = geometry.bind_material.technique_common.instance_material;
          var _loc4_:int = 0;
          var _loc5_:int = _loc3_.length();
          while(_loc4_ < _loc5_)
@@ -506,10 +506,10 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      private function createValueStaticTrack(param1:String, param2:Number) : Track
+      private function createValueStaticTrack(property:String, value:Number) : Track
       {
-         var _loc3_:NumberTrack = new NumberTrack(this.animName,param1);
-         _loc3_.addKey(0,param2);
+         var _loc3_:NumberTrack = new NumberTrack(this.animName,property);
+         _loc3_.addKey(0,value);
          return _loc3_;
       }
       
@@ -520,24 +520,24 @@ package alternativa.engine3d.loaders.collada
          return _loc1_;
       }
       
-      public function applyAnimation(param1:Object3D) : DaeObject
+      public function applyAnimation(object:Object3D) : DaeObject
       {
-         var _loc2_:AnimationClip = this.parseAnimation(param1);
+         var _loc2_:AnimationClip = this.parseAnimation(object);
          if(_loc2_ == null)
          {
-            return new DaeObject(param1);
+            return new DaeObject(object);
          }
-         param1.name = this.animName;
-         _loc2_.attach(param1);
-         return new DaeObject(param1,_loc2_);
+         object.name = this.animName;
+         _loc2_.attach(object);
+         return new DaeObject(object,_loc2_);
       }
       
-      private function getMatrix(param1:Matrix3D = null) : Matrix3D
+      private function getMatrix(initialMatrix:Matrix3D = null) : Matrix3D
       {
          var _loc3_:Array = null;
          var _loc6_:XML = null;
          var _loc7_:XML = null;
-         var _loc2_:Matrix3D = param1 == null ? new Matrix3D() : param1;
+         var _loc2_:Matrix3D = initialMatrix == null ? new Matrix3D() : initialMatrix;
          var _loc4_:XMLList = data.children();
          var _loc5_:* = int(_loc4_.length() - 1);
          for(; _loc5_ >= 0; _loc5_--)
@@ -575,14 +575,14 @@ package alternativa.engine3d.loaders.collada
          return _loc2_;
       }
       
-      private function createClip(param1:Vector.<Track>) : AnimationClip
+      private function createClip(tracks:Vector.<Track>) : AnimationClip
       {
          var _loc2_:AnimationClip = new AnimationClip();
          var _loc3_:int = 0;
-         var _loc4_:int = int(param1.length);
+         var _loc4_:int = int(tracks.length);
          while(_loc3_ < _loc4_)
          {
-            _loc2_.addTrack(param1[_loc3_]);
+            _loc2_.addTrack(tracks[_loc3_]);
             _loc3_++;
          }
          return _loc2_;

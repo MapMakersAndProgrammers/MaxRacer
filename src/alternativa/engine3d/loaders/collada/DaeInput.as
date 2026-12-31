@@ -5,18 +5,18 @@ package alternativa.engine3d.loaders.collada
    public class DaeInput extends DaeElement
    {
       
-      public function DaeInput(param1:XML, param2:DaeDocument)
+      public function DaeInput(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
-      public function prepareSource(param1:int) : DaeSource
+      public function prepareSource(minComponents:int) : DaeSource
       {
          var _loc2_:DaeSource = document.findSource(this.source);
          if(_loc2_ != null)
          {
             _loc2_.parse();
-            if(_loc2_.numbers != null && _loc2_.stride >= param1)
+            if(_loc2_.numbers != null && _loc2_.stride >= minComponents)
             {
                return _loc2_;
             }

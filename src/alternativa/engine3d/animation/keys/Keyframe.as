@@ -24,11 +24,11 @@ package alternativa.engine3d.animation.keys
          return null;
       }
       
-      public function set value(param1:Object) : void
+      public function set value(v:Object) : void
       {
       }
       
-      alternativa3d function set nextKeyFrame(param1:Keyframe) : void
+      alternativa3d function set nextKeyFrame(value:Keyframe) : void
       {
       }
       

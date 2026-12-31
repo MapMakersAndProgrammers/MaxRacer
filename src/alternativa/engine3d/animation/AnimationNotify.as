@@ -18,10 +18,10 @@ package alternativa.engine3d.animation
       
       alternativa3d var _time:Number = 0;
       
-      public function AnimationNotify(param1:String)
+      public function AnimationNotify(name:String)
       {
          super();
-         this.name = param1;
+         this.name = name;
       }
       
       public function get time() : Number

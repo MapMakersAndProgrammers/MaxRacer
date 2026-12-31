@@ -30,9 +30,9 @@ package alternativa.engine3d.loaders.collada
       
       private var bump:DaeEffectParam;
       
-      public function DaeEffect(param1:XML, param2:DaeDocument)
+      public function DaeEffect(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
          this.constructImages();
       }
       
@@ -118,27 +118,27 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      internal function getParam(param1:String, param2:Object) : DaeParam
+      internal function getParam(name:String, setparams:Object) : DaeParam
       {
-         var _loc3_:DaeParam = param2[param1];
+         var _loc3_:DaeParam = setparams[name];
          if(_loc3_ != null)
          {
             return _loc3_;
          }
-         _loc3_ = this.techniqueParams[param1];
+         _loc3_ = this.techniqueParams[name];
          if(_loc3_ != null)
          {
             return _loc3_;
          }
-         _loc3_ = this.commonParams[param1];
+         _loc3_ = this.commonParams[name];
          if(_loc3_ != null)
          {
             return _loc3_;
          }
-         return this.effectParams[param1];
+         return this.effectParams[name];
       }
       
-      public function getMaterial(param1:Object) : Material
+      public function getMaterial(setparams:Object) : Material
       {
          var _loc3_:DaeImage = null;
          var _loc4_:DaeImage = null;
@@ -157,7 +157,7 @@ package alternativa.engine3d.loaders.collada
          var _loc2_:String = null;
          if(this.bump != null || commonAlways)
          {
-            _loc4_ = this.bump != null ? this.bump.getImage(param1) : null;
+            _loc4_ = this.bump != null ? this.bump.getImage(setparams) : null;
             if(_loc4_ != null)
             {
                _loc2_ = _loc4_.init_from;
@@ -165,7 +165,7 @@ package alternativa.engine3d.loaders.collada
             _loc5_ = null;
             if(this.emission != null)
             {
-               _loc9_ = this.emission.getImage(param1);
+               _loc9_ = this.emission.getImage(setparams);
                if(_loc9_ != null)
                {
                   _loc5_ = _loc9_.init_from;
@@ -174,19 +174,19 @@ package alternativa.engine3d.loaders.collada
             _loc6_ = null;
             if(this.specular != null)
             {
-               _loc10_ = this.specular.getImage(param1);
+               _loc10_ = this.specular.getImage(setparams);
                if(_loc10_ != null)
                {
                   _loc6_ = _loc10_.init_from;
                }
             }
             _loc7_ = new CommonMaterial();
-            _loc8_ = this.diffuse == null ? null : this.diffuse.getImage(param1);
+            _loc8_ = this.diffuse == null ? null : this.diffuse.getImage(setparams);
             if(_loc8_ != null)
             {
                _loc7_.diffuseMapURL = _loc8_.init_from;
             }
-            _loc3_ = this.transparent == null ? null : this.transparent.getImage(param1);
+            _loc3_ = this.transparent == null ? null : this.transparent.getImage(setparams);
             if(_loc3_ != null)
             {
                _loc7_.opacityMapURL = _loc3_.init_from;
@@ -198,13 +198,13 @@ package alternativa.engine3d.loaders.collada
          }
          if(this.diffuse != null)
          {
-            _loc11_ = this.diffuse.getColor(param1);
+            _loc11_ = this.diffuse.getColor(setparams);
             if(_loc11_ != null)
             {
                _loc12_ = new FillMaterial(this.float4ToUint(_loc11_,false),_loc11_[3]);
                if(this.transparency != null)
                {
-                  _loc13_ = this.transparency.getFloat(param1);
+                  _loc13_ = this.transparency.getFloat(setparams);
                   if(!isNaN(_loc13_))
                   {
                      _loc12_.alpha = _loc13_;
@@ -212,14 +212,14 @@ package alternativa.engine3d.loaders.collada
                }
                return _loc12_;
             }
-            _loc14_ = this.diffuse.getImage(param1);
+            _loc14_ = this.diffuse.getImage(setparams);
             if(_loc14_ != null)
             {
-               _loc15_ = this.diffuse.getSampler(param1);
+               _loc15_ = this.diffuse.getSampler(setparams);
                _loc16_ = new TextureMaterial();
                _loc16_.repeat = _loc15_ == null ? true : _loc15_.wrap_s == null || _loc15_.wrap_s == "WRAP";
                _loc16_.diffuseMapURL = _loc14_.init_from;
-               _loc3_ = this.transparent == null ? null : this.transparent.getImage(param1);
+               _loc3_ = this.transparent == null ? null : this.transparent.getImage(setparams);
                if(_loc3_ != null)
                {
                   _loc16_.opacityMapURL = _loc3_.init_from;
@@ -230,15 +230,15 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function float4ToUint(param1:Array, param2:Boolean = true) : uint
+      private function float4ToUint(value:Array, alpha:Boolean = true) : uint
       {
          var _loc6_:uint = 0;
-         var _loc3_:uint = param1[0] * 255;
-         var _loc4_:uint = param1[1] * 255;
-         var _loc5_:uint = param1[2] * 255;
-         if(param2)
+         var _loc3_:uint = value[0] * 255;
+         var _loc4_:uint = value[1] * 255;
+         var _loc5_:uint = value[2] * 255;
+         if(alpha)
          {
-            _loc6_ = param1[3] * 255;
+            _loc6_ = value[3] * 255;
             return _loc6_ << 24 | _loc3_ << 16 | _loc4_ << 8 | _loc5_;
          }
          return _loc3_ << 16 | _loc4_ << 8 | _loc5_;

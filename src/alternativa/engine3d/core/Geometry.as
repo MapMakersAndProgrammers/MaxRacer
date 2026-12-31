@@ -306,7 +306,7 @@ package alternativa.engine3d.core
          return _loc12_;
       }
       
-      public function setUVChannel(param1:uint, param2:Vector.<Point>) : void
+      public function setUVChannel(index:uint, values:Vector.<Point>) : void
       {
          var _loc3_:Vector.<Vertex> = null;
          var _loc4_:int = 0;
@@ -314,18 +314,18 @@ package alternativa.engine3d.core
          var _loc6_:int = 0;
          var _loc7_:Vertex = null;
          var _loc8_:Point = null;
-         if(param1 == 0)
+         if(index == 0)
          {
             _loc3_ = this.orderedVertices;
             _loc4_ = int(_loc3_.length);
-            _loc5_ = int(param2.length);
+            _loc5_ = int(values.length);
             _loc6_ = 0;
             while(_loc6_ < _loc4_)
             {
                _loc7_ = _loc3_[_loc6_];
                if(_loc6_ < _loc5_)
                {
-                  _loc8_ = param2[_loc6_];
+                  _loc8_ = values[_loc6_];
                   _loc7_._u = _loc8_.x;
                   _loc7_._v = _loc8_.y;
                }
@@ -344,29 +344,29 @@ package alternativa.engine3d.core
             {
                this.uvChannels = [];
             }
-            if(this.uvChannels[int(param1 - 1)] == null)
+            if(this.uvChannels[int(index - 1)] == null)
             {
                ++this.numAdditionalUVChannels;
             }
-            this.uvChannels[int(param1 - 1)] = new Vector.<Point>().concat(param2);
+            this.uvChannels[int(index - 1)] = new Vector.<Point>().concat(values);
             this.additionalUVChannels = null;
          }
       }
       
-      public function removeFace(param1:Face) : Face
+      public function removeFace(face:Face) : Face
       {
-         if(param1 == null)
+         if(face == null)
          {
             throw new TypeError("Parameter face must be non-null.");
          }
-         if(!this.hasFace(param1))
+         if(!this.hasFace(face))
          {
             throw new ArgumentError("Face not found.");
          }
-         param1.geometry = null;
-         delete this._faces[this.getFaceId(param1)];
+         face.geometry = null;
+         delete this._faces[this.getFaceId(face)];
          this.reset();
-         return param1;
+         return face;
       }
       
       public function get orderedVertices() : Vector.<Vertex>
@@ -413,23 +413,23 @@ package alternativa.engine3d.core
          return _loc6_;
       }
       
-      public function hasFaceById(param1:Object) : Boolean
+      public function hasFaceById(id:Object) : Boolean
       {
-         if(param1 == null)
+         if(id == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         return this._faces[param1] is Face;
+         return this._faces[id] is Face;
       }
       
-      public function getUVChannel(param1:uint) : Vector.<Point>
+      public function getUVChannel(index:uint) : Vector.<Point>
       {
          var _loc2_:Vector.<Vertex> = null;
          var _loc3_:int = 0;
          var _loc4_:Vector.<Point> = null;
          var _loc5_:int = 0;
          var _loc6_:Vertex = null;
-         if(param1 == 0)
+         if(index == 0)
          {
             _loc2_ = this.orderedVertices;
             _loc3_ = int(_loc2_.length);
@@ -443,33 +443,33 @@ package alternativa.engine3d.core
             }
             return _loc4_;
          }
-         return this.uvChannels != null ? this.uvChannels[int(param1 - 1)] : null;
+         return this.uvChannels != null ? this.uvChannels[int(index - 1)] : null;
       }
       
-      public function getVertexById(param1:Object) : Vertex
+      public function getVertexById(id:Object) : Vertex
       {
-         if(param1 == null)
+         if(id == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._vertices[param1] is Vertex))
+         if(!(this._vertices[id] is Vertex))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         return this._vertices[param1];
+         return this._vertices[id];
       }
       
-      public function addQuadFace(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Material = null, param6:Object = null) : Face
+      public function addQuadFace(a:Vertex, b:Vertex, c:Vertex, d:Vertex, material:Material = null, id:Object = null) : Face
       {
-         if(param6 != null)
+         if(id != null)
          {
-            if(this._faces[param6])
+            if(this._faces[id])
             {
-               if(this._faces[param6] is Face)
+               if(this._faces[id] is Face)
                {
-                  throw new ArgumentError("Identifier " + param6 + " already exists.");
+                  throw new ArgumentError("Identifier " + id + " already exists.");
                }
-               throw new ArgumentError("Identifier " + param6 + " is reserved and cannot be used.");
+               throw new ArgumentError("Identifier " + id + " is reserved and cannot be used.");
             }
          }
          else
@@ -478,51 +478,51 @@ package alternativa.engine3d.core
             {
                ++this.faceIdCounter;
             }
-            param6 = this.faceIdCounter;
+            id = this.faceIdCounter;
          }
-         if(param1 == null)
+         if(a == null)
          {
             throw new TypeError("Parameter v1 must be non-null.");
          }
-         if(param2 == null)
+         if(b == null)
          {
             throw new TypeError("Parameter v2 must be non-null.");
          }
-         if(param3 == null)
+         if(c == null)
          {
             throw new TypeError("Parameter v3 must be non-null.");
          }
-         if(param4 == null)
+         if(d == null)
          {
             throw new TypeError("Parameter v4 must be non-null.");
          }
-         if(!this.hasVertex(param1))
+         if(!this.hasVertex(a))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.hasVertex(param2))
+         if(!this.hasVertex(b))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.hasVertex(param3))
+         if(!this.hasVertex(c))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.hasVertex(param4))
+         if(!this.hasVertex(d))
          {
             throw new ArgumentError("Vertex not found.");
          }
          var _loc7_:Face = new Face();
          _loc7_.geometry = this;
          _loc7_.wrapper = new Wrapper();
-         _loc7_.wrapper.vertex = param1;
+         _loc7_.wrapper.vertex = a;
          _loc7_.wrapper.next = new Wrapper();
-         _loc7_.wrapper.next.vertex = param2;
+         _loc7_.wrapper.next.vertex = b;
          _loc7_.wrapper.next.next = new Wrapper();
-         _loc7_.wrapper.next.next.vertex = param3;
+         _loc7_.wrapper.next.next.vertex = c;
          _loc7_.wrapper.next.next.next = new Wrapper();
-         _loc7_.wrapper.next.next.next.vertex = param4;
-         this._faces[param6] = _loc7_;
+         _loc7_.wrapper.next.next.next.vertex = d;
+         this._faces[id] = _loc7_;
          this.reset();
          return _loc7_;
       }
@@ -538,7 +538,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function weldFaces(param1:Number = 0, param2:Number = 0, param3:Number = 0, param4:Boolean = false) : void
+      public function weldFaces(angleThreshold:Number = 0, uvThreshold:Number = 0, convexThreshold:Number = 0, pairWeld:Boolean = false) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
@@ -605,9 +605,9 @@ package alternativa.engine3d.core
             _loc9_.geometry = null;
          }
          _loc37_ = 0.001;
-         param1 = Math.cos(param1) - _loc37_;
-         param2 += _loc37_;
-         param3 = Math.cos(Math.PI - param3) - _loc37_;
+         angleThreshold = Math.cos(angleThreshold) - _loc37_;
+         uvThreshold += _loc37_;
+         convexThreshold = Math.cos(Math.PI - convexThreshold) - _loc37_;
          _loc38_ = new Dictionary();
          _loc39_ = new Dictionary();
          for each(_loc9_ in this._faces)
@@ -737,7 +737,7 @@ package alternativa.engine3d.core
                for(_loc7_ in _loc41_)
                {
                   _loc8_ = _loc7_;
-                  if(_loc32_ * _loc8_.normalX + _loc33_ * _loc8_.normalY + _loc34_ * _loc8_.normalZ >= param1)
+                  if(_loc32_ * _loc8_.normalX + _loc33_ * _loc8_.normalY + _loc34_ * _loc8_.normalZ >= angleThreshold)
                   {
                      _loc13_ = _loc8_.wrapper;
                      while(_loc13_ != null)
@@ -745,7 +745,7 @@ package alternativa.engine3d.core
                         _loc18_ = _loc13_.vertex;
                         _loc61_ = _loc53_ * _loc18_._x + _loc54_ * _loc18_._y + _loc55_ * _loc18_._z + _loc56_ - _loc18_._u;
                         _loc62_ = _loc57_ * _loc18_._x + _loc58_ * _loc18_._y + _loc59_ * _loc18_._z + _loc60_ - _loc18_._v;
-                        if(_loc61_ > param2 || _loc61_ < -param2 || _loc62_ > param2 || _loc62_ < -param2)
+                        if(_loc61_ > uvThreshold || _loc61_ < -uvThreshold || _loc62_ > uvThreshold || _loc62_ < -uvThreshold)
                         {
                            break;
                         }
@@ -897,7 +897,7 @@ package alternativa.engine3d.core
                                  _loc27_ *= _loc35_;
                                  _loc28_ *= _loc35_;
                                  _loc29_ *= _loc35_;
-                                 if(_loc22_ * _loc27_ + _loc23_ * _loc28_ + _loc24_ * _loc29_ >= param3)
+                                 if(_loc22_ * _loc27_ + _loc23_ * _loc28_ + _loc24_ * _loc29_ >= convexThreshold)
                                  {
                                     _loc19_ = _loc13_.vertex;
                                     _loc20_ = _loc16_.vertex;
@@ -930,7 +930,7 @@ package alternativa.engine3d.core
                                     _loc27_ *= _loc35_;
                                     _loc28_ *= _loc35_;
                                     _loc29_ *= _loc35_;
-                                    if(_loc22_ * _loc27_ + _loc23_ * _loc28_ + _loc24_ * _loc29_ >= param3)
+                                    if(_loc22_ * _loc27_ + _loc23_ * _loc28_ + _loc24_ * _loc29_ >= convexThreshold)
                                     {
                                        _loc63_ = true;
                                        _loc64_ = new Face();
@@ -972,7 +972,7 @@ package alternativa.engine3d.core
                                        _loc40_[_loc5_] = _loc64_;
                                        _loc40_[_loc6_] = null;
                                        _loc9_ = _loc64_;
-                                       if(param4)
+                                       if(pairWeld)
                                        {
                                           break;
                                        }
@@ -1008,17 +1008,17 @@ package alternativa.engine3d.core
          this.reset();
       }
       
-      public function addVertex(param1:Number, param2:Number, param3:Number, param4:Number = 0, param5:Number = 0, param6:Object = null) : Vertex
+      public function addVertex(x:Number, y:Number, z:Number, u:Number = 0, v:Number = 0, id:Object = null) : Vertex
       {
-         if(param6 != null)
+         if(id != null)
          {
-            if(this._vertices[param6])
+            if(this._vertices[id])
             {
-               if(this._vertices[param6] is Vertex)
+               if(this._vertices[id] is Vertex)
                {
-                  throw new ArgumentError("Identifier " + param6 + " already exists.");
+                  throw new ArgumentError("Identifier " + id + " already exists.");
                }
-               throw new ArgumentError("Identifier " + param6 + " is reserved and cannot be used.");
+               throw new ArgumentError("Identifier " + id + " is reserved and cannot be used.");
             }
          }
          else
@@ -1027,42 +1027,42 @@ package alternativa.engine3d.core
             {
                ++this.vertexIdCounter;
             }
-            param6 = this.vertexIdCounter;
+            id = this.vertexIdCounter;
          }
          var _loc7_:Vertex = new Vertex();
          _loc7_.geometry = this;
-         _loc7_._x = param1;
-         _loc7_._y = param2;
-         _loc7_._z = param3;
-         _loc7_._u = param4;
-         _loc7_._v = param5;
-         this._vertices[param6] = _loc7_;
+         _loc7_._x = x;
+         _loc7_._y = y;
+         _loc7_._z = z;
+         _loc7_._u = u;
+         _loc7_._v = v;
+         this._vertices[id] = _loc7_;
          this.reset();
          return _loc7_;
       }
       
-      public function hasFace(param1:Face) : Boolean
+      public function hasFace(face:Face) : Boolean
       {
-         if(param1 == null)
+         if(face == null)
          {
             throw new TypeError("Parameter face must be non-null.");
          }
-         return param1.geometry == this;
+         return face.geometry == this;
       }
       
-      public function addFace(param1:Vector.<Vertex>, param2:Material = null, param3:Object = null) : Face
+      public function addFace(vertices:Vector.<Vertex>, material:Material = null, id:Object = null) : Face
       {
          var _loc8_:Wrapper = null;
          var _loc9_:Vertex = null;
-         if(param3 != null)
+         if(id != null)
          {
-            if(this._faces[param3])
+            if(this._faces[id])
             {
-               if(this._faces[param3] is Face)
+               if(this._faces[id] is Face)
                {
-                  throw new ArgumentError("Identifier " + param3 + " already exists.");
+                  throw new ArgumentError("Identifier " + id + " already exists.");
                }
-               throw new ArgumentError("Identifier " + param3 + " is reserved and cannot be used.");
+               throw new ArgumentError("Identifier " + id + " is reserved and cannot be used.");
             }
          }
          else
@@ -1071,13 +1071,13 @@ package alternativa.engine3d.core
             {
                ++this.faceIdCounter;
             }
-            param3 = this.faceIdCounter;
+            id = this.faceIdCounter;
          }
-         if(param1 == null)
+         if(vertices == null)
          {
             throw new TypeError("Parameter vertices must be non-null.");
          }
-         var _loc4_:int = int(param1.length);
+         var _loc4_:int = int(vertices.length);
          if(_loc4_ < 3)
          {
             throw new ArgumentError(_loc4_ + " vertices not enough.");
@@ -1088,7 +1088,7 @@ package alternativa.engine3d.core
          while(_loc7_ < _loc4_)
          {
             _loc8_ = new Wrapper();
-            _loc9_ = param1[_loc7_];
+            _loc9_ = vertices[_loc7_];
             if(_loc9_ == null)
             {
                throw new ArgumentError("Null vertex in vector.");
@@ -1110,7 +1110,7 @@ package alternativa.engine3d.core
             _loc7_++;
          }
          _loc5_.geometry = this;
-         this._faces[param3] = _loc5_;
+         this._faces[id] = _loc5_;
          this.reset();
          return _loc5_;
       }
@@ -1143,22 +1143,22 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function removeVertexById(param1:Object) : Vertex
+      public function removeVertexById(id:Object) : Vertex
       {
          var _loc3_:* = undefined;
          var _loc4_:Face = null;
          var _loc5_:Wrapper = null;
-         if(param1 == null)
+         if(id == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._vertices[param1] is Vertex))
+         if(!(this._vertices[id] is Vertex))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         var _loc2_:Vertex = this._vertices[param1];
+         var _loc2_:Vertex = this._vertices[id];
          _loc2_.geometry = null;
-         delete this._vertices[param1];
+         delete this._vertices[id];
          for(_loc3_ in this._faces)
          {
             _loc4_ = this._faces[_loc3_];
@@ -1451,7 +1451,7 @@ package alternativa.engine3d.core
          param2.§_-7m§ = _loc6_;
       }
       
-      private function sort(param1:Vector.<int>, param2:int) : void
+      private function sort(ids:Vector.<int>, idsLength:int) : void
       {
          var _loc5_:int = 0;
          var _loc6_:* = 0;
@@ -1462,7 +1462,7 @@ package alternativa.engine3d.core
          var _loc11_:int = 0;
          var _loc3_:Vector.<int> = new Vector.<int>();
          _loc3_[0] = 0;
-         _loc3_[1] = param2 - 1;
+         _loc3_[1] = idsLength - 1;
          var _loc4_:* = 2;
          while(_loc4_ > 0)
          {
@@ -1470,25 +1470,25 @@ package alternativa.engine3d.core
             _loc6_ = _loc5_ = _loc3_[_loc4_];
             _loc4_--;
             _loc8_ = _loc7_ = _loc3_[_loc4_];
-            _loc9_ = param1[_loc5_ + _loc7_ >> 1];
+            _loc9_ = ids[_loc5_ + _loc7_ >> 1];
             while(_loc8_ <= _loc6_)
             {
-               _loc10_ = param1[_loc8_];
+               _loc10_ = ids[_loc8_];
                while(_loc10_ > _loc9_)
                {
                   _loc8_++;
-                  _loc10_ = param1[_loc8_];
+                  _loc10_ = ids[_loc8_];
                }
-               _loc11_ = param1[_loc6_];
+               _loc11_ = ids[_loc6_];
                while(_loc11_ < _loc9_)
                {
                   _loc6_--;
-                  _loc11_ = param1[_loc6_];
+                  _loc11_ = ids[_loc6_];
                }
                if(_loc8_ <= _loc6_)
                {
-                  param1[_loc8_] = _loc11_;
-                  param1[_loc6_] = _loc10_;
+                  ids[_loc8_] = _loc11_;
+                  ids[_loc6_] = _loc10_;
                   _loc8_++;
                   _loc6_--;
                }
@@ -1510,30 +1510,30 @@ package alternativa.engine3d.core
          }
       }
       
-      public function getFaceById(param1:Object) : Face
+      public function getFaceById(id:Object) : Face
       {
-         if(param1 == null)
+         if(id == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._faces[param1] is Face))
+         if(!(this._faces[id] is Face))
          {
             throw new ArgumentError("Face not found.");
          }
-         return this._faces[param1];
+         return this._faces[id];
       }
       
-      public function addTriFace(param1:Vertex, param2:Vertex, param3:Vertex, param4:Material = null, param5:Object = null) : Face
+      public function addTriFace(a:Vertex, b:Vertex, c:Vertex, material:Material = null, id:Object = null) : Face
       {
-         if(param5 != null)
+         if(id != null)
          {
-            if(this._faces[param5])
+            if(this._faces[id])
             {
-               if(this._faces[param5] is Face)
+               if(this._faces[id] is Face)
                {
-                  throw new ArgumentError("Identifier " + param5 + " already exists.");
+                  throw new ArgumentError("Identifier " + id + " already exists.");
                }
-               throw new ArgumentError("Identifier " + param5 + " is reserved and cannot be used.");
+               throw new ArgumentError("Identifier " + id + " is reserved and cannot be used.");
             }
          }
          else
@@ -1542,67 +1542,67 @@ package alternativa.engine3d.core
             {
                ++this.faceIdCounter;
             }
-            param5 = this.faceIdCounter;
+            id = this.faceIdCounter;
          }
-         if(param1 == null)
+         if(a == null)
          {
             throw new TypeError("Parameter v1 must be non-null.");
          }
-         if(param2 == null)
+         if(b == null)
          {
             throw new TypeError("Parameter v2 must be non-null.");
          }
-         if(param3 == null)
+         if(c == null)
          {
             throw new TypeError("Parameter v3 must be non-null.");
          }
-         if(!this.hasVertex(param1))
+         if(!this.hasVertex(a))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.hasVertex(param2))
+         if(!this.hasVertex(b))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         if(!this.hasVertex(param3))
+         if(!this.hasVertex(c))
          {
             throw new ArgumentError("Vertex not found.");
          }
          var _loc6_:Face = new Face();
          _loc6_.geometry = this;
          _loc6_.wrapper = new Wrapper();
-         _loc6_.wrapper.vertex = param1;
+         _loc6_.wrapper.vertex = a;
          _loc6_.wrapper.next = new Wrapper();
-         _loc6_.wrapper.next.vertex = param2;
+         _loc6_.wrapper.next.vertex = b;
          _loc6_.wrapper.next.next = new Wrapper();
-         _loc6_.wrapper.next.next.vertex = param3;
-         this._faces[param5] = _loc6_;
+         _loc6_.wrapper.next.next.vertex = c;
+         this._faces[id] = _loc6_;
          this.reset();
          return _loc6_;
       }
       
-      public function removeVertex(param1:Vertex) : Vertex
+      public function removeVertex(vertex:Vertex) : Vertex
       {
          var _loc2_:* = undefined;
          var _loc3_:Face = null;
          var _loc4_:Wrapper = null;
-         if(param1 == null)
+         if(vertex == null)
          {
             throw new TypeError("Parameter vertex must be non-null.");
          }
-         if(!this.hasVertex(param1))
+         if(!this.hasVertex(vertex))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         param1.geometry = null;
-         delete this._vertices[this.getVertexId(param1)];
+         vertex.geometry = null;
+         delete this._vertices[this.getVertexId(vertex)];
          for(_loc2_ in this._faces)
          {
             _loc3_ = this._faces[_loc2_];
             _loc4_ = _loc3_.wrapper;
             while(_loc4_ != null)
             {
-               if(_loc4_.vertex == param1)
+               if(_loc4_.vertex == vertex)
                {
                   _loc3_.geometry = null;
                   delete this._faces[_loc2_];
@@ -1612,10 +1612,10 @@ package alternativa.engine3d.core
             }
          }
          this.reset();
-         return param1;
+         return vertex;
       }
       
-      alternativa3d function update(param1:Context3D) : void
+      alternativa3d function update(context3d:Context3D) : void
       {
          var _loc4_:§_-Ln§ = null;
          var _loc2_:Boolean = this.indexBuffer == null;
@@ -1625,30 +1625,30 @@ package alternativa.engine3d.core
             _loc4_ = this.§_-C3§(_loc2_,_loc3_);
             if(_loc3_ && _loc4_.§_-HF§ != null)
             {
-               this.additionalUVChannels = param1.createVertexBuffer(_loc4_.§_-2j§,2 * this.numAdditionalUVChannels);
+               this.additionalUVChannels = context3d.createVertexBuffer(_loc4_.§_-2j§,2 * this.numAdditionalUVChannels);
                this.additionalUVChannels.uploadFromVector(_loc4_.§_-HF§,0,_loc4_.§_-2j§);
             }
             if(_loc2_ && _loc4_.vertices != null && _loc4_.faces != null)
             {
-               this.vertexBuffer = param1.createVertexBuffer(_loc4_.§_-2j§,_loc4_.§_-7m§);
+               this.vertexBuffer = context3d.createVertexBuffer(_loc4_.§_-2j§,_loc4_.§_-7m§);
                this.vertexBuffer.uploadFromVector(_loc4_.vertices,0,_loc4_.§_-2j§);
-               this.indexBuffer = param1.createIndexBuffer(_loc4_.faces.length);
+               this.indexBuffer = context3d.createIndexBuffer(_loc4_.faces.length);
                this.indexBuffer.uploadFromVector(_loc4_.faces,0,_loc4_.faces.length);
             }
          }
       }
       
-      public function getFaceId(param1:Face) : Object
+      public function getFaceId(face:Face) : Object
       {
          var _loc2_:* = undefined;
-         if(param1 == null)
+         if(face == null)
          {
             throw new TypeError("Parameter face must be non-null.");
          }
          var _loc3_:Boolean = false;
          for(_loc2_ in this._faces)
          {
-            if(this._faces[_loc2_] == param1)
+            if(this._faces[_loc2_] == face)
             {
                _loc3_ = true;
                break;
@@ -1667,16 +1667,16 @@ package alternativa.engine3d.core
          this.indexBuffer = null;
       }
       
-      public function hasVertexById(param1:Object) : Boolean
+      public function hasVertexById(id:Object) : Boolean
       {
-         if(param1 == null)
+         if(id == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         return this._vertices[param1] is Vertex;
+         return this._vertices[id] is Vertex;
       }
       
-      public function calculateTBNs(param1:Boolean = false, param2:Boolean = true) : void
+      public function calculateTBNs(smoothSplits:Boolean = false, removeJointsIndicesAndWeights:Boolean = true) : void
       {
          var _loc3_:Vertex = null;
          var _loc5_:* = undefined;
@@ -1703,7 +1703,7 @@ package alternativa.engine3d.core
          var _loc26_:Number = NaN;
          var _loc27_:Number = NaN;
          var _loc28_:int = 0;
-         if(param1)
+         if(smoothSplits)
          {
             _loc6_ = new Vector.<Vertex>();
             _loc7_ = 0;
@@ -1742,7 +1742,7 @@ package alternativa.engine3d.core
             _loc26_ = _loc15_ * _loc21_ - _loc16_ * _loc20_;
             _loc19_ = _loc24_ * _loc12_ + _loc25_ * _loc13_ + _loc26_ * _loc14_;
             _loc27_ = _loc19_ < 0 ? -1 : 1;
-            if(param2)
+            if(removeJointsIndicesAndWeights)
             {
                _loc3_._jointsIndices = null;
                _loc3_._jointsWeights = null;
@@ -1750,7 +1750,7 @@ package alternativa.engine3d.core
             _loc3_.normal = new Vector3D(_loc15_,_loc16_,_loc17_);
             _loc3_.tangent = new Vector3D(_loc20_ / _loc23_,_loc21_ / _loc23_,_loc22_ / _loc23_,_loc27_);
          }
-         if(param1)
+         if(smoothSplits)
          {
             _loc28_ = 0;
             while(_loc28_ < _loc7_)
@@ -1776,17 +1776,17 @@ package alternativa.engine3d.core
          this.hasTangents = true;
       }
       
-      public function getVertexId(param1:Vertex) : Object
+      public function getVertexId(vertex:Vertex) : Object
       {
          var _loc2_:* = undefined;
-         if(param1 == null)
+         if(vertex == null)
          {
             throw new TypeError("Parameter vertex must be non-null.");
          }
          var _loc3_:Boolean = false;
          for(_loc2_ in this._vertices)
          {
-            if(this._vertices[_loc2_] == param1)
+            if(this._vertices[_loc2_] == vertex)
             {
                _loc3_ = true;
                break;
@@ -1926,16 +1926,16 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      public function hasVertex(param1:Vertex) : Boolean
+      public function hasVertex(vertex:Vertex) : Boolean
       {
-         if(param1 == null)
+         if(vertex == null)
          {
             throw new TypeError("Parameter vertex must be non-null.");
          }
-         return param1.geometry == this;
+         return vertex.geometry == this;
       }
       
-      public function weldVertices(param1:Number = 0, param2:Number = 0) : void
+      public function weldVertices(distanceThreshold:Number = 0, uvThreshold:Number = 0) : void
       {
          var _loc3_:Vertex = null;
          var _loc6_:Face = null;
@@ -1948,7 +1948,7 @@ package alternativa.engine3d.core
             _loc4_[_loc5_] = _loc3_;
             _loc5_++;
          }
-         this.group(_loc4_,0,_loc5_,0,param1,param2,new Vector.<int>());
+         this.group(_loc4_,0,_loc5_,0,distanceThreshold,uvThreshold,new Vector.<int>());
          for each(_loc6_ in this._faces)
          {
             _loc8_ = _loc6_.wrapper;
@@ -2022,19 +2022,19 @@ package alternativa.engine3d.core
          return _loc6_;
       }
       
-      public function addFaceByIds(param1:Array, param2:Material = null, param3:Object = null) : Face
+      public function addFaceByIds(vertexIds:Array, material:Material = null, id:Object = null) : Face
       {
          var _loc8_:Wrapper = null;
          var _loc9_:Object = null;
-         if(param3 != null)
+         if(id != null)
          {
-            if(this._faces[param3])
+            if(this._faces[id])
             {
-               if(this._faces[param3] is Face)
+               if(this._faces[id] is Face)
                {
-                  throw new ArgumentError("Identifier " + param3 + " already exists.");
+                  throw new ArgumentError("Identifier " + id + " already exists.");
                }
-               throw new ArgumentError("Identifier " + param3 + " is reserved and cannot be used.");
+               throw new ArgumentError("Identifier " + id + " is reserved and cannot be used.");
             }
          }
          else
@@ -2043,13 +2043,13 @@ package alternativa.engine3d.core
             {
                ++this.faceIdCounter;
             }
-            param3 = this.faceIdCounter;
+            id = this.faceIdCounter;
          }
-         if(param1 == null)
+         if(vertexIds == null)
          {
             throw new TypeError("Parameter vertices must be non-null.");
          }
-         var _loc4_:int = int(param1.length);
+         var _loc4_:int = int(vertexIds.length);
          if(_loc4_ < 3)
          {
             throw new ArgumentError(_loc4_ + " vertices not enough.");
@@ -2060,7 +2060,7 @@ package alternativa.engine3d.core
          while(_loc7_ < _loc4_)
          {
             _loc8_ = new Wrapper();
-            _loc9_ = param1[_loc7_];
+            _loc9_ = vertexIds[_loc7_];
             if(_loc9_ == null)
             {
                throw new ArgumentError("Null id in array.");
@@ -2082,18 +2082,18 @@ package alternativa.engine3d.core
             _loc7_++;
          }
          _loc5_.geometry = this;
-         this._faces[param3] = _loc5_;
+         this._faces[id] = _loc5_;
          this.reset();
          return _loc5_;
       }
       
-      public function transform(param1:Matrix3D) : void
+      public function transform(matrix:Matrix3D) : void
       {
          var _loc2_:int = 0;
          var _loc3_:int = 0;
          var _loc4_:Vertex = null;
          var _loc7_:Vector.<Number> = null;
-         if(param1 == null)
+         if(matrix == null)
          {
             throw new TypeError("Parameter matrix must be non-null.");
          }
@@ -2118,7 +2118,7 @@ package alternativa.engine3d.core
             _loc3_++;
             _loc2_++;
          }
-         param1.transformVectors(_loc7_,_loc7_);
+         matrix.transformVectors(_loc7_,_loc7_);
          _loc2_ = 0;
          _loc3_ = 0;
          while(_loc2_ < _loc6_)
@@ -2135,24 +2135,24 @@ package alternativa.engine3d.core
          this.reset();
       }
       
-      public function removeFaceById(param1:Object) : Face
+      public function removeFaceById(id:Object) : Face
       {
-         if(param1 == null)
+         if(id == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._faces[param1] is Face))
+         if(!(this._faces[id] is Face))
          {
             throw new ArgumentError("Face not found.");
          }
-         var _loc2_:Face = this._faces[param1];
+         var _loc2_:Face = this._faces[id];
          _loc2_.geometry = null;
-         delete this._faces[param1];
+         delete this._faces[id];
          this.reset();
          return _loc2_;
       }
       
-      public function addVerticesAndFaces(param1:Vector.<Number>, param2:Vector.<Number>, param3:Vector.<uint>, param4:Boolean = false) : void
+      public function addVerticesAndFaces(vertices:Vector.<Number>, uvs:Vector.<Number>, indices:Vector.<uint>, poly:Boolean = false) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
@@ -2163,25 +2163,25 @@ package alternativa.engine3d.core
          var _loc14_:int = 0;
          var _loc15_:Vertex = null;
          var _loc16_:Wrapper = null;
-         if(param1 == null)
+         if(vertices == null)
          {
             throw new TypeError("Parameter vertices must be non-null.");
          }
-         if(param2 == null)
+         if(uvs == null)
          {
             throw new TypeError("Parameter uvs must be non-null.");
          }
-         if(param3 == null)
+         if(indices == null)
          {
             throw new TypeError("Parameter indices must be non-null.");
          }
-         var _loc8_:int = param1.length / 3;
-         if(_loc8_ != param2.length / 2)
+         var _loc8_:int = vertices.length / 3;
+         if(_loc8_ != uvs.length / 2)
          {
             throw new ArgumentError("Vertices count and uvs count doesn\'t match.");
          }
-         var _loc9_:int = int(param3.length);
-         if(!param4 && Boolean(_loc9_ % 3))
+         var _loc9_:int = int(indices.length);
+         if(!poly && Boolean(_loc9_ % 3))
          {
             throw new ArgumentError("Incorrect indices.");
          }
@@ -2191,18 +2191,18 @@ package alternativa.engine3d.core
          {
             if(_loc5_ == _loc7_)
             {
-               _loc14_ = param4 ? int(param3[_loc5_]) : 3;
+               _loc14_ = poly ? int(indices[_loc5_]) : 3;
                if(_loc14_ < 3)
                {
                   throw new ArgumentError(_loc14_ + " vertices not enough.");
                }
-               _loc7_ = param4 ? int(_loc14_ + ++_loc5_) : int(_loc5_ + _loc14_);
+               _loc7_ = poly ? int(_loc14_ + ++_loc5_) : int(_loc5_ + _loc14_);
                if(_loc7_ > _loc9_)
                {
                   throw new ArgumentError("Incorrect indices.");
                }
             }
-            _loc13_ = int(param3[_loc5_]);
+            _loc13_ = int(indices[_loc5_]);
             if(_loc13_ < 0 || _loc13_ >= _loc8_)
             {
                throw new RangeError("Index is out of bounds.");
@@ -2216,17 +2216,17 @@ package alternativa.engine3d.core
          while(_loc5_ < _loc8_)
          {
             _loc15_ = new Vertex();
-            _loc15_._x = param1[_loc6_];
+            _loc15_._x = vertices[_loc6_];
             _loc6_++;
-            _loc15_._y = param1[_loc6_];
+            _loc15_._y = vertices[_loc6_];
             _loc6_++;
-            _loc15_._z = param1[_loc6_];
+            _loc15_._z = vertices[_loc6_];
             _loc6_++;
-            if(param2 != null)
+            if(uvs != null)
             {
-               _loc15_._u = param2[_loc7_];
+               _loc15_._u = uvs[_loc7_];
                _loc7_++;
-               _loc15_._v = param2[_loc7_];
+               _loc15_._v = uvs[_loc7_];
                _loc7_++;
             }
             _loc15_.geometry = this;
@@ -2244,7 +2244,7 @@ package alternativa.engine3d.core
          {
             if(_loc5_ == _loc7_)
             {
-               _loc7_ = param4 ? int(param3[_loc5_] + ++_loc5_) : int(_loc5_ + 3);
+               _loc7_ = poly ? int(indices[_loc5_] + ++_loc5_) : int(_loc5_ + 3);
                _loc12_ = null;
                _loc11_ = new Face();
                _loc11_.geometry = this;
@@ -2255,7 +2255,7 @@ package alternativa.engine3d.core
                this._faces[this.faceIdCounter] = _loc11_;
             }
             _loc16_ = new Wrapper();
-            _loc16_.vertex = _loc10_[param3[_loc5_]];
+            _loc16_.vertex = _loc10_[indices[_loc5_]];
             if(_loc12_ != null)
             {
                _loc12_.next = _loc16_;
@@ -2270,7 +2270,7 @@ package alternativa.engine3d.core
          this.reset();
       }
       
-      alternativa3d function group(param1:Vector.<Vertex>, param2:int, param3:int, param4:int, param5:Number, param6:Number, param7:Vector.<int>) : void
+      alternativa3d function group(verts:Vector.<Vertex>, begin:int, end:int, depth:int, distanceThreshold:Number, uvThreshold:Number, stack:Vector.<int>) : void
       {
          var _loc8_:int = 0;
          var _loc9_:* = 0;
@@ -2282,130 +2282,130 @@ package alternativa.engine3d.core
          var _loc16_:Vertex = null;
          var _loc17_:Vertex = null;
          var _loc18_:Vertex = null;
-         switch(param4)
+         switch(depth)
          {
             case 0:
-               _loc8_ = param2;
-               while(_loc8_ < param3)
+               _loc8_ = begin;
+               while(_loc8_ < end)
                {
-                  _loc10_ = param1[_loc8_];
+                  _loc10_ = verts[_loc8_];
                   _loc10_.offset = _loc10_._x;
                   _loc8_++;
                }
-               _loc11_ = param5;
+               _loc11_ = distanceThreshold;
                break;
             case 1:
-               _loc8_ = param2;
-               while(_loc8_ < param3)
+               _loc8_ = begin;
+               while(_loc8_ < end)
                {
-                  _loc10_ = param1[_loc8_];
+                  _loc10_ = verts[_loc8_];
                   _loc10_.offset = _loc10_._y;
                   _loc8_++;
                }
-               _loc11_ = param5;
+               _loc11_ = distanceThreshold;
                break;
             case 2:
-               _loc8_ = param2;
-               while(_loc8_ < param3)
+               _loc8_ = begin;
+               while(_loc8_ < end)
                {
-                  _loc10_ = param1[_loc8_];
+                  _loc10_ = verts[_loc8_];
                   _loc10_.offset = _loc10_._z;
                   _loc8_++;
                }
-               _loc11_ = param5;
+               _loc11_ = distanceThreshold;
                break;
             case 3:
-               _loc8_ = param2;
-               while(_loc8_ < param3)
+               _loc8_ = begin;
+               while(_loc8_ < end)
                {
-                  _loc10_ = param1[_loc8_];
+                  _loc10_ = verts[_loc8_];
                   _loc10_.offset = _loc10_._u;
                   _loc8_++;
                }
-               _loc11_ = param6;
+               _loc11_ = uvThreshold;
                break;
             case 4:
-               _loc8_ = param2;
-               while(_loc8_ < param3)
+               _loc8_ = begin;
+               while(_loc8_ < end)
                {
-                  _loc10_ = param1[_loc8_];
+                  _loc10_ = verts[_loc8_];
                   _loc10_.offset = _loc10_._v;
                   _loc8_++;
                }
-               _loc11_ = param6;
+               _loc11_ = uvThreshold;
          }
-         param7[0] = param2;
-         param7[1] = param3 - 1;
+         stack[0] = begin;
+         stack[1] = end - 1;
          var _loc12_:* = 2;
          while(_loc12_ > 0)
          {
             _loc12_--;
-            _loc9_ = _loc13_ = param7[_loc12_];
+            _loc9_ = _loc13_ = stack[_loc12_];
             _loc12_--;
-            _loc8_ = _loc14_ = param7[_loc12_];
-            _loc10_ = param1[_loc13_ + _loc14_ >> 1];
+            _loc8_ = _loc14_ = stack[_loc12_];
+            _loc10_ = verts[_loc13_ + _loc14_ >> 1];
             _loc15_ = _loc10_.offset;
             while(_loc8_ <= _loc9_)
             {
-               _loc16_ = param1[_loc8_];
+               _loc16_ = verts[_loc8_];
                while(_loc16_.offset > _loc15_)
                {
                   _loc8_++;
-                  _loc16_ = param1[_loc8_];
+                  _loc16_ = verts[_loc8_];
                }
-               _loc17_ = param1[_loc9_];
+               _loc17_ = verts[_loc9_];
                while(_loc17_.offset < _loc15_)
                {
                   _loc9_--;
-                  _loc17_ = param1[_loc9_];
+                  _loc17_ = verts[_loc9_];
                }
                if(_loc8_ <= _loc9_)
                {
-                  param1[_loc8_] = _loc17_;
-                  param1[_loc9_] = _loc16_;
+                  verts[_loc8_] = _loc17_;
+                  verts[_loc9_] = _loc16_;
                   _loc8_++;
                   _loc9_--;
                }
             }
             if(_loc14_ < _loc9_)
             {
-               param7[_loc12_] = _loc14_;
+               stack[_loc12_] = _loc14_;
                _loc12_++;
-               param7[_loc12_] = _loc9_;
+               stack[_loc12_] = _loc9_;
                _loc12_++;
             }
             if(_loc8_ < _loc13_)
             {
-               param7[_loc12_] = _loc8_;
+               stack[_loc12_] = _loc8_;
                _loc12_++;
-               param7[_loc12_] = _loc13_;
+               stack[_loc12_] = _loc13_;
                _loc12_++;
             }
          }
-         _loc8_ = param2;
-         _loc10_ = param1[_loc8_];
+         _loc8_ = begin;
+         _loc10_ = verts[_loc8_];
          _loc9_ = int(_loc8_ + 1);
-         while(_loc9_ < param3)
+         while(_loc9_ < end)
          {
-            _loc18_ = param1[_loc9_];
+            _loc18_ = verts[_loc9_];
             if(_loc10_.offset - _loc18_.offset > _loc11_)
             {
-               if(param4 < 4 && _loc9_ - _loc8_ > 1)
+               if(depth < 4 && _loc9_ - _loc8_ > 1)
                {
-                  this.group(param1,_loc8_,_loc9_,param4 + 1,param5,param6,param7);
+                  this.group(verts,_loc8_,_loc9_,depth + 1,distanceThreshold,uvThreshold,stack);
                }
                _loc8_ = _loc9_;
-               _loc10_ = param1[_loc8_];
+               _loc10_ = verts[_loc8_];
             }
-            else if(param4 == 4)
+            else if(depth == 4)
             {
                _loc18_.value = _loc10_;
             }
             _loc9_++;
          }
-         if(param4 < 4 && _loc9_ - _loc8_ > 1)
+         if(depth < 4 && _loc9_ - _loc8_ > 1)
          {
-            this.group(param1,_loc8_,_loc9_,param4 + 1,param5,param6,param7);
+            this.group(verts,_loc8_,_loc9_,depth + 1,distanceThreshold,uvThreshold,stack);
          }
       }
    }

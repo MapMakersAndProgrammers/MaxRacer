@@ -72,14 +72,14 @@ package alternativa.engine3d.core
          super();
       }
       
-      alternativa3d function cullingInCamera(param1:Camera3D, param2:int) : int
+      alternativa3d function cullingInCamera(camera:Camera3D, culling:int) : int
       {
          var _loc3_:int = 0;
          var _loc4_:Boolean = false;
          var _loc5_:Boolean = false;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
-         if(param2 > 0)
+         if(culling > 0)
          {
             boundVertices[0] = this.boundMinX;
             boundVertices[1] = this.boundMinY;
@@ -106,8 +106,8 @@ package alternativa.engine3d.core
             boundVertices[22] = this.boundMaxY;
             boundVertices[23] = this.boundMaxZ;
             this.cameraMatrix.transformVectors(boundVertices,boundVertices);
-            _loc6_ = param1.focalLength * 2 / param1.view._width;
-            _loc7_ = param1.focalLength * 2 / param1.view._height;
+            _loc6_ = camera.focalLength * 2 / camera.view._width;
+            _loc7_ = camera.focalLength * 2 / camera.view._height;
             _loc3_ = 0;
             while(_loc3_ < 24)
             {
@@ -116,14 +116,14 @@ package alternativa.engine3d.core
                boundVertices[_loc3_] *= _loc7_;
                _loc3_ += 2;
             }
-            if(param2 & 1)
+            if(culling & 1)
             {
                _loc3_ = 2;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 23)
                {
-                  if(boundVertices[_loc3_] > param1.currentNearClipping)
+                  if(boundVertices[_loc3_] > camera.currentNearClipping)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -150,17 +150,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 62;
+                  culling &= 62;
                }
             }
-            if(param2 & 2)
+            if(culling & 2)
             {
                _loc3_ = 2;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 23)
                {
-                  if(boundVertices[_loc3_] < param1.currentFarClipping)
+                  if(boundVertices[_loc3_] < camera.currentFarClipping)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -187,10 +187,10 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 61;
+                  culling &= 61;
                }
             }
-            if(param2 & 4)
+            if(culling & 4)
             {
                _loc3_ = 0;
                _loc4_ = false;
@@ -224,10 +224,10 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 59;
+                  culling &= 59;
                }
             }
-            if(param2 & 8)
+            if(culling & 8)
             {
                _loc3_ = 0;
                _loc4_ = false;
@@ -261,10 +261,10 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 55;
+                  culling &= 55;
                }
             }
-            if(param2 & 0x10)
+            if(culling & 0x10)
             {
                _loc3_ = 1;
                _loc4_ = false;
@@ -298,10 +298,10 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 47;
+                  culling &= 47;
                }
             }
-            if(param2 & 0x20)
+            if(culling & 0x20)
             {
                _loc3_ = 1;
                _loc4_ = false;
@@ -335,17 +335,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 31;
+                  culling &= 31;
                }
             }
          }
-         this.culling = param2;
-         return param2;
+         this.culling = culling;
+         return culling;
       }
       
-      public function set matrix(param1:Matrix3D) : void
+      public function set matrix(value:Matrix3D) : void
       {
-         var _loc2_:Vector.<Vector3D> = param1.decompose();
+         var _loc2_:Vector.<Vector3D> = value.decompose();
          var _loc3_:Vector3D = _loc2_[0];
          var _loc4_:Vector3D = _loc2_[1];
          var _loc5_:Vector3D = _loc2_[2];
@@ -360,7 +360,7 @@ package alternativa.engine3d.core
          this.scaleZ = _loc5_.z;
       }
       
-      public function localToGlobal(param1:Vector3D) : Vector3D
+      public function localToGlobal(point:Vector3D) : Vector3D
       {
          this.composeMatrix();
          var _loc2_:Object3D = this;
@@ -370,10 +370,10 @@ package alternativa.engine3d.core
             _loc2_.composeMatrix();
             this.cameraMatrix.append(_loc2_.cameraMatrix);
          }
-         return this.cameraMatrix.transformVector(param1);
+         return this.cameraMatrix.transformVector(point);
       }
       
-      public function globalToLocal(param1:Vector3D) : Vector3D
+      public function globalToLocal(point:Vector3D) : Vector3D
       {
          this.composeMatrix();
          var _loc2_:Object3D = this;
@@ -384,7 +384,7 @@ package alternativa.engine3d.core
             this.cameraMatrix.append(_loc2_.cameraMatrix);
          }
          this.cameraMatrix.invert();
-         return this.cameraMatrix.transformVector(param1);
+         return this.cameraMatrix.transformVector(point);
       }
       
       alternativa3d function composeMatrix() : void
@@ -421,90 +421,90 @@ package alternativa.engine3d.core
          this.cameraMatrix.rawData = this.cameraMatrixData;
       }
       
-      protected function cloneBaseProperties(param1:Object3D) : void
+      protected function cloneBaseProperties(source:Object3D) : void
       {
-         this.name = param1.name;
-         this.visible = param1.visible;
-         this.distance = param1.distance;
-         this.x = param1.x;
-         this.y = param1.y;
-         this.z = param1.z;
-         this.rotationX = param1.rotationX;
-         this.rotationY = param1.rotationY;
-         this.rotationZ = param1.rotationZ;
-         this.scaleX = param1.scaleX;
-         this.scaleY = param1.scaleY;
-         this.scaleZ = param1.scaleZ;
-         this.boundMinX = param1.boundMinX;
-         this.boundMinY = param1.boundMinY;
-         this.boundMinZ = param1.boundMinZ;
-         this.boundMaxX = param1.boundMaxX;
-         this.boundMaxY = param1.boundMaxY;
-         this.boundMaxZ = param1.boundMaxZ;
+         this.name = source.name;
+         this.visible = source.visible;
+         this.distance = source.distance;
+         this.x = source.x;
+         this.y = source.y;
+         this.z = source.z;
+         this.rotationX = source.rotationX;
+         this.rotationY = source.rotationY;
+         this.rotationZ = source.rotationZ;
+         this.scaleX = source.scaleX;
+         this.scaleY = source.scaleY;
+         this.scaleZ = source.scaleZ;
+         this.boundMinX = source.boundMinX;
+         this.boundMinY = source.boundMinY;
+         this.boundMinZ = source.boundMinZ;
+         this.boundMaxX = source.boundMaxX;
+         this.boundMaxY = source.boundMaxY;
+         this.boundMaxZ = source.boundMaxZ;
       }
       
-      alternativa3d function drawInShadowMap(param1:Camera3D, param2:DirectionalLight) : void
+      alternativa3d function drawInShadowMap(camera:Camera3D, light:DirectionalLight) : void
       {
       }
       
-      alternativa3d function boundIntersectRay(param1:Vector3D, param2:Vector3D, param3:Number, param4:Number, param5:Number, param6:Number, param7:Number, param8:Number) : Boolean
+      alternativa3d function boundIntersectRay(origin:Vector3D, direction:Vector3D, boundMinX:Number, boundMinY:Number, boundMinZ:Number, boundMaxX:Number, boundMaxY:Number, boundMaxZ:Number) : Boolean
       {
          var _loc9_:Number = NaN;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
-         if(param1.x >= param3 && param1.x <= param6 && param1.y >= param4 && param1.y <= param7 && param1.z >= param5 && param1.z <= param8)
+         if(origin.x >= boundMinX && origin.x <= boundMaxX && origin.y >= boundMinY && origin.y <= boundMaxY && origin.z >= boundMinZ && origin.z <= boundMaxZ)
          {
             return true;
          }
-         if(param1.x < param3 && param2.x <= 0)
+         if(origin.x < boundMinX && direction.x <= 0)
          {
             return false;
          }
-         if(param1.x > param6 && param2.x >= 0)
+         if(origin.x > boundMaxX && direction.x >= 0)
          {
             return false;
          }
-         if(param1.y < param4 && param2.y <= 0)
+         if(origin.y < boundMinY && direction.y <= 0)
          {
             return false;
          }
-         if(param1.y > param7 && param2.y >= 0)
+         if(origin.y > boundMaxY && direction.y >= 0)
          {
             return false;
          }
-         if(param1.z < param5 && param2.z <= 0)
+         if(origin.z < boundMinZ && direction.z <= 0)
          {
             return false;
          }
-         if(param1.z > param8 && param2.z >= 0)
+         if(origin.z > boundMaxZ && direction.z >= 0)
          {
             return false;
          }
-         if(param2.x > 0.000001)
+         if(direction.x > 0.000001)
          {
-            _loc9_ = (param3 - param1.x) / param2.x;
-            _loc10_ = (param6 - param1.x) / param2.x;
+            _loc9_ = (boundMinX - origin.x) / direction.x;
+            _loc10_ = (boundMaxX - origin.x) / direction.x;
          }
-         else if(param2.x < -0.000001)
+         else if(direction.x < -0.000001)
          {
-            _loc9_ = (param6 - param1.x) / param2.x;
-            _loc10_ = (param3 - param1.x) / param2.x;
+            _loc9_ = (boundMaxX - origin.x) / direction.x;
+            _loc10_ = (boundMinX - origin.x) / direction.x;
          }
          else
          {
             _loc9_ = -1e+22;
             _loc10_ = 1e+22;
          }
-         if(param2.y > 0.000001)
+         if(direction.y > 0.000001)
          {
-            _loc11_ = (param4 - param1.y) / param2.y;
-            _loc12_ = (param7 - param1.y) / param2.y;
+            _loc11_ = (boundMinY - origin.y) / direction.y;
+            _loc12_ = (boundMaxY - origin.y) / direction.y;
          }
-         else if(param2.y < -0.000001)
+         else if(direction.y < -0.000001)
          {
-            _loc11_ = (param7 - param1.y) / param2.y;
-            _loc12_ = (param4 - param1.y) / param2.y;
+            _loc11_ = (boundMaxY - origin.y) / direction.y;
+            _loc12_ = (boundMinY - origin.y) / direction.y;
          }
          else
          {
@@ -530,15 +530,15 @@ package alternativa.engine3d.core
                _loc10_ = _loc12_;
             }
          }
-         if(param2.z > 0.000001)
+         if(direction.z > 0.000001)
          {
-            _loc11_ = (param5 - param1.z) / param2.z;
-            _loc12_ = (param8 - param1.z) / param2.z;
+            _loc11_ = (boundMinZ - origin.z) / direction.z;
+            _loc12_ = (boundMaxZ - origin.z) / direction.z;
          }
-         else if(param2.z < -0.000001)
+         else if(direction.z < -0.000001)
          {
-            _loc11_ = (param8 - param1.z) / param2.z;
-            _loc12_ = (param5 - param1.z) / param2.z;
+            _loc11_ = (boundMaxZ - origin.z) / direction.z;
+            _loc12_ = (boundMinZ - origin.z) / direction.z;
          }
          else
          {
@@ -557,17 +557,17 @@ package alternativa.engine3d.core
          return this._parent;
       }
       
-      public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
+      public function intersectRay(origin:Vector3D, direction:Vector3D, exludedObjects:Dictionary = null, camera:Camera3D = null) : RayIntersectionData
       {
          return null;
       }
       
-      alternativa3d function cullingInLight(param1:DirectionalLight, param2:int) : int
+      alternativa3d function cullingInLight(light:DirectionalLight, culling:int) : int
       {
          var _loc3_:int = 0;
          var _loc4_:Boolean = false;
          var _loc5_:Boolean = false;
-         if(param2 > 0)
+         if(culling > 0)
          {
             boundVertices[0] = this.boundMinX;
             boundVertices[1] = this.boundMinY;
@@ -594,14 +594,14 @@ package alternativa.engine3d.core
             boundVertices[22] = this.boundMaxY;
             boundVertices[23] = this.boundMaxZ;
             this.cameraMatrix.transformVectors(boundVertices,boundVertices);
-            if(param2 & 1)
+            if(culling & 1)
             {
                _loc3_ = 2;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 23)
                {
-                  if(boundVertices[_loc3_] > param1.frustumMinZ)
+                  if(boundVertices[_loc3_] > light.frustumMinZ)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -628,17 +628,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 62;
+                  culling &= 62;
                }
             }
-            if(param2 & 2)
+            if(culling & 2)
             {
                _loc3_ = 2;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 23)
                {
-                  if(boundVertices[_loc3_] < param1.frustumMaxZ)
+                  if(boundVertices[_loc3_] < light.frustumMaxZ)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -665,17 +665,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 61;
+                  culling &= 61;
                }
             }
-            if(param2 & 4)
+            if(culling & 4)
             {
                _loc3_ = 0;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 21)
                {
-                  if(boundVertices[_loc3_] > param1.frustumMinX)
+                  if(boundVertices[_loc3_] > light.frustumMinX)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -702,17 +702,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 59;
+                  culling &= 59;
                }
             }
-            if(param2 & 8)
+            if(culling & 8)
             {
                _loc3_ = 0;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 21)
                {
-                  if(boundVertices[_loc3_] < param1.frustumMaxX)
+                  if(boundVertices[_loc3_] < light.frustumMaxX)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -739,17 +739,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 55;
+                  culling &= 55;
                }
             }
-            if(param2 & 0x10)
+            if(culling & 0x10)
             {
                _loc3_ = 1;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 22)
                {
-                  if(boundVertices[_loc3_] > param1.frustumMinY)
+                  if(boundVertices[_loc3_] > light.frustumMinY)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -776,17 +776,17 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 47;
+                  culling &= 47;
                }
             }
-            if(param2 & 0x20)
+            if(culling & 0x20)
             {
                _loc3_ = 1;
                _loc4_ = false;
                _loc5_ = false;
                while(_loc3_ <= 22)
                {
-                  if(boundVertices[_loc3_] < param1.frustumMaxY)
+                  if(boundVertices[_loc3_] < light.frustumMaxY)
                   {
                      _loc4_ = true;
                      if(_loc5_)
@@ -813,12 +813,12 @@ package alternativa.engine3d.core
                }
                else
                {
-                  param2 &= 31;
+                  culling &= 31;
                }
             }
          }
-         this.culling = param2;
-         return param2;
+         this.culling = culling;
+         return culling;
       }
       
       public function calculateBounds() : void
@@ -855,7 +855,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      alternativa3d function draw(param1:Camera3D) : void
+      alternativa3d function draw(camera:Camera3D) : void
       {
       }
       
@@ -871,7 +871,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      alternativa3d function updateBounds(param1:Object3D, param2:Matrix3D = null) : void
+      alternativa3d function updateBounds(bounds:Object3D, matrix:Matrix3D = null) : void
       {
       }
       

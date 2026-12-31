@@ -37,10 +37,10 @@ package alternativa.engine3d.loaders.collada
       
       internal var sources:Object;
       
-      public function DaeDocument(param1:XML)
+      public function DaeDocument(document:XML)
       {
          super();
-         this.data = param1;
+         this.data = document;
          var _loc2_:Array = this.data.@version[0].toString().split(/[.,]/);
          this.versionMajor = parseInt(_loc2_[1],10);
          this.versionMinor = parseInt(_loc2_[2],10);
@@ -51,39 +51,39 @@ package alternativa.engine3d.loaders.collada
          this.constructAnimations();
       }
       
-      public function findMaterial(param1:XML) : DaeMaterial
+      public function findMaterial(url:XML) : DaeMaterial
       {
-         return this.materials[this.getLocalID(param1)];
+         return this.materials[this.getLocalID(url)];
       }
       
-      public function findImageByID(param1:String) : DaeImage
+      public function findImageByID(id:String) : DaeImage
       {
-         return this.images[param1];
+         return this.images[id];
       }
       
-      public function findGeometry(param1:XML) : DaeGeometry
+      public function findGeometry(url:XML) : DaeGeometry
       {
-         return this.geometries[this.getLocalID(param1)];
+         return this.geometries[this.getLocalID(url)];
       }
       
-      public function findController(param1:XML) : DaeController
+      public function findController(url:XML) : DaeController
       {
-         return this.controllers[this.getLocalID(param1)];
+         return this.controllers[this.getLocalID(url)];
       }
       
-      public function findSampler(param1:XML) : DaeSampler
+      public function findSampler(url:XML) : DaeSampler
       {
-         return this.samplers[this.getLocalID(param1)];
+         return this.samplers[this.getLocalID(url)];
       }
       
-      public function findVertices(param1:XML) : DaeVertices
+      public function findVertices(url:XML) : DaeVertices
       {
-         return this.vertices[this.getLocalID(param1)];
+         return this.vertices[this.getLocalID(url)];
       }
       
-      public function findNode(param1:XML) : DaeNode
+      public function findNode(url:XML) : DaeNode
       {
-         return this.nodes[this.getLocalID(param1)];
+         return this.nodes[this.getLocalID(url)];
       }
       
       private function constructStructures() : void
@@ -173,19 +173,19 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function findEffect(param1:XML) : DaeEffect
+      public function findEffect(url:XML) : DaeEffect
       {
-         return this.effects[this.getLocalID(param1)];
+         return this.effects[this.getLocalID(url)];
       }
       
-      private function getLocalID(param1:XML) : String
+      private function getLocalID(url:XML) : String
       {
-         var _loc2_:String = param1.toString();
+         var _loc2_:String = url.toString();
          if(_loc2_.charAt(0) == "#")
          {
             return _loc2_.substr(1);
          }
-         this.logger.logExternalError(param1);
+         this.logger.logExternalError(url);
          return null;
       }
       
@@ -225,9 +225,9 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function findImage(param1:XML) : DaeImage
+      public function findImage(url:XML) : DaeImage
       {
-         return this.images[this.getLocalID(param1)];
+         return this.images[this.getLocalID(url)];
       }
       
       private function constructAnimations() : void
@@ -256,24 +256,24 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function findArray(param1:XML) : DaeArray
+      public function findArray(url:XML) : DaeArray
       {
-         return this.arrays[this.getLocalID(param1)];
+         return this.arrays[this.getLocalID(url)];
       }
       
-      public function findLight(param1:XML) : DaeLight
+      public function findLight(url:XML) : DaeLight
       {
-         return this.lights[this.getLocalID(param1)];
+         return this.lights[this.getLocalID(url)];
       }
       
-      public function findSource(param1:XML) : DaeSource
+      public function findSource(url:XML) : DaeSource
       {
-         return this.sources[this.getLocalID(param1)];
+         return this.sources[this.getLocalID(url)];
       }
       
-      public function findNodeByID(param1:String) : DaeNode
+      public function findNodeByID(id:String) : DaeNode
       {
-         return this.nodes[param1];
+         return this.nodes[id];
       }
    }
 }

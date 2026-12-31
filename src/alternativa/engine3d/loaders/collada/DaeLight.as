@@ -8,9 +8,9 @@ package alternativa.engine3d.loaders.collada
    public class DaeLight extends DaeElement
    {
       
-      public function DaeLight(param1:XML, param2:DaeDocument)
+      public function DaeLight(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       public function parseLight() : Light3D
@@ -80,11 +80,11 @@ package alternativa.engine3d.loaders.collada
          return _loc1_ == null ? false : _loc1_.localName() == "directional" || _loc1_.localName() == "spot";
       }
       
-      private function float4ToUint(param1:Array) : uint
+      private function float4ToUint(value:Array) : uint
       {
-         var _loc2_:uint = param1[0] * 255;
-         var _loc3_:uint = param1[1] * 255;
-         var _loc4_:uint = param1[2] * 255;
+         var _loc2_:uint = value[0] * 255;
+         var _loc3_:uint = value[1] * 255;
+         var _loc4_:uint = value[2] * 255;
          return _loc2_ << 16 | _loc3_ << 8 | _loc4_ | 0xFF000000;
       }
    }

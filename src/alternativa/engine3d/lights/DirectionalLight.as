@@ -72,30 +72,30 @@ package alternativa.engine3d.lights
       
       alternativa3d var lightMatrix:Matrix3D = new Matrix3D();
       
-      public function DirectionalLight(param1:uint, param2:uint, param3:Number, param4:Number, param5:uint = 4)
+      public function DirectionalLight(width:uint, height:uint, near:Number, far:Number, numSplits:uint = 4)
       {
          super();
-         this._width = param1;
-         this._height = param2;
-         this.near = param3;
-         this.far = param4;
-         this.numSplits = param5;
+         this._width = width;
+         this._height = height;
+         this.near = near;
+         this.far = far;
+         this.numSplits = numSplits;
       }
       
-      alternativa3d function attenuateProgramSetup(param1:Context3D, param2:Object3D, param3:uint, param4:uint, param5:uint) : void
+      alternativa3d function attenuateProgramSetup(context3d:Context3D, obj:Object3D, const4x4:uint, texture:uint, constF2:uint) : void
       {
-         var _loc6_:Matrix3D = param2.cameraMatrix.clone();
+         var _loc6_:Matrix3D = obj.cameraMatrix.clone();
          _loc6_.append(this.lightMatrix);
-         param1.setTextureAt(param4,this.shadowMap);
-         param1.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,param3,_loc6_,true);
+         context3d.setTextureAt(texture,this.shadowMap);
+         context3d.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,const4x4,_loc6_,true);
          if(this.debugShadowMaterial != null)
          {
-            this.debugShadowMaterial.evaluateProgramSetupSimple(param1,param5,param4);
+            this.debugShadowMaterial.evaluateProgramSetupSimple(context3d,constF2,texture);
          }
          else
          {
             this.options[1] = -this.options[0];
-            param1.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,param5,this.options,1);
+            context3d.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,constF2,this.options,1);
          }
       }
       
@@ -104,20 +104,20 @@ package alternativa.engine3d.lights
          return this.debugShadowMaterial != null ? "D" : "d" + (§_-K9§ ? "S" : "s");
       }
       
-      alternativa3d function attenuateFragmentShader(param1:String, param2:String, param3:uint, param4:uint) : String
+      alternativa3d function attenuateFragmentShader(result4:String, v4:String, texture:uint, const0:uint) : String
       {
          if(this.debugShadowMaterial != null)
          {
-            return this.debugShadowMaterial.evaluateFragmentShaderSimple(param1,param2,param4,param3);
+            return this.debugShadowMaterial.evaluateFragmentShaderSimple(result4,v4,const0,texture);
          }
          if(§_-K9§)
          {
-            return "tex " + param1 + ", " + param2 + ", fs" + param3.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp, nearest> \n";
+            return "tex " + result4 + ", " + v4 + ", fs" + texture.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp, nearest> \n";
          }
-         return "tex " + param1 + ", " + param2 + ", fs" + param3.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp,linear> \n" + "mul " + param1 + ".z, " + param2 + ".z, fc" + param4.toString() + ".y \n" + "exp " + param1 + ".z, " + param1 + ".z \n" + "mul " + param1 + ".z, " + param1 + ".x, " + param1 + ".z \n" + "sat " + param1 + ".z, " + param1 + ".z \n" + "mov " + param1 + ", " + param1 + ".zzzz \n";
+         return "tex " + result4 + ", " + v4 + ", fs" + texture.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp,linear> \n" + "mul " + result4 + ".z, " + v4 + ".z, fc" + const0.toString() + ".y \n" + "exp " + result4 + ".z, " + result4 + ".z \n" + "mul " + result4 + ".z, " + result4 + ".x, " + result4 + ".z \n" + "sat " + result4 + ".z, " + result4 + ".z \n" + "mov " + result4 + ", " + result4 + ".zzzz \n";
       }
       
-      alternativa3d function attenuateProgramClean(param1:Context3D, param2:uint) : void
+      alternativa3d function attenuateProgramClean(context3d:Context3D, texture:uint) : void
       {
       }
       
@@ -269,7 +269,7 @@ package alternativa.engine3d.lights
          this.lightMatrix.append(cameraMatrix);
       }
       
-      alternativa3d function predraw(param1:Context3D) : void
+      alternativa3d function predraw(context3d:Context3D) : void
       {
          var _loc2_:Number = NaN;
          if(!this.currentSplitHaveShadow)
@@ -278,22 +278,22 @@ package alternativa.engine3d.lights
             {
                if(this.useSingle)
                {
-                  this.shadowMap = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
+                  this.shadowMap = context3d.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
                }
                else
                {
-                  this.shadowMap = param1.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
+                  this.shadowMap = context3d.createTexture(this._width,this._height,Context3DTextureFormat.BGRA,true);
                }
             }
-            param1.setRenderToTexture(this.shadowMap,true);
+            context3d.setRenderToTexture(this.shadowMap,true);
             if(§_-K9§)
             {
-               param1.clear(1,1,1);
+               context3d.clear(1,1,1);
             }
             else
             {
                _loc2_ = Math.pow(2,this.options[0]);
-               param1.clear(_loc2_,_loc2_,_loc2_,1,1);
+               context3d.clear(_loc2_,_loc2_,_loc2_,1,1);
             }
             this.currentSplitHaveShadow = true;
          }

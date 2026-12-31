@@ -12,9 +12,9 @@ package alternativa.engine3d.loaders.collada
       
       private var positions:DaeSource;
       
-      public function DaeVertices(param1:XML, param2:DaeDocument)
+      public function DaeVertices(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       override protected function parseImplementation() : Boolean
@@ -32,7 +32,7 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      public function fillInMesh(param1:Geometry) : Vector.<Vertex>
+      public function fillInMesh(geometry:Geometry) : Vector.<Vertex>
       {
          var _loc6_:int = 0;
          var _loc7_:int = 0;
@@ -45,12 +45,12 @@ package alternativa.engine3d.loaders.collada
          while(_loc6_ < _loc4_)
          {
             _loc7_ = _loc2_ * _loc6_;
-            _loc8_ = param1.addVertex(_loc3_[_loc7_],_loc3_[int(_loc7_ + 1)],_loc3_[int(_loc7_ + 2)],0,0,_loc6_);
+            _loc8_ = geometry.addVertex(_loc3_[_loc7_],_loc3_[int(_loc7_ + 1)],_loc3_[int(_loc7_ + 2)],0,0,_loc6_);
             _loc8_.index = _loc6_;
             _loc5_[_loc6_] = _loc8_;
             _loc6_++;
          }
-         param1.vertexIdCounter = _loc4_ - 1;
+         geometry.vertexIdCounter = _loc4_ - 1;
          return _loc5_;
       }
    }

@@ -19,29 +19,29 @@ package alternativa.engine3d.loaders.collada
       
       public var stride:int;
       
-      public function DaeSource(param1:XML, param2:DaeDocument)
+      public function DaeSource(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
          this.constructArrays();
       }
       
-      private function parseArray(param1:int, param2:int, param3:int, param4:Array, param5:String) : int
+      private function parseArray(offset:int, count:int, stride:int, array:Array, type:String) : int
       {
          var _loc10_:XML = null;
          var _loc11_:int = 0;
          var _loc12_:String = null;
          var _loc6_:XMLList = this.accessor.param;
-         var _loc7_:int = Math.max(this.numValidParams(_loc6_),param3);
-         switch(param5)
+         var _loc7_:int = Math.max(this.numValidParams(_loc6_),stride);
+         switch(type)
          {
             case this.FLOAT_ARRAY:
-               this.numbers = new Vector.<Number>(int(_loc7_ * param2));
+               this.numbers = new Vector.<Number>(int(_loc7_ * count));
                break;
             case this.INT_ARRAY:
-               this.ints = new Vector.<int>(int(_loc7_ * param2));
+               this.ints = new Vector.<int>(int(_loc7_ * count));
                break;
             case this.NAME_ARRAY:
-               this.names = new Vector.<String>(int(_loc7_ * param2));
+               this.names = new Vector.<String>(int(_loc7_ * count));
          }
          var _loc8_:int = 0;
          var _loc9_:int = 0;
@@ -50,13 +50,13 @@ package alternativa.engine3d.loaders.collada
             _loc10_ = _loc6_[_loc9_];
             if(_loc10_ == null || _loc10_.hasOwnProperty("@name"))
             {
-               switch(param5)
+               switch(type)
                {
                   case this.FLOAT_ARRAY:
                      _loc11_ = 0;
-                     while(_loc11_ < param2)
+                     while(_loc11_ < count)
                      {
-                        _loc12_ = param4[int(param1 + param3 * _loc11_ + _loc9_)];
+                        _loc12_ = array[int(offset + stride * _loc11_ + _loc9_)];
                         if(_loc12_.indexOf(",") != -1)
                         {
                            _loc12_ = _loc12_.replace(/,/,".");
@@ -67,17 +67,17 @@ package alternativa.engine3d.loaders.collada
                      break;
                   case this.INT_ARRAY:
                      _loc11_ = 0;
-                     while(_loc11_ < param2)
+                     while(_loc11_ < count)
                      {
-                        this.ints[int(_loc7_ * _loc11_ + _loc8_)] = parseInt(param4[int(param1 + param3 * _loc11_ + _loc9_)],10);
+                        this.ints[int(_loc7_ * _loc11_ + _loc8_)] = parseInt(array[int(offset + stride * _loc11_ + _loc9_)],10);
                         _loc11_++;
                      }
                      break;
                   case this.NAME_ARRAY:
                      _loc11_ = 0;
-                     while(_loc11_ < param2)
+                     while(_loc11_ < count)
                      {
-                        this.names[int(_loc7_ * _loc11_ + _loc8_)] = param4[int(param1 + param3 * _loc11_ + _loc9_)];
+                        this.names[int(_loc7_ * _loc11_ + _loc8_)] = array[int(offset + stride * _loc11_ + _loc9_)];
                         _loc11_++;
                      }
                }

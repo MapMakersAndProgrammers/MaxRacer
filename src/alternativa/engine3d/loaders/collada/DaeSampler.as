@@ -18,9 +18,9 @@ package alternativa.engine3d.loaders.collada
       
       private var timesStride:int;
       
-      public function DaeSampler(param1:XML, param2:DaeDocument)
+      public function DaeSampler(data:XML, document:DaeDocument)
       {
-         super(param1,param2);
+         super(data,document);
       }
       
       override protected function parseImplementation() : Boolean
@@ -62,7 +62,7 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      public function parsePointsTracks(param1:String, param2:String, param3:String, param4:String) : Vector.<Track>
+      public function parsePointsTracks(objectName:String, xProperty:String, yProperty:String, zProperty:String) : Vector.<Track>
       {
          var _loc5_:NumberTrack = null;
          var _loc6_:NumberTrack = null;
@@ -73,12 +73,12 @@ package alternativa.engine3d.loaders.collada
          var _loc11_:Number = NaN;
          if(this.times != null && this.values != null && this.timesStride != 0)
          {
-            _loc5_ = new NumberTrack(param1,param2);
-            _loc5_.object = param1;
-            _loc6_ = new NumberTrack(param1,param3);
-            _loc6_.object = param1;
-            _loc7_ = new NumberTrack(param1,param4);
-            _loc7_.object = param1;
+            _loc5_ = new NumberTrack(objectName,xProperty);
+            _loc5_.object = objectName;
+            _loc6_ = new NumberTrack(objectName,yProperty);
+            _loc6_.object = objectName;
+            _loc7_ = new NumberTrack(objectName,zProperty);
+            _loc7_.object = objectName;
             _loc8_ = this.times.length / this.timesStride;
             _loc9_ = 0;
             while(_loc9_ < _loc8_)
@@ -95,7 +95,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function parseTransformationTrack(param1:String) : Track
+      public function parseTransformationTrack(objectName:String) : Track
       {
          var _loc2_:TransformTrack = null;
          var _loc3_:int = 0;
@@ -104,7 +104,7 @@ package alternativa.engine3d.loaders.collada
          var _loc6_:Matrix3D = null;
          if(this.times != null && this.values != null && this.timesStride != 0)
          {
-            _loc2_ = new TransformTrack(param1);
+            _loc2_ = new TransformTrack(objectName);
             _loc3_ = this.times.length / this.timesStride;
             _loc4_ = 0;
             while(_loc4_ < _loc3_)
@@ -119,14 +119,14 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function parseNumbersTrack(param1:String, param2:String) : NumberTrack
+      public function parseNumbersTrack(objectName:String, property:String) : NumberTrack
       {
          var _loc3_:NumberTrack = null;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
          if(this.times != null && this.values != null && this.timesStride > 0)
          {
-            _loc3_ = new NumberTrack(param1,param2);
+            _loc3_ = new NumberTrack(objectName,property);
             _loc4_ = this.times.length / this.timesStride;
             _loc5_ = 0;
             while(_loc5_ < _loc4_)

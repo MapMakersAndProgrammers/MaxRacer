@@ -29,36 +29,36 @@ package alternativa.engine3d.animation
       
       private var _numTracks:int = 0;
       
-      public function AnimationClip(param1:String = null)
+      public function AnimationClip(name:String = null)
       {
          super();
-         this.name = param1;
+         this.name = name;
       }
       
-      private function addObject(param1:Object) : void
+      private function addObject(object:Object) : void
       {
          if(this._objects == null)
          {
-            this._objects = [param1];
+            this._objects = [object];
          }
          else
          {
-            this._objects.push(param1);
+            this._objects.push(object);
          }
          if(controller != null)
          {
-            controller.addObject(param1);
+            controller.addObject(object);
          }
       }
       
-      alternativa3d function collectNotifiers(param1:Number, param2:Number) : void
+      alternativa3d function collectNotifiers(start:Number, end:Number) : void
       {
          var _loc3_:AnimationNotify = this._notifiersList;
          while(_loc3_ != null)
          {
-            if(_loc3_._time > param1)
+            if(_loc3_._time > start)
             {
-               if(_loc3_._time > param2)
+               if(_loc3_._time > end)
                {
                   return;
                }
@@ -69,32 +69,32 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function attach(param1:Object, param2:Boolean = false) : void
+      public function attach(object:Object, includeDescendants:Boolean = false) : void
       {
          this.updateObjects(this._objects,controller,null,controller);
          this._objects = null;
-         this.addObject(param1);
-         if(param2)
+         this.addObject(object);
+         if(includeDescendants)
          {
-            this.addChildren(param1);
+            this.addChildren(object);
          }
       }
       
-      private function addChildren(param1:Object) : void
+      private function addChildren(object:Object) : void
       {
          var _loc4_:Object = null;
          var _loc2_:int = 0;
-         var _loc3_:int = this.getNumChildren(param1);
+         var _loc3_:int = this.getNumChildren(object);
          while(_loc2_ < _loc3_)
          {
-            _loc4_ = this.getChildAt(param1,_loc2_);
+            _loc4_ = this.getChildAt(object,_loc2_);
             this.addObject(_loc4_);
             this.addChildren(_loc4_);
             _loc2_++;
          }
       }
       
-      override alternativa3d function update(param1:Number, param2:Number) : void
+      override alternativa3d function update(interval:Number, weight:Number) : void
       {
          var _loc4_:int = 0;
          var _loc5_:Track = null;
@@ -102,7 +102,7 @@ package alternativa.engine3d.animation
          var _loc3_:Number = this._time;
          if(this.animated)
          {
-            this._time += param1 * speed;
+            this._time += interval * speed;
             if(this.loop)
             {
                if(this._time < 0)
@@ -133,7 +133,7 @@ package alternativa.engine3d.animation
                this.collectNotifiers(_loc3_,this._time);
             }
          }
-         if(param2 > 0)
+         if(weight > 0)
          {
             _loc4_ = 0;
             while(_loc4_ < this._numTracks)
@@ -144,7 +144,7 @@ package alternativa.engine3d.animation
                   _loc6_ = controller.getState(_loc5_.object);
                   if(_loc6_ != null)
                   {
-                     _loc5_.blend(this._time,param2,_loc6_);
+                     _loc5_.blend(this._time,weight,_loc6_);
                   }
                }
                _loc4_++;
@@ -152,25 +152,25 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function addNotify(param1:Number, param2:String = null) : AnimationNotify
+      public function addNotify(time:Number, name:String = null) : AnimationNotify
       {
          var _loc4_:AnimationNotify = null;
-         param1 = param1 <= 0 ? 0 : (param1 >= this.length ? this.length : param1);
-         var _loc3_:AnimationNotify = new AnimationNotify(param2);
-         _loc3_._time = param1;
+         time = time <= 0 ? 0 : (time >= this.length ? this.length : time);
+         var _loc3_:AnimationNotify = new AnimationNotify(name);
+         _loc3_._time = time;
          if(this._notifiersList == null)
          {
             this._notifiersList = _loc3_;
             return _loc3_;
          }
-         if(this._notifiersList._time > param1)
+         if(this._notifiersList._time > time)
          {
             _loc3_.next = this._notifiersList;
             this._notifiersList = _loc3_;
             return _loc3_;
          }
          _loc4_ = this._notifiersList;
-         while(_loc4_.next != null && _loc4_.next._time <= param1)
+         while(_loc4_.next != null && _loc4_.next._time <= time)
          {
             _loc4_ = _loc4_.next;
          }
@@ -208,27 +208,27 @@ package alternativa.engine3d.animation
          }
       }
       
-      private function updateObjects(param1:Array, param2:AnimationController, param3:Array, param4:AnimationController) : void
+      private function updateObjects(oldObjects:Array, oldController:AnimationController, newObjects:Array, newController:AnimationController) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
-         if(param2 != null && param1 != null)
+         if(oldController != null && oldObjects != null)
          {
             _loc5_ = 0;
             _loc6_ = int(this._objects.length);
             while(_loc5_ < _loc6_)
             {
-               param2.removeObject(param1[_loc5_]);
+               oldController.removeObject(oldObjects[_loc5_]);
                _loc5_++;
             }
          }
-         if(param4 != null && param3 != null)
+         if(newController != null && newObjects != null)
          {
             _loc5_ = 0;
-            _loc6_ = int(param3.length);
+            _loc6_ = int(newObjects.length);
             while(_loc5_ < _loc6_)
             {
-               param4.addObject(param3[_loc5_]);
+               newController.addObject(newObjects[_loc5_]);
                _loc5_++;
             }
          }
@@ -239,27 +239,27 @@ package alternativa.engine3d.animation
          return this._objects == null ? null : [].concat(this._objects);
       }
       
-      public function set normalizedTime(param1:Number) : void
+      public function set normalizedTime(value:Number) : void
       {
-         this._time = param1 * this.length;
+         this._time = value * this.length;
       }
       
-      public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : AnimationClip
+      public function slice(start:Number, end:Number = 1.7976931348623157e+308) : AnimationClip
       {
          var _loc3_:AnimationClip = new AnimationClip(this.name);
          _loc3_._objects = this._objects == null ? null : [].concat(this._objects);
          var _loc4_:int = 0;
          while(_loc4_ < this._numTracks)
          {
-            _loc3_.addTrack(this._tracks[_loc4_].slice(param1,param2));
+            _loc3_.addTrack(this._tracks[_loc4_].slice(start,end));
             _loc4_++;
          }
          return _loc3_;
       }
       
-      public function set time(param1:Number) : void
+      public function set time(value:Number) : void
       {
-         this._time = param1;
+         this._time = value;
       }
       
       public function get notifiers() : Vector.<AnimationNotify>
@@ -290,16 +290,16 @@ package alternativa.engine3d.animation
          return _loc1_;
       }
       
-      override alternativa3d function setController(param1:AnimationController) : void
+      override alternativa3d function setController(value:AnimationController) : void
       {
-         this.updateObjects(this._objects,controller,this._objects,param1);
-         this.controller = param1;
+         this.updateObjects(this._objects,controller,this._objects,value);
+         this.controller = value;
       }
       
-      public function set objects(param1:Array) : void
+      public function set objects(value:Array) : void
       {
-         this.updateObjects(this._objects,controller,param1,controller);
-         this._objects = param1 == null ? null : [].concat(param1);
+         this.updateObjects(this._objects,controller,value,controller);
+         this._objects = value == null ? null : [].concat(value);
       }
       
       public function get normalizedTime() : Number
@@ -307,34 +307,34 @@ package alternativa.engine3d.animation
          return this.length == 0 ? 0 : this._time / this.length;
       }
       
-      public function removeNotify(param1:AnimationNotify) : AnimationNotify
+      public function removeNotify(notify:AnimationNotify) : AnimationNotify
       {
          var _loc2_:AnimationNotify = null;
          if(this._notifiersList != null)
          {
-            if(this._notifiersList == param1)
+            if(this._notifiersList == notify)
             {
                this._notifiersList = this._notifiersList.next;
-               return param1;
+               return notify;
             }
             _loc2_ = this._notifiersList;
-            while(_loc2_.next != null && _loc2_.next != param1)
+            while(_loc2_.next != null && _loc2_.next != notify)
             {
                _loc2_ = _loc2_.next;
             }
-            if(_loc2_.next == param1)
+            if(_loc2_.next == notify)
             {
-               _loc2_.next = param1.next;
-               return param1;
+               _loc2_.next = notify.next;
+               return notify;
             }
          }
          throw new Error("Notify not found");
       }
       
-      public function removeTrack(param1:Track) : Track
+      public function removeTrack(track:Track) : Track
       {
          var _loc5_:Track = null;
-         var _loc2_:int = this._tracks.indexOf(param1);
+         var _loc2_:int = this._tracks.indexOf(track);
          if(_loc2_ < 0)
          {
             throw new ArgumentError("Track not found");
@@ -359,21 +359,21 @@ package alternativa.engine3d.animation
             }
             _loc4_++;
          }
-         return param1;
+         return track;
       }
       
-      public function addTrack(param1:Track) : Track
+      public function addTrack(track:Track) : Track
       {
-         if(param1 == null)
+         if(track == null)
          {
             throw new Error("Track can not be null");
          }
-         this._tracks[this._numTracks++] = param1;
-         if(param1.length > this.length)
+         this._tracks[this._numTracks++] = track;
+         if(track.length > this.length)
          {
-            this.length = param1.length;
+            this.length = track.length;
          }
-         return param1;
+         return track;
       }
       
       public function get numTracks() : int
@@ -381,48 +381,48 @@ package alternativa.engine3d.animation
          return this._numTracks;
       }
       
-      private function getNumChildren(param1:Object) : int
+      private function getNumChildren(object:Object) : int
       {
-         if(param1 is Joint)
+         if(object is Joint)
          {
-            return Joint(param1).numJoints;
+            return Joint(object).numJoints;
          }
-         if(param1 is Object3DContainer)
+         if(object is Object3DContainer)
          {
-            return Object3DContainer(param1).numChildren;
+            return Object3DContainer(object).numChildren;
          }
-         if(param1 is Skin)
+         if(object is Skin)
          {
-            return Skin(param1).numJoints;
+            return Skin(object).numJoints;
          }
          return 0;
       }
       
-      public function getTrackAt(param1:int) : Track
+      public function getTrackAt(index:int) : Track
       {
-         return this._tracks[param1];
+         return this._tracks[index];
       }
       
-      private function getChildAt(param1:Object, param2:int) : Object
+      private function getChildAt(object:Object, index:int) : Object
       {
-         if(param1 is Joint)
+         if(object is Joint)
          {
-            return Joint(param1).getJointAt(param2);
+            return Joint(object).getJointAt(index);
          }
-         if(param1 is Object3DContainer)
+         if(object is Object3DContainer)
          {
-            return Object3DContainer(param1).getChildAt(param2);
+            return Object3DContainer(object).getChildAt(index);
          }
-         if(param1 is Skin)
+         if(object is Skin)
          {
-            return Skin(param1).getJointAt(param2);
+            return Skin(object).getJointAt(index);
          }
          return null;
       }
       
-      public function addNotifyAtEnd(param1:Number = 0, param2:String = null) : AnimationNotify
+      public function addNotifyAtEnd(offsetFromEnd:Number = 0, name:String = null) : AnimationNotify
       {
-         return this.addNotify(this.length - param1,param2);
+         return this.addNotify(this.length - offsetFromEnd,name);
       }
    }
 }
