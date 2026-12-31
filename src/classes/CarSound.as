@@ -5,19 +5,19 @@ package classes
    import flash.media.SoundChannel;
    import flash.media.SoundTransform;
    
-   public class §_-NN§
+   public class CarSound
    {
       
       [Embed(source="/_assets/1_classes.CarSound_SNDHorn_classes.CarSound_SNDHorn.mp3")]
-      private static const §_-G0§:Class;
+      private static const SNDHorn:Class;
       
       public static var §_-Bn§:Number = 1;
       
-      private static var §case§:Sound = new §_-G0§();
+      private static var §case§:Sound = new SNDHorn();
       
       private var §_-7F§:SoundChannel;
       
-      public function §_-NN§()
+      public function CarSound()
       {
          super();
       }

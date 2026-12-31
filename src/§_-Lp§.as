@@ -14,7 +14,7 @@ package
    import classes.§_-FN§;
    import classes.§_-I6§;
    import classes.§_-Ky§;
-   import classes.§_-NN§;
+   import classes.CarSound;
    import classes.§_-O-§;
    import flash.display.Sprite;
    import flash.display.Stage3D;
@@ -422,7 +422,7 @@ package
             this.§_-J§.z = this.§_-9Z§;
             this.§_-J§.rotationX = this.§_-DS§;
          }
-         _loc5_.§_-5M§ = new §_-NN§();
+         _loc5_.§_-5M§ = new CarSound();
          _loc5_.§_-MN§();
          return _loc5_;
       }

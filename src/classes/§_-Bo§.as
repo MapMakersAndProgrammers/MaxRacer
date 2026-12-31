@@ -68,7 +68,7 @@ package classes
       
       public var §_-Ju§:Boolean;
       
-      public var §_-5M§:§_-NN§;
+      public var §_-5M§:CarSound;
       
       private var matrix3:Matrix3 = new Matrix3();
       
