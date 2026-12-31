@@ -97,7 +97,7 @@ package alternativa.engine3d.animation
             _loc2_ = this.§_-Do§[_loc7_.name];
             if(_loc2_ != null)
             {
-               _loc2_.§_-NQ§(_loc7_);
+               _loc2_.apply(_loc7_);
             }
             _loc3_++;
          }

@@ -158,7 +158,7 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function §_-NQ§(param1:Object3D) : void
+      public function apply(param1:Object3D) : void
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;

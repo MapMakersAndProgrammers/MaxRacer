@@ -267,7 +267,7 @@ package alternativa.physics
          while(_loc3_ < this.constraintsNum)
          {
             _loc8_ = this.constraints[_loc3_];
-            _loc8_.§_-6p§(param1);
+            _loc8_.preProcess(param1);
             _loc3_++;
          }
       }
@@ -293,7 +293,7 @@ package alternativa.physics
             while(_loc4_ < this.constraintsNum)
             {
                _loc8_ = this.constraints[_loc4_];
-               _loc8_.§_-NQ§(param1);
+               _loc8_.apply(param1);
                _loc4_++;
             }
             _loc6_++;
