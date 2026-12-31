@@ -3,7 +3,7 @@ package
    import alternativa.physics.collision.primitives.CollisionRect;
    import §_-64§.§_-Ad§;
    import alternativa.math.Vector3;
-   import §_-D4§.§_-4e§;
+   import alternativa.engine3d.controllers.SimpleObjectController;
    import alternativa.physics.collision.types.BoundBox;
    import alternativa.engine3d.core.Object3DContainer;
    import alternativa.engine3d.core.Camera3D;
@@ -58,7 +58,7 @@ package
       
       private var collisionDetector:§_-DK§;
       
-      private var §_-9j§:§_-4e§;
+      private var §_-9j§:SimpleObjectController;
       
       private var §_-43§:§_-60§;
       
@@ -193,7 +193,7 @@ package
          this.scene.addChild(this.§_-1I§);
          this.§_-Gk§ = new Camera3D(1,1000000);
          this.§_-Gk§.matrix = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
-         this.§_-9j§ = new §_-4e§(stage,this.§_-Gk§,60,3);
+         this.§_-9j§ = new SimpleObjectController(stage,this.§_-Gk§,60,3);
          this.§_-9j§.§_-Ci§(37);
          this.§_-9j§.§_-Ci§(38);
          this.§_-9j§.§_-Ci§(39);

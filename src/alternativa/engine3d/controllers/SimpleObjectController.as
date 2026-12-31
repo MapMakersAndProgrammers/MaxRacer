@@ -1,4 +1,4 @@
-package §_-D4§
+package alternativa.engine3d.controllers
 {
    import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.core.Camera3D;
@@ -11,7 +11,7 @@ package §_-D4§
    import flash.ui.Keyboard;
    import flash.utils.getTimer;
    
-   public class §_-4e§
+   public class SimpleObjectController
    {
       
       public static const ACTION_FORWARD:String = "ACTION_FORWARD";
@@ -86,7 +86,7 @@ package §_-D4§
       
       private var §_-Gp§:Boolean;
       
-      public function §_-4e§(param1:InteractiveObject, param2:Object3D, param3:Number, param4:Number = 3, param5:Number = 1)
+      public function SimpleObjectController(param1:InteractiveObject, param2:Object3D, param3:Number, param4:Number = 3, param5:Number = 1)
       {
          super();
          this.§_-Gd§ = param1;
