@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import §_-9S§.§_-Ip§;
    import alternativa.engine3d.alternativa3d;
@@ -13,7 +13,7 @@ package §_-U§
    
    use namespace alternativa3d;
    
-   public class §_-90§
+   public class Geometry
    {
       
       alternativa3d var faceIdCounter:uint = 0;
@@ -44,15 +44,15 @@ package §_-U§
       
       alternativa3d var additionalUVChannels:VertexBuffer3D;
       
-      public function §_-90§()
+      public function Geometry()
       {
          super();
       }
       
-      public static function §_-Ol§(param1:§_-90§, param2:Context3D) : §_-90§
+      public static function §_-Ol§(param1:Geometry, param2:Context3D) : Geometry
       {
-         var _loc3_:§_-6j§ = null;
-         var _loc4_:§_-6j§ = null;
+         var _loc3_:Face = null;
+         var _loc4_:Face = null;
          var _loc5_:Vector.<Number> = null;
          var _loc6_:int = 0;
          var _loc7_:Vector.<Number> = null;
@@ -60,14 +60,14 @@ package §_-U§
          var _loc9_:int = 0;
          var _loc10_:Vector.<uint> = null;
          var _loc11_:int = 0;
-         var _loc12_:§_-90§ = null;
-         var _loc13_:§_-1§ = null;
-         var _loc14_:§_-1§ = null;
-         var _loc15_:§_-1§ = null;
-         var _loc16_:§_-1§ = null;
-         var _loc17_:§_-3o§ = null;
-         var _loc18_:§_-6j§ = null;
-         var _loc19_:§_-3o§ = null;
+         var _loc12_:Geometry = null;
+         var _loc13_:Vertex = null;
+         var _loc14_:Vertex = null;
+         var _loc15_:Vertex = null;
+         var _loc16_:Vertex = null;
+         var _loc17_:Wrapper = null;
+         var _loc18_:Face = null;
+         var _loc19_:Wrapper = null;
          param1 = param1.clone();
          param1.§_-DI§(0.01,1000);
          for each(_loc3_ in param1._faces)
@@ -295,7 +295,7 @@ package §_-U§
                _loc13_ = _loc14_;
             }
          }
-         _loc12_ = new §_-90§();
+         _loc12_ = new Geometry();
          _loc12_.vertexBuffer = param2.createVertexBuffer(_loc9_,4);
          _loc12_.vertexBuffer.uploadFromVector(_loc5_,0,_loc9_);
          _loc12_.additionalUVChannels = param2.createVertexBuffer(_loc9_,6);
@@ -308,11 +308,11 @@ package §_-U§
       
       public function §_-3m§(param1:uint, param2:Vector.<Point>) : void
       {
-         var _loc3_:Vector.<§_-1§> = null;
+         var _loc3_:Vector.<Vertex> = null;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
          var _loc6_:int = 0;
-         var _loc7_:§_-1§ = null;
+         var _loc7_:Vertex = null;
          var _loc8_:Point = null;
          if(param1 == 0)
          {
@@ -353,7 +353,7 @@ package §_-U§
          }
       }
       
-      public function §_-G5§(param1:§_-6j§) : §_-6j§
+      public function §_-G5§(param1:Face) : Face
       {
          if(param1 == null)
          {
@@ -369,13 +369,13 @@ package §_-U§
          return param1;
       }
       
-      public function get §_-3w§() : Vector.<§_-1§>
+      public function get §_-3w§() : Vector.<Vertex>
       {
          var _loc5_:* = undefined;
          var _loc8_:* = 0;
          var _loc1_:Vector.<int> = new Vector.<int>();
          var _loc2_:int = 0;
-         var _loc3_:Vector.<§_-1§> = new Vector.<§_-1§>();
+         var _loc3_:Vector.<Vertex> = new Vector.<Vertex>();
          var _loc4_:int = 0;
          for(_loc5_ in this._vertices)
          {
@@ -394,7 +394,7 @@ package §_-U§
          {
             this.sort(_loc1_,_loc2_);
          }
-         var _loc6_:Vector.<§_-1§> = new Vector.<§_-1§>();
+         var _loc6_:Vector.<Vertex> = new Vector.<Vertex>();
          var _loc7_:int = 0;
          _loc8_ = int(_loc2_ - 1);
          while(_loc8_ >= 0)
@@ -419,16 +419,16 @@ package §_-U§
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         return this._faces[param1] is §_-6j§;
+         return this._faces[param1] is Face;
       }
       
       public function §_-DB§(param1:uint) : Vector.<Point>
       {
-         var _loc2_:Vector.<§_-1§> = null;
+         var _loc2_:Vector.<Vertex> = null;
          var _loc3_:int = 0;
          var _loc4_:Vector.<Point> = null;
          var _loc5_:int = 0;
-         var _loc6_:§_-1§ = null;
+         var _loc6_:Vertex = null;
          if(param1 == 0)
          {
             _loc2_ = this.§_-3w§;
@@ -446,26 +446,26 @@ package §_-U§
          return this.§_-5R§ != null ? this.§_-5R§[int(param1 - 1)] : null;
       }
       
-      public function §_-D0§(param1:Object) : §_-1§
+      public function §_-D0§(param1:Object) : Vertex
       {
          if(param1 == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._vertices[param1] is §_-1§))
+         if(!(this._vertices[param1] is Vertex))
          {
             throw new ArgumentError("Vertex not found.");
          }
          return this._vertices[param1];
       }
       
-      public function §_-KW§(param1:§_-1§, param2:§_-1§, param3:§_-1§, param4:§_-1§, param5:§_-Ip§ = null, param6:Object = null) : §_-6j§
+      public function §_-KW§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:§_-Ip§ = null, param6:Object = null) : Face
       {
          if(param6 != null)
          {
             if(this._faces[param6])
             {
-               if(this._faces[param6] is §_-6j§)
+               if(this._faces[param6] is Face)
                {
                   throw new ArgumentError("Identifier " + param6 + " already exists.");
                }
@@ -512,15 +512,15 @@ package §_-U§
          {
             throw new ArgumentError("Vertex not found.");
          }
-         var _loc7_:§_-6j§ = new §_-6j§();
+         var _loc7_:Face = new Face();
          _loc7_.geometry = this;
-         _loc7_.§_-NT§ = new §_-3o§();
+         _loc7_.§_-NT§ = new Wrapper();
          _loc7_.§_-NT§.§_-CC§ = param1;
-         _loc7_.§_-NT§.next = new §_-3o§();
+         _loc7_.§_-NT§.next = new Wrapper();
          _loc7_.§_-NT§.next.§_-CC§ = param2;
-         _loc7_.§_-NT§.next.next = new §_-3o§();
+         _loc7_.§_-NT§.next.next = new Wrapper();
          _loc7_.§_-NT§.next.next.§_-CC§ = param3;
-         _loc7_.§_-NT§.next.next.next = new §_-3o§();
+         _loc7_.§_-NT§.next.next.next = new Wrapper();
          _loc7_.§_-NT§.next.next.next.§_-CC§ = param4;
          this._faces[param6] = _loc7_;
          this.reset();
@@ -543,20 +543,20 @@ package §_-U§
          var _loc5_:int = 0;
          var _loc6_:int = 0;
          var _loc7_:* = undefined;
-         var _loc8_:§_-6j§ = null;
-         var _loc9_:§_-6j§ = null;
-         var _loc10_:§_-3o§ = null;
-         var _loc11_:§_-3o§ = null;
-         var _loc12_:§_-3o§ = null;
-         var _loc13_:§_-3o§ = null;
-         var _loc14_:§_-3o§ = null;
-         var _loc15_:§_-3o§ = null;
-         var _loc16_:§_-3o§ = null;
-         var _loc17_:§_-3o§ = null;
-         var _loc18_:§_-1§ = null;
-         var _loc19_:§_-1§ = null;
-         var _loc20_:§_-1§ = null;
-         var _loc21_:§_-1§ = null;
+         var _loc8_:Face = null;
+         var _loc9_:Face = null;
+         var _loc10_:Wrapper = null;
+         var _loc11_:Wrapper = null;
+         var _loc12_:Wrapper = null;
+         var _loc13_:Wrapper = null;
+         var _loc14_:Wrapper = null;
+         var _loc15_:Wrapper = null;
+         var _loc16_:Wrapper = null;
+         var _loc17_:Wrapper = null;
+         var _loc18_:Vertex = null;
+         var _loc19_:Vertex = null;
+         var _loc20_:Vertex = null;
+         var _loc21_:Vertex = null;
          var _loc22_:Number = NaN;
          var _loc23_:Number = NaN;
          var _loc24_:Number = NaN;
@@ -575,7 +575,7 @@ package §_-U§
          var _loc37_:Number = NaN;
          var _loc38_:Dictionary = null;
          var _loc39_:Dictionary = null;
-         var _loc40_:Vector.<§_-6j§> = null;
+         var _loc40_:Vector.<Face> = null;
          var _loc41_:Dictionary = null;
          var _loc42_:Dictionary = null;
          var _loc43_:int = 0;
@@ -599,7 +599,7 @@ package §_-U§
          var _loc61_:Number = NaN;
          var _loc62_:Number = NaN;
          var _loc63_:Boolean = false;
-         var _loc64_:§_-6j§ = null;
+         var _loc64_:Face = null;
          for each(_loc9_ in this._faces)
          {
             _loc9_.geometry = null;
@@ -657,7 +657,7 @@ package §_-U§
          }
          this._faces = new Dictionary();
          this.faceIdCounter = 0;
-         _loc40_ = new Vector.<§_-6j§>();
+         _loc40_ = new Vector.<Face>();
          _loc41_ = new Dictionary();
          _loc42_ = new Dictionary();
          while(true)
@@ -933,7 +933,7 @@ package §_-U§
                                     if(_loc22_ * _loc27_ + _loc23_ * _loc28_ + _loc24_ * _loc29_ >= param3)
                                     {
                                        _loc63_ = true;
-                                       _loc64_ = new §_-6j§();
+                                       _loc64_ = new Face();
                                        _loc64_.§_-Kv§ = _loc9_.§_-Kv§;
                                        _loc64_.§_-Gn§ = _loc9_.§_-Gn§;
                                        _loc64_.§_-Go§ = _loc9_.§_-Go§;
@@ -941,7 +941,7 @@ package §_-U§
                                        _loc16_ = null;
                                        while(_loc14_ != _loc12_)
                                        {
-                                          _loc17_ = new §_-3o§();
+                                          _loc17_ = new Wrapper();
                                           _loc17_.§_-CC§ = _loc14_.§_-CC§;
                                           if(_loc16_ != null)
                                           {
@@ -956,7 +956,7 @@ package §_-U§
                                        }
                                        while(_loc15_ != _loc13_)
                                        {
-                                          _loc17_ = new §_-3o§();
+                                          _loc17_ = new Wrapper();
                                           _loc17_.§_-CC§ = _loc15_.§_-CC§;
                                           if(_loc16_ != null)
                                           {
@@ -1008,13 +1008,13 @@ package §_-U§
          this.reset();
       }
       
-      public function §_-1a§(param1:Number, param2:Number, param3:Number, param4:Number = 0, param5:Number = 0, param6:Object = null) : §_-1§
+      public function §_-1a§(param1:Number, param2:Number, param3:Number, param4:Number = 0, param5:Number = 0, param6:Object = null) : Vertex
       {
          if(param6 != null)
          {
             if(this._vertices[param6])
             {
-               if(this._vertices[param6] is §_-1§)
+               if(this._vertices[param6] is Vertex)
                {
                   throw new ArgumentError("Identifier " + param6 + " already exists.");
                }
@@ -1029,7 +1029,7 @@ package §_-U§
             }
             param6 = this.vertexIdCounter;
          }
-         var _loc7_:§_-1§ = new §_-1§();
+         var _loc7_:Vertex = new Vertex();
          _loc7_.geometry = this;
          _loc7_.§_-JQ§ = param1;
          _loc7_.§with§ = param2;
@@ -1041,7 +1041,7 @@ package §_-U§
          return _loc7_;
       }
       
-      public function §_-Bw§(param1:§_-6j§) : Boolean
+      public function §_-Bw§(param1:Face) : Boolean
       {
          if(param1 == null)
          {
@@ -1050,15 +1050,15 @@ package §_-U§
          return param1.geometry == this;
       }
       
-      public function §_-3H§(param1:Vector.<§_-1§>, param2:§_-Ip§ = null, param3:Object = null) : §_-6j§
+      public function §_-3H§(param1:Vector.<Vertex>, param2:§_-Ip§ = null, param3:Object = null) : Face
       {
-         var _loc8_:§_-3o§ = null;
-         var _loc9_:§_-1§ = null;
+         var _loc8_:Wrapper = null;
+         var _loc9_:Vertex = null;
          if(param3 != null)
          {
             if(this._faces[param3])
             {
-               if(this._faces[param3] is §_-6j§)
+               if(this._faces[param3] is Face)
                {
                   throw new ArgumentError("Identifier " + param3 + " already exists.");
                }
@@ -1082,12 +1082,12 @@ package §_-U§
          {
             throw new ArgumentError(_loc4_ + " vertices not enough.");
          }
-         var _loc5_:§_-6j§ = new §_-6j§();
-         var _loc6_:§_-3o§ = null;
+         var _loc5_:Face = new Face();
+         var _loc6_:Wrapper = null;
          var _loc7_:int = 0;
          while(_loc7_ < _loc4_)
          {
-            _loc8_ = new §_-3o§();
+            _loc8_ = new Wrapper();
             _loc9_ = param1[_loc7_];
             if(_loc9_ == null)
             {
@@ -1117,7 +1117,7 @@ package §_-U§
       
       alternativa3d function §_-C3§(param1:Boolean, param2:Boolean) : §_-Ln§
       {
-         var _loc3_:Vector.<§_-1§> = this.§_-3w§;
+         var _loc3_:Vector.<Vertex> = this.§_-3w§;
          var _loc4_:int = int(_loc3_.length);
          var _loc5_:§_-Ln§ = new §_-Ln§();
          _loc5_.§_-2j§ = _loc4_;
@@ -1143,20 +1143,20 @@ package §_-U§
          return _loc1_;
       }
       
-      public function §_-14§(param1:Object) : §_-1§
+      public function §_-14§(param1:Object) : Vertex
       {
          var _loc3_:* = undefined;
-         var _loc4_:§_-6j§ = null;
-         var _loc5_:§_-3o§ = null;
+         var _loc4_:Face = null;
+         var _loc5_:Wrapper = null;
          if(param1 == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._vertices[param1] is §_-1§))
+         if(!(this._vertices[param1] is Vertex))
          {
             throw new ArgumentError("Vertex not found.");
          }
-         var _loc2_:§_-1§ = this._vertices[param1];
+         var _loc2_:Vertex = this._vertices[param1];
          _loc2_.geometry = null;
          delete this._vertices[param1];
          for(_loc3_ in this._faces)
@@ -1180,11 +1180,11 @@ package §_-U§
       
       private function §_-HV§() : Dictionary
       {
-         var _loc2_:§_-6j§ = null;
-         var _loc3_:§_-3o§ = null;
-         var _loc4_:§_-1§ = null;
-         var _loc5_:§_-1§ = null;
-         var _loc6_:§_-1§ = null;
+         var _loc2_:Face = null;
+         var _loc3_:Wrapper = null;
+         var _loc4_:Vertex = null;
+         var _loc5_:Vertex = null;
+         var _loc6_:Vertex = null;
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
@@ -1209,8 +1209,8 @@ package §_-U§
          var _loc28_:Number = NaN;
          var _loc29_:Number = NaN;
          var _loc30_:Vector3D = null;
-         var _loc31_:§_-3o§ = null;
-         var _loc32_:§_-1§ = null;
+         var _loc31_:Wrapper = null;
+         var _loc32_:Vertex = null;
          var _loc33_:Vector.<Number> = null;
          var _loc1_:Dictionary = new Dictionary();
          for each(_loc2_ in this.§_-AC§)
@@ -1292,24 +1292,24 @@ package §_-U§
          return _loc1_;
       }
       
-      private function §_-Or§(param1:Vector.<§_-1§>, param2:§_-Ln§) : void
+      private function §_-Or§(param1:Vector.<Vertex>, param2:§_-Ln§) : void
       {
          var _loc8_:uint = 0;
          var _loc9_:int = 0;
          var _loc10_:int = 0;
-         var _loc11_:§_-1§ = null;
+         var _loc11_:Vertex = null;
          var _loc14_:* = 0;
          var _loc15_:uint = 0;
          var _loc16_:Number = NaN;
          var _loc17_:Number = NaN;
          var _loc18_:uint = 0;
-         var _loc19_:§_-6j§ = null;
-         var _loc20_:§_-3o§ = null;
-         var _loc21_:§_-3o§ = null;
-         var _loc22_:§_-3o§ = null;
+         var _loc19_:Face = null;
+         var _loc20_:Wrapper = null;
+         var _loc21_:Wrapper = null;
+         var _loc22_:Wrapper = null;
          this.numTriangles = 0;
          var _loc3_:int = int(param1.length);
-         var _loc4_:Vector.<§_-6j§> = this.§_-9s§;
+         var _loc4_:Vector.<Face> = this.§_-9s§;
          var _loc5_:int = int(_loc4_.length);
          if(_loc5_ <= 0)
          {
@@ -1510,26 +1510,26 @@ package §_-U§
          }
       }
       
-      public function §_-9i§(param1:Object) : §_-6j§
+      public function §_-9i§(param1:Object) : Face
       {
          if(param1 == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._faces[param1] is §_-6j§))
+         if(!(this._faces[param1] is Face))
          {
             throw new ArgumentError("Face not found.");
          }
          return this._faces[param1];
       }
       
-      public function §_-b§(param1:§_-1§, param2:§_-1§, param3:§_-1§, param4:§_-Ip§ = null, param5:Object = null) : §_-6j§
+      public function §_-b§(param1:Vertex, param2:Vertex, param3:Vertex, param4:§_-Ip§ = null, param5:Object = null) : Face
       {
          if(param5 != null)
          {
             if(this._faces[param5])
             {
-               if(this._faces[param5] is §_-6j§)
+               if(this._faces[param5] is Face)
                {
                   throw new ArgumentError("Identifier " + param5 + " already exists.");
                }
@@ -1568,24 +1568,24 @@ package §_-U§
          {
             throw new ArgumentError("Vertex not found.");
          }
-         var _loc6_:§_-6j§ = new §_-6j§();
+         var _loc6_:Face = new Face();
          _loc6_.geometry = this;
-         _loc6_.§_-NT§ = new §_-3o§();
+         _loc6_.§_-NT§ = new Wrapper();
          _loc6_.§_-NT§.§_-CC§ = param1;
-         _loc6_.§_-NT§.next = new §_-3o§();
+         _loc6_.§_-NT§.next = new Wrapper();
          _loc6_.§_-NT§.next.§_-CC§ = param2;
-         _loc6_.§_-NT§.next.next = new §_-3o§();
+         _loc6_.§_-NT§.next.next = new Wrapper();
          _loc6_.§_-NT§.next.next.§_-CC§ = param3;
          this._faces[param5] = _loc6_;
          this.reset();
          return _loc6_;
       }
       
-      public function §_-1B§(param1:§_-1§) : §_-1§
+      public function §_-1B§(param1:Vertex) : Vertex
       {
          var _loc2_:* = undefined;
-         var _loc3_:§_-6j§ = null;
-         var _loc4_:§_-3o§ = null;
+         var _loc3_:Face = null;
+         var _loc4_:Wrapper = null;
          if(param1 == null)
          {
             throw new TypeError("Parameter vertex must be non-null.");
@@ -1638,7 +1638,7 @@ package §_-U§
          }
       }
       
-      public function §_-Cq§(param1:§_-6j§) : Object
+      public function §_-Cq§(param1:Face) : Object
       {
          var _loc2_:* = undefined;
          if(param1 == null)
@@ -1673,14 +1673,14 @@ package §_-U§
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         return this._vertices[param1] is §_-1§;
+         return this._vertices[param1] is Vertex;
       }
       
       public function calculateTBNs(param1:Boolean = false, param2:Boolean = true) : void
       {
-         var _loc3_:§_-1§ = null;
+         var _loc3_:Vertex = null;
          var _loc5_:* = undefined;
-         var _loc6_:Vector.<§_-1§> = null;
+         var _loc6_:Vector.<Vertex> = null;
          var _loc7_:int = 0;
          var _loc8_:Vector.<Number> = null;
          var _loc9_:Number = NaN;
@@ -1705,7 +1705,7 @@ package §_-U§
          var _loc28_:int = 0;
          if(param1)
          {
-            _loc6_ = new Vector.<§_-1§>();
+            _loc6_ = new Vector.<Vertex>();
             _loc7_ = 0;
             for each(_loc3_ in this._vertices)
             {
@@ -1776,7 +1776,7 @@ package §_-U§
          this.§_-AR§ = true;
       }
       
-      public function §_-B7§(param1:§_-1§) : Object
+      public function §_-B7§(param1:Vertex) : Object
       {
          var _loc2_:* = undefined;
          if(param1 == null)
@@ -1870,17 +1870,17 @@ package §_-U§
          }
       }
       
-      public function clone() : §_-90§
+      public function clone() : Geometry
       {
          var _loc2_:* = undefined;
-         var _loc3_:§_-1§ = null;
-         var _loc4_:§_-1§ = null;
-         var _loc5_:§_-6j§ = null;
-         var _loc6_:§_-6j§ = null;
-         var _loc7_:§_-3o§ = null;
-         var _loc8_:§_-3o§ = null;
-         var _loc9_:§_-3o§ = null;
-         var _loc1_:§_-90§ = new §_-90§();
+         var _loc3_:Vertex = null;
+         var _loc4_:Vertex = null;
+         var _loc5_:Face = null;
+         var _loc6_:Face = null;
+         var _loc7_:Wrapper = null;
+         var _loc8_:Wrapper = null;
+         var _loc9_:Wrapper = null;
+         var _loc1_:Geometry = new Geometry();
          _loc1_.vertexIdCounter = this.vertexIdCounter;
          _loc1_.faceIdCounter = this.faceIdCounter;
          for(_loc2_ in this._vertices)
@@ -1894,12 +1894,12 @@ package §_-U§
          for(_loc2_ in this._faces)
          {
             _loc5_ = this._faces[_loc2_];
-            _loc6_ = new §_-6j§();
+            _loc6_ = new Face();
             _loc7_ = null;
             _loc8_ = _loc5_.§_-NT§;
             while(_loc8_ != null)
             {
-               _loc9_ = new §_-3o§();
+               _loc9_ = new Wrapper();
                _loc9_.§_-CC§ = _loc8_.§_-CC§.value;
                if(_loc7_ != null)
                {
@@ -1926,7 +1926,7 @@ package §_-U§
          return _loc1_;
       }
       
-      public function §_-GJ§(param1:§_-1§) : Boolean
+      public function §_-GJ§(param1:Vertex) : Boolean
       {
          if(param1 == null)
          {
@@ -1937,11 +1937,11 @@ package §_-U§
       
       public function §_-DI§(param1:Number = 0, param2:Number = 0) : void
       {
-         var _loc3_:§_-1§ = null;
-         var _loc6_:§_-6j§ = null;
+         var _loc3_:Vertex = null;
+         var _loc6_:Face = null;
          var _loc7_:int = 0;
-         var _loc8_:§_-3o§ = null;
-         var _loc4_:Vector.<§_-1§> = new Vector.<§_-1§>();
+         var _loc8_:Wrapper = null;
+         var _loc4_:Vector.<Vertex> = new Vector.<Vertex>();
          var _loc5_:int = 0;
          for each(_loc3_ in this._vertices)
          {
@@ -1978,13 +1978,13 @@ package §_-U§
          this.reset();
       }
       
-      public function get §_-9s§() : Vector.<§_-6j§>
+      public function get §_-9s§() : Vector.<Face>
       {
          var _loc5_:* = undefined;
          var _loc8_:* = 0;
          var _loc1_:Vector.<int> = new Vector.<int>();
          var _loc2_:int = 0;
-         var _loc3_:Vector.<§_-6j§> = new Vector.<§_-6j§>();
+         var _loc3_:Vector.<Face> = new Vector.<Face>();
          var _loc4_:int = 0;
          for(_loc5_ in this._faces)
          {
@@ -2003,7 +2003,7 @@ package §_-U§
          {
             this.sort(_loc1_,_loc2_);
          }
-         var _loc6_:Vector.<§_-6j§> = new Vector.<§_-6j§>();
+         var _loc6_:Vector.<Face> = new Vector.<Face>();
          var _loc7_:int = 0;
          _loc8_ = int(_loc2_ - 1);
          while(_loc8_ >= 0)
@@ -2022,15 +2022,15 @@ package §_-U§
          return _loc6_;
       }
       
-      public function §_-3K§(param1:Array, param2:§_-Ip§ = null, param3:Object = null) : §_-6j§
+      public function §_-3K§(param1:Array, param2:§_-Ip§ = null, param3:Object = null) : Face
       {
-         var _loc8_:§_-3o§ = null;
+         var _loc8_:Wrapper = null;
          var _loc9_:Object = null;
          if(param3 != null)
          {
             if(this._faces[param3])
             {
-               if(this._faces[param3] is §_-6j§)
+               if(this._faces[param3] is Face)
                {
                   throw new ArgumentError("Identifier " + param3 + " already exists.");
                }
@@ -2054,12 +2054,12 @@ package §_-U§
          {
             throw new ArgumentError(_loc4_ + " vertices not enough.");
          }
-         var _loc5_:§_-6j§ = new §_-6j§();
-         var _loc6_:§_-3o§ = null;
+         var _loc5_:Face = new Face();
+         var _loc6_:Wrapper = null;
          var _loc7_:int = 0;
          while(_loc7_ < _loc4_)
          {
-            _loc8_ = new §_-3o§();
+            _loc8_ = new Wrapper();
             _loc9_ = param1[_loc7_];
             if(_loc9_ == null)
             {
@@ -2091,13 +2091,13 @@ package §_-U§
       {
          var _loc2_:int = 0;
          var _loc3_:int = 0;
-         var _loc4_:§_-1§ = null;
+         var _loc4_:Vertex = null;
          var _loc7_:Vector.<Number> = null;
          if(param1 == null)
          {
             throw new TypeError("Parameter matrix must be non-null.");
          }
-         var _loc5_:Vector.<§_-1§> = new Vector.<§_-1§>();
+         var _loc5_:Vector.<Vertex> = new Vector.<Vertex>();
          var _loc6_:int = 0;
          for each(_loc4_ in this._vertices)
          {
@@ -2135,17 +2135,17 @@ package §_-U§
          this.reset();
       }
       
-      public function §_-KJ§(param1:Object) : §_-6j§
+      public function §_-KJ§(param1:Object) : Face
       {
          if(param1 == null)
          {
             throw new TypeError("Parameter id must be non-null.");
          }
-         if(!(this._faces[param1] is §_-6j§))
+         if(!(this._faces[param1] is Face))
          {
             throw new ArgumentError("Face not found.");
          }
-         var _loc2_:§_-6j§ = this._faces[param1];
+         var _loc2_:Face = this._faces[param1];
          _loc2_.geometry = null;
          delete this._faces[param1];
          this.reset();
@@ -2157,12 +2157,12 @@ package §_-U§
          var _loc5_:int = 0;
          var _loc6_:int = 0;
          var _loc7_:int = 0;
-         var _loc11_:§_-6j§ = null;
-         var _loc12_:§_-3o§ = null;
+         var _loc11_:Face = null;
+         var _loc12_:Wrapper = null;
          var _loc13_:int = 0;
          var _loc14_:int = 0;
-         var _loc15_:§_-1§ = null;
-         var _loc16_:§_-3o§ = null;
+         var _loc15_:Vertex = null;
+         var _loc16_:Wrapper = null;
          if(param1 == null)
          {
             throw new TypeError("Parameter vertices must be non-null.");
@@ -2209,13 +2209,13 @@ package §_-U§
             }
             _loc5_++;
          }
-         var _loc10_:Vector.<§_-1§> = new Vector.<§_-1§>(_loc8_);
+         var _loc10_:Vector.<Vertex> = new Vector.<Vertex>(_loc8_);
          _loc5_ = 0;
          _loc6_ = 0;
          _loc7_ = 0;
          while(_loc5_ < _loc8_)
          {
-            _loc15_ = new §_-1§();
+            _loc15_ = new Vertex();
             _loc15_.§_-JQ§ = param1[_loc6_];
             _loc6_++;
             _loc15_.§with§ = param1[_loc6_];
@@ -2246,7 +2246,7 @@ package §_-U§
             {
                _loc7_ = param4 ? int(param3[_loc5_] + ++_loc5_) : int(_loc5_ + 3);
                _loc12_ = null;
-               _loc11_ = new §_-6j§();
+               _loc11_ = new Face();
                _loc11_.geometry = this;
                while(this._faces[this.faceIdCounter])
                {
@@ -2254,7 +2254,7 @@ package §_-U§
                }
                this._faces[this.faceIdCounter] = _loc11_;
             }
-            _loc16_ = new §_-3o§();
+            _loc16_ = new Wrapper();
             _loc16_.§_-CC§ = _loc10_[param3[_loc5_]];
             if(_loc12_ != null)
             {
@@ -2270,18 +2270,18 @@ package §_-U§
          this.reset();
       }
       
-      alternativa3d function group(param1:Vector.<§_-1§>, param2:int, param3:int, param4:int, param5:Number, param6:Number, param7:Vector.<int>) : void
+      alternativa3d function group(param1:Vector.<Vertex>, param2:int, param3:int, param4:int, param5:Number, param6:Number, param7:Vector.<int>) : void
       {
          var _loc8_:int = 0;
          var _loc9_:* = 0;
-         var _loc10_:§_-1§ = null;
+         var _loc10_:Vertex = null;
          var _loc11_:Number = NaN;
          var _loc13_:int = 0;
          var _loc14_:int = 0;
          var _loc15_:Number = NaN;
-         var _loc16_:§_-1§ = null;
-         var _loc17_:§_-1§ = null;
-         var _loc18_:§_-1§ = null;
+         var _loc16_:Vertex = null;
+         var _loc17_:Vertex = null;
+         var _loc18_:Vertex = null;
          switch(param4)
          {
             case 0:

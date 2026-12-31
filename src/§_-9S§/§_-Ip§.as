@@ -4,7 +4,7 @@ package §_-9S§
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.objects.Joint;
-   import §_-U§.§_-8l§;
+   import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.Context3DBlendFactor;
@@ -46,11 +46,11 @@ package §_-9S§
          return false;
       }
       
-      alternativa3d function drawSkin(param1:Skin, param2:§_-8l§, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      alternativa3d function drawSkin(param1:Skin, param2:Camera3D, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
       {
       }
       
-      alternativa3d function §_-Le§(param1:Mesh, param2:§_-8l§, param3:§_-9F§) : void
+      alternativa3d function §_-Le§(param1:Mesh, param2:Camera3D, param3:§_-9F§) : void
       {
          var _loc4_:Context3D = param2.view.§_-OJ§;
          var _loc5_:String = "Smesh" + (§_-9F§.§_-K9§ ? "M" : "m");
@@ -159,7 +159,7 @@ package §_-9S§
          return _loc5_ + ("mov " + param2 + ", " + param4 + " \n");
       }
       
-      alternativa3d function §_-B5§(param1:Mesh, param2:§_-8l§) : void
+      alternativa3d function §_-B5§(param1:Mesh, param2:Camera3D) : void
       {
          var _loc3_:Context3D = param2.view.§_-OJ§;
          if(§_-2Y§ == null)
@@ -177,7 +177,7 @@ package §_-9S§
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
       }
       
-      alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
+      alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
       }
       

@@ -1,10 +1,10 @@
 package classes
 {
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-6j§;
-   import §_-U§.§_-90§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Face;
+   import alternativa.engine3d.core.Geometry;
+   import alternativa.engine3d.core.View;
    import alternativa.engine3d.alternativa3d;
    import flash.display.BitmapData;
    import flash.display3D.Context3DTextureFormat;
@@ -38,7 +38,7 @@ package classes
          super();
       }
       
-      public static function §_-38§(param1:§_-W§, param2:BitmapData, param3:BitmapData, param4:BitmapData, param5:BitmapData, param6:BitmapData, param7:BitmapData, param8:Boolean = false) : CubeTexture
+      public static function §_-38§(param1:View, param2:BitmapData, param3:BitmapData, param4:BitmapData, param5:BitmapData, param6:BitmapData, param7:BitmapData, param8:Boolean = false) : CubeTexture
       {
          var _loc9_:CubeTexture = param1.§_-OJ§.createCubeTexture(param2.width,Context3DTextureFormat.BGRA,false);
          §_-Oh§.preserveAlpha = !param2.transparent;
@@ -217,7 +217,7 @@ package classes
       
       public static function §_-Aj§(param1:Mesh) : void
       {
-         var _loc5_:§_-1§ = null;
+         var _loc5_:Vertex = null;
          var _loc2_:Number = (param1.boundMaxX + param1.boundMinX) / 2;
          var _loc3_:Number = (param1.boundMaxY + param1.boundMinY) / 2;
          var _loc4_:Number = (param1.boundMaxZ + param1.boundMinZ) / 2;
@@ -238,20 +238,20 @@ package classes
          }
       }
       
-      public static function §_-LN§(param1:§_-90§, param2:Boolean = false) : void
+      public static function §_-LN§(param1:Geometry, param2:Boolean = false) : void
       {
-         var _loc3_:§_-1§ = null;
-         var _loc4_:§_-6j§ = null;
+         var _loc3_:Vertex = null;
+         var _loc4_:Face = null;
          var _loc5_:Vector3D = null;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
-         var _loc10_:Vector.<§_-1§> = null;
+         var _loc10_:Vector.<Vertex> = null;
          var _loc11_:int = 0;
          if(param2)
          {
-            _loc10_ = new Vector.<§_-1§>();
+            _loc10_ = new Vector.<Vertex>();
             _loc11_ = 0;
             for each(_loc3_ in param1._vertices)
             {
@@ -341,7 +341,7 @@ package classes
          }
       }
       
-      public static function §_-AQ§(param1:§_-W§, param2:§_-90§, param3:Boolean = false) : void
+      public static function §_-AQ§(param1:View, param2:Geometry, param3:Boolean = false) : void
       {
          param2.update(param1.§_-2m§);
          if(param3)
@@ -386,7 +386,7 @@ package classes
          return _loc4_;
       }
       
-      public static function §_-9t§(param1:§_-W§, param2:ByteArray, param3:Boolean = false) : Texture
+      public static function §_-9t§(param1:View, param2:ByteArray, param3:Boolean = false) : Texture
       {
          var _loc4_:Texture = null;
          param2.endian = Endian.LITTLE_ENDIAN;
@@ -403,7 +403,7 @@ package classes
          return _loc4_;
       }
       
-      public static function §_-M7§(param1:§_-W§, param2:BitmapData, param3:Boolean = false, param4:Boolean = true) : Texture
+      public static function §_-M7§(param1:View, param2:BitmapData, param3:Boolean = false, param4:Boolean = true) : Texture
       {
          var _loc7_:BitmapData = null;
          var _loc8_:BitmapData = null;

@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Point;
@@ -6,33 +6,33 @@ package §_-U§
    
    use namespace alternativa3d;
    
-   public class §_-6j§
+   public class Face
    {
       
-      alternativa3d static var §_-Cr§:§_-6j§;
+      alternativa3d static var §_-Cr§:Face;
       
       alternativa3d var offset:Number;
       
-      alternativa3d var §_-NT§:§_-3o§;
+      alternativa3d var §_-NT§:Wrapper;
       
       alternativa3d var §_-Kv§:Number;
       
-      alternativa3d var geometry:§_-90§;
+      alternativa3d var geometry:Geometry;
       
-      alternativa3d var next:§_-6j§;
+      alternativa3d var next:Face;
       
       alternativa3d var §_-Gn§:Number;
       
       alternativa3d var §_-Go§:Number;
       
-      public function §_-6j§()
+      public function Face()
       {
          super();
       }
       
-      alternativa3d static function §_-9-§() : §_-6j§
+      alternativa3d static function §_-9-§() : Face
       {
-         var _loc1_:§_-6j§ = null;
+         var _loc1_:Face = null;
          if(alternativa3d::§_-Cr§ != null)
          {
             _loc1_ = alternativa3d::§_-Cr§;
@@ -40,12 +40,12 @@ package §_-U§
             _loc1_.next = null;
             return _loc1_;
          }
-         return new §_-6j§();
+         return new Face();
       }
       
-      alternativa3d function §_-9-§() : §_-6j§
+      alternativa3d function §_-9-§() : Face
       {
-         var _loc1_:§_-6j§ = null;
+         var _loc1_:Face = null;
          if(alternativa3d::§_-Cr§ != null)
          {
             _loc1_ = alternativa3d::§_-Cr§;
@@ -53,17 +53,17 @@ package §_-U§
             _loc1_.next = null;
             return _loc1_;
          }
-         return new §_-6j§();
+         return new Face();
       }
       
       public function get §_-4c§() : Vector3D
       {
-         var _loc1_:§_-3o§ = this.§_-NT§;
-         var _loc2_:§_-1§ = _loc1_.§_-CC§;
+         var _loc1_:Wrapper = this.§_-NT§;
+         var _loc2_:Vertex = _loc1_.§_-CC§;
          _loc1_ = _loc1_.next;
-         var _loc3_:§_-1§ = _loc1_.§_-CC§;
+         var _loc3_:Vertex = _loc1_.§_-CC§;
          _loc1_ = _loc1_.next;
-         var _loc4_:§_-1§ = _loc1_.§_-CC§;
+         var _loc4_:Vertex = _loc1_.§_-CC§;
          var _loc5_:Number = _loc3_.§_-JQ§ - _loc2_.§_-JQ§;
          var _loc6_:Number = _loc3_.§with§ - _loc2_.§with§;
          var _loc7_:Number = _loc3_.§_-Di§ - _loc2_.§_-Di§;
@@ -87,11 +87,11 @@ package §_-U§
          return new Vector3D(_loc11_,_loc12_,_loc13_,_loc2_.§_-JQ§ * _loc11_ + _loc2_.§with§ * _loc12_ + _loc2_.§_-Di§ * _loc13_);
       }
       
-      public function get vertices() : Vector.<§_-1§>
+      public function get vertices() : Vector.<Vertex>
       {
-         var _loc1_:Vector.<§_-1§> = new Vector.<§_-1§>();
+         var _loc1_:Vector.<Vertex> = new Vector.<Vertex>();
          var _loc2_:int = 0;
-         var _loc3_:§_-3o§ = this.§_-NT§;
+         var _loc3_:Wrapper = this.§_-NT§;
          while(_loc3_ != null)
          {
             _loc1_[_loc2_] = _loc3_.§_-CC§;
@@ -103,10 +103,10 @@ package §_-U§
       
       alternativa3d function §_-5Z§() : void
       {
-         var _loc1_:§_-3o§ = null;
-         var _loc2_:§_-1§ = null;
-         var _loc3_:§_-1§ = null;
-         var _loc4_:§_-1§ = null;
+         var _loc1_:Wrapper = null;
+         var _loc2_:Vertex = null;
+         var _loc3_:Vertex = null;
+         var _loc4_:Vertex = null;
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
@@ -118,11 +118,11 @@ package §_-U§
          var _loc13_:Number = NaN;
          var _loc14_:Number = NaN;
          var _loc15_:Number = NaN;
-         var _loc16_:§_-3o§ = null;
-         var _loc17_:§_-3o§ = null;
-         var _loc18_:§_-3o§ = null;
-         var _loc19_:§_-3o§ = null;
-         var _loc20_:§_-3o§ = null;
+         var _loc16_:Wrapper = null;
+         var _loc17_:Wrapper = null;
+         var _loc18_:Wrapper = null;
+         var _loc19_:Wrapper = null;
+         var _loc20_:Wrapper = null;
          if(this.§_-NT§.next.next.next != null)
          {
             _loc15_ = -1e+22;
@@ -207,9 +207,9 @@ package §_-U§
             this.§_-Gn§ = _loc32_.y;
             this.§_-Go§ = _loc32_.z;
          }
-         var _loc2_:§_-1§ = this.§_-NT§.§_-CC§;
-         var _loc3_:§_-1§ = this.§_-NT§.next.§_-CC§;
-         var _loc4_:§_-1§ = this.§_-NT§.next.next.§_-CC§;
+         var _loc2_:Vertex = this.§_-NT§.§_-CC§;
+         var _loc3_:Vertex = this.§_-NT§.next.§_-CC§;
+         var _loc4_:Vertex = this.§_-NT§.next.next.§_-CC§;
          var _loc5_:Number = _loc3_.x - _loc2_.x;
          var _loc6_:Number = _loc3_.y - _loc2_.y;
          var _loc7_:Number = _loc3_.z - _loc2_.z;

@@ -1,7 +1,7 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-U§.§_-1§;
-   import §_-U§.§_-90§;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Geometry;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
@@ -32,15 +32,15 @@ package alternativa.engine3d.loaders.collada
          return false;
       }
       
-      public function §_-KC§(param1:§_-90§) : Vector.<§_-1§>
+      public function §_-KC§(param1:Geometry) : Vector.<Vertex>
       {
          var _loc6_:int = 0;
          var _loc7_:int = 0;
-         var _loc8_:§_-1§ = null;
+         var _loc8_:Vertex = null;
          var _loc2_:int = this.§_-5h§.stride;
          var _loc3_:Vector.<Number> = this.§_-5h§.§_-2y§;
          var _loc4_:int = this.§_-5h§.§_-2y§.length / _loc2_;
-         var _loc5_:Vector.<§_-1§> = new Vector.<§_-1§>(_loc4_);
+         var _loc5_:Vector.<Vertex> = new Vector.<Vertex>(_loc4_);
          _loc6_ = 0;
          while(_loc6_ < _loc4_)
          {

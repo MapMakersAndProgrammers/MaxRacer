@@ -10,11 +10,11 @@ package classes
    import alternativa.physics.collision.IBodyCollisionFilter;
    import alternativa.engine3d.loaders.ParserA3D;
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.Object3D;
-   import §_-U§.Object3DContainer;
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-90§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Object3DContainer;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.Geometry;
+   import alternativa.engine3d.core.View;
    import flash.display.BitmapData;
    import flash.display3D.textures.Texture;
    import flash.geom.Matrix3D;
@@ -127,7 +127,7 @@ package classes
       
       protected var §_-1J§:§_-Lv§;
       
-      public function §_-Bo§(param1:§_-W§, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
+      public function §_-Bo§(param1:View, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
       {
          var _loc15_:ByteArray = null;
          var _loc16_:Object3D = null;
@@ -198,7 +198,7 @@ package classes
          this.§_-HB§ = this.§_-G-§.z;
          this.§_-2E§ = new Mesh();
          this.§_-2E§.material = new §_-3h§(param1);
-         this.§_-2E§.geometry = new §_-90§();
+         this.§_-2E§.geometry = new Geometry();
          this.§_-2E§.geometry.§_-Fy§(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
          this.§_-2E§.z = -4;
          §_-OA§.§_-Lk§(param4,§_-Eg§,§_-NO§);
@@ -362,7 +362,7 @@ package classes
          this.§_-2E§.rotationZ = this.skin.rotationZ;
       }
       
-      public function §_-5o§(param1:§_-8l§) : void
+      public function §_-5o§(param1:Camera3D) : void
       {
       }
       

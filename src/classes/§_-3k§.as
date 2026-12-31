@@ -3,8 +3,8 @@ package classes
    import §_-9S§.§_-Ip§;
    import §_-9S§.§_-Nx§;
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.View;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.Context3DBlendFactor;
@@ -31,7 +31,7 @@ package classes
       
       private var §_-H6§:Texture;
       
-      public function §_-3k§(param1:§_-W§, param2:Texture, param3:Texture = null)
+      public function §_-3k§(param1:View, param2:Texture, param3:Texture = null)
       {
          super();
          if(param3 != null)
@@ -63,7 +63,7 @@ package classes
          return _loc5_;
       }
       
-      override alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
+      override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
          var _loc3_:Context3D = param2.view.§_-2m§;
          if(this.transparent)

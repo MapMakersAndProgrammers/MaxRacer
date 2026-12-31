@@ -10,10 +10,10 @@ package alternativa.engine3d.loaders
    import alternativa.engine3d.animation.keys.NumberTrack;
    import alternativa.engine3d.animation.keys.Keyframe;
    import alternativa.engine3d.animation.keys.TransformTrack;
-   import §_-U§.Object3D;
-   import §_-U§.Object3DContainer;
-   import §_-U§.§_-90§;
-   import §_-U§.§_-Ln§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Object3DContainer;
+   import alternativa.engine3d.core.Geometry;
+   import alternativa.engine3d.core.§_-Ln§;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.utils.ByteArray;
@@ -91,7 +91,7 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-H§(param1:ByteArray, param2:§_-90§) : void
+      private function §_-H§(param1:ByteArray, param2:Geometry) : void
       {
          var _loc9_:ByteArray = null;
          var _loc3_:int = param1.readInt();
@@ -149,7 +149,7 @@ package alternativa.engine3d.loaders
          return _loc4_;
       }
       
-      private function §_-1b§(param1:Object3D, param2:int, param3:Vector.<§_-E-§>, param4:Vector.<Node>, param5:Vector.<§_-90§>) : void
+      private function §_-1b§(param1:Object3D, param2:int, param3:Vector.<§_-E-§>, param4:Vector.<Node>, param5:Vector.<Geometry>) : void
       {
          var _loc8_:Object3D = null;
          var _loc9_:§_-E-§ = null;
@@ -269,7 +269,7 @@ package alternativa.engine3d.loaders
          var _loc8_:AnimationClip = null;
          var _loc9_:Vector.<int> = null;
          var _loc3_:Vector.<§_-E-§> = new Vector.<§_-E-§>();
-         var _loc4_:Vector.<§_-90§> = new Vector.<§_-90§>();
+         var _loc4_:Vector.<Geometry> = new Vector.<Geometry>();
          var _loc5_:Vector.<Node> = new Vector.<Node>();
          _loc7_ = 0;
          while(_loc7_ < param1.length)
@@ -401,7 +401,7 @@ package alternativa.engine3d.loaders
          param2.writeFloat(param1.§_-N4§);
       }
       
-      private function §_-5K§(param1:§_-90§, param2:ByteArray) : void
+      private function §_-5K§(param1:Geometry, param2:ByteArray) : void
       {
          var _loc5_:Vector.<Number> = null;
          var _loc6_:int = 0;
@@ -501,7 +501,7 @@ package alternativa.engine3d.loaders
       {
          var _loc2_:int = 0;
          var _loc7_:§_-E-§ = null;
-         var _loc8_:§_-90§ = null;
+         var _loc8_:Geometry = null;
          var _loc9_:Object3D = null;
          var _loc10_:int = 0;
          var _loc11_:int = 0;
@@ -518,11 +518,11 @@ package alternativa.engine3d.loaders
             _loc2_++;
          }
          var _loc4_:uint = param1.readUnsignedShort();
-         var _loc5_:Vector.<§_-90§> = new Vector.<§_-90§>(_loc4_);
+         var _loc5_:Vector.<Geometry> = new Vector.<Geometry>(_loc4_);
          _loc2_ = 0;
          while(_loc2_ < _loc4_)
          {
-            _loc8_ = new §_-90§();
+            _loc8_ = new Geometry();
             this.§_-H§(param1,_loc8_);
             _loc5_[_loc2_] = _loc8_;
             _loc2_++;
@@ -586,7 +586,7 @@ package alternativa.engine3d.loaders
    }
 }
 
-import §_-U§.Object3D;
+import alternativa.engine3d.core.Object3D;
 
 class Node
 {

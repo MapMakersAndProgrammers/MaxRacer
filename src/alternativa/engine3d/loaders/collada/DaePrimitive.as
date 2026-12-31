@@ -1,10 +1,10 @@
 package alternativa.engine3d.loaders.collada
 {
    import §_-9S§.§_-Ip§;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-3o§;
-   import §_-U§.§_-6j§;
-   import §_-U§.§_-90§;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Wrapper;
+   import alternativa.engine3d.core.Face;
+   import alternativa.engine3d.core.Geometry;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Point;
    import flash.geom.Vector3D;
@@ -90,14 +90,14 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function §_-Hv§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function §_-Hv§(param1:Geometry, param2:§_-Ip§, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc13_:int = 0;
          var _loc14_:int = 0;
          var _loc15_:int = 0;
-         var _loc16_:§_-1§ = null;
-         var _loc17_:§_-1§ = null;
-         var _loc18_:§_-1§ = null;
+         var _loc16_:Vertex = null;
+         var _loc17_:Vertex = null;
+         var _loc18_:Vertex = null;
          var _loc19_:int = 0;
          var _loc20_:VertexChannelData = null;
          var _loc21_:int = 0;
@@ -209,7 +209,7 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function §_-07§(param1:§_-90§, param2:Vector.<DaeVertex>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
+      private function §_-07§(param1:Geometry, param2:Vector.<DaeVertex>, param3:Vertex, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
       {
          var _loc9_:int = 0;
          var _loc10_:Vector.<Number> = null;
@@ -266,7 +266,7 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function §_-KC§(param1:§_-90§, param2:Vector.<§_-1§>, param3:Vector.<DaeVertex>, param4:DaeInstanceMaterial = null) : void
+      public function §_-KC§(param1:Geometry, param2:Vector.<Vertex>, param3:Vector.<DaeVertex>, param4:DaeInstanceMaterial = null) : void
       {
          var _loc7_:Vector.<VertexChannelData> = null;
          var _loc8_:§_-Ip§ = null;
@@ -284,7 +284,7 @@ package alternativa.engine3d.loaders.collada
          var _loc24_:DaeSource = null;
          var _loc25_:DaeSource = null;
          var _loc26_:int = 0;
-         var _loc27_:§_-1§ = null;
+         var _loc27_:Vertex = null;
          var _loc28_:DaeVertex = null;
          var _loc29_:XMLList = null;
          var _loc30_:int = 0;
@@ -458,13 +458,13 @@ package alternativa.engine3d.loaders.collada
          return _loc2_ == param1;
       }
       
-      private function §_-BW§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
+      private function §_-BW§(param1:Geometry, param2:§_-Ip§, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Array, param9:Vector.<VertexChannelData> = null, param10:VertexChannelData = null, param11:VertexChannelData = null, param12:VertexChannelData = null) : void
       {
          var _loc15_:int = 0;
-         var _loc16_:Vector.<§_-1§> = null;
+         var _loc16_:Vector.<Vertex> = null;
          var _loc17_:int = 0;
          var _loc18_:int = 0;
-         var _loc19_:§_-1§ = null;
+         var _loc19_:Vertex = null;
          var _loc20_:int = 0;
          var _loc21_:int = 0;
          var _loc22_:VertexChannelData = null;
@@ -475,7 +475,7 @@ package alternativa.engine3d.loaders.collada
             _loc15_ = int(param8[_loc14_]);
             if(_loc15_ >= 3)
             {
-               _loc16_ = new Vector.<§_-1§>(_loc15_);
+               _loc16_ = new Vector.<Vertex>(_loc15_);
                _loc17_ = 0;
                while(_loc17_ < _loc15_)
                {
@@ -542,7 +542,7 @@ package alternativa.engine3d.loaders.collada
          return _loc5_.length > 0 ? _loc5_ : null;
       }
       
-      private function §_-O§(param1:§_-90§, param2:Vector.<DaeVertex>, param3:§_-1§, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : §_-1§
+      private function §_-O§(param1:Geometry, param2:Vector.<DaeVertex>, param3:Vertex, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : Vertex
       {
          if(param4 == null && param5 == null)
          {
@@ -567,7 +567,7 @@ package alternativa.engine3d.loaders.collada
                return param3;
             }
          }
-         var _loc9_:§_-1§ = param1.§_-1a§(param3.§_-JQ§,param3.§with§,param3.§_-Di§);
+         var _loc9_:Vertex = param1.§_-1a§(param3.§_-JQ§,param3.§with§,param3.§_-Di§);
          param3.value = _loc9_;
          _loc9_.index = param1.vertexIdCounter;
          this.§_-07§(param1,param2,_loc9_,param4,param5,param6,param7);
@@ -580,14 +580,14 @@ package alternativa.engine3d.loaders.collada
          return _loc1_ == null ? null : _loc1_.toString();
       }
       
-      private function §_-4H§(param1:§_-90§, param2:§_-Ip§, param3:Vector.<§_-1§>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
+      private function §_-4H§(param1:Geometry, param2:§_-Ip§, param3:Vector.<Vertex>, param4:Vector.<DaeVertex>, param5:int, param6:int, param7:Array, param8:Vector.<VertexChannelData> = null, param9:VertexChannelData = null, param10:VertexChannelData = null, param11:VertexChannelData = null) : void
       {
          var _loc14_:int = 0;
-         var _loc15_:§_-1§ = null;
+         var _loc15_:Vertex = null;
          var _loc16_:int = 0;
          var _loc17_:int = 0;
          var _loc18_:VertexChannelData = null;
-         var _loc12_:Vector.<§_-1§> = new Vector.<§_-1§>(param6);
+         var _loc12_:Vector.<Vertex> = new Vector.<Vertex>(param6);
          var _loc13_:int = 0;
          while(_loc13_ < param6)
          {
@@ -619,16 +619,16 @@ package alternativa.engine3d.loaders.collada
          this.§_-8D§(param1,_loc12_);
       }
       
-      private function §_-8D§(param1:§_-90§, param2:Vector.<§_-1§>) : void
+      private function §_-8D§(param1:Geometry, param2:Vector.<Vertex>) : void
       {
-         var _loc7_:§_-3o§ = null;
-         var _loc3_:§_-6j§ = new §_-6j§();
-         var _loc4_:§_-3o§ = null;
+         var _loc7_:Wrapper = null;
+         var _loc3_:Face = new Face();
+         var _loc4_:Wrapper = null;
          var _loc5_:int = 0;
          var _loc6_:int = int(param2.length);
          while(_loc5_ < _loc6_)
          {
-            _loc7_ = new §_-3o§();
+            _loc7_ = new Wrapper();
             _loc7_.§_-CC§ = param2[_loc5_];
             if(_loc4_ != null)
             {
@@ -645,14 +645,14 @@ package alternativa.engine3d.loaders.collada
          param1._faces[int(param1.faceIdCounter++)] = _loc3_;
       }
       
-      private function §_-OV§(param1:§_-90§, param2:§_-1§, param3:§_-1§, param4:§_-1§) : void
+      private function §_-OV§(param1:Geometry, param2:Vertex, param3:Vertex, param4:Vertex) : void
       {
-         var _loc5_:§_-6j§ = new §_-6j§();
-         var _loc6_:§_-3o§ = new §_-3o§();
+         var _loc5_:Face = new Face();
+         var _loc6_:Wrapper = new Wrapper();
          _loc6_.§_-CC§ = param2;
-         var _loc7_:§_-3o§ = new §_-3o§();
+         var _loc7_:Wrapper = new Wrapper();
          _loc7_.§_-CC§ = param3;
-         var _loc8_:§_-3o§ = new §_-3o§();
+         var _loc8_:Wrapper = new Wrapper();
          _loc8_.§_-CC§ = param4;
          _loc6_.next = _loc7_;
          _loc7_.next = _loc8_;

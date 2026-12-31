@@ -2,8 +2,8 @@ package §_-5k§
 {
    import §_-9S§.§_-77§;
    import §_-9S§.§_-Ck§;
-   import §_-U§.Object3D;
-   import §_-U§.§_-8l§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.Context3DProgramType;
@@ -126,7 +126,7 @@ package §_-5k§
          return "dp4 " + param1 + ".x, " + param3 + ", vc" + param2 + " \n" + "dp4 " + param1 + ".y, " + param3 + ", vc" + (param2 + 1) + " \n" + "dp4 " + param1 + ".z, " + param3 + ", vc" + (param2 + 2) + " \n" + "dp4 " + param1 + ".w, " + param3 + ", vc" + (param2 + 3) + " \n";
       }
       
-      alternativa3d function update(param1:§_-8l§, param2:Object3D, param3:Context3D, param4:int) : void
+      alternativa3d function update(param1:Camera3D, param2:Object3D, param3:Context3D, param4:int) : void
       {
          var _loc9_:Vector3D = null;
          composeMatrix();
@@ -252,7 +252,7 @@ package §_-5k§
          }
       }
       
-      alternativa3d function §_-NY§(param1:§_-8l§, param2:Object3D) : void
+      alternativa3d function §_-NY§(param1:Camera3D, param2:Object3D) : void
       {
          composeMatrix();
          var _loc3_:Object3D = this;

@@ -1,7 +1,7 @@
 package §_-D4§
 {
-   import §_-U§.Object3D;
-   import §_-U§.§_-8l§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Camera3D;
    import flash.display.InteractiveObject;
    import flash.events.KeyboardEvent;
    import flash.events.MouseEvent;
@@ -134,7 +134,7 @@ package §_-D4§
          var _loc7_:Number = param3 - _loc4_.z;
          _loc4_ = this.§_-NP§[1];
          _loc4_.x = Math.atan2(_loc7_,Math.sqrt(_loc5_ * _loc5_ + _loc6_ * _loc6_));
-         if(this.§_-4z§ is §_-8l§)
+         if(this.§_-4z§ is Camera3D)
          {
             _loc4_.x -= 0.5 * Math.PI;
          }
@@ -314,7 +314,7 @@ package §_-D4§
          this.§_-16§.z = this.§_-Dk§ ? 1 : (this.§_-F-§ ? -1 : 0);
          if(this.§_-16§.lengthSquared > 0)
          {
-            if(this.§_-4z§ is §_-8l§)
+            if(this.§_-4z§ is Camera3D)
             {
                _loc6_ = this.§_-16§.z;
                this.§_-16§.z = this.§_-16§.y;

@@ -3,7 +3,7 @@ package alternativa.engine3d.animation
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Joint;
    import alternativa.engine3d.animation.keys.Track;
-   import §_-U§.Object3DContainer;
+   import alternativa.engine3d.core.Object3DContainer;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;

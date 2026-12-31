@@ -1,9 +1,9 @@
 package classes
 {
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.Object3DContainer;
-   import §_-U§.§_-90§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Object3DContainer;
+   import alternativa.engine3d.core.Geometry;
+   import alternativa.engine3d.core.View;
    
    public class §_-60§ extends Object3DContainer
    {
@@ -22,7 +22,7 @@ package classes
       
       private var ang2:Number = 0;
       
-      public function §_-60§(param1:§_-W§, param2:int = 11535872)
+      public function §_-60§(param1:View, param2:int = 11535872)
       {
          super();
          this.§_-JK§ = new §_-Bo§(param1,param2,false);
@@ -30,7 +30,7 @@ package classes
          this.§_-JK§.skin.z = -8.6;
          addChild(this.§_-JK§.skin);
          this.§_-58§ = new Mesh();
-         this.§_-58§.geometry = new §_-90§();
+         this.§_-58§.geometry = new Geometry();
          var _loc5_:Number = 500;
          var _loc6_:Number = 40;
          this.§_-5w§ = _loc5_ * 2 / _loc6_;

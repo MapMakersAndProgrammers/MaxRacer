@@ -5,9 +5,9 @@ package
    import alternativa.math.Vector3;
    import §_-D4§.§_-4e§;
    import alternativa.physics.collision.types.BoundBox;
-   import §_-U§.Object3DContainer;
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Object3DContainer;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.View;
    import classes.§_-60§;
    import classes.§_-Bo§;
    import classes.§_-DK§;
@@ -54,7 +54,7 @@ package
       
       private var §_-05§:Number;
       
-      private var §_-J§:§_-8l§;
+      private var §_-J§:Camera3D;
       
       private var collisionDetector:§_-DK§;
       
@@ -92,13 +92,13 @@ package
       
       private var §_-GU§:Vector.<Number> = Vector.<Number>([20,20,10,0,0]);
       
-      private var view:§_-W§;
+      private var view:View;
       
       private var §_-OM§:Boolean = false;
       
       private var info:§_-Ky§;
       
-      private var §_-Gk§:§_-8l§;
+      private var §_-Gk§:Camera3D;
       
       private const §_-CX§:int = 20;
       
@@ -182,16 +182,16 @@ package
             stage.scaleMode = StageScaleMode.NO_SCALE;
             stage.align = StageAlign.TOP_LEFT;
          }
-         this.view = new §_-W§(this.§_-Lq§.context3D,stage.stageWidth,stage.stageHeight,this.§_-B§ ? 4 : 0,true);
+         this.view = new View(this.§_-Lq§.context3D,stage.stageWidth,stage.stageHeight,this.§_-B§ ? 4 : 0,true);
          this.view.§_-2m§.enableErrorChecking = false;
-         this.§_-J§ = new §_-8l§(1,1000000);
+         this.§_-J§ = new Camera3D(1,1000000);
          this.§_-J§.view = this.view;
          this.§_-J§.sortTransparentObjects = false;
          this.§_-1I§ = new Object3DContainer();
          this.§_-1I§.addChild(this.§_-J§);
          this.§_-Z§();
          this.scene.addChild(this.§_-1I§);
-         this.§_-Gk§ = new §_-8l§(1,1000000);
+         this.§_-Gk§ = new Camera3D(1,1000000);
          this.§_-Gk§.matrix = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
          this.§_-9j§ = new §_-4e§(stage,this.§_-Gk§,60,3);
          this.§_-9j§.§_-Ci§(37);

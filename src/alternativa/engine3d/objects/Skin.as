@@ -1,11 +1,11 @@
 package alternativa.engine3d.objects
 {
-   import §_-U§.Object3D;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-3o§;
-   import §_-U§.§_-6j§;
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-KI§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Wrapper;
+   import alternativa.engine3d.core.Face;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.RayIntersectionData;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.IndexBuffer3D;
@@ -40,7 +40,7 @@ package alternativa.engine3d.objects
          super();
       }
       
-      override alternativa3d function draw(param1:§_-8l§) : void
+      override alternativa3d function draw(param1:Camera3D) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = 0;
@@ -84,10 +84,10 @@ package alternativa.engine3d.objects
          }
       }
       
-      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:§_-8l§ = null) : §_-KI§
+      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
       {
          var _loc5_:int = 0;
-         var _loc6_:§_-1§ = null;
+         var _loc6_:Vertex = null;
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
@@ -95,16 +95,16 @@ package alternativa.engine3d.objects
          var _loc14_:Number = NaN;
          var _loc15_:Number = NaN;
          var _loc16_:Vector3D = null;
-         var _loc17_:§_-6j§ = null;
+         var _loc17_:Face = null;
          var _loc18_:Number = NaN;
-         var _loc19_:§_-6j§ = null;
+         var _loc19_:Face = null;
          var _loc20_:Vector3D = null;
          var _loc21_:int = 0;
          var _loc22_:Number = NaN;
          var _loc23_:int = 0;
          var _loc24_:Joint = null;
          var _loc25_:Number = NaN;
-         var _loc26_:§_-3o§ = null;
+         var _loc26_:Wrapper = null;
          var _loc27_:Vector3D = null;
          var _loc28_:Vector3D = null;
          var _loc29_:Vector3D = null;
@@ -124,8 +124,8 @@ package alternativa.engine3d.objects
          var _loc43_:Number = NaN;
          var _loc44_:Number = NaN;
          var _loc45_:Number = NaN;
-         var _loc46_:§_-3o§ = null;
-         var _loc47_:§_-KI§ = null;
+         var _loc46_:Wrapper = null;
+         var _loc47_:RayIntersectionData = null;
          if(param3 != null && Boolean(param3[this]))
          {
             return null;
@@ -245,7 +245,7 @@ package alternativa.engine3d.objects
          }
          if(_loc16_ != null)
          {
-            _loc47_ = new §_-KI§();
+            _loc47_ = new RayIntersectionData();
             _loc47_.object = this;
             _loc47_.§_-0U§ = _loc17_;
             _loc47_.point = _loc16_;
@@ -272,7 +272,7 @@ package alternativa.engine3d.objects
          var _loc3_:int = 0;
          var _loc4_:Vector.<Number> = null;
          var _loc5_:Vector.<Number> = null;
-         var _loc6_:§_-1§ = null;
+         var _loc6_:Vertex = null;
          var _loc7_:Number = NaN;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
@@ -405,10 +405,10 @@ package alternativa.engine3d.objects
          var _loc7_:Joint = null;
          var _loc8_:int = 0;
          var _loc9_:* = 0;
-         var _loc10_:§_-6j§ = null;
-         var _loc11_:§_-3o§ = null;
+         var _loc10_:Face = null;
+         var _loc11_:Wrapper = null;
          var _loc19_:Dictionary = null;
-         var _loc20_:§_-3o§ = null;
+         var _loc20_:Wrapper = null;
          var _loc21_:uint = 0;
          var _loc22_:int = 0;
          var _loc23_:Dictionary = null;
@@ -418,7 +418,7 @@ package alternativa.engine3d.objects
          var _loc27_:Dictionary = null;
          var _loc28_:Dictionary = null;
          var _loc29_:Vector.<Joint> = null;
-         var _loc30_:§_-1§ = null;
+         var _loc30_:Vertex = null;
          var _loc31_:int = 0;
          var _loc32_:int = 0;
          var _loc33_:Dictionary = null;
@@ -431,9 +431,9 @@ package alternativa.engine3d.objects
          var _loc40_:int = 0;
          var _loc41_:Number = NaN;
          var _loc42_:int = 0;
-         var _loc43_:§_-3o§ = null;
-         var _loc44_:§_-3o§ = null;
-         var _loc45_:§_-3o§ = null;
+         var _loc43_:Wrapper = null;
+         var _loc44_:Wrapper = null;
+         var _loc45_:Wrapper = null;
          var _loc12_:Dictionary = new Dictionary();
          var _loc13_:Dictionary = new Dictionary();
          var _loc14_:Dictionary = new Dictionary();

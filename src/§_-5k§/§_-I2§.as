@@ -1,7 +1,7 @@
 package §_-5k§
 {
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.View;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.display3D.Context3DTextureFormat;
@@ -22,7 +22,7 @@ package §_-5k§
       
       alternativa3d var §_-De§:CubeTexture;
       
-      alternativa3d var §_-Md§:Vector.<§_-8l§> = new Vector.<§_-8l§>();
+      alternativa3d var §_-Md§:Vector.<Camera3D> = new Vector.<Camera3D>();
       
       public var §_-JX§:Number;
       
@@ -38,15 +38,15 @@ package §_-5k§
       
       public function §_-Mq§(param1:Context3D, param2:int) : void
       {
-         var _loc4_:§_-8l§ = null;
+         var _loc4_:Camera3D = null;
          this.§_-Gb§ = param2;
          this.§_-De§ = param1.createCubeTexture(param2,Context3DTextureFormat.BGRA,true);
          var _loc3_:int = 0;
          while(_loc3_ < 6)
          {
-            _loc4_ = new §_-8l§(1,this.§_-JX§);
+            _loc4_ = new Camera3D(1,this.§_-JX§);
             _loc4_.fov = 1.910633237;
-            _loc4_.view = new §_-W§(param1,param2,param2);
+            _loc4_.view = new View(param1,param2,param2);
             this.§_-Md§[_loc3_] = _loc4_;
             addChild(_loc4_);
             _loc3_++;

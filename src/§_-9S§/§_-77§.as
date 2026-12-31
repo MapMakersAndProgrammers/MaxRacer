@@ -1,7 +1,7 @@
 package §_-9S§
 {
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.§_-8l§;
+   import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.alternativa3d;
    import flash.display.BitmapData;
    import flash.display3D.Context3D;
@@ -42,7 +42,7 @@ package §_-9S§
          this.§_-EL§ = param5;
       }
       
-      private function §_-8k§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      private function §_-8k§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc5_:Program3D = param1.context3dCachedPrograms["Gmesh"];
          if(_loc5_ == null)
@@ -88,7 +88,7 @@ package §_-9S§
          return this.§_-ME§(param1,param2,param3,param3,param3,param4);
       }
       
-      override alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
+      override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
          var _loc3_:Context3D = param2.view.§_-OJ§;
          var _loc4_:Boolean = param1.useShadows && param2.numDirectionalLights > 0;
@@ -124,7 +124,7 @@ package §_-9S§
          return "mul " + param1 + ".x, " + param2 + ".x, fc" + param3.toString() + ".x \n" + "frc " + param1 + ".x, " + param1 + ".x \n" + "add " + param1 + ".x, " + param1 + ".x, fc" + param3.toString() + ".y \n" + "mul " + param1 + ".x, " + param1 + ".x, fc" + param3.toString() + ".z \n" + "mul " + param1 + ".y, " + param2 + ".y, fc" + param4.toString() + ".x \n" + "frc " + param1 + ".y, " + param1 + ".y \n" + "add " + param1 + ".y, " + param1 + ".y, fc" + param4.toString() + ".y \n" + "mul " + param1 + ".y, " + param1 + ".y, fc" + param4.toString() + ".z \n" + "mov " + param1 + ".zw, fc" + param5.toString() + ".zw \n" + "tex " + param1 + ", " + param1 + ", fs" + param6.toString() + " <2d, clamp, nearest, mipnone> \n";
       }
       
-      private function §_-4S§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc5_:String = null;
          var _loc4_:String = "dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v0, va1 \n";

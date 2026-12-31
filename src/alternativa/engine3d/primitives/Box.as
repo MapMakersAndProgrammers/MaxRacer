@@ -2,11 +2,11 @@ package alternativa.engine3d.primitives
 {
    import §_-9S§.§_-Ip§;
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.Object3D;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-3o§;
-   import §_-U§.§_-6j§;
-   import §_-U§.§_-90§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Wrapper;
+   import alternativa.engine3d.core.Face;
+   import alternativa.engine3d.core.Geometry;
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
@@ -25,7 +25,7 @@ package alternativa.engine3d.primitives
             return;
          }
          this.material = param9;
-         geometry = new §_-90§();
+         geometry = new Geometry();
          var _loc13_:int = param4 + 1;
          var _loc14_:int = param5 + 1;
          var _loc15_:int = param6 + 1;
@@ -38,7 +38,7 @@ package alternativa.engine3d.primitives
          var _loc22_:Number = param1 / param4;
          var _loc23_:Number = param2 / param5;
          var _loc24_:Number = param3 / param6;
-         var _loc25_:Vector.<§_-1§> = new Vector.<§_-1§>();
+         var _loc25_:Vector.<Vertex> = new Vector.<Vertex>();
          var _loc26_:* = 0;
          _loc10_ = 0;
          while(_loc10_ < _loc13_)
@@ -204,9 +204,9 @@ package alternativa.engine3d.primitives
          boundMaxZ = _loc18_;
       }
       
-      private function §_-26§(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number) : §_-1§
+      private function §_-26§(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number) : Vertex
       {
-         var _loc6_:§_-1§ = new §_-1§();
+         var _loc6_:Vertex = new Vertex();
          _loc6_.§_-JQ§ = param1;
          _loc6_.§with§ = param2;
          _loc6_.§_-Di§ = param3;
@@ -218,10 +218,10 @@ package alternativa.engine3d.primitives
          return _loc6_;
       }
       
-      private function §_-Cv§(param1:§_-1§, param2:§_-1§, param3:§_-1§, param4:§_-1§, param5:Number, param6:Number, param7:Number, param8:Number, param9:Boolean, param10:Boolean) : void
+      private function §_-Cv§(param1:Vertex, param2:Vertex, param3:Vertex, param4:Vertex, param5:Number, param6:Number, param7:Number, param8:Number, param9:Boolean, param10:Boolean) : void
       {
-         var _loc11_:§_-1§ = null;
-         var _loc12_:§_-6j§ = null;
+         var _loc11_:Vertex = null;
+         var _loc12_:Face = null;
          if(param9)
          {
             param5 = -param5;
@@ -237,13 +237,13 @@ package alternativa.engine3d.primitives
          }
          if(param10)
          {
-            _loc12_ = new §_-6j§();
+            _loc12_ = new Face();
             _loc12_.geometry = geometry;
-            _loc12_.§_-NT§ = new §_-3o§();
+            _loc12_.§_-NT§ = new Wrapper();
             _loc12_.§_-NT§.§_-CC§ = param1;
-            _loc12_.§_-NT§.next = new §_-3o§();
+            _loc12_.§_-NT§.next = new Wrapper();
             _loc12_.§_-NT§.next.§_-CC§ = param2;
-            _loc12_.§_-NT§.next.next = new §_-3o§();
+            _loc12_.§_-NT§.next.next = new Wrapper();
             _loc12_.§_-NT§.next.next.§_-CC§ = param3;
             _loc12_.§_-Kv§ = param5;
             _loc12_.§_-Gn§ = param6;
@@ -251,13 +251,13 @@ package alternativa.engine3d.primitives
             _loc12_.offset = param8;
             var _loc13_:Number;
             geometry._faces[_loc13_ = geometry.faceIdCounter++] = _loc12_;
-            _loc12_ = new §_-6j§();
+            _loc12_ = new Face();
             _loc12_.geometry = geometry;
-            _loc12_.§_-NT§ = new §_-3o§();
+            _loc12_.§_-NT§ = new Wrapper();
             _loc12_.§_-NT§.§_-CC§ = param1;
-            _loc12_.§_-NT§.next = new §_-3o§();
+            _loc12_.§_-NT§.next = new Wrapper();
             _loc12_.§_-NT§.next.§_-CC§ = param3;
-            _loc12_.§_-NT§.next.next = new §_-3o§();
+            _loc12_.§_-NT§.next.next = new Wrapper();
             _loc12_.§_-NT§.next.next.§_-CC§ = param4;
             _loc12_.§_-Kv§ = param5;
             _loc12_.§_-Gn§ = param6;
@@ -268,15 +268,15 @@ package alternativa.engine3d.primitives
          }
          else
          {
-            _loc12_ = new §_-6j§();
+            _loc12_ = new Face();
             _loc12_.geometry = geometry;
-            _loc12_.§_-NT§ = new §_-3o§();
+            _loc12_.§_-NT§ = new Wrapper();
             _loc12_.§_-NT§.§_-CC§ = param1;
-            _loc12_.§_-NT§.next = new §_-3o§();
+            _loc12_.§_-NT§.next = new Wrapper();
             _loc12_.§_-NT§.next.§_-CC§ = param2;
-            _loc12_.§_-NT§.next.next = new §_-3o§();
+            _loc12_.§_-NT§.next.next = new Wrapper();
             _loc12_.§_-NT§.next.next.§_-CC§ = param3;
-            _loc12_.§_-NT§.next.next.next = new §_-3o§();
+            _loc12_.§_-NT§.next.next.next = new Wrapper();
             _loc12_.§_-NT§.next.next.next.§_-CC§ = param4;
             _loc12_.§_-Kv§ = param5;
             _loc12_.§_-Gn§ = param6;

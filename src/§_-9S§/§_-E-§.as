@@ -4,8 +4,8 @@ package §_-9S§
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.objects.Joint;
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-Bm§;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.§_-Bm§;
    import alternativa.engine3d.alternativa3d;
    import flash.display.BitmapData;
    import flash.display3D.Context3D;
@@ -129,7 +129,7 @@ package §_-9S§
          return this.opacity3D != null;
       }
       
-      override alternativa3d function drawSkin(param1:Skin, param2:§_-8l§, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
+      override alternativa3d function drawSkin(param1:Skin, param2:Camera3D, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
       {
          var _loc11_:§_-9F§ = null;
          var _loc12_:§_-9F§ = null;
@@ -363,7 +363,7 @@ package §_-9S§
          return _loc4_ + "mov oc, ft0";
       }
       
-      override alternativa3d function drawMesh(param1:Mesh, param2:§_-8l§) : void
+      override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
          var _loc5_:§_-9F§ = null;
          var _loc6_:§_-9F§ = null;
@@ -494,7 +494,7 @@ package §_-9S§
          }
       }
       
-      private function §_-4S§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc4_:§_-9F§ = null;
          if(param3)
@@ -535,7 +535,7 @@ package §_-9S§
          return _loc10_;
       }
       
-      private function §_-8k§(param1:§_-8l§, param2:Context3D, param3:Boolean) : Program3D
+      private function §_-8k§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
          var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.§_-Af§ ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.§_-6o§ != null ? "E" : "e") + (this.§_-Ox§ && this.§_-3y§ != null ? "S" : "s") + (this.§_-F6§ ? "X" : "x") + (this.§_-CB§ ? "Y" : "y") + (this.§_-Lz§ > 0 ? "E" : "e") + (this.§_-7D§ != null ? "A" : "a") + (param3 ? "1" : "0") + (param1.fog != null ? "F" : "f");
          var _loc5_:Program3D = param1.context3dCachedPrograms[_loc4_];

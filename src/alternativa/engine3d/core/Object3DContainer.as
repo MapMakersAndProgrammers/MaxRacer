@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import §_-5k§.§_-9F§;
    import alternativa.engine3d.alternativa3d;
@@ -42,7 +42,7 @@ package §_-U§
          }
       }
       
-      override alternativa3d function drawInShadowMap(param1:§_-8l§, param2:§_-9F§) : void
+      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:§_-9F§) : void
       {
          var _loc3_:Object3D = this.§_-LW§;
          while(_loc3_ != null)
@@ -60,12 +60,12 @@ package §_-U§
          }
       }
       
-      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:§_-8l§ = null) : §_-KI§
+      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
       {
-         var _loc5_:§_-KI§ = null;
+         var _loc5_:RayIntersectionData = null;
          var _loc8_:Vector3D = null;
          var _loc9_:Vector3D = null;
-         var _loc10_:§_-KI§ = null;
+         var _loc10_:RayIntersectionData = null;
          if(param3 != null && Boolean(param3[this]))
          {
             return null;
@@ -362,7 +362,7 @@ package §_-U§
          }
       }
       
-      override alternativa3d function draw(param1:§_-8l§) : void
+      override alternativa3d function draw(param1:Camera3D) : void
       {
          var _loc2_:Object3D = this.§_-LW§;
          while(_loc2_ != null)
@@ -485,7 +485,7 @@ package §_-U§
          return param1;
       }
       
-      override alternativa3d function drawToOmniShadowMap(param1:§_-8l§) : void
+      override alternativa3d function drawToOmniShadowMap(param1:Camera3D) : void
       {
          var _loc2_:Object3D = this.§_-LW§;
          while(_loc2_ != null)

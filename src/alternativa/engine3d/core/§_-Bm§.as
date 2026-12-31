@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import §_-9S§.§_-Nx§;
    import alternativa.engine3d.objects.Mesh;
@@ -30,7 +30,7 @@ package §_-U§
          this.color[2] = param5;
       }
       
-      alternativa3d function §_-8k§(param1:§_-8l§, param2:Context3D) : Program3D
+      alternativa3d function §_-8k§(param1:Camera3D, param2:Context3D) : Program3D
       {
          var _loc4_:Program3D = param1.context3dCachedPrograms["meshFog"];
          if(_loc4_ == null)
@@ -46,7 +46,7 @@ package §_-U§
          return "dp4 " + param2 + ".x, " + param5 + ", vc" + param3.toString() + "\n" + "mul " + param1 + ".x, " + param2 + ".x, vc" + param4.toString() + ".y \n" + "mov " + param1 + ".yzw, vc" + param4.toString() + ".yzw \n";
       }
       
-      alternativa3d function §_-4S§(param1:§_-8l§, param2:Context3D) : Program3D
+      alternativa3d function §_-4S§(param1:Camera3D, param2:Context3D) : Program3D
       {
          var _loc3_:String = "dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \ndp4 vt0.x, va0, vc4 \nmul vt0.x, vt0.x, vc5.y \nsub v0.x, vc5.w, vt0.x \nmov v0.yzw, vc5.yzw \n";
          var _loc4_:String = "mov ft0, fc0 \nsat ft0.w, v0.x \nmov oc, ft0";

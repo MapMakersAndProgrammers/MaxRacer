@@ -10,8 +10,8 @@ package alternativa.engine3d.loaders
    import §_-9S§.§_-Ip§;
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.animation.keys.Track;
-   import §_-U§.Object3D;
-   import §_-U§.Object3DContainer;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Object3DContainer;
    import alternativa.engine3d.alternativa3d;
    import flash.utils.Dictionary;
    

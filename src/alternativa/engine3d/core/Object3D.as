@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import §_-5k§.§_-9F§;
    import alternativa.engine3d.alternativa3d;
@@ -72,7 +72,7 @@ package §_-U§
          super();
       }
       
-      alternativa3d function cullingInCamera(param1:§_-8l§, param2:int) : int
+      alternativa3d function cullingInCamera(param1:Camera3D, param2:int) : int
       {
          var _loc3_:int = 0;
          var _loc4_:Boolean = false;
@@ -443,7 +443,7 @@ package §_-U§
          this.boundMaxZ = param1.boundMaxZ;
       }
       
-      alternativa3d function drawInShadowMap(param1:§_-8l§, param2:§_-9F§) : void
+      alternativa3d function drawInShadowMap(param1:Camera3D, param2:§_-9F§) : void
       {
       }
       
@@ -557,7 +557,7 @@ package §_-U§
          return this._parent;
       }
       
-      public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:§_-8l§ = null) : §_-KI§
+      public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
       {
          return null;
       }
@@ -855,7 +855,7 @@ package §_-U§
          return _loc1_;
       }
       
-      alternativa3d function draw(param1:§_-8l§) : void
+      alternativa3d function draw(param1:Camera3D) : void
       {
       }
       
@@ -881,7 +881,7 @@ package §_-U§
          return "[" + _loc1_.substr(_loc1_.indexOf("::") + 2) + " " + this.name + "]";
       }
       
-      alternativa3d function drawToOmniShadowMap(param1:§_-8l§) : void
+      alternativa3d function drawToOmniShadowMap(param1:Camera3D) : void
       {
       }
    }

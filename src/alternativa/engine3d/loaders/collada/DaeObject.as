@@ -1,7 +1,7 @@
 package alternativa.engine3d.loaders.collada
 {
    import alternativa.engine3d.animation.AnimationClip;
-   import §_-U§.Object3D;
+   import alternativa.engine3d.core.Object3D;
    
    public class DaeObject
    {

@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    public class §_-Ln§
    {

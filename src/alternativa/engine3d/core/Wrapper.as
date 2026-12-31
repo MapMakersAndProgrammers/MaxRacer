@@ -1,26 +1,26 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import alternativa.engine3d.alternativa3d;
    
    use namespace alternativa3d;
    
-   public class §_-3o§
+   public class Wrapper
    {
       
-      alternativa3d static var §_-Cr§:§_-3o§;
+      alternativa3d static var §_-Cr§:Wrapper;
       
-      alternativa3d var §_-CC§:§_-1§;
+      alternativa3d var §_-CC§:Vertex;
       
-      alternativa3d var next:§_-3o§;
+      alternativa3d var next:Wrapper;
       
-      public function §_-3o§()
+      public function Wrapper()
       {
          super();
       }
       
-      alternativa3d static function §_-9-§() : §_-3o§
+      alternativa3d static function §_-9-§() : Wrapper
       {
-         var _loc1_:§_-3o§ = null;
+         var _loc1_:Wrapper = null;
          if(alternativa3d::§_-Cr§ != null)
          {
             _loc1_ = alternativa3d::§_-Cr§;
@@ -28,12 +28,12 @@ package §_-U§
             _loc1_.next = null;
             return _loc1_;
          }
-         return new §_-3o§();
+         return new Wrapper();
       }
       
-      alternativa3d function §_-9-§() : §_-3o§
+      alternativa3d function §_-9-§() : Wrapper
       {
-         var _loc1_:§_-3o§ = null;
+         var _loc1_:Wrapper = null;
          if(alternativa3d::§_-Cr§ != null)
          {
             _loc1_ = alternativa3d::§_-Cr§;
@@ -41,7 +41,7 @@ package §_-U§
             _loc1_.next = null;
             return _loc1_;
          }
-         return new §_-3o§();
+         return new Wrapper();
       }
    }
 }

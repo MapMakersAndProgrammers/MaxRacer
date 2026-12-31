@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
@@ -6,7 +6,7 @@ package §_-U§
    
    use namespace alternativa3d;
    
-   public class §_-W§
+   public class View
    {
       
       alternativa3d var §_-OJ§:Context3D;
@@ -27,7 +27,7 @@ package §_-U§
       
       alternativa3d var §_-7w§:Object = new Object();
       
-      public function §_-W§(param1:Context3D, param2:int, param3:int, param4:int = 0, param5:Boolean = true)
+      public function View(param1:Context3D, param2:int, param3:int, param4:int = 0, param5:Boolean = true)
       {
          super();
          this.§_-OJ§ = param1;

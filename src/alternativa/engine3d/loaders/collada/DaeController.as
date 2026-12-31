@@ -3,9 +3,9 @@ package alternativa.engine3d.loaders.collada
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Joint;
-   import §_-U§.Object3D;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-90§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Geometry;
    import alternativa.engine3d.*;
    import flash.geom.Matrix3D;
    import flash.utils.Dictionary;
@@ -88,8 +88,8 @@ package alternativa.engine3d.loaders.collada
       {
          var _loc5_:Skin = null;
          var _loc6_:DaeGeometry = null;
-         var _loc7_:§_-90§ = null;
-         var _loc8_:Vector.<§_-1§> = null;
+         var _loc7_:Geometry = null;
+         var _loc8_:Vector.<Vertex> = null;
          var _loc9_:Vector.<DaeObject> = null;
          var _loc4_:XML = data.skin[0];
          if(_loc4_ != null)
@@ -99,7 +99,7 @@ package alternativa.engine3d.loaders.collada
             if(_loc6_ != null)
             {
                _loc6_.§_-JN§();
-               _loc7_ = new §_-90§();
+               _loc7_ = new Geometry();
                _loc8_ = _loc6_.§_-KC§(_loc7_,param1);
                this.§_-D5§(_loc7_);
                _loc9_ = this.§_-OO§(_loc5_,param2,this.§ true§(param3));
@@ -354,7 +354,7 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      private function §_-O6§(param1:int, param2:§_-1§, param3:Number) : void
+      private function §_-O6§(param1:int, param2:Vertex, param3:Number) : void
       {
          if(param2.§_-1u§ == null)
          {
@@ -390,9 +390,9 @@ package alternativa.engine3d.loaders.collada
          return _loc1_;
       }
       
-      private function §_-0I§(param1:Vector.<DaeObject>, param2:Vector.<§_-1§>) : void
+      private function §_-0I§(param1:Vector.<DaeObject>, param2:Vector.<Vertex>) : void
       {
-         var _loc11_:§_-1§ = null;
+         var _loc11_:Vertex = null;
          var _loc12_:int = 0;
          var _loc13_:int = 0;
          var _loc14_:int = 0;
@@ -532,7 +532,7 @@ package alternativa.engine3d.loaders.collada
          this.§_-I0§ = _loc2_ + 1;
       }
       
-      private function §_-D5§(param1:§_-90§) : void
+      private function §_-D5§(param1:Geometry) : void
       {
          var _loc3_:Array = null;
          var _loc2_:XML = data.skin.bind_shape_matrix[0];

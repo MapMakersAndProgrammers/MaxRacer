@@ -1,7 +1,7 @@
 package alternativa.engine3d.animation
 {
    import alternativa.engine3d.animation.keys.TransformKey;
-   import §_-U§.Object3D;
+   import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Vector3D;
    

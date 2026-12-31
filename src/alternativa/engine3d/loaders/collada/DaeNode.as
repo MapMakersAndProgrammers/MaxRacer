@@ -7,7 +7,7 @@ package alternativa.engine3d.loaders.collada
    import alternativa.engine3d.animation.keys.Track;
    import alternativa.engine3d.animation.keys.NumberTrack;
    import alternativa.engine3d.animation.keys.TransformTrack;
-   import §_-U§.Object3D;
+   import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Matrix3D;
    import flash.geom.Vector3D;

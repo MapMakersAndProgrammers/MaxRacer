@@ -1,6 +1,6 @@
 package §_-5k§
 {
-   import §_-U§.Object3DContainer;
+   import alternativa.engine3d.core.Object3DContainer;
    
    public class §_-9f§ extends Object3DContainer
    {

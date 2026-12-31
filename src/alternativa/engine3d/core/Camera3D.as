@@ -1,4 +1,4 @@
-package §_-U§
+package alternativa.engine3d.core
 {
    import §_-5k§.§_-9F§;
    import §_-5k§.§_-I2§;
@@ -25,7 +25,7 @@ package §_-U§
    
    use namespace alternativa3d;
    
-   public class §_-8l§ extends Object3D
+   public class Camera3D extends Object3D
    {
       
       private static const cachedContext3dCachedPrograms:Dictionary = new Dictionary(true);
@@ -74,7 +74,7 @@ package §_-U§
       
       private var previousFrameTime:int;
       
-      public var view:§_-W§;
+      public var view:View;
       
       private var _diagramHorizontalMargin:Number = 2;
       
@@ -116,7 +116,7 @@ package §_-U§
       
       private var fpsTextField:TextField;
       
-      public function §_-8l§(param1:Number, param2:Number)
+      public function Camera3D(param1:Number, param2:Number)
       {
          super();
          this.nearClipping = param1;
@@ -126,7 +126,7 @@ package §_-U§
       private static function createPlaneMesh() : Mesh
       {
          var _loc1_:Mesh = new Mesh();
-         var _loc2_:§_-90§ = new §_-90§();
+         var _loc2_:Geometry = new Geometry();
          _loc2_.§_-KW§(_loc2_.§_-1a§(-1,1,0,0,1),_loc2_.§_-1a§(1,1,0,1,1),_loc2_.§_-1a§(1,-1,0,1,0),_loc2_.§_-1a§(-1,-1,0,0,0));
          _loc1_.geometry = _loc2_;
          return _loc1_;
@@ -294,7 +294,7 @@ package §_-U§
       
       override public function clone() : Object3D
       {
-         var _loc1_:§_-8l§ = new §_-8l§(this.nearClipping,this.farClipping);
+         var _loc1_:Camera3D = new Camera3D(this.nearClipping,this.farClipping);
          _loc1_.cloneBaseProperties(this);
          _loc1_.fov = this.fov;
          _loc1_.nearClipping = this.nearClipping;

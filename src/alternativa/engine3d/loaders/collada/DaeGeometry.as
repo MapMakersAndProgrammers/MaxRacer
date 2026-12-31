@@ -2,8 +2,8 @@ package alternativa.engine3d.loaders.collada
 {
    import §_-9S§.§_-Ip§;
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-90§;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Geometry;
    import alternativa.engine3d.alternativa3d;
    
    use namespace collada;
@@ -24,11 +24,11 @@ package alternativa.engine3d.loaders.collada
       
       public function §_-IK§(param1:Object) : Mesh
       {
-         var _loc2_:§_-90§ = null;
+         var _loc2_:Geometry = null;
          var _loc3_:Mesh = null;
          if(data.mesh.length() > 0)
          {
-            _loc2_ = new §_-90§();
+            _loc2_ = new Geometry();
             this.§_-KC§(_loc2_,param1);
             this.§_-C5§(_loc2_);
             _loc3_ = new Mesh();
@@ -40,9 +40,9 @@ package alternativa.engine3d.loaders.collada
          return null;
       }
       
-      public function §_-C5§(param1:§_-90§) : void
+      public function §_-C5§(param1:Geometry) : void
       {
-         var _loc2_:§_-1§ = null;
+         var _loc2_:Vertex = null;
          for each(_loc2_ in param1._vertices)
          {
             _loc2_.index = 0;
@@ -70,11 +70,11 @@ package alternativa.engine3d.loaders.collada
          }
       }
       
-      public function §_-KC§(param1:§_-90§, param2:Object) : Vector.<§_-1§>
+      public function §_-KC§(param1:Geometry, param2:Object) : Vector.<Vertex>
       {
          var _loc7_:DaePrimitive = null;
          this.vertices.§_-JN§();
-         var _loc3_:Vector.<§_-1§> = this.vertices.§_-KC§(param1);
+         var _loc3_:Vector.<Vertex> = this.vertices.§_-KC§(param1);
          var _loc4_:Vector.<DaeVertex> = new Vector.<DaeVertex>(_loc3_.length);
          var _loc5_:int = 0;
          var _loc6_:int = int(this.§_-F4§.length);
@@ -96,8 +96,8 @@ package alternativa.engine3d.loaders.collada
          var _loc2_:Vector.<Mesh> = null;
          var _loc3_:int = 0;
          var _loc4_:int = 0;
-         var _loc5_:§_-90§ = null;
-         var _loc6_:Vector.<§_-1§> = null;
+         var _loc5_:Geometry = null;
+         var _loc6_:Vector.<Vertex> = null;
          var _loc7_:Vector.<DaeVertex> = null;
          var _loc8_:DaePrimitive = null;
          var _loc9_:DaeInstanceMaterial = null;
@@ -110,7 +110,7 @@ package alternativa.engine3d.loaders.collada
             _loc4_ = int(this.§_-F4§.length);
             while(_loc3_ < _loc4_)
             {
-               _loc5_ = new §_-90§();
+               _loc5_ = new Geometry();
                _loc6_ = this.vertices.§_-KC§(_loc5_);
                _loc7_ = new Vector.<DaeVertex>(_loc6_.length);
                _loc8_ = this.§_-F4§[_loc3_];

@@ -11,12 +11,12 @@ package classes
    import alternativa.engine3d.loaders.ParserCollada;
    import alternativa.engine3d.loaders.ParserA3D;
    import alternativa.engine3d.objects.Mesh;
-   import §_-U§.Object3D;
-   import §_-U§.Object3DContainer;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-6j§;
-   import §_-U§.§_-90§;
-   import §_-U§.§_-W§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Object3DContainer;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Face;
+   import alternativa.engine3d.core.Geometry;
+   import alternativa.engine3d.core.View;
    import flash.display.BitmapData;
    import flash.display3D.textures.Texture;
    import flash.events.ErrorEvent;
@@ -62,7 +62,7 @@ package classes
       
       private var §_-4j§:String;
       
-      private var view:§_-W§;
+      private var view:View;
       
       private var §_-3p§:Dictionary;
       
@@ -80,7 +80,7 @@ package classes
       
       public var §_-2o§:Vector.<CollisionPrimitive>;
       
-      public function §_-FN§(param1:§_-W§, param2:§_-Ky§ = null)
+      public function §_-FN§(param1:View, param2:§_-Ky§ = null)
       {
          super();
          this.view = param1;
@@ -166,10 +166,10 @@ package classes
       
       private function §_-2i§(param1:Mesh, param2:Vector.<CollisionPrimitive>) : void
       {
-         var _loc3_:§_-6j§ = null;
-         var _loc4_:§_-1§ = null;
-         var _loc5_:§_-1§ = null;
-         var _loc6_:§_-1§ = null;
+         var _loc3_:Face = null;
+         var _loc4_:Vertex = null;
+         var _loc5_:Vertex = null;
+         var _loc6_:Vertex = null;
          var _loc7_:Vector3 = null;
          var _loc8_:Vector3 = null;
          var _loc9_:Vector3 = null;
@@ -213,7 +213,7 @@ package classes
                param2.push(_loc11_);
                _loc14_ = new Mesh();
                _loc14_.material = debugMaterial2;
-               _loc14_.geometry = new §_-90§();
+               _loc14_.geometry = new Geometry();
                _loc14_.geometry.§_-Fy§(Vector.<Number>([-_loc10_.x,_loc10_.y,0,-_loc10_.x,-_loc10_.y,0,_loc10_.x,-_loc10_.y,0,_loc10_.x,_loc10_.y,0]),Vector.<Number>([0,0,0,1,1,1,1,0]),Vector.<uint>([0,1,2,0,2,3]));
                _loc15_ = new Vector3();
                _loc12_.§_-7d§(_loc15_);

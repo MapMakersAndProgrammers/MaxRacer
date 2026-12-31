@@ -3,13 +3,13 @@ package alternativa.engine3d.objects
    import §_-5k§.§_-9F§;
    import §_-5k§.§_-I2§;
    import §_-9S§.§_-Ip§;
-   import §_-U§.Object3D;
-   import §_-U§.§_-1§;
-   import §_-U§.§_-3o§;
-   import §_-U§.§_-6j§;
-   import §_-U§.§_-8l§;
-   import §_-U§.§_-90§;
-   import §_-U§.§_-KI§;
+   import alternativa.engine3d.core.Object3D;
+   import alternativa.engine3d.core.Vertex;
+   import alternativa.engine3d.core.Wrapper;
+   import alternativa.engine3d.core.Face;
+   import alternativa.engine3d.core.Camera3D;
+   import alternativa.engine3d.core.Geometry;
+   import alternativa.engine3d.core.RayIntersectionData;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.geom.Matrix3D;
@@ -33,7 +33,7 @@ package alternativa.engine3d.objects
       
       alternativa3d var §_-JU§:int = 0;
       
-      public var geometry:§_-90§;
+      public var geometry:Geometry;
       
       alternativa3d var §_-KL§:Vector.<Number> = new Vector.<Number>();
       
@@ -50,15 +50,15 @@ package alternativa.engine3d.objects
          this.material = _loc2_.material;
       }
       
-      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:§_-8l§ = null) : §_-KI§
+      override public function intersectRay(param1:Vector3D, param2:Vector3D, param3:Dictionary = null, param4:Camera3D = null) : RayIntersectionData
       {
          var _loc11_:Vector3D = null;
-         var _loc12_:§_-6j§ = null;
-         var _loc14_:§_-6j§ = null;
-         var _loc15_:§_-3o§ = null;
-         var _loc16_:§_-1§ = null;
-         var _loc17_:§_-1§ = null;
-         var _loc18_:§_-1§ = null;
+         var _loc12_:Face = null;
+         var _loc14_:Face = null;
+         var _loc15_:Wrapper = null;
+         var _loc16_:Vertex = null;
+         var _loc17_:Vertex = null;
+         var _loc18_:Vertex = null;
          var _loc19_:Number = NaN;
          var _loc20_:Number = NaN;
          var _loc21_:Number = NaN;
@@ -75,8 +75,8 @@ package alternativa.engine3d.objects
          var _loc32_:Number = NaN;
          var _loc33_:Number = NaN;
          var _loc34_:Number = NaN;
-         var _loc35_:§_-3o§ = null;
-         var _loc36_:§_-KI§ = null;
+         var _loc35_:Wrapper = null;
+         var _loc36_:RayIntersectionData = null;
          if(param3 != null && Boolean(param3[this]))
          {
             return null;
@@ -167,7 +167,7 @@ package alternativa.engine3d.objects
          }
          if(_loc11_ != null)
          {
-            _loc36_ = new §_-KI§();
+            _loc36_ = new RayIntersectionData();
             _loc36_.object = this;
             _loc36_.§_-0U§ = _loc12_;
             _loc36_.point = _loc11_;
@@ -182,7 +182,7 @@ package alternativa.engine3d.objects
          return this.material == null ? false : this.material.isTransparent;
       }
       
-      override alternativa3d function draw(param1:§_-8l§) : void
+      override alternativa3d function draw(param1:Camera3D) : void
       {
          if(this.geometry == null || this.material == null)
          {
@@ -206,7 +206,7 @@ package alternativa.engine3d.objects
          param1.numTriangles += this.geometry.numTriangles;
       }
       
-      override alternativa3d function drawInShadowMap(param1:§_-8l§, param2:§_-9F§) : void
+      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:§_-9F§) : void
       {
          if(this.geometry == null || this.material == null || !this.material.§_-CS§)
          {
@@ -226,7 +226,7 @@ package alternativa.engine3d.objects
          this.material.§_-Le§(this,param1,param2);
       }
       
-      alternativa3d function §_-1-§(param1:§_-8l§) : void
+      alternativa3d function §_-1-§(param1:Camera3D) : void
       {
          var _loc7_:§_-I2§ = null;
          var _loc8_:Number = NaN;
@@ -283,7 +283,7 @@ package alternativa.engine3d.objects
          }
       }
       
-      override alternativa3d function drawToOmniShadowMap(param1:§_-8l§) : void
+      override alternativa3d function drawToOmniShadowMap(param1:Camera3D) : void
       {
          if(this.geometry == null || this.material == null)
          {
@@ -310,7 +310,7 @@ package alternativa.engine3d.objects
       
       override alternativa3d function updateBounds(param1:Object3D, param2:Matrix3D = null) : void
       {
-         var _loc3_:§_-1§ = null;
+         var _loc3_:Vertex = null;
          var _loc4_:Vector.<Number> = null;
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
