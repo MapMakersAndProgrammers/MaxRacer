@@ -14,10 +14,10 @@ package alternativa.physics.collision.primitives
       
       public var twoSided:Boolean = true;
       
-      public function CollisionRect(param1:Vector3, param2:int)
+      public function CollisionRect(hs:Vector3, collisionGroup:int)
       {
-         super(RECT,param2);
-         this.hs.copy(param1);
+         super(RECT,collisionGroup);
+         this.hs.copy(hs);
       }
       
       override public function calculateAABB() : BoundBox
@@ -48,9 +48,9 @@ package alternativa.physics.collision.primitives
          return aabb;
       }
       
-      override public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive
+      override public function copyFrom(source:CollisionPrimitive) : CollisionPrimitive
       {
-         var _loc2_:CollisionRect = param1 as CollisionRect;
+         var _loc2_:CollisionRect = source as CollisionRect;
          if(_loc2_ == null)
          {
             return this;
@@ -70,19 +70,19 @@ package alternativa.physics.collision.primitives
          return new CollisionRect(this.hs,collisionGroup);
       }
       
-      override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
+      override public function raycast(origin:Vector3, vector:Vector3, threshold:Number, normal:Vector3) : Number
       {
          var _loc11_:Number = NaN;
-         var _loc5_:Number = param1.x - transform.d;
-         var _loc6_:Number = param1.y - transform.h;
-         var _loc7_:Number = param1.z - transform.l;
+         var _loc5_:Number = origin.x - transform.d;
+         var _loc6_:Number = origin.y - transform.h;
+         var _loc7_:Number = origin.z - transform.l;
          var _loc8_:Number = transform.a * _loc5_ + transform.e * _loc6_ + transform.i * _loc7_;
          var _loc9_:Number = transform.b * _loc5_ + transform.f * _loc6_ + transform.j * _loc7_;
          var _loc10_:Number = transform.c * _loc5_ + transform.g * _loc6_ + transform.k * _loc7_;
-         _loc5_ = transform.a * param2.x + transform.e * param2.y + transform.i * param2.z;
-         _loc6_ = transform.b * param2.x + transform.f * param2.y + transform.j * param2.z;
-         _loc7_ = transform.c * param2.x + transform.g * param2.y + transform.k * param2.z;
-         if(_loc7_ > -param3 && _loc7_ < param3)
+         _loc5_ = transform.a * vector.x + transform.e * vector.y + transform.i * vector.z;
+         _loc6_ = transform.b * vector.x + transform.f * vector.y + transform.j * vector.z;
+         _loc7_ = transform.c * vector.x + transform.g * vector.y + transform.k * vector.z;
+         if(_loc7_ > -threshold && _loc7_ < threshold)
          {
             return -1;
          }
@@ -94,13 +94,13 @@ package alternativa.physics.collision.primitives
          _loc8_ += _loc5_ * _loc11_;
          _loc9_ += _loc6_ * _loc11_;
          _loc10_ = 0;
-         if(_loc8_ < -this.hs.x - param3 || _loc8_ > this.hs.x + param3 || _loc9_ < -this.hs.y - param3 || _loc9_ > this.hs.y + param3)
+         if(_loc8_ < -this.hs.x - threshold || _loc8_ > this.hs.x + threshold || _loc9_ < -this.hs.y - threshold || _loc9_ > this.hs.y + threshold)
          {
             return -1;
          }
-         param4.x = transform.c;
-         param4.y = transform.g;
-         param4.z = transform.k;
+         normal.x = transform.c;
+         normal.y = transform.g;
+         normal.z = transform.k;
          return _loc11_;
       }
    }

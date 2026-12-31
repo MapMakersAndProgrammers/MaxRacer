@@ -13,23 +13,23 @@ package alternativa.physics
       
       public var prev:CollisionPrimitiveListItem;
       
-      public function CollisionPrimitiveListItem(param1:CollisionPrimitive)
+      public function CollisionPrimitiveListItem(primitive:CollisionPrimitive)
       {
          super();
-         this.primitive = param1;
+         this.primitive = primitive;
       }
       
-      public static function create(param1:CollisionPrimitive) : CollisionPrimitiveListItem
+      public static function create(primitive:CollisionPrimitive) : CollisionPrimitiveListItem
       {
          var _loc2_:CollisionPrimitiveListItem = null;
          if(poolTop == null)
          {
-            _loc2_ = new CollisionPrimitiveListItem(param1);
+            _loc2_ = new CollisionPrimitiveListItem(primitive);
          }
          else
          {
             _loc2_ = poolTop;
-            _loc2_.primitive = param1;
+            _loc2_.primitive = primitive;
             poolTop = _loc2_.next;
             _loc2_.next = null;
          }

@@ -75,54 +75,54 @@ package alternativa.physics
          return this._gravity.clone();
       }
       
-      public function set gravity(param1:Vector3) : void
+      public function set gravity(value:Vector3) : void
       {
-         this._gravity.copy(param1);
+         this._gravity.copy(value);
          this._gravityMagnitude = this._gravity.length();
       }
       
-      public function addBody(param1:Body) : void
+      public function addBody(body:Body) : void
       {
-         param1.id = lastBodyId++;
-         param1.world = this;
-         this.bodies.append(param1);
+         body.id = lastBodyId++;
+         body.world = this;
+         this.bodies.append(body);
       }
       
-      public function removeBody(param1:Body) : void
+      public function removeBody(body:Body) : void
       {
-         if(this.bodies.remove(param1))
+         if(this.bodies.remove(body))
          {
-            param1.world = null;
+            body.world = null;
          }
       }
       
-      public function addConstraint(param1:Constraint) : void
+      public function addConstraint(c:Constraint) : void
       {
-         this.constraints[this.constraintsNum++] = param1;
-         param1.world = this;
+         this.constraints[this.constraintsNum++] = c;
+         c.world = this;
       }
       
-      public function removeConstraint(param1:Constraint) : Boolean
+      public function removeConstraint(c:Constraint) : Boolean
       {
-         var _loc2_:int = this.constraints.indexOf(param1);
+         var _loc2_:int = this.constraints.indexOf(c);
          if(_loc2_ < 0)
          {
             return false;
          }
          this.constraints.splice(_loc2_,1);
          --this.constraintsNum;
-         param1.world = null;
+         c.world = null;
          return true;
       }
       
-      private function applyForces(param1:Number) : void
+      private function applyForces(dt:Number) : void
       {
          var _loc3_:Body = null;
          var _loc2_:BodyListItem = this.bodies.head;
          while(_loc2_ != null)
          {
             _loc3_ = _loc2_.body;
-            _loc3_.beforePhysicsStep(param1);
+            _loc3_.beforePhysicsStep(dt);
             _loc3_.calcAccelerations();
             if(_loc3_.useGravity && _loc3_.movable && !_loc3_.frozen)
             {
@@ -134,7 +134,7 @@ package alternativa.physics
          }
       }
       
-      private function detectCollisions(param1:Number) : void
+      private function detectCollisions(dt:Number) : void
       {
          var _loc4_:Body = null;
          var _loc5_:Body = null;
@@ -152,8 +152,8 @@ package alternativa.physics
                _loc4_.saveState();
                if(this.usePrediction)
                {
-                  _loc4_.integrateVelocity(param1);
-                  _loc4_.integratePosition(param1);
+                  _loc4_.integrateVelocity(dt);
+                  _loc4_.integratePosition(dt);
                }
                _loc4_.calcDerivedData();
             }
@@ -200,7 +200,7 @@ package alternativa.physics
          }
       }
       
-      private function preProcessContacts(param1:Number) : void
+      private function preProcessContacts(dt:Number) : void
       {
          var _loc4_:Body = null;
          var _loc5_:Body = null;
@@ -254,7 +254,7 @@ package alternativa.physics
                {
                   _loc7_.normalVel = -_loc2_.restitution * _loc7_.normalVel;
                }
-               _loc7_.minSepVel = _loc7_.penetration > this.allowedPenetration ? (_loc7_.penetration - this.allowedPenetration) / (this.penResolutionSteps * param1) : 0;
+               _loc7_.minSepVel = _loc7_.penetration > this.allowedPenetration ? (_loc7_.penetration - this.allowedPenetration) / (this.penResolutionSteps * dt) : 0;
                if(_loc7_.minSepVel > this.maxPenResolutionSpeed)
                {
                   _loc7_.minSepVel = this.maxPenResolutionSpeed;
@@ -267,17 +267,17 @@ package alternativa.physics
          while(_loc3_ < this.constraintsNum)
          {
             _loc8_ = this.constraints[_loc3_];
-            _loc8_.preProcess(param1);
+            _loc8_.preProcess(dt);
             _loc3_++;
          }
       }
       
-      private function processContacts(param1:Number, param2:Boolean) : void
+      private function processContacts(dt:Number, forceInelastic:Boolean) : void
       {
          var _loc4_:int = 0;
          var _loc7_:Contact = null;
          var _loc8_:Constraint = null;
-         var _loc3_:int = param2 ? this.contactIterations : this.collisionIterations;
+         var _loc3_:int = forceInelastic ? this.contactIterations : this.collisionIterations;
          var _loc5_:Boolean = false;
          var _loc6_:int = 0;
          while(_loc6_ < _loc3_)
@@ -286,47 +286,47 @@ package alternativa.physics
             _loc7_ = this.contacts;
             while(_loc7_ != this.borderContact)
             {
-               this.resolveContact(_loc7_,param2,_loc5_);
+               this.resolveContact(_loc7_,forceInelastic,_loc5_);
                _loc7_ = _loc7_.next;
             }
             _loc4_ = 0;
             while(_loc4_ < this.constraintsNum)
             {
                _loc8_ = this.constraints[_loc4_];
-               _loc8_.apply(param1);
+               _loc8_.apply(dt);
                _loc4_++;
             }
             _loc6_++;
          }
       }
       
-      private function resolveContact(param1:Contact, param2:Boolean, param3:Boolean) : void
+      private function resolveContact(contactInfo:Contact, forceInelastic:Boolean, forwardLoop:Boolean) : void
       {
          var _loc7_:* = 0;
-         var _loc4_:Body = param1.body1;
-         var _loc5_:Body = param1.body2;
-         var _loc6_:Vector3 = param1.normal;
-         if(param3)
+         var _loc4_:Body = contactInfo.body1;
+         var _loc5_:Body = contactInfo.body2;
+         var _loc6_:Vector3 = contactInfo.normal;
+         if(forwardLoop)
          {
             _loc7_ = 0;
-            while(_loc7_ < param1.pcount)
+            while(_loc7_ < contactInfo.pcount)
             {
-               this.resolveContactPoint(_loc7_,_loc4_,_loc5_,param1,_loc6_,param2);
+               this.resolveContactPoint(_loc7_,_loc4_,_loc5_,contactInfo,_loc6_,forceInelastic);
                _loc7_++;
             }
          }
          else
          {
-            _loc7_ = int(param1.pcount - 1);
+            _loc7_ = int(contactInfo.pcount - 1);
             while(_loc7_ >= 0)
             {
-               this.resolveContactPoint(_loc7_,_loc4_,_loc5_,param1,_loc6_,param2);
+               this.resolveContactPoint(_loc7_,_loc4_,_loc5_,contactInfo,_loc6_,forceInelastic);
                _loc7_--;
             }
          }
       }
       
-      private function resolveContactPoint(param1:int, param2:Body, param3:Body, param4:Contact, param5:Vector3, param6:Boolean) : void
+      private function resolveContactPoint(idx:int, b1:Body, b2:Body, contact:Contact, normal:Vector3, forceInelastic:Boolean) : void
       {
          var _loc18_:Vector3 = null;
          var _loc19_:Matrix3 = null;
@@ -334,16 +334,16 @@ package alternativa.physics
          var _loc21_:Number = NaN;
          var _loc22_:Number = NaN;
          var _loc25_:Number = NaN;
-         var _loc7_:ContactPoint = param4.points[param1];
-         if(!param6)
+         var _loc7_:ContactPoint = contact.points[idx];
+         if(!forceInelastic)
          {
             _loc7_.satisfied = true;
          }
          var _loc8_:Number = 0;
-         this.calcSepVelocity(param2,param3,_loc7_,this._v);
-         var _loc9_:Vector3 = param4.normal;
+         this.calcSepVelocity(b1,b2,_loc7_,this._v);
+         var _loc9_:Vector3 = contact.normal;
          var _loc10_:Number = this._v.x * _loc9_.x + this._v.y * _loc9_.y + this._v.z * _loc9_.z;
-         if(param6)
+         if(forceInelastic)
          {
             _loc25_ = _loc7_.minSepVel;
             if(_loc10_ < _loc25_)
@@ -369,15 +369,15 @@ package alternativa.physics
          }
          var _loc14_:Number = _loc13_ - _loc7_.accumImpulseN;
          _loc7_.accumImpulseN = _loc13_;
-         if(param2.movable)
+         if(b1.movable)
          {
-            param2.applyRelPosWorldImpulse(_loc7_.r1,param5,_loc14_);
+            b1.applyRelPosWorldImpulse(_loc7_.r1,normal,_loc14_);
          }
-         if(param3 != null && param3.movable)
+         if(b2 != null && b2.movable)
          {
-            param3.applyRelPosWorldImpulse(_loc7_.r2,param5,-_loc14_);
+            b2.applyRelPosWorldImpulse(_loc7_.r2,normal,-_loc14_);
          }
-         this.calcSepVelocity(param2,param3,_loc7_,this._v);
+         this.calcSepVelocity(b1,b2,_loc7_,this._v);
          var _loc15_:Number = 0;
          var _loc16_:Number = this._v.x * _loc9_.x + this._v.y * _loc9_.y + this._v.z * _loc9_.z;
          this._v.x -= _loc16_ * _loc9_.x;
@@ -392,10 +392,10 @@ package alternativa.physics
          this._t.y = -this._v.y;
          this._t.z = -this._v.z;
          this._t.normalize();
-         if(param2.movable)
+         if(b1.movable)
          {
             _loc18_ = _loc7_.r1;
-            _loc19_ = param2.invInertiaWorld;
+            _loc19_ = b1.invInertiaWorld;
             this._v.x = _loc18_.y * this._t.z - _loc18_.z * this._t.y;
             this._v.y = _loc18_.z * this._t.x - _loc18_.x * this._t.z;
             this._v.z = _loc18_.x * this._t.y - _loc18_.y * this._t.x;
@@ -405,12 +405,12 @@ package alternativa.physics
             this._v.x = _loc21_ * _loc18_.z - _loc22_ * _loc18_.y;
             this._v.y = _loc22_ * _loc18_.x - _loc20_ * _loc18_.z;
             this._v.z = _loc20_ * _loc18_.y - _loc21_ * _loc18_.x;
-            _loc15_ += param2.invMass + this._v.x * this._t.x + this._v.y * this._t.y + this._v.z * this._t.z;
+            _loc15_ += b1.invMass + this._v.x * this._t.x + this._v.y * this._t.y + this._v.z * this._t.z;
          }
-         if(param3 != null && param3.movable)
+         if(b2 != null && b2.movable)
          {
             _loc18_ = _loc7_.r2;
-            _loc19_ = param3.invInertiaWorld;
+            _loc19_ = b2.invInertiaWorld;
             this._v.x = _loc18_.y * this._t.z - _loc18_.z * this._t.y;
             this._v.y = _loc18_.z * this._t.x - _loc18_.x * this._t.z;
             this._v.z = _loc18_.x * this._t.y - _loc18_.y * this._t.x;
@@ -420,10 +420,10 @@ package alternativa.physics
             this._v.x = _loc21_ * _loc18_.z - _loc22_ * _loc18_.y;
             this._v.y = _loc22_ * _loc18_.x - _loc20_ * _loc18_.z;
             this._v.z = _loc20_ * _loc18_.y - _loc21_ * _loc18_.x;
-            _loc15_ += param3.invMass + this._v.x * this._t.x + this._v.y * this._t.y + this._v.z * this._t.z;
+            _loc15_ += b2.invMass + this._v.x * this._t.x + this._v.y * this._t.y + this._v.z * this._t.z;
          }
          var _loc23_:Number = _loc17_ / _loc15_;
-         var _loc24_:Number = param4.friction * _loc7_.accumImpulseN;
+         var _loc24_:Number = contact.friction * _loc7_.accumImpulseN;
          if(_loc24_ < 0)
          {
             if(_loc23_ < _loc24_)
@@ -435,52 +435,52 @@ package alternativa.physics
          {
             _loc23_ = _loc24_;
          }
-         if(param2.movable)
+         if(b1.movable)
          {
-            param2.applyRelPosWorldImpulse(_loc7_.r1,this._t,_loc23_);
+            b1.applyRelPosWorldImpulse(_loc7_.r1,this._t,_loc23_);
          }
-         if(param3 != null && param3.movable)
+         if(b2 != null && b2.movable)
          {
-            param3.applyRelPosWorldImpulse(_loc7_.r2,this._t,-_loc23_);
+            b2.applyRelPosWorldImpulse(_loc7_.r2,this._t,-_loc23_);
          }
       }
       
-      private function calcSepVelocity(param1:Body, param2:Body, param3:ContactPoint, param4:Vector3) : void
+      private function calcSepVelocity(body1:Body, body2:Body, cp:ContactPoint, result:Vector3) : void
       {
-         var _loc5_:Vector3 = param1.state.rotation;
-         var _loc6_:Vector3 = param3.r1;
+         var _loc5_:Vector3 = body1.state.rotation;
+         var _loc6_:Vector3 = cp.r1;
          var _loc7_:Number = _loc5_.y * _loc6_.z - _loc5_.z * _loc6_.y;
          var _loc8_:Number = _loc5_.z * _loc6_.x - _loc5_.x * _loc6_.z;
          var _loc9_:Number = _loc5_.x * _loc6_.y - _loc5_.y * _loc6_.x;
-         _loc6_ = param1.state.velocity;
-         param4.x = _loc6_.x + _loc7_;
-         param4.y = _loc6_.y + _loc8_;
-         param4.z = _loc6_.z + _loc9_;
-         if(param2 != null)
+         _loc6_ = body1.state.velocity;
+         result.x = _loc6_.x + _loc7_;
+         result.y = _loc6_.y + _loc8_;
+         result.z = _loc6_.z + _loc9_;
+         if(body2 != null)
          {
-            _loc5_ = param2.state.rotation;
-            _loc6_ = param3.r2;
+            _loc5_ = body2.state.rotation;
+            _loc6_ = cp.r2;
             _loc7_ = _loc5_.y * _loc6_.z - _loc5_.z * _loc6_.y;
             _loc8_ = _loc5_.z * _loc6_.x - _loc5_.x * _loc6_.z;
             _loc9_ = _loc5_.x * _loc6_.y - _loc5_.y * _loc6_.x;
-            _loc6_ = param2.state.velocity;
-            param4.x -= _loc6_.x + _loc7_;
-            param4.y -= _loc6_.y + _loc8_;
-            param4.z -= _loc6_.z + _loc9_;
+            _loc6_ = body2.state.velocity;
+            result.x -= _loc6_.x + _loc7_;
+            result.y -= _loc6_.y + _loc8_;
+            result.z -= _loc6_.z + _loc9_;
          }
       }
       
-      private function intergateVelocities(param1:Number) : void
+      private function intergateVelocities(dt:Number) : void
       {
          var _loc2_:BodyListItem = this.bodies.head;
          while(_loc2_ != null)
          {
-            _loc2_.body.integrateVelocity(param1);
+            _loc2_.body.integrateVelocity(dt);
             _loc2_ = _loc2_.next;
          }
       }
       
-      private function integratePositions(param1:Number) : void
+      private function integratePositions(dt:Number) : void
       {
          var _loc3_:Body = null;
          var _loc2_:BodyListItem = this.bodies.head;
@@ -489,7 +489,7 @@ package alternativa.physics
             _loc3_ = _loc2_.body;
             if(_loc3_.movable && !_loc3_.frozen)
             {
-               _loc3_.integratePosition(param1);
+               _loc3_.integratePosition(dt);
             }
             _loc2_ = _loc2_.next;
          }
@@ -527,11 +527,11 @@ package alternativa.physics
          }
       }
       
-      public function update(param1:int) : void
+      public function update(delta:int) : void
       {
          ++this.frame;
-         this.time += param1;
-         var _loc2_:Number = 0.001 * param1;
+         this.time += delta;
+         var _loc2_:Number = 0.001 * delta;
          this.applyForces(_loc2_);
          this.detectCollisions(_loc2_);
          this.preProcessContacts(_loc2_);

@@ -49,26 +49,26 @@ package alternativa.physics.collision.colliders
          }
       }
       
-      override public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
+      override public function getContact(prim1:CollisionPrimitive, prim2:CollisionPrimitive, contact:Contact) : Boolean
       {
          var _loc5_:CollisionRect = null;
-         if(!this.haveCollision(param1,param2))
+         if(!this.haveCollision(prim1,prim2))
          {
             return false;
          }
-         var _loc4_:CollisionBox = param1 as CollisionBox;
+         var _loc4_:CollisionBox = prim1 as CollisionBox;
          if(_loc4_ == null)
          {
-            _loc4_ = param2 as CollisionBox;
-            _loc5_ = param1 as CollisionRect;
+            _loc4_ = prim2 as CollisionBox;
+            _loc5_ = prim1 as CollisionRect;
          }
          else
          {
-            _loc5_ = param2 as CollisionRect;
+            _loc5_ = prim2 as CollisionRect;
          }
          if(this.bestAxisIndex < 4)
          {
-            if(!this.findFaceContactPoints(_loc4_,_loc5_,this.vectorToBox,this.bestAxisIndex,param3))
+            if(!this.findFaceContactPoints(_loc4_,_loc5_,this.vectorToBox,this.bestAxisIndex,contact))
             {
                return false;
             }
@@ -76,37 +76,37 @@ package alternativa.physics.collision.colliders
          else
          {
             this.bestAxisIndex -= 4;
-            if(!this.findEdgesIntersection(_loc4_,_loc5_,this.vectorToBox,int(this.bestAxisIndex / 2),this.bestAxisIndex % 2,param3))
+            if(!this.findEdgesIntersection(_loc4_,_loc5_,this.vectorToBox,int(this.bestAxisIndex / 2),this.bestAxisIndex % 2,contact))
             {
                return false;
             }
          }
-         param3.body1 = _loc4_.body;
-         param3.body2 = _loc5_.body;
+         contact.body1 = _loc4_.body;
+         contact.body2 = _loc5_.body;
          if(_loc5_.transform.k > 0.99999)
          {
-            param3.normal.x = 0;
-            param3.normal.y = 0;
-            param3.normal.z = 1;
+            contact.normal.x = 0;
+            contact.normal.y = 0;
+            contact.normal.z = 1;
          }
          return true;
       }
       
-      override public function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
+      override public function haveCollision(prim1:CollisionPrimitive, prim2:CollisionPrimitive) : Boolean
       {
          var _loc3_:CollisionBox = null;
          var _loc4_:CollisionRect = null;
          var _loc6_:Matrix4 = null;
          this.minOverlap = 10000000000;
-         _loc3_ = param1 as CollisionBox;
+         _loc3_ = prim1 as CollisionBox;
          if(_loc3_ == null)
          {
-            _loc3_ = param2 as CollisionBox;
-            _loc4_ = param1 as CollisionRect;
+            _loc3_ = prim2 as CollisionBox;
+            _loc4_ = prim1 as CollisionRect;
          }
          else
          {
-            _loc4_ = param2 as CollisionRect;
+            _loc4_ = prim2 as CollisionRect;
          }
          var _loc5_:Matrix4 = _loc3_.transform;
          _loc6_ = _loc4_.transform;
@@ -162,7 +162,7 @@ package alternativa.physics.collision.colliders
          return true;
       }
       
-      private function findFaceContactPoints(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Contact) : Boolean
+      private function findFaceContactPoints(box:CollisionBox, rect:CollisionRect, vectorToBox:Vector3, faceAxisIdx:int, contact:Contact) : Boolean
       {
          var _loc6_:int = 0;
          var _loc7_:int = 0;
@@ -181,10 +181,10 @@ package alternativa.physics.collision.colliders
          var _loc20_:Number = NaN;
          var _loc21_:Vector3 = null;
          var _loc22_:Number = NaN;
-         _loc10_ = param1.transform;
-         _loc11_ = param2.transform;
-         _loc12_ = param5.normal;
-         if(param4 == 0)
+         _loc10_ = box.transform;
+         _loc11_ = rect.transform;
+         _loc12_ = contact.normal;
+         if(faceAxisIdx == 0)
          {
             _loc12_.x = _loc11_.c;
             _loc12_.y = _loc11_.g;
@@ -211,23 +211,23 @@ package alternativa.physics.collision.colliders
             {
                _loc14_ <<= 1;
             }
-            if((_loc14_ & param1.excludedFaces) != 0)
+            if((_loc14_ & box.excludedFaces) != 0)
             {
                return false;
             }
             _loc10_.getAxis(_loc15_,this.axis);
-            getFaceVertsByAxis(param1.hs,_loc15_,_loc13_,this.points1);
+            getFaceVertsByAxis(box.hs,_loc15_,_loc13_,this.points1);
             _loc10_.transformPointsN(this.points1,this.points2,4);
             _loc11_.transformPointsTransposedN(this.points2,this.points1,4);
-            _loc6_ = this.clipByRect(param2.hs);
-            param5.pcount = 0;
+            _loc6_ = this.clipByRect(rect.hs);
+            contact.pcount = 0;
             _loc7_ = 0;
             while(_loc7_ < _loc6_)
             {
                _loc8_ = this.points1[_loc7_];
                if(_loc8_.z < this.epsilon)
                {
-                  _loc9_ = param5.points[param5.pcount++];
+                  _loc9_ = contact.points[contact.pcount++];
                   _loc9_.penetration = -_loc8_.z;
                   _loc21_ = _loc9_.pos;
                   _loc21_.x = _loc11_.a * _loc8_.x + _loc11_.b * _loc8_.y + _loc11_.c * _loc8_.z + _loc11_.d;
@@ -247,15 +247,15 @@ package alternativa.physics.collision.colliders
          }
          else
          {
-            param4--;
-            _loc10_.getAxis(param4,_loc12_);
-            _loc13_ = _loc12_.x * param3.x + _loc12_.y * param3.y + _loc12_.z * param3.z > 0;
-            _loc14_ = 1 << (param4 << 1);
+            faceAxisIdx--;
+            _loc10_.getAxis(faceAxisIdx,_loc12_);
+            _loc13_ = _loc12_.x * vectorToBox.x + _loc12_.y * vectorToBox.y + _loc12_.z * vectorToBox.z > 0;
+            _loc14_ = 1 << (faceAxisIdx << 1);
             if(_loc13_)
             {
                _loc14_ <<= 1;
             }
-            if((_loc14_ & param1.excludedFaces) != 0)
+            if((_loc14_ & box.excludedFaces) != 0)
             {
                return false;
             }
@@ -269,19 +269,19 @@ package alternativa.physics.collision.colliders
             {
                return false;
             }
-            getFaceVertsByAxis(param2.hs,2,false,this.points1);
+            getFaceVertsByAxis(rect.hs,2,false,this.points1);
             _loc11_.transformPointsN(this.points1,this.points2,4);
             _loc10_.transformPointsTransposedN(this.points2,this.points1,4);
-            _loc6_ = this.clipByBox(param1.hs,param4);
-            param5.pcount = 0;
+            _loc6_ = this.clipByBox(box.hs,faceAxisIdx);
+            contact.pcount = 0;
             _loc7_ = 0;
             while(_loc7_ < _loc6_)
             {
                _loc8_ = this.points1[_loc7_];
-               _loc22_ = this.getPointBoxPenetration(param1.hs,_loc8_,param4,_loc13_);
+               _loc22_ = this.getPointBoxPenetration(box.hs,_loc8_,faceAxisIdx,_loc13_);
                if(_loc22_ > -this.epsilon)
                {
-                  _loc9_ = param5.points[param5.pcount++];
+                  _loc9_ = contact.points[contact.pcount++];
                   _loc9_.penetration = _loc22_;
                   _loc21_ = _loc9_.pos;
                   _loc21_.x = _loc10_.a * _loc8_.x + _loc10_.b * _loc8_.y + _loc10_.c * _loc8_.z + _loc10_.d;
@@ -302,130 +302,130 @@ package alternativa.physics.collision.colliders
          return true;
       }
       
-      private function getPointBoxPenetration(param1:Vector3, param2:Vector3, param3:int, param4:Boolean) : Number
+      private function getPointBoxPenetration(hs:Vector3, p:Vector3, faceAxisIdx:int, reverse:Boolean) : Number
       {
-         switch(param3)
+         switch(faceAxisIdx)
          {
             case 0:
-               if(param4)
+               if(reverse)
                {
-                  return param2.x + param1.x;
+                  return p.x + hs.x;
                }
-               return param1.x - param2.x;
+               return hs.x - p.x;
                break;
             case 1:
-               if(param4)
+               if(reverse)
                {
-                  return param2.y + param1.y;
+                  return p.y + hs.y;
                }
-               return param1.y - param2.y;
+               return hs.y - p.y;
                break;
             case 2:
-               if(param4)
+               if(reverse)
                {
-                  return param2.z + param1.z;
+                  return p.z + hs.z;
                }
-               return param1.z - param2.z;
+               return hs.z - p.z;
                break;
             default:
                return 0;
          }
       }
       
-      private function clipByBox(param1:Vector3, param2:int) : int
+      private function clipByBox(hs:Vector3, faceAxisIdx:int) : int
       {
          var _loc3_:int = 4;
-         switch(param2)
+         switch(faceAxisIdx)
          {
             case 0:
-               _loc3_ = clipLowZ(-param1.z,_loc3_,this.points1,this.points2,this.epsilon);
+               _loc3_ = clipLowZ(-hs.z,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = clipHighZ(param1.z,_loc3_,this.points2,this.points1,this.epsilon);
+               _loc3_ = clipHighZ(hs.z,_loc3_,this.points2,this.points1,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = clipLowY(-param1.y,_loc3_,this.points1,this.points2,this.epsilon);
+               _loc3_ = clipLowY(-hs.y,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               return clipHighY(param1.y,_loc3_,this.points2,this.points1,this.epsilon);
+               return clipHighY(hs.y,_loc3_,this.points2,this.points1,this.epsilon);
                break;
             case 1:
-               _loc3_ = clipLowZ(-param1.z,_loc3_,this.points1,this.points2,this.epsilon);
+               _loc3_ = clipLowZ(-hs.z,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = clipHighZ(param1.z,_loc3_,this.points2,this.points1,this.epsilon);
+               _loc3_ = clipHighZ(hs.z,_loc3_,this.points2,this.points1,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = clipLowX(-param1.x,_loc3_,this.points1,this.points2,this.epsilon);
+               _loc3_ = clipLowX(-hs.x,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               return clipHighX(param1.x,_loc3_,this.points2,this.points1,this.epsilon);
+               return clipHighX(hs.x,_loc3_,this.points2,this.points1,this.epsilon);
                break;
             case 2:
-               _loc3_ = clipLowX(-param1.x,_loc3_,this.points1,this.points2,this.epsilon);
+               _loc3_ = clipLowX(-hs.x,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = clipHighX(param1.x,_loc3_,this.points2,this.points1,this.epsilon);
+               _loc3_ = clipHighX(hs.x,_loc3_,this.points2,this.points1,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = clipLowY(-param1.y,_loc3_,this.points1,this.points2,this.epsilon);
+               _loc3_ = clipLowY(-hs.y,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               return clipHighY(param1.y,_loc3_,this.points2,this.points1,this.epsilon);
+               return clipHighY(hs.y,_loc3_,this.points2,this.points1,this.epsilon);
                break;
             default:
                return 0;
          }
       }
       
-      private function clipByRect(param1:Vector3) : int
+      private function clipByRect(hs:Vector3) : int
       {
          var _loc2_:int = 4;
-         _loc2_ = clipLowX(-param1.x,_loc2_,this.points1,this.points2,this.epsilon);
+         _loc2_ = clipLowX(-hs.x,_loc2_,this.points1,this.points2,this.epsilon);
          if(_loc2_ == 0)
          {
             return 0;
          }
-         _loc2_ = clipHighX(param1.x,_loc2_,this.points2,this.points1,this.epsilon);
+         _loc2_ = clipHighX(hs.x,_loc2_,this.points2,this.points1,this.epsilon);
          if(_loc2_ == 0)
          {
             return 0;
          }
-         _loc2_ = clipLowY(-param1.y,_loc2_,this.points1,this.points2,this.epsilon);
+         _loc2_ = clipLowY(-hs.y,_loc2_,this.points1,this.points2,this.epsilon);
          if(_loc2_ == 0)
          {
             return 0;
          }
-         return clipHighY(param1.y,_loc2_,this.points2,this.points1,this.epsilon);
+         return clipHighY(hs.y,_loc2_,this.points2,this.points1,this.epsilon);
       }
       
-      private function findEdgesIntersection(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:int, param6:Contact) : Boolean
+      private function findEdgesIntersection(box:CollisionBox, rect:CollisionRect, vectorToBox:Vector3, axisIdx1:int, axisIdx2:int, contact:Contact) : Boolean
       {
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
-         var _loc7_:Matrix4 = param1.transform;
-         var _loc8_:Matrix4 = param2.transform;
-         _loc7_.getAxis(param4,this.axis10);
-         _loc8_.getAxis(param5,this.axis20);
-         var _loc9_:Vector3 = param6.normal;
+         var _loc7_:Matrix4 = box.transform;
+         var _loc8_:Matrix4 = rect.transform;
+         _loc7_.getAxis(axisIdx1,this.axis10);
+         _loc8_.getAxis(axisIdx2,this.axis20);
+         var _loc9_:Vector3 = contact.normal;
          _loc9_.x = this.axis10.y * this.axis20.z - this.axis10.z * this.axis20.y;
          _loc9_.y = this.axis10.z * this.axis20.x - this.axis10.x * this.axis20.z;
          _loc9_.z = this.axis10.x * this.axis20.y - this.axis10.y * this.axis20.x;
@@ -433,84 +433,84 @@ package alternativa.physics.collision.colliders
          _loc9_.x *= _loc10_;
          _loc9_.y *= _loc10_;
          _loc9_.z *= _loc10_;
-         if(_loc9_.x * param3.x + _loc9_.y * param3.y + _loc9_.z * param3.z < 0)
+         if(_loc9_.x * vectorToBox.x + _loc9_.y * vectorToBox.y + _loc9_.z * vectorToBox.z < 0)
          {
             _loc9_.x = -_loc9_.x;
             _loc9_.y = -_loc9_.y;
             _loc9_.z = -_loc9_.z;
          }
-         var _loc13_:Number = param1.hs.x;
-         var _loc14_:Number = param1.hs.y;
-         var _loc15_:Number = param1.hs.z;
-         var _loc16_:Number = param2.hs.x;
-         var _loc17_:Number = param2.hs.y;
-         var _loc18_:Number = param2.hs.z;
-         if(param4 == 0)
+         var _loc13_:Number = box.hs.x;
+         var _loc14_:Number = box.hs.y;
+         var _loc15_:Number = box.hs.z;
+         var _loc16_:Number = rect.hs.x;
+         var _loc17_:Number = rect.hs.y;
+         var _loc18_:Number = rect.hs.z;
+         if(axisIdx1 == 0)
          {
             _loc13_ = 0;
-            _loc11_ = param1.hs.x;
+            _loc11_ = box.hs.x;
          }
          else if(_loc7_.a * _loc9_.x + _loc7_.e * _loc9_.y + _loc7_.i * _loc9_.z > 0)
          {
             _loc13_ = -_loc13_;
-            if((param1.excludedFaces & 2) != 0)
+            if((box.excludedFaces & 2) != 0)
             {
                return false;
             }
          }
-         else if((param1.excludedFaces & 1) != 0)
+         else if((box.excludedFaces & 1) != 0)
          {
             return false;
          }
-         if(param5 == 0)
+         if(axisIdx2 == 0)
          {
             _loc16_ = 0;
-            _loc12_ = param2.hs.x;
+            _loc12_ = rect.hs.x;
          }
          else if(_loc8_.a * _loc9_.x + _loc8_.e * _loc9_.y + _loc8_.i * _loc9_.z < 0)
          {
             _loc16_ = -_loc16_;
          }
-         if(param4 == 1)
+         if(axisIdx1 == 1)
          {
             _loc14_ = 0;
-            _loc11_ = param1.hs.y;
+            _loc11_ = box.hs.y;
          }
          else if(_loc7_.b * _loc9_.x + _loc7_.f * _loc9_.y + _loc7_.j * _loc9_.z > 0)
          {
             _loc14_ = -_loc14_;
-            if((param1.excludedFaces & 8) != 0)
+            if((box.excludedFaces & 8) != 0)
             {
                return false;
             }
          }
-         else if((param1.excludedFaces & 4) != 0)
+         else if((box.excludedFaces & 4) != 0)
          {
             return false;
          }
-         if(param5 == 1)
+         if(axisIdx2 == 1)
          {
             _loc17_ = 0;
-            _loc12_ = param2.hs.y;
+            _loc12_ = rect.hs.y;
          }
          else if(_loc8_.b * _loc9_.x + _loc8_.f * _loc9_.y + _loc8_.j * _loc9_.z < 0)
          {
             _loc17_ = -_loc17_;
          }
-         if(param4 == 2)
+         if(axisIdx1 == 2)
          {
             _loc15_ = 0;
-            _loc11_ = param1.hs.z;
+            _loc11_ = box.hs.z;
          }
          else if(_loc7_.c * _loc9_.x + _loc7_.g * _loc9_.y + _loc7_.k * _loc9_.z > 0)
          {
             _loc15_ = -_loc15_;
-            if((param1.excludedFaces & 0x20) != 0)
+            if((box.excludedFaces & 0x20) != 0)
             {
                return false;
             }
          }
-         else if((param1.excludedFaces & 0x10) != 0)
+         else if((box.excludedFaces & 0x10) != 0)
          {
             return false;
          }
@@ -532,8 +532,8 @@ package alternativa.physics.collision.colliders
          var _loc24_:Number = this.axis20.x * _loc13_ + this.axis20.y * _loc14_ + this.axis20.z * _loc15_;
          var _loc25_:Number = (_loc24_ * _loc10_ - _loc23_) / _loc22_;
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
-         param6.pcount = 1;
-         var _loc27_:ContactPoint = param6.points[0];
+         contact.pcount = 1;
+         var _loc27_:ContactPoint = contact.points[0];
          _loc27_.penetration = this.minOverlap;
          var _loc28_:Vector3 = _loc27_.pos;
          _loc28_.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);
@@ -550,9 +550,9 @@ package alternativa.physics.collision.colliders
          return true;
       }
       
-      private function testMainAxis(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Vector3) : Boolean
+      private function testMainAxis(box:CollisionBox, rect:CollisionRect, axis:Vector3, axisIndex:int, vectorToBox:Vector3) : Boolean
       {
-         var _loc6_:Number = this.overlapOnAxis(param1,param2,param3,param5);
+         var _loc6_:Number = this.overlapOnAxis(box,rect,axis,vectorToBox);
          if(_loc6_ < -this.epsilon)
          {
             return false;
@@ -560,16 +560,16 @@ package alternativa.physics.collision.colliders
          if(_loc6_ + this.epsilon < this.minOverlap)
          {
             this.minOverlap = _loc6_;
-            this.bestAxisIndex = param4;
+            this.bestAxisIndex = axisIndex;
          }
          return true;
       }
       
-      private function testDerivedAxis(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
+      private function testDerivedAxis(box:CollisionBox, rect:CollisionRect, axis1:Vector3, axis2:Vector3, axisIndex:int, vectorToBox:Vector3) : Boolean
       {
-         this.axis.x = param3.y * param4.z - param3.z * param4.y;
-         this.axis.y = param3.z * param4.x - param3.x * param4.z;
-         this.axis.z = param3.x * param4.y - param3.y * param4.x;
+         this.axis.x = axis1.y * axis2.z - axis1.z * axis2.y;
+         this.axis.y = axis1.z * axis2.x - axis1.x * axis2.z;
+         this.axis.z = axis1.x * axis2.y - axis1.y * axis2.x;
          var _loc7_:Number = this.axis.x * this.axis.x + this.axis.y * this.axis.y + this.axis.z * this.axis.z;
          if(_loc7_ < 0.0001)
          {
@@ -579,7 +579,7 @@ package alternativa.physics.collision.colliders
          this.axis.x *= _loc8_;
          this.axis.y *= _loc8_;
          this.axis.z *= _loc8_;
-         var _loc9_:Number = this.overlapOnAxis(param1,param2,this.axis,param6);
+         var _loc9_:Number = this.overlapOnAxis(box,rect,this.axis,vectorToBox);
          if(_loc9_ < -this.epsilon)
          {
             return false;
@@ -587,46 +587,46 @@ package alternativa.physics.collision.colliders
          if(_loc9_ + this.epsilon < this.minOverlap)
          {
             this.minOverlap = _loc9_;
-            this.bestAxisIndex = param5;
+            this.bestAxisIndex = axisIndex;
          }
          return true;
       }
       
-      public function overlapOnAxis(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:Vector3) : Number
+      public function overlapOnAxis(box:CollisionBox, rect:CollisionRect, axis:Vector3, vectorToBox:Vector3) : Number
       {
-         var _loc5_:Matrix4 = param1.transform;
-         var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.hs.x;
+         var _loc5_:Matrix4 = box.transform;
+         var _loc6_:Number = (_loc5_.a * axis.x + _loc5_.e * axis.y + _loc5_.i * axis.z) * box.hs.x;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          var _loc7_:Number = _loc6_;
-         _loc6_ = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param1.hs.y;
+         _loc6_ = (_loc5_.b * axis.x + _loc5_.f * axis.y + _loc5_.j * axis.z) * box.hs.y;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc6_ = (_loc5_.c * param3.x + _loc5_.g * param3.y + _loc5_.k * param3.z) * param1.hs.z;
+         _loc6_ = (_loc5_.c * axis.x + _loc5_.g * axis.y + _loc5_.k * axis.z) * box.hs.z;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc5_ = param2.transform;
-         _loc6_ = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param2.hs.x;
+         _loc5_ = rect.transform;
+         _loc6_ = (_loc5_.a * axis.x + _loc5_.e * axis.y + _loc5_.i * axis.z) * rect.hs.x;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc6_ = (_loc5_.b * param3.x + _loc5_.f * param3.y + _loc5_.j * param3.z) * param2.hs.y;
+         _loc6_ = (_loc5_.b * axis.x + _loc5_.f * axis.y + _loc5_.j * axis.z) * rect.hs.y;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;
          }
          _loc7_ += _loc6_;
-         _loc6_ = param4.x * param3.x + param4.y * param3.y + param4.z * param3.z;
+         _loc6_ = vectorToBox.x * axis.x + vectorToBox.y * axis.y + vectorToBox.z * axis.z;
          if(_loc6_ < 0)
          {
             _loc6_ = -_loc6_;

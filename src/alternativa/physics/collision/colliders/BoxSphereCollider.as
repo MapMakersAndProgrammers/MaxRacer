@@ -24,18 +24,18 @@ package alternativa.physics.collision.colliders
          super();
       }
       
-      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
+      public function getContact(prim1:CollisionPrimitive, prim2:CollisionPrimitive, contact:Contact) : Boolean
       {
          var _loc5_:CollisionBox = null;
-         var _loc4_:CollisionSphere = param1 as CollisionSphere;
+         var _loc4_:CollisionSphere = prim1 as CollisionSphere;
          if(_loc4_ == null)
          {
-            _loc4_ = param2 as CollisionSphere;
-            _loc5_ = param1 as CollisionBox;
+            _loc4_ = prim2 as CollisionSphere;
+            _loc5_ = prim1 as CollisionBox;
          }
          else
          {
-            _loc5_ = param2 as CollisionBox;
+            _loc5_ = prim2 as CollisionBox;
          }
          _loc4_.transform.getAxis(3,this.sPos);
          _loc5_.transform.getAxis(3,this.bPos);
@@ -89,30 +89,30 @@ package alternativa.physics.collision.colliders
          {
             return false;
          }
-         param3.body1 = _loc4_.body;
-         param3.body2 = _loc5_.body;
-         param3.normal.copy(this.closestPt).transform4(_loc5_.transform).subtract(this.sPos).normalize().reverse();
-         param3.pcount = 1;
-         var _loc11_:ContactPoint = param3.points[0];
+         contact.body1 = _loc4_.body;
+         contact.body2 = _loc5_.body;
+         contact.normal.copy(this.closestPt).transform4(_loc5_.transform).subtract(this.sPos).normalize().reverse();
+         contact.pcount = 1;
+         var _loc11_:ContactPoint = contact.points[0];
          _loc11_.penetration = _loc4_.r - Math.sqrt(_loc10_);
-         _loc11_.pos.copy(param3.normal).scale(-_loc4_.r).add(this.sPos);
+         _loc11_.pos.copy(contact.normal).scale(-_loc4_.r).add(this.sPos);
          _loc11_.r1.diff(_loc11_.pos,this.sPos);
          _loc11_.r2.diff(_loc11_.pos,this.bPos);
          return true;
       }
       
-      public function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
+      public function haveCollision(prim1:CollisionPrimitive, prim2:CollisionPrimitive) : Boolean
       {
          var _loc4_:CollisionBox = null;
-         var _loc3_:CollisionSphere = param1 as CollisionSphere;
+         var _loc3_:CollisionSphere = prim1 as CollisionSphere;
          if(_loc3_ == null)
          {
-            _loc3_ = param2 as CollisionSphere;
-            _loc4_ = param1 as CollisionBox;
+            _loc3_ = prim2 as CollisionSphere;
+            _loc4_ = prim1 as CollisionBox;
          }
          else
          {
-            _loc4_ = param2 as CollisionBox;
+            _loc4_ = prim2 as CollisionBox;
          }
          _loc3_.transform.getAxis(3,this.sPos);
          _loc4_.transform.getAxis(3,this.bPos);

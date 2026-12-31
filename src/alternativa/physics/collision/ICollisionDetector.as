@@ -7,15 +7,15 @@ package alternativa.physics.collision
    public interface ICollisionDetector
    {
       
-      function getAllContacts(param1:Contact) : Contact;
+      function getAllContacts(contacts:Contact) : Contact;
       
-      function raycast(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean;
+      function raycast(origin:Vector3, direction:Vector3, collisionGroup:int, maxTime:Number, predicate:IRayCollisionPredicate, result:RayHit) : Boolean;
       
-      function raycastStatic(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean;
+      function raycastStatic(origin:Vector3, direction:Vector3, collisionGroup:int, maxTime:Number, predicate:IRayCollisionPredicate, result:RayHit) : Boolean;
       
-      function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean;
+      function getContact(prim1:CollisionPrimitive, prim2:CollisionPrimitive, contact:Contact) : Boolean;
       
-      function testCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean;
+      function testCollision(prim1:CollisionPrimitive, prim2:CollisionPrimitive) : Boolean;
    }
 }
 

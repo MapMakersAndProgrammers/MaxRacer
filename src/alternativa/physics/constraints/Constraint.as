@@ -14,11 +14,11 @@ package alternativa.physics.constraints
          super();
       }
       
-      public function preProcess(param1:Number) : void
+      public function preProcess(dt:Number) : void
       {
       }
       
-      public function apply(param1:Number) : void
+      public function apply(dt:Number) : void
       {
       }
    }

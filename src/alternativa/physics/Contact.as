@@ -29,11 +29,11 @@ package alternativa.physics
       
       private const MAX_POINTS:int = 8;
       
-      public function Contact(param1:int)
+      public function Contact(index:int)
       {
          this.points = new Vector.<ContactPoint>(this.MAX_POINTS,true);
          super();
-         this.index = param1;
+         this.index = index;
          var _loc2_:int = 0;
          while(_loc2_ < this.MAX_POINTS)
          {

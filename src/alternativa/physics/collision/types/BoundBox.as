@@ -20,51 +20,51 @@ package alternativa.physics.collision.types
          super();
       }
       
-      public function setSize(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Number) : void
+      public function setSize(minX:Number, minY:Number, minZ:Number, maxX:Number, maxY:Number, maxZ:Number) : void
       {
-         this.minX = param1;
-         this.minY = param2;
-         this.minZ = param3;
-         this.maxX = param4;
-         this.maxY = param5;
-         this.maxZ = param6;
+         this.minX = minX;
+         this.minY = minY;
+         this.minZ = minZ;
+         this.maxX = maxX;
+         this.maxY = maxY;
+         this.maxZ = maxZ;
       }
       
-      public function addBoundBox(param1:BoundBox) : void
+      public function addBoundBox(boundBox:BoundBox) : void
       {
-         this.minX = param1.minX < this.minX ? param1.minX : this.minX;
-         this.minY = param1.minY < this.minY ? param1.minY : this.minY;
-         this.minZ = param1.minZ < this.minZ ? param1.minZ : this.minZ;
-         this.maxX = param1.maxX > this.maxX ? param1.maxX : this.maxX;
-         this.maxY = param1.maxY > this.maxY ? param1.maxY : this.maxY;
-         this.maxZ = param1.maxZ > this.maxZ ? param1.maxZ : this.maxZ;
+         this.minX = boundBox.minX < this.minX ? boundBox.minX : this.minX;
+         this.minY = boundBox.minY < this.minY ? boundBox.minY : this.minY;
+         this.minZ = boundBox.minZ < this.minZ ? boundBox.minZ : this.minZ;
+         this.maxX = boundBox.maxX > this.maxX ? boundBox.maxX : this.maxX;
+         this.maxY = boundBox.maxY > this.maxY ? boundBox.maxY : this.maxY;
+         this.maxZ = boundBox.maxZ > this.maxZ ? boundBox.maxZ : this.maxZ;
       }
       
-      public function addPoint(param1:Number, param2:Number, param3:Number) : void
+      public function addPoint(x:Number, y:Number, z:Number) : void
       {
-         if(param1 < this.minX)
+         if(x < this.minX)
          {
-            this.minX = param1;
+            this.minX = x;
          }
-         if(param1 > this.maxX)
+         if(x > this.maxX)
          {
-            this.maxX = param1;
+            this.maxX = x;
          }
-         if(param2 < this.minY)
+         if(y < this.minY)
          {
-            this.minY = param2;
+            this.minY = y;
          }
-         if(param2 > this.maxY)
+         if(y > this.maxY)
          {
-            this.maxY = param2;
+            this.maxY = y;
          }
-         if(param3 < this.minZ)
+         if(z < this.minZ)
          {
-            this.minZ = param3;
+            this.minZ = z;
          }
-         if(param3 > this.maxZ)
+         if(z > this.maxZ)
          {
-            this.maxZ = param3;
+            this.maxZ = z;
          }
       }
       
@@ -78,19 +78,19 @@ package alternativa.physics.collision.types
          this.maxZ = -1e+308;
       }
       
-      public function intersects(param1:BoundBox, param2:Number) : Boolean
+      public function intersects(bb:BoundBox, epsilon:Number) : Boolean
       {
-         return !(this.minX > param1.maxX + param2 || this.maxX < param1.minX - param2 || this.minY > param1.maxY + param2 || this.maxY < param1.minY - param2 || this.minZ > param1.maxZ + param2 || this.maxZ < param1.minZ - param2);
+         return !(this.minX > bb.maxX + epsilon || this.maxX < bb.minX - epsilon || this.minY > bb.maxY + epsilon || this.maxY < bb.minY - epsilon || this.minZ > bb.maxZ + epsilon || this.maxZ < bb.minZ - epsilon);
       }
       
-      public function copyFrom(param1:BoundBox) : void
+      public function copyFrom(boundBox:BoundBox) : void
       {
-         this.minX = param1.minX;
-         this.minY = param1.minY;
-         this.minZ = param1.minZ;
-         this.maxX = param1.maxX;
-         this.maxY = param1.maxY;
-         this.maxZ = param1.maxZ;
+         this.minX = boundBox.minX;
+         this.minY = boundBox.minY;
+         this.minZ = boundBox.minZ;
+         this.maxX = boundBox.maxX;
+         this.maxY = boundBox.maxY;
+         this.maxZ = boundBox.maxZ;
       }
       
       public function clone() : BoundBox

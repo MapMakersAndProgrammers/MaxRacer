@@ -19,12 +19,12 @@ package alternativa.physics.collision.types
          super();
       }
       
-      public function copy(param1:RayHit) : void
+      public function copy(source:RayHit) : void
       {
-         this.primitive = param1.primitive;
-         this.pos.copy(param1.pos);
-         this.normal.copy(param1.normal);
-         this.t = param1.t;
+         this.primitive = source.primitive;
+         this.pos.copy(source.pos);
+         this.normal.copy(source.normal);
+         this.t = source.t;
       }
    }
 }

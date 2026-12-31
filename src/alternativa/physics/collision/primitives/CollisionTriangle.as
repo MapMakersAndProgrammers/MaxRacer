@@ -19,10 +19,10 @@ package alternativa.physics.collision.primitives
       
       public var e2:Vector3 = new Vector3();
       
-      public function CollisionTriangle(param1:Vector3, param2:Vector3, param3:Vector3, param4:int)
+      public function CollisionTriangle(v0:Vector3, v1:Vector3, v2:Vector3, collisionGroup:int)
       {
-         super(TRIANGLE,param4);
-         this.initVertices(param1,param2,param3);
+         super(TRIANGLE,collisionGroup);
+         this.initVertices(v0,v1,v2);
       }
       
       override public function calculateAABB() : BoundBox
@@ -194,17 +194,17 @@ package alternativa.physics.collision.primitives
          return aabb;
       }
       
-      override public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
+      override public function raycast(origin:Vector3, vector:Vector3, epsilon:Number, normal:Vector3) : Number
       {
          var _loc10_:Number = NaN;
-         var _loc5_:Number = param2.x * transform.c + param2.y * transform.g + param2.z * transform.k;
-         if(_loc5_ < param3 && _loc5_ > -param3)
+         var _loc5_:Number = vector.x * transform.c + vector.y * transform.g + vector.z * transform.k;
+         if(_loc5_ < epsilon && _loc5_ > -epsilon)
          {
             return -1;
          }
-         var _loc6_:Number = param1.x - transform.d;
-         var _loc7_:Number = param1.y - transform.h;
-         var _loc8_:Number = param1.z - transform.l;
+         var _loc6_:Number = origin.x - transform.d;
+         var _loc7_:Number = origin.y - transform.h;
+         var _loc8_:Number = origin.z - transform.l;
          var _loc9_:Number = _loc6_ * transform.c + _loc7_ * transform.g + _loc8_ * transform.k;
          _loc10_ = -_loc9_ / _loc5_;
          if(_loc10_ < 0)
@@ -213,23 +213,23 @@ package alternativa.physics.collision.primitives
          }
          var _loc11_:Number = _loc6_ * transform.a + _loc7_ * transform.e + _loc8_ * transform.i;
          var _loc12_:Number = _loc6_ * transform.b + _loc7_ * transform.f + _loc8_ * transform.j;
-         _loc6_ = _loc11_ + _loc10_ * (param2.x * transform.a + param2.y * transform.e + param2.z * transform.i);
-         _loc7_ = _loc12_ + _loc10_ * (param2.x * transform.b + param2.y * transform.f + param2.z * transform.j);
+         _loc6_ = _loc11_ + _loc10_ * (vector.x * transform.a + vector.y * transform.e + vector.z * transform.i);
+         _loc7_ = _loc12_ + _loc10_ * (vector.x * transform.b + vector.y * transform.f + vector.z * transform.j);
          _loc8_ = _loc9_ + _loc10_ * _loc5_;
          if(this.e0.x * (_loc7_ - this.v0.y) - this.e0.y * (_loc6_ - this.v0.x) < 0 || this.e1.x * (_loc7_ - this.v1.y) - this.e1.y * (_loc6_ - this.v1.x) < 0 || this.e2.x * (_loc7_ - this.v2.y) - this.e2.y * (_loc6_ - this.v2.x) < 0)
          {
             return -1;
          }
-         param4.x = transform.c;
-         param4.y = transform.g;
-         param4.z = transform.k;
+         normal.x = transform.c;
+         normal.y = transform.g;
+         normal.z = transform.k;
          return _loc10_;
       }
       
-      override public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive
+      override public function copyFrom(source:CollisionPrimitive) : CollisionPrimitive
       {
-         super.copyFrom(param1);
-         var _loc2_:CollisionTriangle = param1 as CollisionTriangle;
+         super.copyFrom(source);
+         var _loc2_:CollisionTriangle = source as CollisionTriangle;
          if(_loc2_ != null)
          {
             this.v0.copy(_loc2_.v0);
@@ -252,16 +252,16 @@ package alternativa.physics.collision.primitives
          return new CollisionTriangle(this.v0,this.v1,this.v2,collisionGroup);
       }
       
-      private function initVertices(param1:Vector3, param2:Vector3, param3:Vector3) : void
+      private function initVertices(v0:Vector3, v1:Vector3, v2:Vector3) : void
       {
-         this.v0.copy(param1);
-         this.v1.copy(param2);
-         this.v2.copy(param3);
-         this.e0.diff(param2,param1);
+         this.v0.copy(v0);
+         this.v1.copy(v1);
+         this.v2.copy(v2);
+         this.e0.diff(v1,v0);
          this.e0.normalize();
-         this.e1.diff(param3,param2);
+         this.e1.diff(v2,v1);
          this.e1.normalize();
-         this.e2.diff(param1,param3);
+         this.e2.diff(v0,v2);
          this.e2.normalize();
       }
    }

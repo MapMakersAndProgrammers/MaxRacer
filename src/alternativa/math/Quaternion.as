@@ -17,56 +17,56 @@ package alternativa.math
       
       public var z:Number;
       
-      public function Quaternion(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0)
+      public function Quaternion(w:Number = 1, x:Number = 0, y:Number = 0, z:Number = 0)
       {
          super();
-         this.w = param1;
-         this.x = param2;
-         this.y = param3;
-         this.z = param4;
+         this.w = w;
+         this.x = x;
+         this.y = y;
+         this.z = z;
       }
       
-      public static function multiply(param1:Quaternion, param2:Quaternion, param3:Quaternion) : void
+      public static function multiply(q1:Quaternion, q2:Quaternion, result:Quaternion) : void
       {
-         param3.w = param1.w * param2.w - param1.x * param2.x - param1.y * param2.y - param1.z * param2.z;
-         param3.x = param1.w * param2.x + param1.x * param2.w + param1.y * param2.z - param1.z * param2.y;
-         param3.y = param1.w * param2.y + param1.y * param2.w + param1.z * param2.x - param1.x * param2.z;
-         param3.z = param1.w * param2.z + param1.z * param2.w + param1.x * param2.y - param1.y * param2.x;
+         result.w = q1.w * q2.w - q1.x * q2.x - q1.y * q2.y - q1.z * q2.z;
+         result.x = q1.w * q2.x + q1.x * q2.w + q1.y * q2.z - q1.z * q2.y;
+         result.y = q1.w * q2.y + q1.y * q2.w + q1.z * q2.x - q1.x * q2.z;
+         result.z = q1.w * q2.z + q1.z * q2.w + q1.x * q2.y - q1.y * q2.x;
       }
       
-      public static function createFromAxisAngle(param1:Vector3, param2:Number) : Quaternion
+      public static function createFromAxisAngle(axis:Vector3, angle:Number) : Quaternion
       {
          var _loc3_:Quaternion = new Quaternion();
-         _loc3_.setFromAxisAngle(param1,param2);
+         _loc3_.setFromAxisAngle(axis,angle);
          return _loc3_;
       }
       
-      public static function createFromAxisAngleComponents(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
+      public static function createFromAxisAngleComponents(x:Number, y:Number, z:Number, angle:Number) : Quaternion
       {
          var _loc5_:Quaternion = new Quaternion();
-         _loc5_.setFromAxisAngleComponents(param1,param2,param3,param4);
+         _loc5_.setFromAxisAngleComponents(x,y,z,angle);
          return _loc5_;
       }
       
-      public static function createFromEulerAnglesXYZ(param1:Number, param2:Number, param3:Number) : Quaternion
+      public static function createFromEulerAnglesXYZ(x:Number, y:Number, z:Number) : Quaternion
       {
          var _loc4_:Quaternion = new Quaternion();
-         _loc4_.setFromAxisAngleComponents(1,0,0,param1);
-         _q.setFromAxisAngleComponents(0,1,0,param2);
+         _loc4_.setFromAxisAngleComponents(1,0,0,x);
+         _q.setFromAxisAngleComponents(0,1,0,y);
          _loc4_.append(_q);
          _loc4_.normalize();
-         _q.setFromAxisAngleComponents(0,0,1,param3);
+         _q.setFromAxisAngleComponents(0,0,1,z);
          _loc4_.append(_q);
          _loc4_.normalize();
          return _loc4_;
       }
       
-      public function reset(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0) : Quaternion
+      public function reset(w:Number = 1, x:Number = 0, y:Number = 0, z:Number = 0) : Quaternion
       {
-         this.w = param1;
-         this.x = param2;
-         this.y = param3;
-         this.z = param4;
+         this.w = w;
+         this.x = x;
+         this.y = y;
+         this.z = z;
          return this;
       }
       
@@ -88,12 +88,12 @@ package alternativa.math
          return this;
       }
       
-      public function prepend(param1:Quaternion) : Quaternion
+      public function prepend(q:Quaternion) : Quaternion
       {
-         var _loc2_:Number = this.w * param1.w - this.x * param1.x - this.y * param1.y - this.z * param1.z;
-         var _loc3_:Number = this.w * param1.x + this.x * param1.w + this.y * param1.z - this.z * param1.y;
-         var _loc4_:Number = this.w * param1.y + this.y * param1.w + this.z * param1.x - this.x * param1.z;
-         var _loc5_:Number = this.w * param1.z + this.z * param1.w + this.x * param1.y - this.y * param1.x;
+         var _loc2_:Number = this.w * q.w - this.x * q.x - this.y * q.y - this.z * q.z;
+         var _loc3_:Number = this.w * q.x + this.x * q.w + this.y * q.z - this.z * q.y;
+         var _loc4_:Number = this.w * q.y + this.y * q.w + this.z * q.x - this.x * q.z;
+         var _loc5_:Number = this.w * q.z + this.z * q.w + this.x * q.y - this.y * q.x;
          this.w = _loc2_;
          this.x = _loc3_;
          this.y = _loc4_;
@@ -101,12 +101,12 @@ package alternativa.math
          return this;
       }
       
-      public function append(param1:Quaternion) : Quaternion
+      public function append(q:Quaternion) : Quaternion
       {
-         var _loc2_:Number = param1.w * this.w - param1.x * this.x - param1.y * this.y - param1.z * this.z;
-         var _loc3_:Number = param1.w * this.x + param1.x * this.w + param1.y * this.z - param1.z * this.y;
-         var _loc4_:Number = param1.w * this.y + param1.y * this.w + param1.z * this.x - param1.x * this.z;
-         var _loc5_:Number = param1.w * this.z + param1.z * this.w + param1.x * this.y - param1.y * this.x;
+         var _loc2_:Number = q.w * this.w - q.x * this.x - q.y * this.y - q.z * this.z;
+         var _loc3_:Number = q.w * this.x + q.x * this.w + q.y * this.z - q.z * this.y;
+         var _loc4_:Number = q.w * this.y + q.y * this.w + q.z * this.x - q.x * this.z;
+         var _loc5_:Number = q.w * this.z + q.z * this.w + q.x * this.y - q.y * this.x;
          this.w = _loc2_;
          this.x = _loc3_;
          this.y = _loc4_;
@@ -114,12 +114,12 @@ package alternativa.math
          return this;
       }
       
-      public function rotateByVector(param1:Vector3) : Quaternion
+      public function rotateByVector(v:Vector3) : Quaternion
       {
-         var _loc2_:Number = -param1.x * this.x - param1.y * this.y - param1.z * this.z;
-         var _loc3_:Number = param1.x * this.w + param1.y * this.z - param1.z * this.y;
-         var _loc4_:Number = param1.y * this.w + param1.z * this.x - param1.x * this.z;
-         var _loc5_:Number = param1.z * this.w + param1.x * this.y - param1.y * this.x;
+         var _loc2_:Number = -v.x * this.x - v.y * this.y - v.z * this.z;
+         var _loc3_:Number = v.x * this.w + v.y * this.z - v.z * this.y;
+         var _loc4_:Number = v.y * this.w + v.z * this.x - v.x * this.z;
+         var _loc5_:Number = v.z * this.w + v.x * this.y - v.y * this.x;
          this.w = _loc2_;
          this.x = _loc3_;
          this.y = _loc4_;
@@ -127,11 +127,11 @@ package alternativa.math
          return this;
       }
       
-      public function addScaledVector(param1:Vector3, param2:Number) : Quaternion
+      public function addScaledVector(v:Vector3, scale:Number) : Quaternion
       {
-         var _loc3_:Number = param1.x * param2;
-         var _loc4_:Number = param1.y * param2;
-         var _loc5_:Number = param1.z * param2;
+         var _loc3_:Number = v.x * scale;
+         var _loc4_:Number = v.y * scale;
+         var _loc5_:Number = v.z * scale;
          var _loc6_:Number = -this.x * _loc3_ - this.y * _loc4_ - this.z * _loc5_;
          var _loc7_:Number = _loc3_ * this.w + _loc4_ * this.z - _loc5_ * this.y;
          var _loc8_:Number = _loc4_ * this.w + _loc5_ * this.x - _loc3_ * this.z;
@@ -156,7 +156,7 @@ package alternativa.math
          return this;
       }
       
-      public function toMatrix3(param1:Matrix3) : Quaternion
+      public function toMatrix3(m:Matrix3) : Quaternion
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
@@ -173,19 +173,19 @@ package alternativa.math
          _loc8_ = 2 * this.w * this.x;
          var _loc9_:Number = 2 * this.w * this.y;
          var _loc10_:Number = 2 * this.w * this.z;
-         param1.a = 1 - _loc3_ - _loc4_;
-         param1.b = _loc5_ - _loc10_;
-         param1.c = _loc7_ + _loc9_;
-         param1.e = _loc5_ + _loc10_;
-         param1.f = 1 - _loc2_ - _loc4_;
-         param1.g = _loc6_ - _loc8_;
-         param1.i = _loc7_ - _loc9_;
-         param1.j = _loc6_ + _loc8_;
-         param1.k = 1 - _loc2_ - _loc3_;
+         m.a = 1 - _loc3_ - _loc4_;
+         m.b = _loc5_ - _loc10_;
+         m.c = _loc7_ + _loc9_;
+         m.e = _loc5_ + _loc10_;
+         m.f = 1 - _loc2_ - _loc4_;
+         m.g = _loc6_ - _loc8_;
+         m.i = _loc7_ - _loc9_;
+         m.j = _loc6_ + _loc8_;
+         m.k = 1 - _loc2_ - _loc3_;
          return this;
       }
       
-      public function toMatrix4(param1:Matrix4) : Quaternion
+      public function toMatrix4(m:Matrix4) : Quaternion
       {
          var _loc4_:Number = NaN;
          var _loc5_:Number = NaN;
@@ -201,15 +201,15 @@ package alternativa.math
          _loc8_ = 2 * this.w * this.x;
          _loc9_ = 2 * this.w * this.y;
          var _loc10_:Number = 2 * this.w * this.z;
-         param1.a = 1 - _loc3_ - _loc4_;
-         param1.b = _loc5_ - _loc10_;
-         param1.c = _loc7_ + _loc9_;
-         param1.e = _loc5_ + _loc10_;
-         param1.f = 1 - _loc2_ - _loc4_;
-         param1.g = _loc6_ - _loc8_;
-         param1.i = _loc7_ - _loc9_;
-         param1.j = _loc6_ + _loc8_;
-         param1.k = 1 - _loc2_ - _loc3_;
+         m.a = 1 - _loc3_ - _loc4_;
+         m.b = _loc5_ - _loc10_;
+         m.c = _loc7_ + _loc9_;
+         m.e = _loc5_ + _loc10_;
+         m.f = 1 - _loc2_ - _loc4_;
+         m.g = _loc6_ - _loc8_;
+         m.i = _loc7_ - _loc9_;
+         m.j = _loc6_ + _loc8_;
+         m.k = 1 - _loc2_ - _loc3_;
          return this;
       }
       
@@ -223,27 +223,27 @@ package alternativa.math
          return this.w * this.w + this.x * this.x + this.y * this.y + this.z * this.z;
       }
       
-      public function setFromAxisAngle(param1:Vector3, param2:Number) : Quaternion
+      public function setFromAxisAngle(axis:Vector3, angle:Number) : Quaternion
       {
-         this.w = Math.cos(0.5 * param2);
-         var _loc3_:Number = Math.sin(0.5 * param2) / Math.sqrt(param1.x * param1.x + param1.y * param1.y + param1.z * param1.z);
-         this.x = param1.x * _loc3_;
-         this.y = param1.y * _loc3_;
-         this.z = param1.z * _loc3_;
+         this.w = Math.cos(0.5 * angle);
+         var _loc3_:Number = Math.sin(0.5 * angle) / Math.sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
+         this.x = axis.x * _loc3_;
+         this.y = axis.y * _loc3_;
+         this.z = axis.z * _loc3_;
          return this;
       }
       
-      public function setFromAxisAngleComponents(param1:Number, param2:Number, param3:Number, param4:Number) : Quaternion
+      public function setFromAxisAngleComponents(x:Number, y:Number, z:Number, angle:Number) : Quaternion
       {
-         this.w = Math.cos(0.5 * param4);
-         var _loc5_:Number = Math.sin(0.5 * param4) / Math.sqrt(param1 * param1 + param2 * param2 + param3 * param3);
-         this.x = param1 * _loc5_;
-         this.y = param2 * _loc5_;
-         this.z = param3 * _loc5_;
+         this.w = Math.cos(0.5 * angle);
+         var _loc5_:Number = Math.sin(0.5 * angle) / Math.sqrt(x * x + y * y + z * z);
+         this.x = x * _loc5_;
+         this.y = y * _loc5_;
+         this.z = z * _loc5_;
          return this;
       }
       
-      public function toAxisVector(param1:Vector3 = null) : Vector3
+      public function toAxisVector(v:Vector3 = null) : Vector3
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
@@ -251,37 +251,37 @@ package alternativa.math
          {
             this.normalize();
          }
-         if(param1 == null)
+         if(v == null)
          {
-            param1 = new Vector3();
+            v = new Vector3();
          }
          if(this.w > -1 && this.w < 1)
          {
             if(this.w == 0)
             {
-               param1.x = this.x;
-               param1.y = this.y;
-               param1.z = this.z;
+               v.x = this.x;
+               v.y = this.y;
+               v.z = this.z;
             }
             else
             {
                _loc2_ = 2 * Math.acos(this.w);
                _loc3_ = 1 / Math.sqrt(1 - this.w * this.w);
-               param1.x = this.x * _loc3_ * _loc2_;
-               param1.y = this.y * _loc3_ * _loc2_;
-               param1.z = this.z * _loc3_ * _loc2_;
+               v.x = this.x * _loc3_ * _loc2_;
+               v.y = this.y * _loc3_ * _loc2_;
+               v.z = this.z * _loc3_ * _loc2_;
             }
          }
          else
          {
-            param1.x = 0;
-            param1.y = 0;
-            param1.z = 0;
+            v.x = 0;
+            v.y = 0;
+            v.z = 0;
          }
-         return param1;
+         return v;
       }
       
-      public function getEulerAngles(param1:Vector3) : Vector3
+      public function getEulerAngles(angles:Vector3) : Vector3
       {
          var _loc2_:Number = 2 * this.x * this.x;
          var _loc3_:Number = 2 * this.y * this.y;
@@ -301,38 +301,38 @@ package alternativa.math
          var _loc17_:Number = 1 - _loc2_ - _loc3_;
          if(-1 < _loc15_ && _loc15_ < 1)
          {
-            if(param1 == null)
+            if(angles == null)
             {
-               param1 = new Vector3(Math.atan2(_loc16_,_loc17_),-Math.asin(_loc15_),Math.atan2(_loc13_,_loc11_));
+               angles = new Vector3(Math.atan2(_loc16_,_loc17_),-Math.asin(_loc15_),Math.atan2(_loc13_,_loc11_));
             }
             else
             {
-               param1.x = Math.atan2(_loc16_,_loc17_);
-               param1.y = -Math.asin(_loc15_);
-               param1.z = Math.atan2(_loc13_,_loc11_);
+               angles.x = Math.atan2(_loc16_,_loc17_);
+               angles.y = -Math.asin(_loc15_);
+               angles.z = Math.atan2(_loc13_,_loc11_);
             }
          }
-         else if(param1 == null)
+         else if(angles == null)
          {
-            param1 = new Vector3(0,0.5 * (_loc15_ <= -1 ? Math.PI : -Math.PI),Math.atan2(-_loc12_,_loc14_));
+            angles = new Vector3(0,0.5 * (_loc15_ <= -1 ? Math.PI : -Math.PI),Math.atan2(-_loc12_,_loc14_));
          }
          else
          {
-            param1.x = 0;
-            param1.y = _loc15_ <= -1 ? Math.PI : -Math.PI;
-            param1.y *= 0.5;
-            param1.z = Math.atan2(-_loc12_,_loc14_);
+            angles.x = 0;
+            angles.y = _loc15_ <= -1 ? Math.PI : -Math.PI;
+            angles.y *= 0.5;
+            angles.z = Math.atan2(-_loc12_,_loc14_);
          }
-         return param1;
+         return angles;
       }
       
-      public function setFromEulerAnglesXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function setFromEulerAnglesXYZ(x:Number, y:Number, z:Number) : void
       {
-         this.setFromAxisAngleComponents(1,0,0,param1);
-         _q.setFromAxisAngleComponents(0,1,0,param2);
+         this.setFromAxisAngleComponents(1,0,0,x);
+         _q.setFromAxisAngleComponents(0,1,0,y);
          this.append(_q);
          this.normalize();
-         _q.setFromAxisAngleComponents(0,0,1,param3);
+         _q.setFromAxisAngleComponents(0,0,1,z);
          this.append(_q);
          this.normalize();
       }
@@ -344,13 +344,13 @@ package alternativa.math
          this.z = -this.z;
       }
       
-      public function nlerp(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
+      public function nlerp(q1:Quaternion, q2:Quaternion, t:Number) : Quaternion
       {
-         var _loc4_:Number = 1 - param3;
-         this.w = param1.w * _loc4_ + param2.w * param3;
-         this.x = param1.x * _loc4_ + param2.x * param3;
-         this.y = param1.y * _loc4_ + param2.y * param3;
-         this.z = param1.z * _loc4_ + param2.z * param3;
+         var _loc4_:Number = 1 - t;
+         this.w = q1.w * _loc4_ + q2.w * t;
+         this.x = q1.x * _loc4_ + q2.x * t;
+         this.y = q1.y * _loc4_ + q2.y * t;
+         this.z = q1.z * _loc4_ + q2.z * t;
          _loc4_ = this.w * this.w + this.x * this.x + this.y * this.y + this.z * this.z;
          if(_loc4_ == 0)
          {
@@ -367,40 +367,40 @@ package alternativa.math
          return this;
       }
       
-      public function subtract(param1:Quaternion) : Quaternion
+      public function subtract(q:Quaternion) : Quaternion
       {
-         this.w -= param1.w;
-         this.x -= param1.x;
-         this.y -= param1.y;
-         this.z -= param1.z;
+         this.w -= q.w;
+         this.x -= q.x;
+         this.y -= q.y;
+         this.z -= q.z;
          return this;
       }
       
-      public function diff(param1:Quaternion, param2:Quaternion) : Quaternion
+      public function diff(q1:Quaternion, q2:Quaternion) : Quaternion
       {
-         this.w = param2.w - param1.w;
-         this.x = param2.x - param1.x;
-         this.y = param2.y - param1.y;
-         this.z = param2.z - param1.z;
+         this.w = q2.w - q1.w;
+         this.x = q2.x - q1.x;
+         this.y = q2.y - q1.y;
+         this.z = q2.z - q1.z;
          return this;
       }
       
-      public function copy(param1:Quaternion) : Quaternion
+      public function copy(q:Quaternion) : Quaternion
       {
-         this.w = param1.w;
-         this.x = param1.x;
-         this.y = param1.y;
-         this.z = param1.z;
+         this.w = q.w;
+         this.x = q.x;
+         this.y = q.y;
+         this.z = q.z;
          return this;
       }
       
-      public function toVector3D(param1:Vector3D) : Vector3D
+      public function toVector3D(result:Vector3D) : Vector3D
       {
-         param1.x = this.x;
-         param1.y = this.y;
-         param1.z = this.z;
-         param1.w = this.w;
-         return param1;
+         result.x = this.x;
+         result.y = this.y;
+         result.z = this.z;
+         result.w = this.w;
+         return result;
       }
       
       public function clone() : Quaternion
@@ -413,7 +413,7 @@ package alternativa.math
          return "[" + this.w + ", " + this.x + ", " + this.y + ", " + this.z + "]";
       }
       
-      public function slerp(param1:Quaternion, param2:Quaternion, param3:Number) : Quaternion
+      public function slerp(a:Quaternion, b:Quaternion, t:Number) : Quaternion
       {
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
@@ -422,7 +422,7 @@ package alternativa.math
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
          var _loc4_:Number = 1;
-         var _loc5_:Number = param1.w * param2.w + param1.x * param2.x + param1.y * param2.y + param1.z * param2.z;
+         var _loc5_:Number = a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z;
          if(_loc5_ < 0)
          {
             _loc5_ = -_loc5_;
@@ -430,24 +430,24 @@ package alternativa.math
          }
          if(1 - _loc5_ < 0.001)
          {
-            _loc6_ = 1 - param3;
-            _loc7_ = param3 * _loc4_;
-            this.w = param1.w * _loc6_ + param2.w * _loc7_;
-            this.x = param1.x * _loc6_ + param2.x * _loc7_;
-            this.y = param1.y * _loc6_ + param2.y * _loc7_;
-            this.z = param1.z * _loc6_ + param2.z * _loc7_;
+            _loc6_ = 1 - t;
+            _loc7_ = t * _loc4_;
+            this.w = a.w * _loc6_ + b.w * _loc7_;
+            this.x = a.x * _loc6_ + b.x * _loc7_;
+            this.y = a.y * _loc6_ + b.y * _loc7_;
+            this.z = a.z * _loc6_ + b.z * _loc7_;
             this.normalize();
          }
          else
          {
             _loc8_ = Math.acos(_loc5_);
             _loc9_ = Math.sin(_loc8_);
-            _loc10_ = Math.sin((1 - param3) * _loc8_) / _loc9_;
-            _loc11_ = Math.sin(param3 * _loc8_) / _loc9_ * _loc4_;
-            this.w = param1.w * _loc10_ + param2.w * _loc11_;
-            this.x = param1.x * _loc10_ + param2.x * _loc11_;
-            this.y = param1.y * _loc10_ + param2.y * _loc11_;
-            this.z = param1.z * _loc10_ + param2.z * _loc11_;
+            _loc10_ = Math.sin((1 - t) * _loc8_) / _loc9_;
+            _loc11_ = Math.sin(t * _loc8_) / _loc9_ * _loc4_;
+            this.w = a.w * _loc10_ + b.w * _loc11_;
+            this.x = a.x * _loc10_ + b.x * _loc11_;
+            this.y = a.y * _loc10_ + b.y * _loc11_;
+            this.z = a.z * _loc10_ + b.z * _loc11_;
          }
          return this;
       }

@@ -19,20 +19,20 @@ package alternativa.physics.collision.colliders
          super();
       }
       
-      public function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean
+      public function getContact(prim1:CollisionPrimitive, prim2:CollisionPrimitive, contact:Contact) : Boolean
       {
          var _loc4_:CollisionSphere = null;
          var _loc5_:CollisionSphere = null;
          var _loc8_:Number = NaN;
-         if(param1.body != null)
+         if(prim1.body != null)
          {
-            _loc4_ = param1 as CollisionSphere;
-            _loc5_ = param2 as CollisionSphere;
+            _loc4_ = prim1 as CollisionSphere;
+            _loc5_ = prim2 as CollisionSphere;
          }
          else
          {
-            _loc4_ = param2 as CollisionSphere;
-            _loc5_ = param1 as CollisionSphere;
+            _loc4_ = prim2 as CollisionSphere;
+            _loc5_ = prim1 as CollisionSphere;
          }
          _loc4_.transform.getAxis(3,this.p1);
          _loc5_.transform.getAxis(3,this.p2);
@@ -49,13 +49,13 @@ package alternativa.physics.collision.colliders
          _loc6_ /= _loc9_;
          _loc7_ /= _loc9_;
          _loc8_ /= _loc9_;
-         param3.body1 = _loc4_.body;
-         param3.body2 = _loc5_.body;
-         param3.normal.x = _loc6_;
-         param3.normal.y = _loc7_;
-         param3.normal.z = _loc8_;
-         param3.pcount = 1;
-         var _loc11_:ContactPoint = param3.points[0];
+         contact.body1 = _loc4_.body;
+         contact.body2 = _loc5_.body;
+         contact.normal.x = _loc6_;
+         contact.normal.y = _loc7_;
+         contact.normal.z = _loc8_;
+         contact.pcount = 1;
+         var _loc11_:ContactPoint = contact.points[0];
          _loc11_.penetration = _loc10_ - _loc9_;
          _loc11_.pos.x = this.p1.x - _loc6_ * _loc4_.r;
          _loc11_.pos.y = this.p1.y - _loc7_ * _loc4_.r;
@@ -65,7 +65,7 @@ package alternativa.physics.collision.colliders
          return true;
       }
       
-      public function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
+      public function haveCollision(prim1:CollisionPrimitive, prim2:CollisionPrimitive) : Boolean
       {
          return false;
       }

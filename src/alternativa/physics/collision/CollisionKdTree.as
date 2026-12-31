@@ -40,15 +40,15 @@ package alternativa.physics.collision
          super();
       }
       
-      public function createTree(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
+      public function createTree(collisionPrimitives:Vector.<CollisionPrimitive>, boundBox:BoundBox = null) : void
       {
          var _loc5_:CollisionPrimitive = null;
          var _loc6_:BoundBox = null;
-         this.staticChildren = param1.concat();
+         this.staticChildren = collisionPrimitives.concat();
          this.numStaticChildren = this.staticChildren.length;
          this.rootNode = new CollisionKdNode();
          this.rootNode.indices = new Vector.<int>();
-         var _loc3_:BoundBox = this.rootNode.boundBox = param2 != null ? param2 : new BoundBox();
+         var _loc3_:BoundBox = this.rootNode.boundBox = boundBox != null ? boundBox : new BoundBox();
          var _loc4_:int = 0;
          while(_loc4_ < this.numStaticChildren)
          {
@@ -63,7 +63,7 @@ package alternativa.physics.collision
          splitCoordsX.length = splitCoordsY.length = splitCoordsZ.length = 0;
       }
       
-      private function splitNode(param1:CollisionKdNode) : void
+      private function splitNode(node:CollisionKdNode) : void
       {
          var _loc4_:BoundBox = null;
          var _loc6_:int = 0;
@@ -71,13 +71,13 @@ package alternativa.physics.collision
          var _loc15_:BoundBox = null;
          var _loc16_:Number = NaN;
          var _loc17_:Number = NaN;
-         var _loc2_:Vector.<int> = param1.indices;
+         var _loc2_:Vector.<int> = node.indices;
          var _loc3_:int = int(_loc2_.length);
          if(_loc3_ <= this.minPrimitivesPerNode)
          {
             return;
          }
-         _loc4_ = param1.boundBox;
+         _loc4_ = node.boundBox;
          nodeBoundBoxThreshold.minX = _loc4_.minX + this.threshold;
          nodeBoundBoxThreshold.minY = _loc4_.minY + this.threshold;
          nodeBoundBoxThreshold.minZ = _loc4_.minZ + this.threshold;
@@ -181,34 +181,34 @@ package alternativa.physics.collision
          _nodeBB[3] = _loc4_.maxX;
          _nodeBB[4] = _loc4_.maxY;
          _nodeBB[5] = _loc4_.maxZ;
-         this.checkNodeAxis(param1,0,_loc8_,splitCoordsX,_nodeBB);
-         this.checkNodeAxis(param1,1,_loc9_,splitCoordsY,_nodeBB);
-         this.checkNodeAxis(param1,2,_loc10_,splitCoordsZ,_nodeBB);
+         this.checkNodeAxis(node,0,_loc8_,splitCoordsX,_nodeBB);
+         this.checkNodeAxis(node,1,_loc9_,splitCoordsY,_nodeBB);
+         this.checkNodeAxis(node,2,_loc10_,splitCoordsZ,_nodeBB);
          if(this.splitAxis < 0)
          {
             return;
          }
          var _loc11_:Boolean = this.splitAxis == 0;
          var _loc12_:Boolean = this.splitAxis == 1;
-         param1.axis = this.splitAxis;
-         param1.coord = this.splitCoord;
-         param1.negativeNode = new CollisionKdNode();
-         param1.negativeNode.parent = param1;
-         param1.negativeNode.boundBox = _loc4_.clone();
-         param1.positiveNode = new CollisionKdNode();
-         param1.positiveNode.parent = param1;
-         param1.positiveNode.boundBox = _loc4_.clone();
+         node.axis = this.splitAxis;
+         node.coord = this.splitCoord;
+         node.negativeNode = new CollisionKdNode();
+         node.negativeNode.parent = node;
+         node.negativeNode.boundBox = _loc4_.clone();
+         node.positiveNode = new CollisionKdNode();
+         node.positiveNode.parent = node;
+         node.positiveNode.boundBox = _loc4_.clone();
          if(_loc11_)
          {
-            param1.negativeNode.boundBox.maxX = param1.positiveNode.boundBox.minX = this.splitCoord;
+            node.negativeNode.boundBox.maxX = node.positiveNode.boundBox.minX = this.splitCoord;
          }
          else if(_loc12_)
          {
-            param1.negativeNode.boundBox.maxY = param1.positiveNode.boundBox.minY = this.splitCoord;
+            node.negativeNode.boundBox.maxY = node.positiveNode.boundBox.minY = this.splitCoord;
          }
          else
          {
-            param1.negativeNode.boundBox.maxZ = param1.positiveNode.boundBox.minZ = this.splitCoord;
+            node.negativeNode.boundBox.maxZ = node.positiveNode.boundBox.minZ = this.splitCoord;
          }
          var _loc13_:Number = this.splitCoord - this.threshold;
          var _loc14_:Number = this.splitCoord + this.threshold;
@@ -222,30 +222,30 @@ package alternativa.physics.collision
             {
                if(_loc16_ < _loc13_)
                {
-                  if(param1.negativeNode.indices == null)
+                  if(node.negativeNode.indices == null)
                   {
-                     param1.negativeNode.indices = new Vector.<int>();
+                     node.negativeNode.indices = new Vector.<int>();
                   }
-                  param1.negativeNode.indices.push(_loc2_[_loc6_]);
+                  node.negativeNode.indices.push(_loc2_[_loc6_]);
                   _loc2_[_loc6_] = -1;
                }
                else
                {
-                  if(param1.splitIndices == null)
+                  if(node.splitIndices == null)
                   {
-                     param1.splitIndices = new Vector.<int>();
+                     node.splitIndices = new Vector.<int>();
                   }
-                  param1.splitIndices.push(_loc2_[_loc6_]);
+                  node.splitIndices.push(_loc2_[_loc6_]);
                   _loc2_[_loc6_] = -1;
                }
             }
             else if(_loc16_ >= _loc13_)
             {
-               if(param1.positiveNode.indices == null)
+               if(node.positiveNode.indices == null)
                {
-                  param1.positiveNode.indices = new Vector.<int>();
+                  node.positiveNode.indices = new Vector.<int>();
                }
-               param1.positiveNode.indices.push(_loc2_[_loc6_]);
+               node.positiveNode.indices.push(_loc2_[_loc6_]);
                _loc2_[_loc6_] = -1;
             }
             _loc6_++;
@@ -266,24 +266,24 @@ package alternativa.physics.collision
          }
          else
          {
-            param1.indices = null;
+            node.indices = null;
          }
-         if(param1.splitIndices != null)
+         if(node.splitIndices != null)
          {
-            param1.splitTree = new CollisionKdTree2D(this,param1);
-            param1.splitTree.createTree();
+            node.splitTree = new CollisionKdTree2D(this,node);
+            node.splitTree.createTree();
          }
-         if(param1.negativeNode.indices != null)
+         if(node.negativeNode.indices != null)
          {
-            this.splitNode(param1.negativeNode);
+            this.splitNode(node.negativeNode);
          }
-         if(param1.positiveNode.indices != null)
+         if(node.positiveNode.indices != null)
          {
-            this.splitNode(param1.positiveNode);
+            this.splitNode(node.positiveNode);
          }
       }
       
-      private function checkNodeAxis(param1:CollisionKdNode, param2:int, param3:int, param4:Vector.<Number>, param5:Vector.<Number>) : void
+      private function checkNodeAxis(node:CollisionKdNode, axis:int, numSplitCoords:int, splitCoords:Vector.<Number>, bb:Vector.<Number>) : void
       {
          var _loc10_:Number = NaN;
          var _loc11_:Number = NaN;
@@ -297,43 +297,43 @@ package alternativa.physics.collision
          var _loc19_:int = 0;
          var _loc20_:Number = NaN;
          var _loc21_:BoundBox = null;
-         var _loc6_:int = (param2 + 1) % 3;
-         var _loc7_:int = (param2 + 2) % 3;
-         var _loc8_:Number = (param5[_loc6_ + 3] - param5[_loc6_]) * (param5[_loc7_ + 3] - param5[_loc7_]);
+         var _loc6_:int = (axis + 1) % 3;
+         var _loc7_:int = (axis + 2) % 3;
+         var _loc8_:Number = (bb[_loc6_ + 3] - bb[_loc6_]) * (bb[_loc7_ + 3] - bb[_loc7_]);
          var _loc9_:int = 0;
-         while(_loc9_ < param3)
+         while(_loc9_ < numSplitCoords)
          {
-            _loc10_ = param4[_loc9_];
+            _loc10_ = splitCoords[_loc9_];
             if(!isNaN(_loc10_))
             {
                _loc11_ = _loc10_ - this.threshold;
                _loc12_ = _loc10_ + this.threshold;
-               _loc13_ = _loc8_ * (_loc10_ - param5[param2]);
-               _loc14_ = _loc8_ * (param5[int(param2 + 3)] - _loc10_);
+               _loc13_ = _loc8_ * (_loc10_ - bb[axis]);
+               _loc14_ = _loc8_ * (bb[int(axis + 3)] - _loc10_);
                _loc15_ = 0;
                _loc16_ = 0;
                _loc17_ = false;
-               _loc18_ = int(param1.indices.length);
+               _loc18_ = int(node.indices.length);
                _loc19_ = 0;
                while(_loc19_ < _loc18_)
                {
-                  _loc21_ = this.staticBoundBoxes[param1.indices[_loc19_]];
+                  _loc21_ = this.staticBoundBoxes[node.indices[_loc19_]];
                   _bb[0] = _loc21_.minX;
                   _bb[1] = _loc21_.minY;
                   _bb[2] = _loc21_.minZ;
                   _bb[3] = _loc21_.maxX;
                   _bb[4] = _loc21_.maxY;
                   _bb[5] = _loc21_.maxZ;
-                  if(_bb[param2 + 3] <= _loc12_)
+                  if(_bb[axis + 3] <= _loc12_)
                   {
-                     if(_bb[param2] < _loc11_)
+                     if(_bb[axis] < _loc11_)
                      {
                         _loc15_++;
                      }
                   }
                   else
                   {
-                     if(_bb[param2] < _loc11_)
+                     if(_bb[axis] < _loc11_)
                      {
                         _loc17_ = true;
                         break;
@@ -347,17 +347,17 @@ package alternativa.physics.collision
                {
                   if(_loc20_ < this.splitCost)
                   {
-                     this.splitAxis = param2;
+                     this.splitAxis = axis;
                      this.splitCost = _loc20_;
                      this.splitCoord = _loc10_;
                   }
                }
                _loc19_ = _loc9_ + 1;
-               while(_loc19_ < param3)
+               while(_loc19_ < numSplitCoords)
                {
-                  if(param4[_loc19_] >= _loc10_ - this.threshold && param4[_loc19_] <= _loc10_ + this.threshold)
+                  if(splitCoords[_loc19_] >= _loc10_ - this.threshold && splitCoords[_loc19_] <= _loc10_ + this.threshold)
                   {
-                     param4[_loc19_] = NaN;
+                     splitCoords[_loc19_] = NaN;
                   }
                   _loc19_++;
                }
@@ -371,15 +371,15 @@ package alternativa.physics.collision
          this.traceNode("",this.rootNode);
       }
       
-      private function traceNode(param1:String, param2:CollisionKdNode) : void
+      private function traceNode(str:String, node:CollisionKdNode) : void
       {
-         if(param2 == null)
+         if(node == null)
          {
             return;
          }
-         trace(param1,param2.axis == -1 ? "end" : (param2.axis == 0 ? "X" : (param2.axis == 1 ? "Y" : "Z")),"splitCoord=" + this.splitCoord,"bound",param2.boundBox,"objs:",param2.indices);
-         this.traceNode(param1 + "-",param2.negativeNode);
-         this.traceNode(param1 + "+",param2.positiveNode);
+         trace(str,node.axis == -1 ? "end" : (node.axis == 0 ? "X" : (node.axis == 1 ? "Y" : "Z")),"splitCoord=" + this.splitCoord,"bound",node.boundBox,"objs:",node.indices);
+         this.traceNode(str + "-",node.negativeNode);
+         this.traceNode(str + "+",node.positiveNode);
       }
    }
 }

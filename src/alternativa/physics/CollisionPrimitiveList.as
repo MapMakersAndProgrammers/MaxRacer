@@ -16,9 +16,9 @@ package alternativa.physics
          super();
       }
       
-      public function append(param1:CollisionPrimitive) : void
+      public function append(primitive:CollisionPrimitive) : void
       {
-         var _loc2_:CollisionPrimitiveListItem = CollisionPrimitiveListItem.create(param1);
+         var _loc2_:CollisionPrimitiveListItem = CollisionPrimitiveListItem.create(primitive);
          if(this.head == null)
          {
             this.head = this.tail = _loc2_;
@@ -32,9 +32,9 @@ package alternativa.physics
          ++this.size;
       }
       
-      public function remove(param1:CollisionPrimitive) : void
+      public function remove(primitve:CollisionPrimitive) : void
       {
-         var _loc2_:CollisionPrimitiveListItem = this.findItem(param1);
+         var _loc2_:CollisionPrimitiveListItem = this.findItem(primitve);
          if(_loc2_ == null)
          {
             return;
@@ -65,10 +65,10 @@ package alternativa.physics
          --this.size;
       }
       
-      public function findItem(param1:CollisionPrimitive) : CollisionPrimitiveListItem
+      public function findItem(primitive:CollisionPrimitive) : CollisionPrimitiveListItem
       {
          var _loc2_:CollisionPrimitiveListItem = this.head;
-         while(_loc2_ != null && _loc2_.primitive != param1)
+         while(_loc2_ != null && _loc2_.primitive != primitive)
          {
             _loc2_ = _loc2_.next;
          }

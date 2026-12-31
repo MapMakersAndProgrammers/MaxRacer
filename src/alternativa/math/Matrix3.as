@@ -27,18 +27,18 @@ package alternativa.math
       
       public var k:Number;
       
-      public function Matrix3(param1:Number = 1, param2:Number = 0, param3:Number = 0, param4:Number = 0, param5:Number = 1, param6:Number = 0, param7:Number = 0, param8:Number = 0, param9:Number = 1)
+      public function Matrix3(a:Number = 1, b:Number = 0, c:Number = 0, e:Number = 0, f:Number = 1, g:Number = 0, i:Number = 0, j:Number = 0, k:Number = 1)
       {
          super();
-         this.a = param1;
-         this.b = param2;
-         this.c = param3;
-         this.e = param4;
-         this.f = param5;
-         this.g = param6;
-         this.i = param7;
-         this.j = param8;
-         this.k = param9;
+         this.a = a;
+         this.b = b;
+         this.c = c;
+         this.e = e;
+         this.f = f;
+         this.g = g;
+         this.i = i;
+         this.j = j;
+         this.k = k;
       }
       
       public function toIdentity() : Matrix3
@@ -72,7 +72,7 @@ package alternativa.math
          return this;
       }
       
-      public function append(param1:Matrix3) : Matrix3
+      public function append(m:Matrix3) : Matrix3
       {
          var _loc2_:Number = this.a;
          var _loc3_:Number = this.b;
@@ -83,19 +83,19 @@ package alternativa.math
          var _loc8_:Number = this.i;
          var _loc9_:Number = this.j;
          var _loc10_:Number = this.k;
-         this.a = param1.a * _loc2_ + param1.b * _loc5_ + param1.c * _loc8_;
-         this.b = param1.a * _loc3_ + param1.b * _loc6_ + param1.c * _loc9_;
-         this.c = param1.a * _loc4_ + param1.b * _loc7_ + param1.c * _loc10_;
-         this.e = param1.e * _loc2_ + param1.f * _loc5_ + param1.g * _loc8_;
-         this.f = param1.e * _loc3_ + param1.f * _loc6_ + param1.g * _loc9_;
-         this.g = param1.e * _loc4_ + param1.f * _loc7_ + param1.g * _loc10_;
-         this.i = param1.i * _loc2_ + param1.j * _loc5_ + param1.k * _loc8_;
-         this.j = param1.i * _loc3_ + param1.j * _loc6_ + param1.k * _loc9_;
-         this.k = param1.i * _loc4_ + param1.j * _loc7_ + param1.k * _loc10_;
+         this.a = m.a * _loc2_ + m.b * _loc5_ + m.c * _loc8_;
+         this.b = m.a * _loc3_ + m.b * _loc6_ + m.c * _loc9_;
+         this.c = m.a * _loc4_ + m.b * _loc7_ + m.c * _loc10_;
+         this.e = m.e * _loc2_ + m.f * _loc5_ + m.g * _loc8_;
+         this.f = m.e * _loc3_ + m.f * _loc6_ + m.g * _loc9_;
+         this.g = m.e * _loc4_ + m.f * _loc7_ + m.g * _loc10_;
+         this.i = m.i * _loc2_ + m.j * _loc5_ + m.k * _loc8_;
+         this.j = m.i * _loc3_ + m.j * _loc6_ + m.k * _loc9_;
+         this.k = m.i * _loc4_ + m.j * _loc7_ + m.k * _loc10_;
          return this;
       }
       
-      public function prepend(param1:Matrix3) : Matrix3
+      public function prepend(m:Matrix3) : Matrix3
       {
          var _loc2_:Number = this.a;
          var _loc3_:Number = this.b;
@@ -106,19 +106,19 @@ package alternativa.math
          var _loc8_:Number = this.i;
          var _loc9_:Number = this.j;
          var _loc10_:Number = this.k;
-         this.a = _loc2_ * param1.a + _loc3_ * param1.e + _loc4_ * param1.i;
-         this.b = _loc2_ * param1.b + _loc3_ * param1.f + _loc4_ * param1.j;
-         this.c = _loc2_ * param1.c + _loc3_ * param1.g + _loc4_ * param1.k;
-         this.e = _loc5_ * param1.a + _loc6_ * param1.e + _loc7_ * param1.i;
-         this.f = _loc5_ * param1.b + _loc6_ * param1.f + _loc7_ * param1.j;
-         this.g = _loc5_ * param1.c + _loc6_ * param1.g + _loc7_ * param1.k;
-         this.i = _loc8_ * param1.a + _loc9_ * param1.e + _loc10_ * param1.i;
-         this.j = _loc8_ * param1.b + _loc9_ * param1.f + _loc10_ * param1.j;
-         this.k = _loc8_ * param1.c + _loc9_ * param1.g + _loc10_ * param1.k;
+         this.a = _loc2_ * m.a + _loc3_ * m.e + _loc4_ * m.i;
+         this.b = _loc2_ * m.b + _loc3_ * m.f + _loc4_ * m.j;
+         this.c = _loc2_ * m.c + _loc3_ * m.g + _loc4_ * m.k;
+         this.e = _loc5_ * m.a + _loc6_ * m.e + _loc7_ * m.i;
+         this.f = _loc5_ * m.b + _loc6_ * m.f + _loc7_ * m.j;
+         this.g = _loc5_ * m.c + _loc6_ * m.g + _loc7_ * m.k;
+         this.i = _loc8_ * m.a + _loc9_ * m.e + _loc10_ * m.i;
+         this.j = _loc8_ * m.b + _loc9_ * m.f + _loc10_ * m.j;
+         this.k = _loc8_ * m.c + _loc9_ * m.g + _loc10_ * m.k;
          return this;
       }
       
-      public function prependTransposed(param1:Matrix3) : Matrix3
+      public function prependTransposed(m:Matrix3) : Matrix3
       {
          var _loc2_:Number = this.a;
          var _loc3_:Number = this.b;
@@ -129,43 +129,43 @@ package alternativa.math
          var _loc8_:Number = this.i;
          var _loc9_:Number = this.j;
          var _loc10_:Number = this.k;
-         this.a = _loc2_ * param1.a + _loc3_ * param1.b + _loc4_ * param1.c;
-         this.b = _loc2_ * param1.e + _loc3_ * param1.f + _loc4_ * param1.g;
-         this.c = _loc2_ * param1.i + _loc3_ * param1.j + _loc4_ * param1.k;
-         this.e = _loc5_ * param1.a + _loc6_ * param1.b + _loc7_ * param1.c;
-         this.f = _loc5_ * param1.e + _loc6_ * param1.f + _loc7_ * param1.g;
-         this.g = _loc5_ * param1.i + _loc6_ * param1.j + _loc7_ * param1.k;
-         this.i = _loc8_ * param1.a + _loc9_ * param1.b + _loc10_ * param1.c;
-         this.j = _loc8_ * param1.e + _loc9_ * param1.f + _loc10_ * param1.g;
-         this.k = _loc8_ * param1.i + _loc9_ * param1.j + _loc10_ * param1.k;
+         this.a = _loc2_ * m.a + _loc3_ * m.b + _loc4_ * m.c;
+         this.b = _loc2_ * m.e + _loc3_ * m.f + _loc4_ * m.g;
+         this.c = _loc2_ * m.i + _loc3_ * m.j + _loc4_ * m.k;
+         this.e = _loc5_ * m.a + _loc6_ * m.b + _loc7_ * m.c;
+         this.f = _loc5_ * m.e + _loc6_ * m.f + _loc7_ * m.g;
+         this.g = _loc5_ * m.i + _loc6_ * m.j + _loc7_ * m.k;
+         this.i = _loc8_ * m.a + _loc9_ * m.b + _loc10_ * m.c;
+         this.j = _loc8_ * m.e + _loc9_ * m.f + _loc10_ * m.g;
+         this.k = _loc8_ * m.i + _loc9_ * m.j + _loc10_ * m.k;
          return this;
       }
       
-      public function add(param1:Matrix3) : Matrix3
+      public function add(m:Matrix3) : Matrix3
       {
-         this.a += param1.a;
-         this.b += param1.b;
-         this.c += param1.c;
-         this.e += param1.e;
-         this.f += param1.f;
-         this.g += param1.g;
-         this.i += param1.i;
-         this.j += param1.j;
-         this.k += param1.k;
+         this.a += m.a;
+         this.b += m.b;
+         this.c += m.c;
+         this.e += m.e;
+         this.f += m.f;
+         this.g += m.g;
+         this.i += m.i;
+         this.j += m.j;
+         this.k += m.k;
          return this;
       }
       
-      public function subtract(param1:Matrix3) : Matrix3
+      public function subtract(m:Matrix3) : Matrix3
       {
-         this.a -= param1.a;
-         this.b -= param1.b;
-         this.c -= param1.c;
-         this.e -= param1.e;
-         this.f -= param1.f;
-         this.g -= param1.g;
-         this.i -= param1.i;
-         this.j -= param1.j;
-         this.k -= param1.k;
+         this.a -= m.a;
+         this.b -= m.b;
+         this.c -= m.c;
+         this.e -= m.e;
+         this.f -= m.f;
+         this.g -= m.g;
+         this.i -= m.i;
+         this.j -= m.j;
+         this.k -= m.k;
          return this;
       }
       
@@ -183,61 +183,61 @@ package alternativa.math
          return this;
       }
       
-      public function transformVector(param1:Vector3, param2:Vector3) : void
+      public function transformVector(vin:Vector3, vout:Vector3) : void
       {
-         param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z;
-         param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z;
-         param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
+         vout.x = this.a * vin.x + this.b * vin.y + this.c * vin.z;
+         vout.y = this.e * vin.x + this.f * vin.y + this.g * vin.z;
+         vout.z = this.i * vin.x + this.j * vin.y + this.k * vin.z;
       }
       
-      public function transformVectorTransposed(param1:Vector3, param2:Vector3) : void
+      public function transformVectorTransposed(vin:Vector3, vout:Vector3) : void
       {
-         param2.x = this.a * param1.x + this.e * param1.y + this.i * param1.z;
-         param2.y = this.b * param1.x + this.f * param1.y + this.j * param1.z;
-         param2.z = this.c * param1.x + this.g * param1.y + this.k * param1.z;
+         vout.x = this.a * vin.x + this.e * vin.y + this.i * vin.z;
+         vout.y = this.b * vin.x + this.f * vin.y + this.j * vin.z;
+         vout.z = this.c * vin.x + this.g * vin.y + this.k * vin.z;
       }
       
-      public function transformVector3To3D(param1:Vector3, param2:Vector3D) : void
+      public function transformVector3To3D(vin:Vector3, vout:Vector3D) : void
       {
-         param2.x = this.a * param1.x + this.b * param1.y + this.c * param1.z;
-         param2.y = this.e * param1.x + this.f * param1.y + this.g * param1.z;
-         param2.z = this.i * param1.x + this.j * param1.y + this.k * param1.z;
+         vout.x = this.a * vin.x + this.b * vin.y + this.c * vin.z;
+         vout.y = this.e * vin.x + this.f * vin.y + this.g * vin.z;
+         vout.z = this.i * vin.x + this.j * vin.y + this.k * vin.z;
       }
       
-      public function createSkewSymmetric(param1:Vector3) : Matrix3
+      public function createSkewSymmetric(v:Vector3) : Matrix3
       {
          this.a = this.f = this.k = 0;
-         this.b = -param1.z;
-         this.c = param1.y;
-         this.e = param1.z;
-         this.g = -param1.x;
-         this.i = -param1.y;
-         this.j = param1.x;
+         this.b = -v.z;
+         this.c = v.y;
+         this.e = v.z;
+         this.g = -v.x;
+         this.i = -v.y;
+         this.j = v.x;
          return this;
       }
       
-      public function copy(param1:Matrix3) : Matrix3
+      public function copy(m:Matrix3) : Matrix3
       {
-         this.a = param1.a;
-         this.b = param1.b;
-         this.c = param1.c;
-         this.e = param1.e;
-         this.f = param1.f;
-         this.g = param1.g;
-         this.i = param1.i;
-         this.j = param1.j;
-         this.k = param1.k;
+         this.a = m.a;
+         this.b = m.b;
+         this.c = m.c;
+         this.e = m.e;
+         this.f = m.f;
+         this.g = m.g;
+         this.i = m.i;
+         this.j = m.j;
+         this.k = m.k;
          return this;
       }
       
-      public function setRotationMatrix(param1:Number, param2:Number, param3:Number) : void
+      public function setRotationMatrix(rx:Number, ry:Number, rz:Number) : void
       {
-         var _loc4_:Number = Math.cos(param1);
-         var _loc5_:Number = Math.sin(param1);
-         var _loc6_:Number = Math.cos(param2);
-         var _loc7_:Number = Math.sin(param2);
-         var _loc8_:Number = Math.cos(param3);
-         var _loc9_:Number = Math.sin(param3);
+         var _loc4_:Number = Math.cos(rx);
+         var _loc5_:Number = Math.sin(rx);
+         var _loc6_:Number = Math.cos(ry);
+         var _loc7_:Number = Math.sin(ry);
+         var _loc8_:Number = Math.cos(rz);
+         var _loc9_:Number = Math.sin(rz);
          var _loc10_:Number = _loc8_ * _loc7_;
          var _loc11_:Number = _loc9_ * _loc7_;
          this.a = _loc8_ * _loc6_;
@@ -251,14 +251,14 @@ package alternativa.math
          this.k = _loc6_ * _loc4_;
       }
       
-      public function fromAxisAngle(param1:Vector3, param2:Number) : void
+      public function fromAxisAngle(axis:Vector3, angle:Number) : void
       {
-         var _loc3_:Number = Math.cos(param2);
-         var _loc4_:Number = Math.sin(param2);
+         var _loc3_:Number = Math.cos(angle);
+         var _loc4_:Number = Math.sin(angle);
          var _loc5_:Number = 1 - _loc3_;
-         var _loc6_:Number = param1.x;
-         var _loc7_:Number = param1.y;
-         var _loc8_:Number = param1.z;
+         var _loc6_:Number = axis.x;
+         var _loc7_:Number = axis.y;
+         var _loc8_:Number = axis.z;
          this.a = _loc5_ * _loc6_ * _loc6_ + _loc3_;
          this.b = _loc5_ * _loc6_ * _loc7_ - _loc8_ * _loc4_;
          this.c = _loc5_ * _loc6_ * _loc8_ + _loc7_ * _loc4_;
@@ -280,20 +280,20 @@ package alternativa.math
          return "[Matrix3 (" + this.a + ", " + this.b + ", " + this.c + "), (" + this.e + ", " + this.f + ", " + this.g + "), (" + this.i + ", " + this.j + ", " + this.k + ")]";
       }
       
-      public function getEulerAngles(param1:Vector3) : void
+      public function getEulerAngles(angles:Vector3) : void
       {
          if(-1 < this.i && this.i < 1)
          {
-            param1.x = Math.atan2(this.j,this.k);
-            param1.y = -Math.asin(this.i);
-            param1.z = Math.atan2(this.e,this.a);
+            angles.x = Math.atan2(this.j,this.k);
+            angles.y = -Math.asin(this.i);
+            angles.z = Math.atan2(this.e,this.a);
          }
          else
          {
-            param1.x = 0;
-            param1.y = this.i <= -1 ? Math.PI : -Math.PI;
-            param1.y *= 0.5;
-            param1.z = Math.atan2(-this.b,this.f);
+            angles.x = 0;
+            angles.y = this.i <= -1 ? Math.PI : -Math.PI;
+            angles.y *= 0.5;
+            angles.z = Math.atan2(-this.b,this.f);
          }
       }
    }

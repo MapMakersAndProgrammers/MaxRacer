@@ -19,12 +19,12 @@ package alternativa.physics
          super();
       }
       
-      public function copy(param1:BodyState) : void
+      public function copy(state:BodyState) : void
       {
-         this.pos.copy(param1.pos);
-         this.orientation.copy(param1.orientation);
-         this.velocity.copy(param1.velocity);
-         this.rotation.copy(param1.rotation);
+         this.pos.copy(state.pos);
+         this.orientation.copy(state.orientation);
+         this.velocity.copy(state.velocity);
+         this.rotation.copy(state.rotation);
       }
    }
 }

@@ -32,29 +32,29 @@ package alternativa.physics.collision
       
       public var aabb:BoundBox = new BoundBox();
       
-      public function CollisionPrimitive(param1:int, param2:int)
+      public function CollisionPrimitive(type:int, collisionGroup:int)
       {
          super();
-         this.type = param1;
-         this.collisionGroup = param2;
+         this.type = type;
+         this.collisionGroup = collisionGroup;
       }
       
-      public function setBody(param1:Body, param2:Matrix4 = null) : void
+      public function setBody(body:Body, localTransform:Matrix4 = null) : void
       {
-         if(this.body == param1)
+         if(this.body == body)
          {
             return;
          }
-         this.body = param1;
-         if(param1 != null)
+         this.body = body;
+         if(body != null)
          {
-            if(param2 != null)
+            if(localTransform != null)
             {
                if(this.localTransform == null)
                {
                   this.localTransform = new Matrix4();
                }
-               this.localTransform.copy(param2);
+               this.localTransform.copy(localTransform);
             }
             else
             {
@@ -68,7 +68,7 @@ package alternativa.physics.collision
          return this.aabb;
       }
       
-      public function raycast(param1:Vector3, param2:Vector3, param3:Number, param4:Vector3) : Number
+      public function raycast(origin:Vector3, vector:Vector3, epsilon:Number, normal:Vector3) : Number
       {
          return -1;
       }
@@ -79,17 +79,17 @@ package alternativa.physics.collision
          return _loc1_.copyFrom(this);
       }
       
-      public function copyFrom(param1:CollisionPrimitive) : CollisionPrimitive
+      public function copyFrom(source:CollisionPrimitive) : CollisionPrimitive
       {
-         if(param1 == null)
+         if(source == null)
          {
             throw new ArgumentError("Parameter source cannot be null");
          }
-         this.type = param1.type;
-         this.transform.copy(param1.transform);
-         this.collisionGroup = param1.collisionGroup;
-         this.setBody(param1.body,param1.localTransform);
-         this.aabb.copyFrom(param1.aabb);
+         this.type = source.type;
+         this.transform.copy(source.transform);
+         this.collisionGroup = source.collisionGroup;
+         this.setBody(source.body,source.localTransform);
+         this.aabb.copyFrom(source.aabb);
          return this;
       }
       

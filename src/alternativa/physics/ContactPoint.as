@@ -36,14 +36,14 @@ package alternativa.physics
          super();
       }
       
-      public function copyFrom(param1:ContactPoint) : void
+      public function copyFrom(cp:ContactPoint) : void
       {
-         this.pos.copy(param1.pos);
-         this.penetration = param1.penetration;
-         this.feature1 = param1.feature1;
-         this.feature2 = param1.feature2;
-         this.r1.copy(param1.r1);
-         this.r2.copy(param1.r2);
+         this.pos.copy(cp.pos);
+         this.penetration = cp.penetration;
+         this.feature1 = cp.feature1;
+         this.feature2 = cp.feature2;
+         this.r1.copy(cp.r1);
+         this.r2.copy(cp.r2);
       }
    }
 }

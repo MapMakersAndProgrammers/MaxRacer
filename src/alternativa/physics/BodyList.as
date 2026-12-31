@@ -14,9 +14,9 @@ package alternativa.physics
          super();
       }
       
-      public function append(param1:Body) : void
+      public function append(body:Body) : void
       {
-         var _loc2_:BodyListItem = BodyListItem.create(param1);
+         var _loc2_:BodyListItem = BodyListItem.create(body);
          if(this.head == null)
          {
             this.head = this.tail = _loc2_;
@@ -30,9 +30,9 @@ package alternativa.physics
          ++this.size;
       }
       
-      public function remove(param1:Body) : Boolean
+      public function remove(body:Body) : Boolean
       {
-         var _loc2_:BodyListItem = this.findItem(param1);
+         var _loc2_:BodyListItem = this.findItem(body);
          if(_loc2_ == null)
          {
             return false;
@@ -64,10 +64,10 @@ package alternativa.physics
          return true;
       }
       
-      public function findItem(param1:Body) : BodyListItem
+      public function findItem(body:Body) : BodyListItem
       {
          var _loc2_:BodyListItem = this.head;
-         while(_loc2_ != null && _loc2_.body != param1)
+         while(_loc2_ != null && _loc2_.body != body)
          {
             _loc2_ = _loc2_.next;
          }

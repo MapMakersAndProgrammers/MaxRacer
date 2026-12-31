@@ -71,16 +71,16 @@ package alternativa.physics
       
       public var torqueAccum:Vector3 = new Vector3();
       
-      public function Body(param1:Number, param2:Matrix3)
+      public function Body(invMass:Number, invInertia:Matrix3)
       {
          super();
-         this.invMass = param1;
-         this.invInertia.copy(param2);
+         this.invMass = invMass;
+         this.invInertia.copy(invInertia);
       }
       
-      public function addCollisionPrimitive(param1:CollisionPrimitive, param2:Matrix4 = null) : void
+      public function addCollisionPrimitive(primitive:CollisionPrimitive, localTransform:Matrix4 = null) : void
       {
-         if(param1 == null)
+         if(primitive == null)
          {
             throw new ArgumentError("Primitive cannot be null");
          }
@@ -88,186 +88,186 @@ package alternativa.physics
          {
             this.collisionPrimitives = new CollisionPrimitiveList();
          }
-         this.collisionPrimitives.append(param1);
-         param1.setBody(this,param2);
+         this.collisionPrimitives.append(primitive);
+         primitive.setBody(this,localTransform);
       }
       
-      public function removeCollisionPrimitive(param1:CollisionPrimitive) : void
+      public function removeCollisionPrimitive(primitive:CollisionPrimitive) : void
       {
          if(this.collisionPrimitives == null)
          {
             return;
          }
-         param1.setBody(null);
-         this.collisionPrimitives.remove(param1);
+         primitive.setBody(null);
+         this.collisionPrimitives.remove(primitive);
          if(this.collisionPrimitives.size == 0)
          {
             this.collisionPrimitives = null;
          }
       }
       
-      public function interpolate(param1:Number, param2:Vector3, param3:Quaternion) : void
+      public function interpolate(t:Number, pos:Vector3, orientation:Quaternion) : void
       {
          var _loc4_:Number = NaN;
-         _loc4_ = 1 - param1;
-         param2.x = this.prevState.pos.x * _loc4_ + this.state.pos.x * param1;
-         param2.y = this.prevState.pos.y * _loc4_ + this.state.pos.y * param1;
-         param2.z = this.prevState.pos.z * _loc4_ + this.state.pos.z * param1;
-         param3.w = this.prevState.orientation.w * _loc4_ + this.state.orientation.w * param1;
-         param3.x = this.prevState.orientation.x * _loc4_ + this.state.orientation.x * param1;
-         param3.y = this.prevState.orientation.y * _loc4_ + this.state.orientation.y * param1;
-         param3.z = this.prevState.orientation.z * _loc4_ + this.state.orientation.z * param1;
+         _loc4_ = 1 - t;
+         pos.x = this.prevState.pos.x * _loc4_ + this.state.pos.x * t;
+         pos.y = this.prevState.pos.y * _loc4_ + this.state.pos.y * t;
+         pos.z = this.prevState.pos.z * _loc4_ + this.state.pos.z * t;
+         orientation.w = this.prevState.orientation.w * _loc4_ + this.state.orientation.w * t;
+         orientation.x = this.prevState.orientation.x * _loc4_ + this.state.orientation.x * t;
+         orientation.y = this.prevState.orientation.y * _loc4_ + this.state.orientation.y * t;
+         orientation.z = this.prevState.orientation.z * _loc4_ + this.state.orientation.z * t;
       }
       
-      public function interpolateSLERP(param1:Number, param2:Vector3, param3:Quaternion) : void
+      public function interpolateSLERP(t:Number, pos:Vector3, orientation:Quaternion) : void
       {
          var _loc4_:Number = NaN;
-         _loc4_ = 1 - param1;
-         param2.x = this.prevState.pos.x * _loc4_ + this.state.pos.x * param1;
-         param2.y = this.prevState.pos.y * _loc4_ + this.state.pos.y * param1;
-         param2.z = this.prevState.pos.z * _loc4_ + this.state.pos.z * param1;
-         param3.slerp(this.prevState.orientation,this.state.orientation,param1);
+         _loc4_ = 1 - t;
+         pos.x = this.prevState.pos.x * _loc4_ + this.state.pos.x * t;
+         pos.y = this.prevState.pos.y * _loc4_ + this.state.pos.y * t;
+         pos.z = this.prevState.pos.z * _loc4_ + this.state.pos.z * t;
+         orientation.slerp(this.prevState.orientation,this.state.orientation,t);
       }
       
-      public function interpolateToMatrix(param1:Number, param2:Matrix4) : void
+      public function interpolateToMatrix(t:Number, m:Matrix4) : void
       {
          var _loc3_:Number = NaN;
-         _loc3_ = 1 - param1;
-         param2.d = this.prevState.pos.x * _loc3_ + this.state.pos.x * param1;
-         param2.h = this.prevState.pos.y * _loc3_ + this.state.pos.y * param1;
-         param2.l = this.prevState.pos.z * _loc3_ + this.state.pos.z * param1;
-         _q.w = this.prevState.orientation.w * _loc3_ + this.state.orientation.w * param1;
-         _q.x = this.prevState.orientation.x * _loc3_ + this.state.orientation.x * param1;
-         _q.y = this.prevState.orientation.y * _loc3_ + this.state.orientation.y * param1;
-         _q.z = this.prevState.orientation.z * _loc3_ + this.state.orientation.z * param1;
+         _loc3_ = 1 - t;
+         m.d = this.prevState.pos.x * _loc3_ + this.state.pos.x * t;
+         m.h = this.prevState.pos.y * _loc3_ + this.state.pos.y * t;
+         m.l = this.prevState.pos.z * _loc3_ + this.state.pos.z * t;
+         _q.w = this.prevState.orientation.w * _loc3_ + this.state.orientation.w * t;
+         _q.x = this.prevState.orientation.x * _loc3_ + this.state.orientation.x * t;
+         _q.y = this.prevState.orientation.y * _loc3_ + this.state.orientation.y * t;
+         _q.z = this.prevState.orientation.z * _loc3_ + this.state.orientation.z * t;
          _q.normalize();
-         _q.toMatrix4(param2);
+         _q.toMatrix4(m);
       }
       
-      public function interpolateToMatrixSLERP(param1:Number, param2:Matrix4) : void
+      public function interpolateToMatrixSLERP(t:Number, m:Matrix4) : void
       {
-         var _loc3_:Number = 1 - param1;
-         param2.d = this.prevState.pos.x * _loc3_ + this.state.pos.x * param1;
-         param2.h = this.prevState.pos.y * _loc3_ + this.state.pos.y * param1;
-         param2.l = this.prevState.pos.z * _loc3_ + this.state.pos.z * param1;
-         _q.slerp(this.prevState.orientation,this.state.orientation,param1);
+         var _loc3_:Number = 1 - t;
+         m.d = this.prevState.pos.x * _loc3_ + this.state.pos.x * t;
+         m.h = this.prevState.pos.y * _loc3_ + this.state.pos.y * t;
+         m.l = this.prevState.pos.z * _loc3_ + this.state.pos.z * t;
+         _q.slerp(this.prevState.orientation,this.state.orientation,t);
          _q.normalize();
-         _q.toMatrix4(param2);
+         _q.toMatrix4(m);
       }
       
-      public function setPosition(param1:Vector3) : void
+      public function setPosition(pos:Vector3) : void
       {
-         this.state.pos.copy(param1);
+         this.state.pos.copy(pos);
       }
       
-      public function setPositionXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function setPositionXYZ(x:Number, y:Number, z:Number) : void
       {
-         this.state.pos.reset(param1,param2,param3);
+         this.state.pos.reset(x,y,z);
       }
       
-      public function setVelocity(param1:Vector3) : void
+      public function setVelocity(vel:Vector3) : void
       {
-         this.state.velocity.copy(param1);
+         this.state.velocity.copy(vel);
       }
       
-      public function setVelocityXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function setVelocityXYZ(x:Number, y:Number, z:Number) : void
       {
-         this.state.velocity.reset(param1,param2,param3);
+         this.state.velocity.reset(x,y,z);
       }
       
-      public function setRotation(param1:Vector3) : void
+      public function setRotation(rot:Vector3) : void
       {
-         this.state.rotation.copy(param1);
+         this.state.rotation.copy(rot);
       }
       
-      public function setRotationXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function setRotationXYZ(x:Number, y:Number, z:Number) : void
       {
-         this.state.rotation.reset(param1,param2,param3);
+         this.state.rotation.reset(x,y,z);
       }
       
-      public function setOrientation(param1:Quaternion) : void
+      public function setOrientation(q:Quaternion) : void
       {
-         this.state.orientation.copy(param1);
+         this.state.orientation.copy(q);
       }
       
-      public function applyRelPosWorldImpulse(param1:Vector3, param2:Vector3, param3:Number) : void
+      public function applyRelPosWorldImpulse(r:Vector3, dir:Vector3, magnitude:Number) : void
       {
          var _loc4_:Number = NaN;
-         _loc4_ = param3 * this.invMass;
-         this.state.velocity.x += _loc4_ * param2.x;
-         this.state.velocity.y += _loc4_ * param2.y;
-         this.state.velocity.z += _loc4_ * param2.z;
-         var _loc5_:Number = (param1.y * param2.z - param1.z * param2.y) * param3;
-         var _loc6_:Number = (param1.z * param2.x - param1.x * param2.z) * param3;
-         var _loc7_:Number = (param1.x * param2.y - param1.y * param2.x) * param3;
+         _loc4_ = magnitude * this.invMass;
+         this.state.velocity.x += _loc4_ * dir.x;
+         this.state.velocity.y += _loc4_ * dir.y;
+         this.state.velocity.z += _loc4_ * dir.z;
+         var _loc5_:Number = (r.y * dir.z - r.z * dir.y) * magnitude;
+         var _loc6_:Number = (r.z * dir.x - r.x * dir.z) * magnitude;
+         var _loc7_:Number = (r.x * dir.y - r.y * dir.x) * magnitude;
          this.state.rotation.x += this.invInertiaWorld.a * _loc5_ + this.invInertiaWorld.b * _loc6_ + this.invInertiaWorld.c * _loc7_;
          this.state.rotation.y += this.invInertiaWorld.e * _loc5_ + this.invInertiaWorld.f * _loc6_ + this.invInertiaWorld.g * _loc7_;
          this.state.rotation.z += this.invInertiaWorld.i * _loc5_ + this.invInertiaWorld.j * _loc6_ + this.invInertiaWorld.k * _loc7_;
       }
       
-      public function addForce(param1:Vector3) : void
+      public function addForce(f:Vector3) : void
       {
-         this.forceAccum.add(param1);
+         this.forceAccum.add(f);
       }
       
-      public function addForceXYZ(param1:Number, param2:Number, param3:Number) : void
+      public function addForceXYZ(fx:Number, fy:Number, fz:Number) : void
       {
-         this.forceAccum.x += param1;
-         this.forceAccum.y += param2;
-         this.forceAccum.z += param3;
+         this.forceAccum.x += fx;
+         this.forceAccum.y += fy;
+         this.forceAccum.z += fz;
       }
       
-      public function addWorldForceXYZ(param1:Number, param2:Number, param3:Number, param4:Number, param5:Number, param6:Number) : void
+      public function addWorldForceXYZ(px:Number, py:Number, pz:Number, fx:Number, fy:Number, fz:Number) : void
       {
-         this.forceAccum.x += param4;
-         this.forceAccum.y += param5;
-         this.forceAccum.z += param6;
+         this.forceAccum.x += fx;
+         this.forceAccum.y += fy;
+         this.forceAccum.z += fz;
          var _loc7_:Vector3 = this.state.pos;
-         var _loc8_:Number = param1 - _loc7_.x;
-         var _loc9_:Number = param2 - _loc7_.y;
-         var _loc10_:Number = param3 - _loc7_.z;
-         this.torqueAccum.x += _loc9_ * param6 - _loc10_ * param5;
-         this.torqueAccum.y += _loc10_ * param4 - _loc8_ * param6;
-         this.torqueAccum.z += _loc8_ * param5 - _loc9_ * param4;
+         var _loc8_:Number = px - _loc7_.x;
+         var _loc9_:Number = py - _loc7_.y;
+         var _loc10_:Number = pz - _loc7_.z;
+         this.torqueAccum.x += _loc9_ * fz - _loc10_ * fy;
+         this.torqueAccum.y += _loc10_ * fx - _loc8_ * fz;
+         this.torqueAccum.z += _loc8_ * fy - _loc9_ * fx;
       }
       
-      public function addWorldForce(param1:Vector3, param2:Vector3) : void
+      public function addWorldForce(pos:Vector3, force:Vector3) : void
       {
-         this.forceAccum.add(param2);
-         this.torqueAccum.add(_r.diff(param1,this.state.pos).cross(param2));
+         this.forceAccum.add(force);
+         this.torqueAccum.add(_r.diff(pos,this.state.pos).cross(force));
       }
       
-      public function addWorldForceScaled(param1:Vector3, param2:Vector3, param3:Number) : void
+      public function addWorldForceScaled(pos:Vector3, force:Vector3, scale:Number) : void
       {
-         _f.x = param3 * param2.x;
-         _f.y = param3 * param2.y;
-         _f.z = param3 * param2.z;
+         _f.x = scale * force.x;
+         _f.y = scale * force.y;
+         _f.z = scale * force.z;
          this.forceAccum.add(_f);
-         this.torqueAccum.add(_r.diff(param1,this.state.pos).cross(_f));
+         this.torqueAccum.add(_r.diff(pos,this.state.pos).cross(_f));
       }
       
-      public function addLocalForce(param1:Vector3, param2:Vector3) : void
+      public function addLocalForce(pos:Vector3, force:Vector3) : void
       {
-         this.baseMatrix.transformVector(param1,_r);
-         this.baseMatrix.transformVector(param2,_f);
+         this.baseMatrix.transformVector(pos,_r);
+         this.baseMatrix.transformVector(force,_f);
          this.forceAccum.add(_f);
          this.torqueAccum.add(_r.cross(_f));
       }
       
-      public function addWorldForceAtLocalPoint(param1:Vector3, param2:Vector3) : void
+      public function addWorldForceAtLocalPoint(localPos:Vector3, worldForce:Vector3) : void
       {
-         this.baseMatrix.transformVector(param1,_r);
-         this.forceAccum.add(param2);
-         this.torqueAccum.add(_r.cross(param2));
+         this.baseMatrix.transformVector(localPos,_r);
+         this.forceAccum.add(worldForce);
+         this.torqueAccum.add(_r.cross(worldForce));
       }
       
-      public function beforePhysicsStep(param1:Number) : void
+      public function beforePhysicsStep(dt:Number) : void
       {
       }
       
-      public function addTorque(param1:Vector3) : void
+      public function addTorque(t:Vector3) : void
       {
-         this.torqueAccum.add(param1);
+         this.torqueAccum.add(t);
       }
       
       internal function clearAccumulators() : void
@@ -321,14 +321,14 @@ package alternativa.physics
          this.state.copy(this.prevState);
       }
       
-      internal function integrateVelocity(param1:Number) : void
+      internal function integrateVelocity(dt:Number) : void
       {
-         this.state.velocity.x += this.accel.x * param1;
-         this.state.velocity.y += this.accel.y * param1;
-         this.state.velocity.z += this.accel.z * param1;
-         this.state.rotation.x += this.angleAccel.x * param1;
-         this.state.rotation.y += this.angleAccel.y * param1;
-         this.state.rotation.z += this.angleAccel.z * param1;
+         this.state.velocity.x += this.accel.x * dt;
+         this.state.velocity.y += this.accel.y * dt;
+         this.state.velocity.z += this.accel.z * dt;
+         this.state.rotation.x += this.angleAccel.x * dt;
+         this.state.rotation.y += this.angleAccel.y * dt;
+         this.state.rotation.z += this.angleAccel.z * dt;
          this.state.velocity.x *= linDamping;
          this.state.velocity.y *= linDamping;
          this.state.velocity.z *= linDamping;
@@ -337,12 +337,12 @@ package alternativa.physics
          this.state.rotation.z *= rotDamping;
       }
       
-      internal function integratePosition(param1:Number) : void
+      internal function integratePosition(dt:Number) : void
       {
-         this.state.pos.x += this.state.velocity.x * param1;
-         this.state.pos.y += this.state.velocity.y * param1;
-         this.state.pos.z += this.state.velocity.z * param1;
-         this.state.orientation.addScaledVector(this.state.rotation,param1);
+         this.state.pos.x += this.state.velocity.x * dt;
+         this.state.pos.y += this.state.velocity.y * dt;
+         this.state.pos.z += this.state.velocity.z * dt;
+         this.state.orientation.addScaledVector(this.state.rotation,dt);
       }
    }
 }

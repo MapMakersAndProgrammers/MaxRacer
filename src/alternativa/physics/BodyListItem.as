@@ -11,25 +11,25 @@ package alternativa.physics
       
       public var prev:BodyListItem;
       
-      public function BodyListItem(param1:Body)
+      public function BodyListItem(body:Body)
       {
          super();
-         this.body = param1;
+         this.body = body;
       }
       
-      public static function create(param1:Body) : BodyListItem
+      public static function create(body:Body) : BodyListItem
       {
          var _loc2_:BodyListItem = null;
          if(poolTop == null)
          {
-            _loc2_ = new BodyListItem(param1);
+            _loc2_ = new BodyListItem(body);
          }
          else
          {
             _loc2_ = poolTop;
             poolTop = _loc2_.next;
             _loc2_.next = null;
-            _loc2_.body = param1;
+            _loc2_.body = body;
          }
          return _loc2_;
       }

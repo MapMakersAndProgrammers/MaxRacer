@@ -5,9 +5,9 @@ package alternativa.physics.collision
    public interface ICollider
    {
       
-      function getContact(param1:CollisionPrimitive, param2:CollisionPrimitive, param3:Contact) : Boolean;
+      function getContact(prim1:CollisionPrimitive, prim2:CollisionPrimitive, contact:Contact) : Boolean;
       
-      function haveCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean;
+      function haveCollision(prim1:CollisionPrimitive, prim2:CollisionPrimitive) : Boolean;
    }
 }
 

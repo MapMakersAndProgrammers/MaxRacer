@@ -31,12 +31,12 @@ package alternativa.math
       
       public var z:Number;
       
-      public function Vector3(param1:Number = 0, param2:Number = 0, param3:Number = 0)
+      public function Vector3(x:Number = 0, y:Number = 0, z:Number = 0)
       {
          super();
-         this.x = param1;
-         this.y = param2;
-         this.z = param3;
+         this.x = x;
+         this.y = y;
+         this.z = z;
       }
       
       public function length() : Number
@@ -49,17 +49,17 @@ package alternativa.math
          return this.x * this.x + this.y * this.y + this.z * this.z;
       }
       
-      public function setLength(param1:Number) : Vector3
+      public function setLength(length:Number) : Vector3
       {
          var _loc3_:Number = NaN;
          var _loc2_:Number = this.x * this.x + this.y * this.y + this.z * this.z;
          if(_loc2_ == 0)
          {
-            this.x = param1;
+            this.x = length;
          }
          else
          {
-            _loc3_ = param1 / Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);
+            _loc3_ = length / Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);
             this.x *= _loc3_;
             this.y *= _loc3_;
             this.z *= _loc3_;
@@ -84,51 +84,51 @@ package alternativa.math
          return this;
       }
       
-      public function add(param1:Vector3) : Vector3
+      public function add(v:Vector3) : Vector3
       {
-         this.x += param1.x;
-         this.y += param1.y;
-         this.z += param1.z;
+         this.x += v.x;
+         this.y += v.y;
+         this.z += v.z;
          return this;
       }
       
-      public function addScaled(param1:Number, param2:Vector3) : Vector3
+      public function addScaled(k:Number, v:Vector3) : Vector3
       {
-         this.x += param1 * param2.x;
-         this.y += param1 * param2.y;
-         this.z += param1 * param2.z;
+         this.x += k * v.x;
+         this.y += k * v.y;
+         this.z += k * v.z;
          return this;
       }
       
-      public function subtract(param1:Vector3) : Vector3
+      public function subtract(v:Vector3) : Vector3
       {
-         this.x -= param1.x;
-         this.y -= param1.y;
-         this.z -= param1.z;
+         this.x -= v.x;
+         this.y -= v.y;
+         this.z -= v.z;
          return this;
       }
       
-      public function sum(param1:Vector3, param2:Vector3) : Vector3
+      public function sum(a:Vector3, b:Vector3) : Vector3
       {
-         this.x = param1.x + param2.x;
-         this.y = param1.y + param2.y;
-         this.z = param1.z + param2.z;
+         this.x = a.x + b.x;
+         this.y = a.y + b.y;
+         this.z = a.z + b.z;
          return this;
       }
       
-      public function diff(param1:Vector3, param2:Vector3) : Vector3
+      public function diff(a:Vector3, b:Vector3) : Vector3
       {
-         this.x = param1.x - param2.x;
-         this.y = param1.y - param2.y;
-         this.z = param1.z - param2.z;
+         this.x = a.x - b.x;
+         this.y = a.y - b.y;
+         this.z = a.z - b.z;
          return this;
       }
       
-      public function scale(param1:Number) : Vector3
+      public function scale(k:Number) : Vector3
       {
-         this.x *= param1;
-         this.y *= param1;
-         this.z *= param1;
+         this.x *= k;
+         this.y *= k;
+         this.z *= k;
          return this;
       }
       
@@ -140,98 +140,98 @@ package alternativa.math
          return this;
       }
       
-      public function dot(param1:Vector3) : Number
+      public function dot(v:Vector3) : Number
       {
-         return this.x * param1.x + this.y * param1.y + this.z * param1.z;
+         return this.x * v.x + this.y * v.y + this.z * v.z;
       }
       
-      public function cross(param1:Vector3) : Vector3
+      public function cross(v:Vector3) : Vector3
       {
-         var _loc2_:Number = this.y * param1.z - this.z * param1.y;
-         var _loc3_:Number = this.z * param1.x - this.x * param1.z;
-         var _loc4_:Number = this.x * param1.y - this.y * param1.x;
+         var _loc2_:Number = this.y * v.z - this.z * v.y;
+         var _loc3_:Number = this.z * v.x - this.x * v.z;
+         var _loc4_:Number = this.x * v.y - this.y * v.x;
          this.x = _loc2_;
          this.y = _loc3_;
          this.z = _loc4_;
          return this;
       }
       
-      public function cross2(param1:Vector3, param2:Vector3) : Vector3
+      public function cross2(a:Vector3, b:Vector3) : Vector3
       {
-         this.x = param1.y * param2.z - param1.z * param2.y;
-         this.y = param1.z * param2.x - param1.x * param2.z;
-         this.z = param1.x * param2.y - param1.y * param2.x;
+         this.x = a.y * b.z - a.z * b.y;
+         this.y = a.z * b.x - a.x * b.z;
+         this.z = a.x * b.y - a.y * b.x;
          return this;
       }
       
-      public function transform3(param1:Matrix3) : Vector3
+      public function transform3(m:Matrix3) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
          var _loc4_:Number = this.z;
-         this.x = param1.a * _loc2_ + param1.b * _loc3_ + param1.c * _loc4_;
-         this.y = param1.e * _loc2_ + param1.f * _loc3_ + param1.g * _loc4_;
-         this.z = param1.i * _loc2_ + param1.j * _loc3_ + param1.k * _loc4_;
+         this.x = m.a * _loc2_ + m.b * _loc3_ + m.c * _loc4_;
+         this.y = m.e * _loc2_ + m.f * _loc3_ + m.g * _loc4_;
+         this.z = m.i * _loc2_ + m.j * _loc3_ + m.k * _loc4_;
          return this;
       }
       
-      public function transformTransposed3(param1:Matrix3) : Vector3
+      public function transformTransposed3(m:Matrix3) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
          var _loc4_:Number = this.z;
-         this.x = param1.a * _loc2_ + param1.e * _loc3_ + param1.i * _loc4_;
-         this.y = param1.b * _loc2_ + param1.f * _loc3_ + param1.j * _loc4_;
-         this.z = param1.c * _loc2_ + param1.g * _loc3_ + param1.k * _loc4_;
+         this.x = m.a * _loc2_ + m.e * _loc3_ + m.i * _loc4_;
+         this.y = m.b * _loc2_ + m.f * _loc3_ + m.j * _loc4_;
+         this.z = m.c * _loc2_ + m.g * _loc3_ + m.k * _loc4_;
          return this;
       }
       
-      public function transform4(param1:Matrix4) : Vector3
+      public function transform4(m:Matrix4) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
          var _loc4_:Number = this.z;
-         this.x = param1.a * _loc2_ + param1.b * _loc3_ + param1.c * _loc4_ + param1.d;
-         this.y = param1.e * _loc2_ + param1.f * _loc3_ + param1.g * _loc4_ + param1.h;
-         this.z = param1.i * _loc2_ + param1.j * _loc3_ + param1.k * _loc4_ + param1.l;
+         this.x = m.a * _loc2_ + m.b * _loc3_ + m.c * _loc4_ + m.d;
+         this.y = m.e * _loc2_ + m.f * _loc3_ + m.g * _loc4_ + m.h;
+         this.z = m.i * _loc2_ + m.j * _loc3_ + m.k * _loc4_ + m.l;
          return this;
       }
       
-      public function transformTransposed4(param1:Matrix4) : Vector3
+      public function transformTransposed4(m:Matrix4) : Vector3
       {
-         var _loc2_:Number = this.x - param1.d;
-         var _loc3_:Number = this.y - param1.h;
-         var _loc4_:Number = this.z - param1.l;
-         this.x = param1.a * _loc2_ + param1.e * _loc3_ + param1.i * _loc4_;
-         this.y = param1.b * _loc2_ + param1.f * _loc3_ + param1.j * _loc4_;
-         this.z = param1.c * _loc2_ + param1.g * _loc3_ + param1.k * _loc4_;
+         var _loc2_:Number = this.x - m.d;
+         var _loc3_:Number = this.y - m.h;
+         var _loc4_:Number = this.z - m.l;
+         this.x = m.a * _loc2_ + m.e * _loc3_ + m.i * _loc4_;
+         this.y = m.b * _loc2_ + m.f * _loc3_ + m.j * _loc4_;
+         this.z = m.c * _loc2_ + m.g * _loc3_ + m.k * _loc4_;
          return this;
       }
       
-      public function transformVector4(param1:Matrix4) : Vector3
+      public function transformVector4(m:Matrix4) : Vector3
       {
          var _loc2_:Number = this.x;
          var _loc3_:Number = this.y;
          var _loc4_:Number = this.z;
-         this.x = param1.a * _loc2_ + param1.b * _loc3_ + param1.c * _loc4_;
-         this.y = param1.e * _loc2_ + param1.f * _loc3_ + param1.g * _loc4_;
-         this.z = param1.i * _loc2_ + param1.j * _loc3_ + param1.k * _loc4_;
+         this.x = m.a * _loc2_ + m.b * _loc3_ + m.c * _loc4_;
+         this.y = m.e * _loc2_ + m.f * _loc3_ + m.g * _loc4_;
+         this.z = m.i * _loc2_ + m.j * _loc3_ + m.k * _loc4_;
          return this;
       }
       
-      public function reset(param1:Number = 0, param2:Number = 0, param3:Number = 0) : Vector3
+      public function reset(x:Number = 0, y:Number = 0, z:Number = 0) : Vector3
       {
-         this.x = param1;
-         this.y = param2;
-         this.z = param3;
+         this.x = x;
+         this.y = y;
+         this.z = z;
          return this;
       }
       
-      public function copy(param1:Vector3) : Vector3
+      public function copy(v:Vector3) : Vector3
       {
-         this.x = param1.x;
-         this.y = param1.y;
-         this.z = param1.z;
+         this.x = v.x;
+         this.y = v.y;
+         this.z = v.z;
          return this;
       }
       
@@ -240,27 +240,27 @@ package alternativa.math
          return new Vector3(this.x,this.y,this.z);
       }
       
-      public function toVector3D(param1:Vector3D) : Vector3D
+      public function toVector3D(result:Vector3D) : Vector3D
       {
-         param1.x = this.x;
-         param1.y = this.y;
-         param1.z = this.z;
-         return param1;
+         result.x = this.x;
+         result.y = this.y;
+         result.z = this.z;
+         return result;
       }
       
-      public function copyFromVector3D(param1:Vector3D) : Vector3
+      public function copyFromVector3D(source:Vector3D) : Vector3
       {
-         this.x = param1.x;
-         this.y = param1.y;
-         this.z = param1.z;
+         this.x = source.x;
+         this.y = source.y;
+         this.z = source.z;
          return this;
       }
       
-      public function distanceTo(param1:Vector3) : Number
+      public function distanceTo(v:Vector3) : Number
       {
-         var _loc2_:Number = this.x - param1.x;
-         var _loc3_:Number = this.y - param1.y;
-         var _loc4_:Number = this.z - param1.z;
+         var _loc2_:Number = this.x - v.x;
+         var _loc3_:Number = this.y - v.y;
+         var _loc4_:Number = this.z - v.z;
          return Math.sqrt(_loc2_ * _loc2_ + _loc3_ * _loc3_ + _loc4_ * _loc4_);
       }
       
