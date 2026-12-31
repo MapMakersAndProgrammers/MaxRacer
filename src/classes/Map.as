@@ -33,7 +33,7 @@ package classes
    import flash.utils.ByteArray;
    import flash.utils.Dictionary;
    
-   public class §_-FN§ extends EventDispatcher
+   public class Map extends EventDispatcher
    {
       
       private static var debugMaterial:§_-3k§;
@@ -85,7 +85,7 @@ package classes
       
       public var collisionPrimitives:Vector.<CollisionPrimitive>;
       
-      public function §_-FN§(param1:View, param2:§_-Ky§ = null)
+      public function Map(param1:View, param2:§_-Ky§ = null)
       {
          super();
          this.view = param1;

@@ -11,7 +11,7 @@ package
    import classes.§_-60§;
    import classes.§_-Bo§;
    import classes.§_-DK§;
-   import classes.§_-FN§;
+   import classes.Map;
    import classes.§_-I6§;
    import classes.§_-Ky§;
    import classes.CarSound;
@@ -78,7 +78,7 @@ package
       
       private var §_-CW§:Vector.<Number> = Vector.<Number>([0.007,0.007,0.014,1,1]);
       
-      private var §_-3z§:§_-FN§;
+      private var §_-3z§:Map;
       
       private var §_-Em§:PhysicsScene;
       
@@ -228,7 +228,7 @@ package
          this.§_-6A§.tabEnabled = false;
          this.§_-6A§.graphics.beginFill(0,0);
          this.§_-6A§.graphics.drawRect(0,0,100,100);
-         this.§_-3z§ = new §_-FN§(this.view,this.info);
+         this.§_-3z§ = new Map(this.view,this.info);
          this.§_-3z§.addEventListener(Event.COMPLETE,this.§_-10§);
          this.§_-3z§.load(this.§_-EK§,this.§_-F§,"city.a3d","physics.DAE");
       }
