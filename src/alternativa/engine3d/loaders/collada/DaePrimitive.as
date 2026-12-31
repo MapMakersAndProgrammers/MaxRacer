@@ -346,7 +346,7 @@ package alternativa.engine3d.loaders.collada
             _loc20_ = this.§_-1S§.prepareSource(3);
             if(_loc20_ != null)
             {
-               _loc11_ = new VertexChannelData(_loc20_.§_-2y§,_loc20_.stride,this.§_-1S§.offset);
+               _loc11_ = new VertexChannelData(_loc20_.numbers,_loc20_.stride,this.§_-1S§.offset);
                param1.§_-Bd§ = true;
             }
          }
@@ -366,8 +366,8 @@ package alternativa.engine3d.loaders.collada
             _loc25_ = _loc23_.prepareSource(3);
             if(_loc24_ != null && _loc25_ != null)
             {
-               _loc12_ = new VertexChannelData(_loc24_.§_-2y§,_loc24_.stride,_loc22_.offset);
-               _loc13_ = new VertexChannelData(_loc25_.§_-2y§,_loc25_.stride,_loc23_.offset);
+               _loc12_ = new VertexChannelData(_loc24_.numbers,_loc24_.stride,_loc22_.offset);
+               _loc13_ = new VertexChannelData(_loc25_.numbers,_loc25_.stride,_loc23_.offset);
                param1.§_-AR§ = true;
             }
          }
@@ -527,7 +527,7 @@ package alternativa.engine3d.loaders.collada
             _loc7_ = _loc6_.prepareSource(2);
             if(_loc7_ != null)
             {
-               _loc8_ = new VertexChannelData(_loc7_.§_-2y§,_loc7_.stride,_loc6_.offset,_loc6_.§_-57§);
+               _loc8_ = new VertexChannelData(_loc7_.numbers,_loc7_.stride,_loc6_.offset,_loc6_.§_-57§);
                if(_loc6_ == _loc2_)
                {
                   _loc5_.unshift(_loc8_);

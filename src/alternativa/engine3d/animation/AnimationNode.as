@@ -9,9 +9,9 @@ package alternativa.engine3d.animation
       
       alternativa3d var _parent:AnimationNode;
       
-      public var §_-9I§:Number = 1;
+      public var speed:Number = 1;
       
-      alternativa3d var §_-29§:Boolean = false;
+      alternativa3d var _isActive:Boolean = false;
       
       alternativa3d var controller:AnimationController;
       
@@ -20,20 +20,20 @@ package alternativa.engine3d.animation
          super();
       }
       
-      alternativa3d function §_-EX§(param1:AnimationNode) : void
+      alternativa3d function addNode(param1:AnimationNode) : void
       {
          if(param1._parent != null)
          {
-            param1._parent.§_-8h§(param1);
+            param1._parent.removeNode(param1);
          }
          param1._parent = this;
          param1.setController(this.controller);
       }
       
-      alternativa3d function §_-8h§(param1:AnimationNode) : void
+      alternativa3d function removeNode(param1:AnimationNode) : void
       {
          param1.setController(null);
-         param1.§_-29§ = false;
+         param1._isActive = false;
          param1._parent = null;
       }
       
@@ -46,9 +46,9 @@ package alternativa.engine3d.animation
          return this._parent;
       }
       
-      public function get §_-Ce§() : Boolean
+      public function get isActive() : Boolean
       {
-         return this.§_-29§ && this.controller != null;
+         return this._isActive && this.controller != null;
       }
       
       alternativa3d function setController(param1:AnimationController) : void

@@ -91,7 +91,7 @@ package classes
       
       public var §_-5B§:Boolean;
       
-      public var §_-9I§:Number = 0;
+      public var speed:Number = 0;
       
       private var §_-8K§:Number = 0;
       
@@ -140,7 +140,7 @@ package classes
             _loc15_.uncompress();
             §_-KN§ = new ParserA3D(param1.§_-2m§);
             §_-KN§.§_-0X§(_loc15_);
-            for each(_loc16_ in §_-KN§.§_-7u§)
+            for each(_loc16_ in §_-KN§.objects)
             {
                _loc17_ = _loc16_ as Mesh;
                if(_loc17_ != null)

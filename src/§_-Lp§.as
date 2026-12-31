@@ -70,7 +70,7 @@ package
       
       private var §_-3a§:Vector.<Number> = Vector.<Number>([-1.64,-2,-2.96,-1.58,-1.58]);
       
-      private var §_-9I§:Number = this.§throw§;
+      private var speed:Number = this.§throw§;
       
       public var §_-LG§:§_-Bo§;
       
@@ -147,11 +147,11 @@ package
          {
             case Keyboard.UP:
                this.§_-LG§.§_-M§ = _loc2_;
-               this.§_-LG§.§_-9I§ = int(this.§_-LG§.§_-M§) - int(this.§_-LG§.§_-7o§);
+               this.§_-LG§.speed = int(this.§_-LG§.§_-M§) - int(this.§_-LG§.§_-7o§);
                break;
             case Keyboard.DOWN:
                this.§_-LG§.§_-7o§ = _loc2_;
-               this.§_-LG§.§_-9I§ = int(this.§_-LG§.§_-M§) - int(this.§_-LG§.§_-7o§);
+               this.§_-LG§.speed = int(this.§_-LG§.§_-M§) - int(this.§_-LG§.§_-7o§);
                break;
             case Keyboard.LEFT:
                this.§_-LG§.§_-Ju§ = _loc2_;
@@ -319,12 +319,12 @@ package
       {
          if(this.§_-OM§)
          {
-            this.§_-9I§ = -(mouseX - this.§_-T§) / 250;
-            if(this.§_-9I§ < 0)
+            this.speed = -(mouseX - this.§_-T§) / 250;
+            if(this.speed < 0)
             {
                this.§throw§ = -0.005;
             }
-            else if(this.§_-9I§ > 0)
+            else if(this.speed > 0)
             {
                this.§throw§ = 0.005;
             }
@@ -474,7 +474,7 @@ package
          this.§_-J§.y = -27;
          this.§_-J§.z = 4;
          this.§throw§ = 0.005;
-         this.§_-9I§ = this.§throw§;
+         this.speed = this.§throw§;
          addChildAt(this.§_-6A§,0);
          this.§_-6A§.addEventListener(MouseEvent.MOUSE_DOWN,this.§_-P-§);
          stage.addEventListener(MouseEvent.MOUSE_UP,this.§_-Jj§);
@@ -612,8 +612,8 @@ package
             }
             else
             {
-               this.§_-9I§ += (this.§throw§ - this.§_-9I§) * 0.01;
-               this.§_-1I§.rotationZ += this.§_-9I§;
+               this.speed += (this.§throw§ - this.speed) * 0.01;
+               this.§_-1I§.rotationZ += this.speed;
             }
             this.§_-43§.color = this.color;
             this.§_-43§.§do§();

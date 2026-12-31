@@ -11,7 +11,7 @@ package alternativa.engine3d.loaders.collada
       
       private const §_-E§:String = "int_array";
       
-      public var §_-2y§:Vector.<Number>;
+      public var numbers:Vector.<Number>;
       
       public var §_-7g§:Vector.<String>;
       
@@ -35,7 +35,7 @@ package alternativa.engine3d.loaders.collada
          switch(param5)
          {
             case this.§_-79§:
-               this.§_-2y§ = new Vector.<Number>(int(_loc7_ * param2));
+               this.numbers = new Vector.<Number>(int(_loc7_ * param2));
                break;
             case this.§_-E§:
                this.§_-G2§ = new Vector.<int>(int(_loc7_ * param2));
@@ -61,7 +61,7 @@ package alternativa.engine3d.loaders.collada
                         {
                            _loc12_ = _loc12_.replace(/,/,".");
                         }
-                        this.§_-2y§[int(_loc7_ * _loc11_ + _loc8_)] = parseFloat(_loc12_);
+                        this.numbers[int(_loc7_ * _loc11_ + _loc8_)] = parseFloat(_loc12_);
                         _loc11_++;
                      }
                      break;

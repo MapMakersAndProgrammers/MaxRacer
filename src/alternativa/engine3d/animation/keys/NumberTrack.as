@@ -56,16 +56,16 @@ package alternativa.engine3d.animation.keys
             if(_loc5_ != null)
             {
                §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_._time) / (_loc5_._time - _loc4_._time));
-               param3.§_-H2§(this.§_-1W§,§_-8d§.§_-L7§,param2);
+               param3.addWeightedNumber(this.§_-1W§,§_-8d§.§_-L7§,param2);
             }
             else
             {
-               param3.§_-H2§(this.§_-1W§,_loc4_.§_-L7§,param2);
+               param3.addWeightedNumber(this.§_-1W§,_loc4_.§_-L7§,param2);
             }
          }
          else if(_loc5_ != null)
          {
-            param3.§_-H2§(this.§_-1W§,_loc5_.§_-L7§,param2);
+            param3.addWeightedNumber(this.§_-1W§,_loc5_.§_-L7§,param2);
          }
       }
       

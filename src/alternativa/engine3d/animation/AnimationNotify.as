@@ -8,13 +8,13 @@ package alternativa.engine3d.animation
    public class AnimationNotify extends EventDispatcher
    {
       
-      alternativa3d var §_-2G§:AnimationNotify;
+      alternativa3d var processNext:AnimationNotify;
       
       public var name:String;
       
       alternativa3d var next:AnimationNotify;
       
-      alternativa3d var §_-IL§:Number;
+      alternativa3d var updateTime:Number;
       
       alternativa3d var _time:Number = 0;
       

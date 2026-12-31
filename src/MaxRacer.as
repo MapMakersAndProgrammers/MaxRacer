@@ -84,11 +84,11 @@ package
             {
                case 8:
                   _loc4_.§_-M§ = param3;
-                  _loc4_.§_-9I§ = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
+                  _loc4_.speed = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
                   break;
                case 5:
                   _loc4_.§_-7o§ = param3;
-                  _loc4_.§_-9I§ = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
+                  _loc4_.speed = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
                   break;
                case 4:
                   _loc4_.§_-Ju§ = param3;
@@ -208,7 +208,7 @@ package
                if(this.§_-Nu§.§_-LG§.§_-M§ != _loc2_)
                {
                   this.§_-Nu§.§_-LG§.§_-M§ = _loc2_;
-                  this.§_-Nu§.§_-LG§.§_-9I§ = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
+                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
                   if(this.§_-1Q§)
                   {
                      this.static.§_-Ex§(8,_loc2_);
@@ -219,7 +219,7 @@ package
                if(this.§_-Nu§.§_-LG§.§_-7o§ != _loc2_)
                {
                   this.§_-Nu§.§_-LG§.§_-7o§ = _loc2_;
-                  this.§_-Nu§.§_-LG§.§_-9I§ = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
+                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
                   if(this.§_-1Q§)
                   {
                      this.static.§_-Ex§(5,_loc2_);
@@ -453,7 +453,7 @@ package
          var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
          if(_loc3_ != null)
          {
-            _loc3_.§_-9I§ = param2;
+            _loc3_.speed = param2;
          }
       }
       
@@ -464,7 +464,7 @@ package
       
       private function §_-EP§(param1:Event) : void
       {
-         this.§_-G1§.§_-9I§ = this.§_-Nu§.§_-LG§ != null ? this.§_-Nu§.§_-LG§.§_-G6§ : 0;
+         this.§_-G1§.speed = this.§_-Nu§.§_-LG§ != null ? this.§_-Nu§.§_-LG§.§_-G6§ : 0;
       }
       
       protected function §_-HD§(param1:Event) : void

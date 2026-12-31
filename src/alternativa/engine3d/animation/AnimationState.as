@@ -10,13 +10,13 @@ package alternativa.engine3d.animation
    public class AnimationState
    {
       
-      public var §_-5V§:Number = 0;
+      public var transformWeightSum:Number = 0;
       
-      public var §_-Cg§:int = 0;
+      public var useCount:int = 0;
       
-      public var §_-0j§:Object = new Object();
+      public var numberWeightSums:Object = new Object();
       
-      public var §_-2y§:Object = new Object();
+      public var numbers:Object = new Object();
       
       public var transform:TransformKey = new TransformKey();
       
@@ -25,26 +25,26 @@ package alternativa.engine3d.animation
          super();
       }
       
-      public function §_-H2§(param1:String, param2:Number, param3:Number) : void
+      public function addWeightedNumber(param1:String, param2:Number, param3:Number) : void
       {
          var _loc5_:Number = NaN;
-         var _loc4_:Number = Number(this.§_-0j§[param1]);
+         var _loc4_:Number = Number(this.numberWeightSums[param1]);
          if(_loc4_ == _loc4_)
          {
             _loc4_ += param3;
             param3 /= _loc4_;
-            _loc5_ = Number(this.§_-2y§[param1]);
-            this.§_-2y§[param1] = (1 - param3) * _loc5_ + param3 * param2;
-            this.§_-0j§[param1] = _loc4_;
+            _loc5_ = Number(this.numbers[param1]);
+            this.numbers[param1] = (1 - param3) * _loc5_ + param3 * param2;
+            this.numberWeightSums[param1] = _loc4_;
          }
          else
          {
-            this.§_-2y§[param1] = param2;
-            this.§_-0j§[param1] = param3;
+            this.numbers[param1] = param2;
+            this.numberWeightSums[param1] = param3;
          }
       }
       
-      private function §_-OP§(param1:Vector3D, param2:Object) : void
+      private function setEulerAnglesObject(param1:Vector3D, param2:Object) : void
       {
          var _loc3_:Number = 2 * param1.x * param1.x;
          var _loc4_:Number = 2 * param1.y * param1.y;
@@ -77,72 +77,72 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function §_-JB§(param1:Object) : void
+      public function applyObject(param1:Object) : void
       {
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
          var _loc4_:String = null;
-         if(this.§_-5V§ > 0)
+         if(this.transformWeightSum > 0)
          {
             param1.x = this.transform.x;
             param1.y = this.transform.y;
             param1.z = this.transform.z;
-            this.§_-OP§(this.transform.rotation,param1);
+            this.setEulerAnglesObject(this.transform.rotation,param1);
             param1.scaleX = this.transform.scaleX;
             param1.scaleY = this.transform.scaleY;
             param1.scaleZ = this.transform.scaleZ;
          }
-         for(_loc4_ in this.§_-2y§)
+         for(_loc4_ in this.numbers)
          {
             switch(_loc4_)
             {
                case "x":
-                  _loc2_ = Number(this.§_-0j§["x"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.x = (1 - _loc3_) * param1.x + _loc3_ * this.§_-2y§["x"];
+                  _loc2_ = Number(this.numberWeightSums["x"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.x = (1 - _loc3_) * param1.x + _loc3_ * this.numbers["x"];
                   break;
                case "y":
-                  _loc2_ = Number(this.§_-0j§["y"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.y = (1 - _loc3_) * param1.y + _loc3_ * this.§_-2y§["y"];
+                  _loc2_ = Number(this.numberWeightSums["y"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.y = (1 - _loc3_) * param1.y + _loc3_ * this.numbers["y"];
                   break;
                case "z":
-                  _loc2_ = Number(this.§_-0j§["z"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.z = (1 - _loc3_) * param1.z + _loc3_ * this.§_-2y§["z"];
+                  _loc2_ = Number(this.numberWeightSums["z"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.z = (1 - _loc3_) * param1.z + _loc3_ * this.numbers["z"];
                   break;
                case "rotationX":
-                  _loc2_ = Number(this.§_-0j§["rotationX"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.rotationX = (1 - _loc3_) * param1.rotationX + _loc3_ * this.§_-2y§["rotationX"];
+                  _loc2_ = Number(this.numberWeightSums["rotationX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.rotationX = (1 - _loc3_) * param1.rotationX + _loc3_ * this.numbers["rotationX"];
                   break;
                case "rotationY":
-                  _loc2_ = Number(this.§_-0j§["rotationY"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.rotationY = (1 - _loc3_) * param1.rotationY + _loc3_ * this.§_-2y§["rotationY"];
+                  _loc2_ = Number(this.numberWeightSums["rotationY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.rotationY = (1 - _loc3_) * param1.rotationY + _loc3_ * this.numbers["rotationY"];
                   break;
                case "rotationZ":
-                  _loc2_ = Number(this.§_-0j§["rotationZ"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.rotationZ = (1 - _loc3_) * param1.rotationZ + _loc3_ * this.§_-2y§["rotationZ"];
+                  _loc2_ = Number(this.numberWeightSums["rotationZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.rotationZ = (1 - _loc3_) * param1.rotationZ + _loc3_ * this.numbers["rotationZ"];
                   break;
                case "scaleX":
-                  _loc2_ = Number(this.§_-0j§["scaleX"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.scaleX = (1 - _loc3_) * param1.scaleX + _loc3_ * this.§_-2y§["scaleX"];
+                  _loc2_ = Number(this.numberWeightSums["scaleX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.scaleX = (1 - _loc3_) * param1.scaleX + _loc3_ * this.numbers["scaleX"];
                   break;
                case "scaleY":
-                  _loc2_ = Number(this.§_-0j§["scaleY"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.scaleY = (1 - _loc3_) * param1.scaleY + _loc3_ * this.§_-2y§["scaleY"];
+                  _loc2_ = Number(this.numberWeightSums["scaleY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.scaleY = (1 - _loc3_) * param1.scaleY + _loc3_ * this.numbers["scaleY"];
                   break;
                case "scaleZ":
-                  _loc2_ = Number(this.§_-0j§["scaleZ"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.scaleZ = (1 - _loc3_) * param1.scaleZ + _loc3_ * this.§_-2y§["scaleZ"];
+                  _loc2_ = Number(this.numberWeightSums["scaleZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.scaleZ = (1 - _loc3_) * param1.scaleZ + _loc3_ * this.numbers["scaleZ"];
                   break;
                default:
-                  param1[_loc4_] = this.§_-2y§[_loc4_];
+                  param1[_loc4_] = this.numbers[_loc4_];
             }
          }
       }
@@ -150,11 +150,11 @@ package alternativa.engine3d.animation
       public function reset() : void
       {
          var _loc1_:String = null;
-         this.§_-5V§ = 0;
-         for(_loc1_ in this.§_-2y§)
+         this.transformWeightSum = 0;
+         for(_loc1_ in this.numbers)
          {
-            delete this.§_-2y§[_loc1_];
-            delete this.§_-0j§[_loc1_];
+            delete this.numbers[_loc1_];
+            delete this.numberWeightSums[_loc1_];
          }
       }
       
@@ -163,72 +163,72 @@ package alternativa.engine3d.animation
          var _loc2_:Number = NaN;
          var _loc3_:Number = NaN;
          var _loc4_:String = null;
-         if(this.§_-5V§ > 0)
+         if(this.transformWeightSum > 0)
          {
             param1.x = this.transform.x;
             param1.y = this.transform.y;
             param1.z = this.transform.z;
-            this.§_-1f§(this.transform.rotation,param1);
+            this.setEulerAngles(this.transform.rotation,param1);
             param1.scaleX = this.transform.scaleX;
             param1.scaleY = this.transform.scaleY;
             param1.scaleZ = this.transform.scaleZ;
          }
-         for(_loc4_ in this.§_-2y§)
+         for(_loc4_ in this.numbers)
          {
             switch(_loc4_)
             {
                case "x":
-                  _loc2_ = Number(this.§_-0j§["x"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.x = (1 - _loc3_) * param1.x + _loc3_ * this.§_-2y§["x"];
+                  _loc2_ = Number(this.numberWeightSums["x"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.x = (1 - _loc3_) * param1.x + _loc3_ * this.numbers["x"];
                   break;
                case "y":
-                  _loc2_ = Number(this.§_-0j§["y"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.y = (1 - _loc3_) * param1.y + _loc3_ * this.§_-2y§["y"];
+                  _loc2_ = Number(this.numberWeightSums["y"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.y = (1 - _loc3_) * param1.y + _loc3_ * this.numbers["y"];
                   break;
                case "z":
-                  _loc2_ = Number(this.§_-0j§["z"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.z = (1 - _loc3_) * param1.z + _loc3_ * this.§_-2y§["z"];
+                  _loc2_ = Number(this.numberWeightSums["z"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.z = (1 - _loc3_) * param1.z + _loc3_ * this.numbers["z"];
                   break;
                case "rotationX":
-                  _loc2_ = Number(this.§_-0j§["rotationX"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.rotationX = (1 - _loc3_) * param1.rotationX + _loc3_ * this.§_-2y§["rotationX"];
+                  _loc2_ = Number(this.numberWeightSums["rotationX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.rotationX = (1 - _loc3_) * param1.rotationX + _loc3_ * this.numbers["rotationX"];
                   break;
                case "rotationY":
-                  _loc2_ = Number(this.§_-0j§["rotationY"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.rotationY = (1 - _loc3_) * param1.rotationY + _loc3_ * this.§_-2y§["rotationY"];
+                  _loc2_ = Number(this.numberWeightSums["rotationY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.rotationY = (1 - _loc3_) * param1.rotationY + _loc3_ * this.numbers["rotationY"];
                   break;
                case "rotationZ":
-                  _loc2_ = Number(this.§_-0j§["rotationZ"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.rotationZ = (1 - _loc3_) * param1.rotationZ + _loc3_ * this.§_-2y§["rotationZ"];
+                  _loc2_ = Number(this.numberWeightSums["rotationZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.rotationZ = (1 - _loc3_) * param1.rotationZ + _loc3_ * this.numbers["rotationZ"];
                   break;
                case "scaleX":
-                  _loc2_ = Number(this.§_-0j§["scaleX"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.scaleX = (1 - _loc3_) * param1.scaleX + _loc3_ * this.§_-2y§["scaleX"];
+                  _loc2_ = Number(this.numberWeightSums["scaleX"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.scaleX = (1 - _loc3_) * param1.scaleX + _loc3_ * this.numbers["scaleX"];
                   break;
                case "scaleY":
-                  _loc2_ = Number(this.§_-0j§["scaleY"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.scaleY = (1 - _loc3_) * param1.scaleY + _loc3_ * this.§_-2y§["scaleY"];
+                  _loc2_ = Number(this.numberWeightSums["scaleY"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.scaleY = (1 - _loc3_) * param1.scaleY + _loc3_ * this.numbers["scaleY"];
                   break;
                case "scaleZ":
-                  _loc2_ = Number(this.§_-0j§["scaleZ"]);
-                  _loc3_ = _loc2_ / (_loc2_ + this.§_-5V§);
-                  param1.scaleZ = (1 - _loc3_) * param1.scaleZ + _loc3_ * this.§_-2y§["scaleZ"];
+                  _loc2_ = Number(this.numberWeightSums["scaleZ"]);
+                  _loc3_ = _loc2_ / (_loc2_ + this.transformWeightSum);
+                  param1.scaleZ = (1 - _loc3_) * param1.scaleZ + _loc3_ * this.numbers["scaleZ"];
                   break;
                default:
-                  param1[_loc4_] = this.§_-2y§[_loc4_];
+                  param1[_loc4_] = this.numbers[_loc4_];
             }
          }
       }
       
-      private function §_-1f§(param1:Vector3D, param2:Object3D) : void
+      private function setEulerAngles(param1:Vector3D, param2:Object3D) : void
       {
          var _loc3_:Number = 2 * param1.x * param1.x;
          var _loc4_:Number = 2 * param1.y * param1.y;
@@ -261,10 +261,10 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function §_-6z§(param1:TransformKey, param2:Number) : void
+      public function addWeightedTransform(param1:TransformKey, param2:Number) : void
       {
-         this.§_-5V§ += param2;
-         this.transform.interpolate(this.transform,param1,param2 / this.§_-5V§);
+         this.transformWeightSum += param2;
+         this.transform.interpolate(this.transform,param1,param2 / this.transformWeightSum);
       }
    }
 }

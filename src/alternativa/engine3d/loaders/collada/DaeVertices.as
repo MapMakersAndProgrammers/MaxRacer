@@ -38,8 +38,8 @@ package alternativa.engine3d.loaders.collada
          var _loc7_:int = 0;
          var _loc8_:Vertex = null;
          var _loc2_:int = this.§_-5h§.stride;
-         var _loc3_:Vector.<Number> = this.§_-5h§.§_-2y§;
-         var _loc4_:int = this.§_-5h§.§_-2y§.length / _loc2_;
+         var _loc3_:Vector.<Number> = this.§_-5h§.numbers;
+         var _loc4_:int = this.§_-5h§.numbers.length / _loc2_;
          var _loc5_:Vector.<Vertex> = new Vector.<Vertex>(_loc4_);
          _loc6_ = 0;
          while(_loc6_ < _loc4_)

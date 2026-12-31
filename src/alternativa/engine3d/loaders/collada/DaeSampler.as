@@ -46,7 +46,7 @@ package alternativa.engine3d.loaders.collada
                   _loc2_ = _loc6_.prepareSource(1);
                   if(_loc2_ != null)
                   {
-                     this.§_-v§ = _loc2_.§_-2y§;
+                     this.§_-v§ = _loc2_.numbers;
                      this.§_-6B§ = _loc2_.stride;
                   }
                   break;
@@ -54,7 +54,7 @@ package alternativa.engine3d.loaders.collada
                   _loc3_ = _loc6_.prepareSource(1);
                   if(_loc3_ != null)
                   {
-                     this.values = _loc3_.§_-2y§;
+                     this.values = _loc3_.numbers;
                      this.§_-46§ = _loc3_.stride;
                   }
             }

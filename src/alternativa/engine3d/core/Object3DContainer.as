@@ -434,7 +434,7 @@ package alternativa.engine3d.core
          throw new ArgumentError("Cannot remove child.");
       }
       
-      public function §_-1V§(param1:int) : Object3D
+      public function getChildAt(param1:int) : Object3D
       {
          if(param1 < 0)
          {

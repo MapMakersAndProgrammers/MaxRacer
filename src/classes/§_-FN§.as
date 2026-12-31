@@ -283,9 +283,9 @@ package classes
          {
             _loc3_ = new ParserCollada();
             _loc3_.§_-JN§(XML(param1.target.data));
-            for each(_loc4_ in _loc3_.§_-7u§)
+            for each(_loc4_ in _loc3_.objects)
             {
-               this.§_-KN§.§_-7u§.push(_loc4_);
+               this.§_-KN§.objects.push(_loc4_);
             }
          }
          this.§_-59§ = new Vector.<String>();
@@ -463,7 +463,7 @@ package classes
          this.§_-06§ = new Object3DContainer();
          this.§_-NK§ = new Object3DContainer();
          this.collisionPrimitives = new Vector.<CollisionPrimitive>();
-         for each(_loc5_ in this.§_-KN§.§_-7u§)
+         for each(_loc5_ in this.§_-KN§.objects)
          {
             _loc10_ = _loc5_ as Mesh;
             if(_loc10_ != null)

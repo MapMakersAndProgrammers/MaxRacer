@@ -11,19 +11,19 @@ package alternativa.engine3d.animation
    public class AnimationController
    {
       
-      private var §_-Bc§:AnimationNode;
+      private var _root:AnimationNode;
       
-      private var §_-EO§:int = -1;
+      private var lastTime:int = -1;
       
-      private var §_-8z§:Vector.<Object3D> = new Vector.<Object3D>();
+      private var _object3ds:Vector.<Object3D> = new Vector.<Object3D>();
       
-      private var §_-Do§:Object = new Object();
+      private var states:Object = new Object();
       
-      private var §if §:Vector.<Object>;
+      private var _objects:Vector.<Object>;
       
       public var §_-2w§:Number = 0;
       
-      private var §_-6c§:Dictionary = new Dictionary();
+      private var objectsUsedCount:Dictionary = new Dictionary();
       
       alternativa3d var nearestNotifyers:AnimationNotify;
       
@@ -34,27 +34,27 @@ package alternativa.engine3d.animation
       
       alternativa3d function addObject(param1:Object) : void
       {
-         if(param1 in this.§_-6c§)
+         if(param1 in this.objectsUsedCount)
          {
-            ++this.§_-6c§[param1];
+            ++this.objectsUsedCount[param1];
          }
          else
          {
             if(param1 is Object3D)
             {
-               this.§_-8z§.push(param1);
+               this._object3ds.push(param1);
             }
             else
             {
-               this.§if §.push(param1);
+               this._objects.push(param1);
             }
-            this.§_-6c§[param1] = 1;
+            this.objectsUsedCount[param1] = 1;
          }
       }
       
-      public function §_-95§() : void
+      public function freeze() : void
       {
-         this.§_-EO§ = -1;
+         this.lastTime = -1;
       }
       
       public function update() : void
@@ -65,36 +65,36 @@ package alternativa.engine3d.animation
          var _loc4_:int = 0;
          var _loc6_:int = 0;
          var _loc7_:Object3D = null;
-         if(this.§_-EO§ < 0)
+         if(this.lastTime < 0)
          {
-            this.§_-EO§ = getTimer();
+            this.lastTime = getTimer();
             _loc1_ = 0;
          }
          else
          {
             _loc6_ = getTimer();
-            _loc1_ = 0.001 * (_loc6_ - this.§_-EO§);
-            this.§_-EO§ = _loc6_;
+            _loc1_ = 0.001 * (_loc6_ - this.lastTime);
+            this.lastTime = _loc6_;
             if(_loc1_ > 0 && 1 / _loc1_ < this.§_-2w§)
             {
                _loc1_ = 1 / this.§_-2w§;
             }
          }
-         if(this.§_-Bc§ == null)
+         if(this._root == null)
          {
             return;
          }
-         for each(_loc2_ in this.§_-Do§)
+         for each(_loc2_ in this.states)
          {
             _loc2_.reset();
          }
-         this.§_-Bc§.update(_loc1_,1);
+         this._root.update(_loc1_,1);
          _loc3_ = 0;
-         _loc4_ = int(this.§_-8z§.length);
+         _loc4_ = int(this._object3ds.length);
          while(_loc3_ < _loc4_)
          {
-            _loc7_ = this.§_-8z§[_loc3_];
-            _loc2_ = this.§_-Do§[_loc7_.name];
+            _loc7_ = this._object3ds[_loc3_];
+            _loc2_ = this.states[_loc7_.name];
             if(_loc2_ != null)
             {
                _loc2_.apply(_loc7_);
@@ -108,85 +108,85 @@ package alternativa.engine3d.animation
             {
                _loc5_.dispatchEvent(new NotifyEvent(_loc5_));
             }
-            _loc5_ = _loc5_.§_-2G§;
+            _loc5_ = _loc5_.processNext;
          }
          this.nearestNotifyers = null;
       }
       
       public function get root() : AnimationNode
       {
-         return this.§_-Bc§;
+         return this._root;
       }
       
-      alternativa3d function §_-h§(param1:Object) : void
+      alternativa3d function removeObject(param1:Object) : void
       {
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          var _loc5_:int = 0;
-         var _loc2_:* = int(this.§_-6c§[param1]);
+         var _loc2_:* = int(this.objectsUsedCount[param1]);
          _loc2_--;
          if(_loc2_ <= 0)
          {
             if(param1 is Object3D)
             {
-               _loc3_ = this.§_-8z§.indexOf(param1);
-               _loc5_ = this.§_-8z§.length - 1;
+               _loc3_ = this._object3ds.indexOf(param1);
+               _loc5_ = this._object3ds.length - 1;
                _loc4_ = _loc3_ + 1;
                while(_loc3_ < _loc5_)
                {
-                  this.§_-8z§[_loc3_] = this.§_-8z§[_loc4_];
+                  this._object3ds[_loc3_] = this._object3ds[_loc4_];
                   _loc3_++;
                   _loc4_++;
                }
-               this.§_-8z§.length = _loc5_;
+               this._object3ds.length = _loc5_;
             }
             else
             {
-               _loc3_ = this.§if §.indexOf(param1);
-               _loc5_ = this.§if §.length - 1;
+               _loc3_ = this._objects.indexOf(param1);
+               _loc5_ = this._objects.length - 1;
                _loc4_ = _loc3_ + 1;
                while(_loc3_ < _loc5_)
                {
-                  this.§if §[_loc3_] = this.§if §[_loc4_];
+                  this._objects[_loc3_] = this._objects[_loc4_];
                   _loc3_++;
                   _loc4_++;
                }
-               this.§if §.length = _loc5_;
+               this._objects.length = _loc5_;
             }
-            delete this.§_-6c§[param1];
+            delete this.objectsUsedCount[param1];
          }
          else
          {
-            this.§_-6c§[param1] = _loc2_;
+            this.objectsUsedCount[param1] = _loc2_;
          }
       }
       
       alternativa3d function getState(param1:String) : AnimationState
       {
-         var _loc2_:AnimationState = this.§_-Do§[param1];
+         var _loc2_:AnimationState = this.states[param1];
          if(_loc2_ == null)
          {
             _loc2_ = new AnimationState();
-            this.§_-Do§[param1] = _loc2_;
+            this.states[param1] = _loc2_;
          }
          return _loc2_;
       }
       
       public function set root(param1:AnimationNode) : void
       {
-         if(this.§_-Bc§ != param1)
+         if(this._root != param1)
          {
-            if(this.§_-Bc§ != null)
+            if(this._root != null)
             {
-               this.§_-Bc§.setController(null);
-               this.§_-Bc§.§_-29§ = false;
+               this._root.setController(null);
+               this._root._isActive = false;
             }
             if(param1 != null)
             {
                param1.setController(this);
-               param1.§_-29§ = true;
+               param1._isActive = true;
             }
-            this.§_-Bc§ = param1;
+            this._root = param1;
          }
       }
    }

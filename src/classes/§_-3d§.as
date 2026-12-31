@@ -275,7 +275,7 @@ package classes
          this.§_-5C§ = true;
       }
       
-      public function set §_-9I§(param1:Number) : void
+      public function set speed(param1:Number) : void
       {
          param1 = Math.abs(param1);
          if(param1 > 1)

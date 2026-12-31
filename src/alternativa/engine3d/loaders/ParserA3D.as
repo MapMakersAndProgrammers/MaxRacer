@@ -27,7 +27,7 @@ package alternativa.engine3d.loaders
       
       public var §_-2u§:Vector.<Object3D>;
       
-      public var §_-7u§:Vector.<Object3D>;
+      public var objects:Vector.<Object3D>;
       
       public var §_-JH§:Vector.<Material>;
       
@@ -197,11 +197,11 @@ package alternativa.engine3d.loaders
          var _loc6_:Track = null;
          this.§_-m§(param1.name,param3);
          param3.writeFloat(param1.length);
-         param3.writeShort(param1.§_-No§);
+         param3.writeShort(param1.numTracks);
          var _loc4_:int = 0;
-         while(_loc4_ < param1.§_-No§)
+         while(_loc4_ < param1.numTracks)
          {
-            _loc6_ = param1.§_-8-§(_loc4_);
+            _loc6_ = param1.getTrackAt(_loc4_);
             if(_loc6_ is NumberTrack)
             {
                param3.writeByte(1);
@@ -241,7 +241,7 @@ package alternativa.engine3d.loaders
       public function §_-Ks§(param1:String) : Object3D
       {
          var _loc2_:Object3D = null;
-         for each(_loc2_ in this.§_-7u§)
+         for each(_loc2_ in this.objects)
          {
             if(_loc2_.name == param1)
             {
@@ -308,7 +308,7 @@ package alternativa.engine3d.loaders
             _loc6_.writeShort(param2.length);
             for each(_loc8_ in param2)
             {
-               _loc9_ = this.§_-2z§(_loc8_.§if §,_loc5_);
+               _loc9_ = this.§_-2z§(_loc8_._objects,_loc5_);
                this.§_-KY§(_loc8_,_loc9_,_loc6_);
             }
          }
@@ -364,11 +364,11 @@ package alternativa.engine3d.loaders
                _loc11_ = param1.readByte();
                if(_loc11_ == 1)
                {
-                  _loc5_.§_-3s§(this.§_-B0§(param1));
+                  _loc5_.addTrack(this.§_-B0§(param1));
                }
                if(_loc11_ == 2)
                {
-                  _loc5_.§_-3s§(this.§_-Cl§(param1));
+                  _loc5_.addTrack(this.§_-Cl§(param1));
                }
                _loc7_++;
             }
@@ -384,7 +384,7 @@ package alternativa.engine3d.loaders
                }
                _loc10_++;
             }
-            _loc5_.§_-7u§ = _loc9_;
+            _loc5_.objects = _loc9_;
             this.§_-7U§[_loc4_] = _loc5_;
             _loc4_++;
          }
@@ -528,7 +528,7 @@ package alternativa.engine3d.loaders
             _loc2_++;
          }
          var _loc6_:uint = param1.readUnsignedShort();
-         this.§_-7u§ = new Vector.<Object3D>(_loc6_);
+         this.objects = new Vector.<Object3D>(_loc6_);
          this.§_-2u§ = new Vector.<Object3D>();
          _loc2_ = 0;
          while(_loc2_ < _loc6_)
@@ -560,7 +560,7 @@ package alternativa.engine3d.loaders
             }
             else
             {
-               Object3DContainer(this.§_-7u§[_loc11_]).addChild(_loc9_);
+               Object3DContainer(this.objects[_loc11_]).addChild(_loc9_);
             }
             _loc9_.x = param1.readFloat();
             _loc9_.y = param1.readFloat();
@@ -578,10 +578,10 @@ package alternativa.engine3d.loaders
             _loc9_.boundMinZ = param1.readFloat();
             _loc9_.boundMaxZ = param1.readFloat();
             _loc9_.name = this.§_-6W§(param1.readUTF());
-            this.§_-7u§[_loc2_] = _loc9_;
+            this.objects[_loc2_] = _loc9_;
             _loc2_++;
          }
-         this.§_-BF§(param1,this.§_-7u§);
+         this.§_-BF§(param1,this.objects);
       }
    }
 }

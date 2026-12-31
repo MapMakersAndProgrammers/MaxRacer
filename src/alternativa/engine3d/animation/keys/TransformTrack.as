@@ -130,16 +130,16 @@ package alternativa.engine3d.animation.keys
             if(_loc5_ != null)
             {
                §_-8d§.interpolate(_loc4_,_loc5_,(param1 - _loc4_._time) / (_loc5_._time - _loc4_._time));
-               param3.§_-6z§(§_-8d§,param2);
+               param3.addWeightedTransform(§_-8d§,param2);
             }
             else
             {
-               param3.§_-6z§(_loc4_,param2);
+               param3.addWeightedTransform(_loc4_,param2);
             }
          }
          else if(_loc5_ != null)
          {
-            param3.§_-6z§(_loc5_,param2);
+            param3.addWeightedTransform(_loc5_,param2);
          }
       }
       

@@ -28,7 +28,7 @@ package alternativa.engine3d.loaders.collada
       
       private var §in §:Vector.<DaeChannel>;
       
-      public var §_-7u§:Vector.<DaeObject>;
+      public var objects:Vector.<DaeObject>;
       
       public var parent:DaeNode;
       
@@ -50,7 +50,7 @@ package alternativa.engine3d.loaders.collada
          var _loc4_:int = int(param2.length);
          while(_loc3_ < _loc4_)
          {
-            param1.§_-3s§(param2[_loc3_]);
+            param1.addTrack(param2[_loc3_]);
             _loc3_++;
          }
       }
@@ -69,7 +69,7 @@ package alternativa.engine3d.loaders.collada
       override protected function parseImplementation() : Boolean
       {
          this.§_-0l§ = this.§_-Ld§();
-         this.§_-7u§ = this.§_-IQ§();
+         this.objects = this.§_-IQ§();
          return true;
       }
       
@@ -129,7 +129,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.§_-3s§(this.§_-7§("x",param1 == null ? _loc4_[0].x : param1.x));
+               _loc3_.addTrack(this.§_-7§("x",param1 == null ? _loc4_[0].x : param1.x));
             }
             _loc2_ = this.§_-Dn§(DaeChannel.§_-1R§);
             if(_loc2_ != null)
@@ -138,7 +138,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.§_-3s§(this.§_-7§("y",param1 == null ? _loc4_[0].y : param1.y));
+               _loc3_.addTrack(this.§_-7§("y",param1 == null ? _loc4_[0].y : param1.y));
             }
             _loc2_ = this.§_-Dn§(DaeChannel.§_-3i§);
             if(_loc2_ != null)
@@ -147,7 +147,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.§_-3s§(this.§_-7§("z",param1 == null ? _loc4_[0].z : param1.z));
+               _loc3_.addTrack(this.§_-7§("z",param1 == null ? _loc4_[0].z : param1.z));
             }
          }
          _loc2_ = this.§_-Dn§(DaeChannel.§_-37§);
@@ -157,7 +157,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            _loc3_.§_-3s§(this.§_-7§("rotationX",param1 == null ? _loc4_[1].x : param1.rotationX));
+            _loc3_.addTrack(this.§_-7§("rotationX",param1 == null ? _loc4_[1].x : param1.rotationX));
          }
          _loc2_ = this.§_-Dn§(DaeChannel.§_-9V§);
          if(_loc2_ != null)
@@ -166,7 +166,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            _loc3_.§_-3s§(this.§_-7§("rotationY",param1 == null ? _loc4_[1].y : param1.rotationY));
+            _loc3_.addTrack(this.§_-7§("rotationY",param1 == null ? _loc4_[1].y : param1.rotationY));
          }
          _loc2_ = this.§_-Dn§(DaeChannel.§_-Oj§);
          if(_loc2_ != null)
@@ -175,7 +175,7 @@ package alternativa.engine3d.loaders.collada
          }
          else
          {
-            _loc3_.§_-3s§(this.§_-7§("rotationZ",param1 == null ? _loc4_[1].z : param1.rotationZ));
+            _loc3_.addTrack(this.§_-7§("rotationZ",param1 == null ? _loc4_[1].z : param1.rotationZ));
          }
          _loc2_ = this.§_-Dn§(DaeChannel.§_-HS§);
          if(_loc2_ != null)
@@ -191,7 +191,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.§_-3s§(this.§_-7§("scaleX",param1 == null ? _loc4_[2].x : param1.scaleX));
+               _loc3_.addTrack(this.§_-7§("scaleX",param1 == null ? _loc4_[2].x : param1.scaleX));
             }
             _loc2_ = this.§_-Dn§(DaeChannel.§_-4-§);
             if(_loc2_ != null)
@@ -200,7 +200,7 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.§_-3s§(this.§_-7§("scaleY",param1 == null ? _loc4_[2].y : param1.scaleY));
+               _loc3_.addTrack(this.§_-7§("scaleY",param1 == null ? _loc4_[2].y : param1.scaleY));
             }
             _loc2_ = this.§_-Dn§(DaeChannel.§_-8n§);
             if(_loc2_ != null)
@@ -209,10 +209,10 @@ package alternativa.engine3d.loaders.collada
             }
             else
             {
-               _loc3_.§_-3s§(this.§_-7§("scaleZ",param1 == null ? _loc4_[2].z : param1.scaleZ));
+               _loc3_.addTrack(this.§_-7§("scaleZ",param1 == null ? _loc4_[2].z : param1.scaleZ));
             }
          }
-         if(_loc3_.§_-No§ > 0)
+         if(_loc3_.numTracks > 0)
          {
             return _loc3_;
          }
@@ -528,7 +528,7 @@ package alternativa.engine3d.loaders.collada
             return new DaeObject(param1);
          }
          param1.name = this.§_-D7§;
-         _loc2_.§_-3O§(param1);
+         _loc2_.attach(param1);
          return new DaeObject(param1,_loc2_);
       }
       
@@ -582,7 +582,7 @@ package alternativa.engine3d.loaders.collada
          var _loc4_:int = int(param1.length);
          while(_loc3_ < _loc4_)
          {
-            _loc2_.§_-3s§(param1[_loc3_]);
+            _loc2_.addTrack(param1[_loc3_]);
             _loc3_++;
          }
          return _loc2_;

@@ -58,7 +58,7 @@ package alternativa.engine3d.controllers
       
       private var §_-BI§:Boolean;
       
-      public var §_-9I§:Number;
+      public var speed:Number;
       
       private var §_-Dk§:Boolean;
       
@@ -91,7 +91,7 @@ package alternativa.engine3d.controllers
          super();
          this.§_-Gd§ = param1;
          this.object = param2;
-         this.§_-9I§ = param3;
+         this.speed = param3;
          this.§var§ = param4;
          this.§_-Mu§ = param5;
          this.§_-9C§[ACTION_FORWARD] = this.§_-HY§;
@@ -323,11 +323,11 @@ package alternativa.engine3d.controllers
             this.deltaTransformVector(this.§_-16§);
             if(this.§_-Gp§)
             {
-               this.§_-16§.scaleBy(this.§var§ * this.§_-9I§ * _loc1_ / this.§_-16§.length);
+               this.§_-16§.scaleBy(this.§var§ * this.speed * _loc1_ / this.§_-16§.length);
             }
             else
             {
-               this.§_-16§.scaleBy(this.§_-9I§ * _loc1_ / this.§_-16§.length);
+               this.§_-16§.scaleBy(this.speed * _loc1_ / this.§_-16§.length);
             }
             (this.§_-NP§[0] as Vector3D).incrementBy(this.§_-16§);
             _loc2_ = true;

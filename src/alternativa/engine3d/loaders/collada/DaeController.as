@@ -134,10 +134,10 @@ package alternativa.engine3d.loaders.collada
             jointsSource = §_-6v§.findSource(jointsXML.@source[0]);
             if(jointsSource != null)
             {
-               if(jointsSource.§_-JN§() && jointsSource.§_-2y§ != null && jointsSource.stride >= 16)
+               if(jointsSource.§_-JN§() && jointsSource.numbers != null && jointsSource.stride >= 16)
                {
                   stride = jointsSource.stride;
-                  count = jointsSource.§_-2y§.length / stride;
+                  count = jointsSource.numbers.length / stride;
                   this.§_-CQ§ = new Vector.<Vector.<Number>>(count);
                   i = 0;
                   while(i < count)
@@ -148,7 +148,7 @@ package alternativa.engine3d.loaders.collada
                      j = 0;
                      while(j < 16)
                      {
-                        matrix[j] = jointsSource.§_-2y§[int(index + j)];
+                        matrix[j] = jointsSource.numbers[int(index + j)];
                         j++;
                      }
                      i++;
@@ -318,22 +318,22 @@ package alternativa.engine3d.loaders.collada
             if(_loc8_ != null)
             {
                _loc10_ = 0;
-               while(_loc10_ < _loc8_.§_-No§)
+               while(_loc10_ < _loc8_.numTracks)
                {
-                  _loc3_.§_-3s§(_loc8_.§_-8-§(_loc10_));
+                  _loc3_.addTrack(_loc8_.getTrackAt(_loc10_));
                   _loc10_++;
                }
             }
             else
             {
-               _loc3_.§_-3s§(_loc7_.§_-5r§.§_-24§());
+               _loc3_.addTrack(_loc7_.§_-5r§.§_-24§());
             }
             _loc9_ = _loc7_.object;
             _loc9_.name = _loc7_.§_-5r§.§_-D7§;
             _loc4_.push(_loc9_);
             _loc5_++;
          }
-         _loc3_.§if § = _loc4_;
+         _loc3_._objects = _loc4_;
          return _loc3_;
       }
       
@@ -402,7 +402,7 @@ package alternativa.engine3d.loaders.collada
          var _loc3_:int = this.§_-EB§.offset;
          var _loc4_:int = this.§_-NE§.offset;
          var _loc5_:DaeSource = this.§_-NE§.prepareSource(1);
-         var _loc6_:Vector.<Number> = _loc5_.§_-2y§;
+         var _loc6_:Vector.<Number> = _loc5_.numbers;
          var _loc7_:int = _loc5_.stride;
          var _loc8_:int = 0;
          var _loc9_:int = 0;

@@ -13,21 +13,21 @@ package alternativa.engine3d.animation
       
       public var name:String;
       
-      private var §_-IC§:AnimationNotify;
+      private var _notifiersList:AnimationNotify;
       
-      alternativa3d var §if §:Array;
+      alternativa3d var _objects:Array;
       
-      public var §_-6a§:Boolean = true;
+      public var animated:Boolean = true;
       
-      public var §_-Lo§:Boolean = true;
+      public var loop:Boolean = true;
       
       public var length:Number = 0;
       
-      private var §_-1h§:Vector.<Track> = new Vector.<Track>();
+      private var _tracks:Vector.<Track> = new Vector.<Track>();
       
       private var _time:Number = 0;
       
-      private var §_-OT§:int = 0;
+      private var _numTracks:int = 0;
       
       public function AnimationClip(param1:String = null)
       {
@@ -37,13 +37,13 @@ package alternativa.engine3d.animation
       
       private function addObject(param1:Object) : void
       {
-         if(this.§if § == null)
+         if(this._objects == null)
          {
-            this.§if § = [param1];
+            this._objects = [param1];
          }
          else
          {
-            this.§if §.push(param1);
+            this._objects.push(param1);
          }
          if(controller != null)
          {
@@ -51,9 +51,9 @@ package alternativa.engine3d.animation
          }
       }
       
-      alternativa3d function §_-LQ§(param1:Number, param2:Number) : void
+      alternativa3d function collectNotifiers(param1:Number, param2:Number) : void
       {
-         var _loc3_:AnimationNotify = this.§_-IC§;
+         var _loc3_:AnimationNotify = this._notifiersList;
          while(_loc3_ != null)
          {
             if(_loc3_._time > param1)
@@ -62,34 +62,34 @@ package alternativa.engine3d.animation
                {
                   return;
                }
-               _loc3_.§_-2G§ = controller.nearestNotifyers;
+               _loc3_.processNext = controller.nearestNotifyers;
                controller.nearestNotifyers = _loc3_;
             }
             _loc3_ = _loc3_.next;
          }
       }
       
-      public function §_-3O§(param1:Object, param2:Boolean = false) : void
+      public function attach(param1:Object, param2:Boolean = false) : void
       {
-         this.§_-LL§(this.§if §,controller,null,controller);
-         this.§if § = null;
+         this.updateObjects(this._objects,controller,null,controller);
+         this._objects = null;
          this.addObject(param1);
          if(param2)
          {
-            this.§_-Fj§(param1);
+            this.addChildren(param1);
          }
       }
       
-      private function §_-Fj§(param1:Object) : void
+      private function addChildren(param1:Object) : void
       {
          var _loc4_:Object = null;
          var _loc2_:int = 0;
-         var _loc3_:int = this.§_-3t§(param1);
+         var _loc3_:int = this.getNumChildren(param1);
          while(_loc2_ < _loc3_)
          {
-            _loc4_ = this.§_-1V§(param1,_loc2_);
+            _loc4_ = this.getChildAt(param1,_loc2_);
             this.addObject(_loc4_);
-            this.§_-Fj§(_loc4_);
+            this.addChildren(_loc4_);
             _loc2_++;
          }
       }
@@ -100,10 +100,10 @@ package alternativa.engine3d.animation
          var _loc5_:Track = null;
          var _loc6_:AnimationState = null;
          var _loc3_:Number = this._time;
-         if(this.§_-6a§)
+         if(this.animated)
          {
-            this._time += param1 * §_-9I§;
-            if(this.§_-Lo§)
+            this._time += param1 * speed;
+            if(this.loop)
             {
                if(this._time < 0)
                {
@@ -111,13 +111,13 @@ package alternativa.engine3d.animation
                }
                else if(this._time >= this.length)
                {
-                  this.§_-LQ§(_loc3_,this.length);
+                  this.collectNotifiers(_loc3_,this.length);
                   this._time = this.length <= 0 ? 0 : this._time % this.length;
-                  this.§_-LQ§(0,this._time);
+                  this.collectNotifiers(0,this._time);
                }
                else
                {
-                  this.§_-LQ§(_loc3_,this._time);
+                  this.collectNotifiers(_loc3_,this._time);
                }
             }
             else
@@ -130,15 +130,15 @@ package alternativa.engine3d.animation
                {
                   this._time = this.length;
                }
-               this.§_-LQ§(_loc3_,this._time);
+               this.collectNotifiers(_loc3_,this._time);
             }
          }
          if(param2 > 0)
          {
             _loc4_ = 0;
-            while(_loc4_ < this.§_-OT§)
+            while(_loc4_ < this._numTracks)
             {
-               _loc5_ = this.§_-1h§[_loc4_];
+               _loc5_ = this._tracks[_loc4_];
                if(_loc5_.object != null)
                {
                   _loc6_ = controller.getState(_loc5_.object);
@@ -152,24 +152,24 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function §_-1G§(param1:Number, param2:String = null) : AnimationNotify
+      public function addNotify(param1:Number, param2:String = null) : AnimationNotify
       {
          var _loc4_:AnimationNotify = null;
          param1 = param1 <= 0 ? 0 : (param1 >= this.length ? this.length : param1);
          var _loc3_:AnimationNotify = new AnimationNotify(param2);
          _loc3_._time = param1;
-         if(this.§_-IC§ == null)
+         if(this._notifiersList == null)
          {
-            this.§_-IC§ = _loc3_;
+            this._notifiersList = _loc3_;
             return _loc3_;
          }
-         if(this.§_-IC§._time > param1)
+         if(this._notifiersList._time > param1)
          {
-            _loc3_.next = this.§_-IC§;
-            this.§_-IC§ = _loc3_;
+            _loc3_.next = this._notifiersList;
+            this._notifiersList = _loc3_;
             return _loc3_;
          }
-         _loc4_ = this.§_-IC§;
+         _loc4_ = this._notifiersList;
          while(_loc4_.next != null && _loc4_.next._time <= param1)
          {
             _loc4_ = _loc4_.next;
@@ -191,14 +191,14 @@ package alternativa.engine3d.animation
          return this._time;
       }
       
-      public function §package§() : void
+      public function updateLength() : void
       {
          var _loc2_:Track = null;
          var _loc3_:Number = NaN;
          var _loc1_:int = 0;
-         while(_loc1_ < this.§_-OT§)
+         while(_loc1_ < this._numTracks)
          {
-            _loc2_ = this.§_-1h§[_loc1_];
+            _loc2_ = this._tracks[_loc1_];
             _loc3_ = _loc2_.length;
             if(_loc3_ > this.length)
             {
@@ -208,17 +208,17 @@ package alternativa.engine3d.animation
          }
       }
       
-      private function §_-LL§(param1:Array, param2:AnimationController, param3:Array, param4:AnimationController) : void
+      private function updateObjects(param1:Array, param2:AnimationController, param3:Array, param4:AnimationController) : void
       {
          var _loc5_:int = 0;
          var _loc6_:int = 0;
          if(param2 != null && param1 != null)
          {
             _loc5_ = 0;
-            _loc6_ = int(this.§if §.length);
+            _loc6_ = int(this._objects.length);
             while(_loc5_ < _loc6_)
             {
-               param2.§_-h§(param1[_loc5_]);
+               param2.removeObject(param1[_loc5_]);
                _loc5_++;
             }
          }
@@ -234,12 +234,12 @@ package alternativa.engine3d.animation
          }
       }
       
-      public function get §_-7u§() : Array
+      public function get objects() : Array
       {
-         return this.§if § == null ? null : [].concat(this.§if §);
+         return this._objects == null ? null : [].concat(this._objects);
       }
       
-      public function set §_-32§(param1:Number) : void
+      public function set normalizedTime(param1:Number) : void
       {
          this._time = param1 * this.length;
       }
@@ -247,11 +247,11 @@ package alternativa.engine3d.animation
       public function slice(param1:Number, param2:Number = 1.7976931348623157e+308) : AnimationClip
       {
          var _loc3_:AnimationClip = new AnimationClip(this.name);
-         _loc3_.§if § = this.§if § == null ? null : [].concat(this.§if §);
+         _loc3_._objects = this._objects == null ? null : [].concat(this._objects);
          var _loc4_:int = 0;
-         while(_loc4_ < this.§_-OT§)
+         while(_loc4_ < this._numTracks)
          {
-            _loc3_.§_-3s§(this.§_-1h§[_loc4_].slice(param1,param2));
+            _loc3_.addTrack(this._tracks[_loc4_].slice(param1,param2));
             _loc4_++;
          }
          return _loc3_;
@@ -262,11 +262,11 @@ package alternativa.engine3d.animation
          this._time = param1;
       }
       
-      public function get §_-7e§() : Vector.<AnimationNotify>
+      public function get notifiers() : Vector.<AnimationNotify>
       {
          var _loc1_:Vector.<AnimationNotify> = new Vector.<AnimationNotify>();
          var _loc2_:int = 0;
-         var _loc3_:AnimationNotify = this.§_-IC§;
+         var _loc3_:AnimationNotify = this._notifiersList;
          while(_loc3_ != null)
          {
             _loc1_[_loc2_] = _loc3_;
@@ -279,11 +279,11 @@ package alternativa.engine3d.animation
       public function clone() : AnimationClip
       {
          var _loc1_:AnimationClip = new AnimationClip(this.name);
-         _loc1_.§if § = this.§if § == null ? null : [].concat(this.§if §);
+         _loc1_._objects = this._objects == null ? null : [].concat(this._objects);
          var _loc2_:int = 0;
-         while(_loc2_ < this.§_-OT§)
+         while(_loc2_ < this._numTracks)
          {
-            _loc1_.§_-3s§(this.§_-1h§[_loc2_]);
+            _loc1_.addTrack(this._tracks[_loc2_]);
             _loc2_++;
          }
          _loc1_.length = this.length;
@@ -292,32 +292,32 @@ package alternativa.engine3d.animation
       
       override alternativa3d function setController(param1:AnimationController) : void
       {
-         this.§_-LL§(this.§if §,controller,this.§if §,param1);
+         this.updateObjects(this._objects,controller,this._objects,param1);
          this.controller = param1;
       }
       
-      public function set §_-7u§(param1:Array) : void
+      public function set objects(param1:Array) : void
       {
-         this.§_-LL§(this.§if §,controller,param1,controller);
-         this.§if § = param1 == null ? null : [].concat(param1);
+         this.updateObjects(this._objects,controller,param1,controller);
+         this._objects = param1 == null ? null : [].concat(param1);
       }
       
-      public function get §_-32§() : Number
+      public function get normalizedTime() : Number
       {
          return this.length == 0 ? 0 : this._time / this.length;
       }
       
-      public function §_-4P§(param1:AnimationNotify) : AnimationNotify
+      public function removeNotify(param1:AnimationNotify) : AnimationNotify
       {
          var _loc2_:AnimationNotify = null;
-         if(this.§_-IC§ != null)
+         if(this._notifiersList != null)
          {
-            if(this.§_-IC§ == param1)
+            if(this._notifiersList == param1)
             {
-               this.§_-IC§ = this.§_-IC§.next;
+               this._notifiersList = this._notifiersList.next;
                return param1;
             }
-            _loc2_ = this.§_-IC§;
+            _loc2_ = this._notifiersList;
             while(_loc2_.next != null && _loc2_.next != param1)
             {
                _loc2_ = _loc2_.next;
@@ -331,28 +331,28 @@ package alternativa.engine3d.animation
          throw new Error("Notify not found");
       }
       
-      public function §_-IE§(param1:Track) : Track
+      public function removeTrack(param1:Track) : Track
       {
          var _loc5_:Track = null;
-         var _loc2_:int = this.§_-1h§.indexOf(param1);
+         var _loc2_:int = this._tracks.indexOf(param1);
          if(_loc2_ < 0)
          {
             throw new ArgumentError("Track not found");
          }
-         --this.§_-OT§;
+         --this._numTracks;
          var _loc3_:int = _loc2_ + 1;
-         while(_loc2_ < this.§_-OT§)
+         while(_loc2_ < this._numTracks)
          {
-            this.§_-1h§[_loc2_] = this.§_-1h§[_loc3_];
+            this._tracks[_loc2_] = this._tracks[_loc3_];
             _loc2_++;
             _loc3_++;
          }
-         this.§_-1h§.length = this.§_-OT§;
+         this._tracks.length = this._numTracks;
          this.length = 0;
          var _loc4_:int = 0;
-         while(_loc4_ < this.§_-OT§)
+         while(_loc4_ < this._numTracks)
          {
-            _loc5_ = this.§_-1h§[_loc4_];
+            _loc5_ = this._tracks[_loc4_];
             if(_loc5_.length > this.length)
             {
                this.length = _loc5_.length;
@@ -362,13 +362,13 @@ package alternativa.engine3d.animation
          return param1;
       }
       
-      public function §_-3s§(param1:Track) : Track
+      public function addTrack(param1:Track) : Track
       {
          if(param1 == null)
          {
             throw new Error("Track can not be null");
          }
-         this.§_-1h§[this.§_-OT§++] = param1;
+         this._tracks[this._numTracks++] = param1;
          if(param1.length > this.length)
          {
             this.length = param1.length;
@@ -376,12 +376,12 @@ package alternativa.engine3d.animation
          return param1;
       }
       
-      public function get §_-No§() : int
+      public function get numTracks() : int
       {
-         return this.§_-OT§;
+         return this._numTracks;
       }
       
-      private function §_-3t§(param1:Object) : int
+      private function getNumChildren(param1:Object) : int
       {
          if(param1 is Joint)
          {
@@ -398,12 +398,12 @@ package alternativa.engine3d.animation
          return 0;
       }
       
-      public function §_-8-§(param1:int) : Track
+      public function getTrackAt(param1:int) : Track
       {
-         return this.§_-1h§[param1];
+         return this._tracks[param1];
       }
       
-      private function §_-1V§(param1:Object, param2:int) : Object
+      private function getChildAt(param1:Object, param2:int) : Object
       {
          if(param1 is Joint)
          {
@@ -411,7 +411,7 @@ package alternativa.engine3d.animation
          }
          if(param1 is Object3DContainer)
          {
-            return Object3DContainer(param1).§_-1V§(param2);
+            return Object3DContainer(param1).getChildAt(param2);
          }
          if(param1 is Skin)
          {
@@ -420,9 +420,9 @@ package alternativa.engine3d.animation
          return null;
       }
       
-      public function §_-0z§(param1:Number = 0, param2:String = null) : AnimationNotify
+      public function addNotifyAtEnd(param1:Number = 0, param2:String = null) : AnimationNotify
       {
-         return this.§_-1G§(this.length - param1,param2);
+         return this.addNotify(this.length - param1,param2);
       }
    }
 }

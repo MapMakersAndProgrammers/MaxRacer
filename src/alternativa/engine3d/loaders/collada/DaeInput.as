@@ -16,7 +16,7 @@ package alternativa.engine3d.loaders.collada
          if(_loc2_ != null)
          {
             _loc2_.§_-JN§();
-            if(_loc2_.§_-2y§ != null && _loc2_.stride >= param1)
+            if(_loc2_.numbers != null && _loc2_.stride >= param1)
             {
                return _loc2_;
             }

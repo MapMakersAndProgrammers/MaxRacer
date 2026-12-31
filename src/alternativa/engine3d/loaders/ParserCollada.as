@@ -24,7 +24,7 @@ package alternativa.engine3d.loaders
       
       public var §_-Gh§:Vector.<Object3D>;
       
-      public var §_-7u§:Vector.<Object3D>;
+      public var objects:Vector.<Object3D>;
       
       public var §_-Gf§:Vector.<TextureMaterial>;
       
@@ -46,7 +46,7 @@ package alternativa.engine3d.loaders
          var _loc2_:DaeDocument = new DaeDocument(param1);
          var _loc3_:AnimationClip = new AnimationClip();
          §_-KH§(_loc3_,_loc2_.scene.nodes);
-         return _loc3_.§_-No§ > 0 ? _loc3_ : null;
+         return _loc3_.numTracks > 0 ? _loc3_ : null;
       }
       
       private static function §_-KH§(param1:AnimationClip, param2:Vector.<DaeNode>) : void
@@ -65,17 +65,17 @@ package alternativa.engine3d.loaders
             if(_loc6_ != null)
             {
                _loc7_ = 0;
-               _loc8_ = _loc6_.§_-No§;
+               _loc8_ = _loc6_.numTracks;
                while(_loc7_ < _loc8_)
                {
-                  _loc9_ = _loc6_.§_-8-§(_loc7_);
-                  param1.§_-3s§(_loc9_);
+                  _loc9_ = _loc6_.getTrackAt(_loc7_);
+                  param1.addTrack(_loc9_);
                   _loc7_++;
                }
             }
             else
             {
-               param1.§_-3s§(_loc5_.§_-24§());
+               param1.addTrack(_loc5_.§_-24§());
             }
             §_-KH§(param1,_loc5_.nodes);
             _loc3_++;
@@ -85,7 +85,7 @@ package alternativa.engine3d.loaders
       private function addObject(param1:DaeObject, param2:Object3D, param3:String) : Object3D
       {
          var _loc4_:Object3D = param1.object as Object3D;
-         this.§_-7u§.push(_loc4_);
+         this.objects.push(_loc4_);
          this.§_-Gh§.push(param2);
          if(param2 == null)
          {
@@ -126,7 +126,7 @@ package alternativa.engine3d.loaders
       
       public function §_-0b§() : void
       {
-         this.§_-7u§ = null;
+         this.objects = null;
          this.§_-Gh§ = null;
          this.§_-Gu§ = null;
          this.§_-25§ = null;
@@ -169,7 +169,7 @@ package alternativa.engine3d.loaders
       private function init(param1:XML) : DaeDocument
       {
          this.§_-0b§();
-         this.§_-7u§ = new Vector.<Object3D>();
+         this.objects = new Vector.<Object3D>();
          this.§_-Gh§ = new Vector.<Object3D>();
          this.§_-Gu§ = new Vector.<Object3D>();
          this.§_-25§ = new Vector.<Light3D>();
@@ -288,7 +288,7 @@ package alternativa.engine3d.loaders
          var _loc3_:Array = null;
          for each(_loc2_ in this.§_-7U§)
          {
-            _loc3_ = _loc2_.§if §;
+            _loc3_ = _loc2_._objects;
             if(_loc3_.indexOf(param1) >= 0)
             {
                return _loc2_;
@@ -300,7 +300,7 @@ package alternativa.engine3d.loaders
       public function §_-Ks§(param1:String) : Object3D
       {
          var _loc2_:Object3D = null;
-         for each(_loc2_ in this.§_-7u§)
+         for each(_loc2_ in this.objects)
          {
             if(_loc2_.name == param1)
             {
@@ -534,9 +534,9 @@ package alternativa.engine3d.loaders
             }
             else if(param3 == false && _loc6_.skinOrTopmostJoint == false)
             {
-               if(_loc6_.§_-7u§ != null)
+               if(_loc6_.objects != null)
                {
-                  _loc7_ = this.§_-Ie§(_loc6_.§_-7u§,param2,_loc6_.layer) as Object3DContainer;
+                  _loc7_ = this.§_-Ie§(_loc6_.objects,param2,_loc6_.layer) as Object3DContainer;
                }
                else
                {
