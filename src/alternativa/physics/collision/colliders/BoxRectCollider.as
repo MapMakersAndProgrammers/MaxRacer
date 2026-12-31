@@ -11,9 +11,9 @@ package alternativa.physics.collision.colliders
    public class BoxRectCollider extends BoxCollider
    {
       
-      private var §_-CV§:Number = 0.001;
+      private var epsilon:Number = 0.001;
       
-      private var §_-DM§:Vector3 = new Vector3();
+      private var vectorToBox:Vector3 = new Vector3();
       
       private var axis:Vector3 = new Vector3();
       
@@ -29,9 +29,9 @@ package alternativa.physics.collision.colliders
       
       private var axis22:Vector3 = new Vector3();
       
-      private var §_-HA§:int;
+      private var bestAxisIndex:int;
       
-      private var §_-II§:Number;
+      private var minOverlap:Number;
       
       private var points1:Vector.<Vector3> = new Vector.<Vector3>(8,true);
       
@@ -66,17 +66,17 @@ package alternativa.physics.collision.colliders
          {
             _loc5_ = param2 as CollisionRect;
          }
-         if(this.§_-HA§ < 4)
+         if(this.bestAxisIndex < 4)
          {
-            if(!this.§_-4k§(_loc4_,_loc5_,this.§_-DM§,this.§_-HA§,param3))
+            if(!this.findFaceContactPoints(_loc4_,_loc5_,this.vectorToBox,this.bestAxisIndex,param3))
             {
                return false;
             }
          }
          else
          {
-            this.§_-HA§ -= 4;
-            if(!this.§_-NB§(_loc4_,_loc5_,this.§_-DM§,int(this.§_-HA§ / 2),this.§_-HA§ % 2,param3))
+            this.bestAxisIndex -= 4;
+            if(!this.findEdgesIntersection(_loc4_,_loc5_,this.vectorToBox,int(this.bestAxisIndex / 2),this.bestAxisIndex % 2,param3))
             {
                return false;
             }
@@ -97,7 +97,7 @@ package alternativa.physics.collision.colliders
          var _loc3_:CollisionBox = null;
          var _loc4_:CollisionRect = null;
          var _loc6_:Matrix4 = null;
-         this.§_-II§ = 10000000000;
+         this.minOverlap = 10000000000;
          _loc3_ = param1 as CollisionBox;
          if(_loc3_ == null)
          {
@@ -110,59 +110,59 @@ package alternativa.physics.collision.colliders
          }
          var _loc5_:Matrix4 = _loc3_.transform;
          _loc6_ = _loc4_.transform;
-         this.§_-DM§.x = _loc5_.d - _loc6_.d;
-         this.§_-DM§.y = _loc5_.h - _loc6_.h;
-         this.§_-DM§.z = _loc5_.l - _loc6_.l;
+         this.vectorToBox.x = _loc5_.d - _loc6_.d;
+         this.vectorToBox.y = _loc5_.h - _loc6_.h;
+         this.vectorToBox.z = _loc5_.l - _loc6_.l;
          _loc6_.getAxis(2,this.axis22);
-         if(!this.§_-7j§(_loc3_,_loc4_,this.axis22,0,this.§_-DM§))
+         if(!this.testMainAxis(_loc3_,_loc4_,this.axis22,0,this.vectorToBox))
          {
             return false;
          }
          _loc5_.getAxis(0,this.axis10);
-         if(!this.§_-7j§(_loc3_,_loc4_,this.axis10,1,this.§_-DM§))
+         if(!this.testMainAxis(_loc3_,_loc4_,this.axis10,1,this.vectorToBox))
          {
             return false;
          }
          _loc5_.getAxis(1,this.axis11);
-         if(!this.§_-7j§(_loc3_,_loc4_,this.axis11,2,this.§_-DM§))
+         if(!this.testMainAxis(_loc3_,_loc4_,this.axis11,2,this.vectorToBox))
          {
             return false;
          }
          _loc5_.getAxis(2,this.axis12);
-         if(!this.§_-7j§(_loc3_,_loc4_,this.axis12,3,this.§_-DM§))
+         if(!this.testMainAxis(_loc3_,_loc4_,this.axis12,3,this.vectorToBox))
          {
             return false;
          }
          _loc6_.getAxis(0,this.axis20);
          _loc6_.getAxis(1,this.axis21);
-         if(!this.§_-4M§(_loc3_,_loc4_,this.axis10,this.axis20,4,this.§_-DM§))
+         if(!this.testDerivedAxis(_loc3_,_loc4_,this.axis10,this.axis20,4,this.vectorToBox))
          {
             return false;
          }
-         if(!this.§_-4M§(_loc3_,_loc4_,this.axis10,this.axis21,5,this.§_-DM§))
+         if(!this.testDerivedAxis(_loc3_,_loc4_,this.axis10,this.axis21,5,this.vectorToBox))
          {
             return false;
          }
-         if(!this.§_-4M§(_loc3_,_loc4_,this.axis11,this.axis20,6,this.§_-DM§))
+         if(!this.testDerivedAxis(_loc3_,_loc4_,this.axis11,this.axis20,6,this.vectorToBox))
          {
             return false;
          }
-         if(!this.§_-4M§(_loc3_,_loc4_,this.axis11,this.axis21,7,this.§_-DM§))
+         if(!this.testDerivedAxis(_loc3_,_loc4_,this.axis11,this.axis21,7,this.vectorToBox))
          {
             return false;
          }
-         if(!this.§_-4M§(_loc3_,_loc4_,this.axis12,this.axis20,8,this.§_-DM§))
+         if(!this.testDerivedAxis(_loc3_,_loc4_,this.axis12,this.axis20,8,this.vectorToBox))
          {
             return false;
          }
-         if(!this.§_-4M§(_loc3_,_loc4_,this.axis12,this.axis21,9,this.§_-DM§))
+         if(!this.testDerivedAxis(_loc3_,_loc4_,this.axis12,this.axis21,9,this.vectorToBox))
          {
             return false;
          }
          return true;
       }
       
-      private function §_-4k§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Contact) : Boolean
+      private function findFaceContactPoints(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Contact) : Boolean
       {
          var _loc6_:int = 0;
          var _loc7_:int = 0;
@@ -216,16 +216,16 @@ package alternativa.physics.collision.colliders
                return false;
             }
             _loc10_.getAxis(_loc15_,this.axis);
-            §_-L6§(param1.hs,_loc15_,_loc13_,this.points1);
+            getFaceVertsByAxis(param1.hs,_loc15_,_loc13_,this.points1);
             _loc10_.transformPointsN(this.points1,this.points2,4);
             _loc11_.transformPointsTransposedN(this.points2,this.points1,4);
-            _loc6_ = this.§_-FP§(param2.hs);
+            _loc6_ = this.clipByRect(param2.hs);
             param5.pcount = 0;
             _loc7_ = 0;
             while(_loc7_ < _loc6_)
             {
                _loc8_ = this.points1[_loc7_];
-               if(_loc8_.z < this.§_-CV§)
+               if(_loc8_.z < this.epsilon)
                {
                   _loc9_ = param5.points[param5.pcount++];
                   _loc9_.penetration = -_loc8_.z;
@@ -269,17 +269,17 @@ package alternativa.physics.collision.colliders
             {
                return false;
             }
-            §_-L6§(param2.hs,2,false,this.points1);
+            getFaceVertsByAxis(param2.hs,2,false,this.points1);
             _loc11_.transformPointsN(this.points1,this.points2,4);
             _loc10_.transformPointsTransposedN(this.points2,this.points1,4);
-            _loc6_ = this.§_-L2§(param1.hs,param4);
+            _loc6_ = this.clipByBox(param1.hs,param4);
             param5.pcount = 0;
             _loc7_ = 0;
             while(_loc7_ < _loc6_)
             {
                _loc8_ = this.points1[_loc7_];
-               _loc22_ = this.§_-9Y§(param1.hs,_loc8_,param4,_loc13_);
-               if(_loc22_ > -this.§_-CV§)
+               _loc22_ = this.getPointBoxPenetration(param1.hs,_loc8_,param4,_loc13_);
+               if(_loc22_ > -this.epsilon)
                {
                   _loc9_ = param5.points[param5.pcount++];
                   _loc9_.penetration = _loc22_;
@@ -302,7 +302,7 @@ package alternativa.physics.collision.colliders
          return true;
       }
       
-      private function §_-9Y§(param1:Vector3, param2:Vector3, param3:int, param4:Boolean) : Number
+      private function getPointBoxPenetration(param1:Vector3, param2:Vector3, param3:int, param4:Boolean) : Number
       {
          switch(param3)
          {
@@ -332,92 +332,92 @@ package alternativa.physics.collision.colliders
          }
       }
       
-      private function §_-L2§(param1:Vector3, param2:int) : int
+      private function clipByBox(param1:Vector3, param2:int) : int
       {
          var _loc3_:int = 4;
          switch(param2)
          {
             case 0:
-               _loc3_ = §_-89§(-param1.z,_loc3_,this.points1,this.points2,this.§_-CV§);
+               _loc3_ = clipLowZ(-param1.z,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = §_-IF§(param1.z,_loc3_,this.points2,this.points1,this.§_-CV§);
+               _loc3_ = clipHighZ(param1.z,_loc3_,this.points2,this.points1,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = §_-Fn§(-param1.y,_loc3_,this.points1,this.points2,this.§_-CV§);
+               _loc3_ = clipLowY(-param1.y,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               return §_-Nw§(param1.y,_loc3_,this.points2,this.points1,this.§_-CV§);
+               return clipHighY(param1.y,_loc3_,this.points2,this.points1,this.epsilon);
                break;
             case 1:
-               _loc3_ = §_-89§(-param1.z,_loc3_,this.points1,this.points2,this.§_-CV§);
+               _loc3_ = clipLowZ(-param1.z,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = §_-IF§(param1.z,_loc3_,this.points2,this.points1,this.§_-CV§);
+               _loc3_ = clipHighZ(param1.z,_loc3_,this.points2,this.points1,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = §_-CN§(-param1.x,_loc3_,this.points1,this.points2,this.§_-CV§);
+               _loc3_ = clipLowX(-param1.x,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               return §_-D6§(param1.x,_loc3_,this.points2,this.points1,this.§_-CV§);
+               return clipHighX(param1.x,_loc3_,this.points2,this.points1,this.epsilon);
                break;
             case 2:
-               _loc3_ = §_-CN§(-param1.x,_loc3_,this.points1,this.points2,this.§_-CV§);
+               _loc3_ = clipLowX(-param1.x,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = §_-D6§(param1.x,_loc3_,this.points2,this.points1,this.§_-CV§);
+               _loc3_ = clipHighX(param1.x,_loc3_,this.points2,this.points1,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               _loc3_ = §_-Fn§(-param1.y,_loc3_,this.points1,this.points2,this.§_-CV§);
+               _loc3_ = clipLowY(-param1.y,_loc3_,this.points1,this.points2,this.epsilon);
                if(_loc3_ == 0)
                {
                   return 0;
                }
-               return §_-Nw§(param1.y,_loc3_,this.points2,this.points1,this.§_-CV§);
+               return clipHighY(param1.y,_loc3_,this.points2,this.points1,this.epsilon);
                break;
             default:
                return 0;
          }
       }
       
-      private function §_-FP§(param1:Vector3) : int
+      private function clipByRect(param1:Vector3) : int
       {
          var _loc2_:int = 4;
-         _loc2_ = §_-CN§(-param1.x,_loc2_,this.points1,this.points2,this.§_-CV§);
+         _loc2_ = clipLowX(-param1.x,_loc2_,this.points1,this.points2,this.epsilon);
          if(_loc2_ == 0)
          {
             return 0;
          }
-         _loc2_ = §_-D6§(param1.x,_loc2_,this.points2,this.points1,this.§_-CV§);
+         _loc2_ = clipHighX(param1.x,_loc2_,this.points2,this.points1,this.epsilon);
          if(_loc2_ == 0)
          {
             return 0;
          }
-         _loc2_ = §_-Fn§(-param1.y,_loc2_,this.points1,this.points2,this.§_-CV§);
+         _loc2_ = clipLowY(-param1.y,_loc2_,this.points1,this.points2,this.epsilon);
          if(_loc2_ == 0)
          {
             return 0;
          }
-         return §_-Nw§(param1.y,_loc2_,this.points2,this.points1,this.§_-CV§);
+         return clipHighY(param1.y,_loc2_,this.points2,this.points1,this.epsilon);
       }
       
-      private function §_-NB§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:int, param6:Contact) : Boolean
+      private function findEdgesIntersection(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:int, param6:Contact) : Boolean
       {
          var _loc11_:Number = NaN;
          var _loc12_:Number = NaN;
@@ -534,7 +534,7 @@ package alternativa.physics.collision.colliders
          var _loc26_:Number = (_loc24_ - _loc23_ * _loc10_) / _loc22_;
          param6.pcount = 1;
          var _loc27_:ContactPoint = param6.points[0];
-         _loc27_.penetration = this.§_-II§;
+         _loc27_.penetration = this.minOverlap;
          var _loc28_:Vector3 = _loc27_.pos;
          _loc28_.x = 0.5 * (_loc19_ + this.axis10.x * _loc25_ + _loc16_ + this.axis20.x * _loc26_);
          _loc28_.y = 0.5 * (_loc20_ + this.axis10.y * _loc25_ + _loc17_ + this.axis20.y * _loc26_);
@@ -550,22 +550,22 @@ package alternativa.physics.collision.colliders
          return true;
       }
       
-      private function §_-7j§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Vector3) : Boolean
+      private function testMainAxis(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:int, param5:Vector3) : Boolean
       {
-         var _loc6_:Number = this.§_-NR§(param1,param2,param3,param5);
-         if(_loc6_ < -this.§_-CV§)
+         var _loc6_:Number = this.overlapOnAxis(param1,param2,param3,param5);
+         if(_loc6_ < -this.epsilon)
          {
             return false;
          }
-         if(_loc6_ + this.§_-CV§ < this.§_-II§)
+         if(_loc6_ + this.epsilon < this.minOverlap)
          {
-            this.§_-II§ = _loc6_;
-            this.§_-HA§ = param4;
+            this.minOverlap = _loc6_;
+            this.bestAxisIndex = param4;
          }
          return true;
       }
       
-      private function §_-4M§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
+      private function testDerivedAxis(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:Vector3, param5:int, param6:Vector3) : Boolean
       {
          this.axis.x = param3.y * param4.z - param3.z * param4.y;
          this.axis.y = param3.z * param4.x - param3.x * param4.z;
@@ -579,20 +579,20 @@ package alternativa.physics.collision.colliders
          this.axis.x *= _loc8_;
          this.axis.y *= _loc8_;
          this.axis.z *= _loc8_;
-         var _loc9_:Number = this.§_-NR§(param1,param2,this.axis,param6);
-         if(_loc9_ < -this.§_-CV§)
+         var _loc9_:Number = this.overlapOnAxis(param1,param2,this.axis,param6);
+         if(_loc9_ < -this.epsilon)
          {
             return false;
          }
-         if(_loc9_ + this.§_-CV§ < this.§_-II§)
+         if(_loc9_ + this.epsilon < this.minOverlap)
          {
-            this.§_-II§ = _loc9_;
-            this.§_-HA§ = param5;
+            this.minOverlap = _loc9_;
+            this.bestAxisIndex = param5;
          }
          return true;
       }
       
-      public function §_-NR§(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:Vector3) : Number
+      public function overlapOnAxis(param1:CollisionBox, param2:CollisionRect, param3:Vector3, param4:Vector3) : Number
       {
          var _loc5_:Matrix4 = param1.transform;
          var _loc6_:Number = (_loc5_.a * param3.x + _loc5_.e * param3.y + _loc5_.i * param3.z) * param1.hs.x;

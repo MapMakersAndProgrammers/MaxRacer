@@ -47,7 +47,7 @@ package alternativa.engine3d.materials
       
       private static var §_-Cb§:int = 7;
       
-      private static var §_-i§:Vector.<Number> = Vector.<Number>([0,1,0,1]);
+      private static var vector:Vector.<Number> = Vector.<Number>([0,1,0,1]);
       
       private var opacity3D:Texture;
       
@@ -188,7 +188,7 @@ package alternativa.engine3d.materials
             _loc13_.invert();
             _loc15_ = _loc13_.position;
             _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,Vector.<Number>([_loc15_.x,_loc15_.y,_loc15_.z,1]),1);
-            _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,6,§_-i§,1);
+            _loc9_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,6,vector,1);
             _loc9_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,3,_loc12_.color,1);
          }
          else

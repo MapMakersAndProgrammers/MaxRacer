@@ -23,7 +23,7 @@ package alternativa.physics.collision.colliders
          return false;
       }
       
-      protected function §_-L6§(param1:Vector3, param2:int, param3:Boolean, param4:Vector.<Vector3>) : void
+      protected function getFaceVertsByAxis(param1:Vector3, param2:int, param3:Boolean, param4:Vector.<Vector3>) : void
       {
          var _loc5_:Vector3 = null;
          switch(param2)
@@ -144,7 +144,7 @@ package alternativa.physics.collision.colliders
          }
       }
       
-      protected function §_-CN§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
+      protected function clipLowX(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc6_:Number = NaN;
          var _loc9_:Vector3 = null;
@@ -198,7 +198,7 @@ package alternativa.physics.collision.colliders
          return _loc7_;
       }
       
-      protected function §_-D6§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
+      protected function clipHighX(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
@@ -251,7 +251,7 @@ package alternativa.physics.collision.colliders
          return _loc7_;
       }
       
-      protected function §_-Fn§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
+      protected function clipLowY(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
@@ -304,7 +304,7 @@ package alternativa.physics.collision.colliders
          return _loc7_;
       }
       
-      protected function §_-Nw§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
+      protected function clipHighY(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
@@ -357,7 +357,7 @@ package alternativa.physics.collision.colliders
          return _loc7_;
       }
       
-      protected function §_-89§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
+      protected function clipLowZ(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
@@ -410,7 +410,7 @@ package alternativa.physics.collision.colliders
          return _loc7_;
       }
       
-      protected function §_-IF§(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
+      protected function clipHighZ(param1:Number, param2:int, param3:Vector.<Vector3>, param4:Vector.<Vector3>, param5:Number) : int
       {
          var _loc9_:Vector3 = null;
          var _loc10_:Number = NaN;
