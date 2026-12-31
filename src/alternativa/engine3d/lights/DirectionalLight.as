@@ -1,4 +1,4 @@
-package §_-5k§
+package alternativa.engine3d.lights
 {
    import alternativa.engine3d.materials.GridMaterial;
    import alternativa.engine3d.materials.TextureMaterial;
@@ -15,7 +15,7 @@ package §_-5k§
    
    use namespace alternativa3d;
    
-   public class §_-9F§ extends §_-9f§
+   public class DirectionalLight extends §_-9f§
    {
       
       private static var §_-Of§:Texture;
@@ -72,7 +72,7 @@ package §_-5k§
       
       alternativa3d var §_-3I§:Matrix3D = new Matrix3D();
       
-      public function §_-9F§(param1:uint, param2:uint, param3:Number, param4:Number, param5:uint = 4)
+      public function DirectionalLight(param1:uint, param2:uint, param3:Number, param4:Number, param5:uint = 4)
       {
          super();
          this.§_-0V§ = param1;

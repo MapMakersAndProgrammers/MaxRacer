@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders
 {
-   import §_-5k§.§_-9f§;
+   import alternativa.engine3d.lights.§_-9f§;
    import alternativa.engine3d.loaders.collada.DaeDocument;
    import alternativa.engine3d.loaders.collada.DaeMaterial;
    import alternativa.engine3d.loaders.collada.DaeNode;

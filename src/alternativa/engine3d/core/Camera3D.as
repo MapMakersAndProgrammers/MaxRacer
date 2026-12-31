@@ -1,7 +1,7 @@
 package alternativa.engine3d.core
 {
-   import §_-5k§.§_-9F§;
-   import §_-5k§.§_-I2§;
+   import alternativa.engine3d.lights.DirectionalLight;
+   import alternativa.engine3d.lights.OmniLight;
    import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.alternativa3d;
@@ -54,7 +54,7 @@ package alternativa.engine3d.core
       
       alternativa3d var transparentObjects:Vector.<Object3D> = new Vector.<Object3D>();
       
-      public var shadowCaster:§_-9F§;
+      public var shadowCaster:DirectionalLight;
       
       public var fpsUpdatePeriod:int = 10;
       
@@ -68,7 +68,7 @@ package alternativa.engine3d.core
       
       private var _diagram:Sprite = this.createDiagram();
       
-      public var omniLights:Vector.<§_-I2§>;
+      public var omniLights:Vector.<OmniLight>;
       
       public var sortTransparentObjects:Boolean = false;
       
@@ -78,7 +78,7 @@ package alternativa.engine3d.core
       
       private var _diagramHorizontalMargin:Number = 2;
       
-      public var directionalLights:Vector.<§_-9F§>;
+      public var directionalLights:Vector.<DirectionalLight>;
       
       private var trianglesTextField:TextField;
       
@@ -416,8 +416,8 @@ package alternativa.engine3d.core
          var _loc5_:Number = NaN;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
-         var _loc8_:§_-9F§ = null;
-         var _loc9_:§_-I2§ = null;
+         var _loc8_:DirectionalLight = null;
+         var _loc9_:OmniLight = null;
          var _loc10_:* = 0;
          this.numDraws = 0;
          this.numTriangles = 0;

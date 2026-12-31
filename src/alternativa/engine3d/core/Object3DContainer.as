@@ -1,6 +1,6 @@
 package alternativa.engine3d.core
 {
-   import §_-5k§.§_-9F§;
+   import alternativa.engine3d.lights.DirectionalLight;
    import alternativa.engine3d.alternativa3d;
    import flash.geom.Matrix3D;
    import flash.geom.Vector3D;
@@ -42,7 +42,7 @@ package alternativa.engine3d.core
          }
       }
       
-      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:§_-9F§) : void
+      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:DirectionalLight) : void
       {
          var _loc3_:Object3D = this.§_-LW§;
          while(_loc3_ != null)

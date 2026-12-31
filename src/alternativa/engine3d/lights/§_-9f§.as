@@ -1,4 +1,4 @@
-package §_-5k§
+package alternativa.engine3d.lights
 {
    import alternativa.engine3d.core.Object3DContainer;
    

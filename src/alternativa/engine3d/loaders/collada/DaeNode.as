@@ -1,6 +1,6 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-5k§.§_-9f§;
+   import alternativa.engine3d.lights.§_-9f§;
    import alternativa.engine3d.animation.AnimationClip;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;

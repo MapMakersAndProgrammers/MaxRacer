@@ -1,6 +1,6 @@
 package alternativa.engine3d.materials
 {
-   import §_-5k§.§_-9F§;
+   import alternativa.engine3d.lights.DirectionalLight;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.objects.Joint;
@@ -48,7 +48,7 @@ package alternativa.engine3d.materials
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc5_:§_-9F§ = null;
+         var _loc5_:DirectionalLight = null;
          var _loc6_:String = null;
          var _loc7_:int = 0;
          var _loc8_:ByteArray = null;
@@ -125,7 +125,7 @@ package alternativa.engine3d.materials
       
       private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
-         var _loc9_:§_-9F§ = null;
+         var _loc9_:DirectionalLight = null;
          var _loc4_:String = §_-GN§("op") + "mov v0, va1 \n";
          var _loc5_:String = "tex ft0, v0, fs0 <2d," + (this.repeat ? "repeat" : "clamp") + "," + (this.§_-Kt§ ? "linear" : "nearest") + "," + (this.§_-s§ ? "miplinear" : "mipnone") + "> \n";
          if(param3)

@@ -1,4 +1,4 @@
-package §_-5k§
+package alternativa.engine3d.lights
 {
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.core.View;
@@ -9,7 +9,7 @@ package §_-5k§
    
    use namespace alternativa3d;
    
-   public class §_-I2§ extends §_-9f§
+   public class OmniLight extends §_-9f§
    {
       
       public var §_-23§:Number;
@@ -28,7 +28,7 @@ package §_-5k§
       
       alternativa3d var §_-Gb§:int;
       
-      public function §_-I2§(param1:int, param2:Number, param3:Number = 1)
+      public function OmniLight(param1:int, param2:Number, param3:Number = 1)
       {
          super();
          this.color = param1;

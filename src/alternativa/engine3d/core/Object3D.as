@@ -1,6 +1,6 @@
 package alternativa.engine3d.core
 {
-   import §_-5k§.§_-9F§;
+   import alternativa.engine3d.lights.DirectionalLight;
    import alternativa.engine3d.alternativa3d;
    import flash.events.EventDispatcher;
    import flash.geom.Matrix3D;
@@ -443,7 +443,7 @@ package alternativa.engine3d.core
          this.boundMaxZ = param1.boundMaxZ;
       }
       
-      alternativa3d function drawInShadowMap(param1:Camera3D, param2:§_-9F§) : void
+      alternativa3d function drawInShadowMap(param1:Camera3D, param2:DirectionalLight) : void
       {
       }
       
@@ -562,7 +562,7 @@ package alternativa.engine3d.core
          return null;
       }
       
-      alternativa3d function cullingInLight(param1:§_-9F§, param2:int) : int
+      alternativa3d function cullingInLight(param1:DirectionalLight, param2:int) : int
       {
          var _loc3_:int = 0;
          var _loc4_:Boolean = false;

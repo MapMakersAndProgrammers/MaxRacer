@@ -1,7 +1,7 @@
 package alternativa.engine3d.objects
 {
-   import §_-5k§.§_-9F§;
-   import §_-5k§.§_-I2§;
+   import alternativa.engine3d.lights.DirectionalLight;
+   import alternativa.engine3d.lights.OmniLight;
    import alternativa.engine3d.materials.Material;
    import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.core.Vertex;
@@ -27,7 +27,7 @@ package alternativa.engine3d.objects
       
       private static const §_-0S§:Vector.<Number> = new Vector.<Number>(3);
       
-      alternativa3d var omniLights:Vector.<§_-I2§> = new Vector.<§_-I2§>();
+      alternativa3d var omniLights:Vector.<OmniLight> = new Vector.<OmniLight>();
       
       public var material:Material;
       
@@ -206,7 +206,7 @@ package alternativa.engine3d.objects
          param1.numTriangles += this.geometry.numTriangles;
       }
       
-      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:§_-9F§) : void
+      override alternativa3d function drawInShadowMap(param1:Camera3D, param2:DirectionalLight) : void
       {
          if(this.geometry == null || this.material == null || !this.material.§_-CS§)
          {
@@ -228,7 +228,7 @@ package alternativa.engine3d.objects
       
       alternativa3d function §_-1-§(param1:Camera3D) : void
       {
-         var _loc7_:§_-I2§ = null;
+         var _loc7_:OmniLight = null;
          var _loc8_:Number = NaN;
          var _loc9_:Number = NaN;
          var _loc10_:Number = NaN;

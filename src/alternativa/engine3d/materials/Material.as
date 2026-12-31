@@ -1,6 +1,6 @@
 package alternativa.engine3d.materials
 {
-   import §_-5k§.§_-9F§;
+   import alternativa.engine3d.lights.DirectionalLight;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.objects.Joint;
@@ -50,10 +50,10 @@ package alternativa.engine3d.materials
       {
       }
       
-      alternativa3d function §_-Le§(param1:Mesh, param2:Camera3D, param3:§_-9F§) : void
+      alternativa3d function §_-Le§(param1:Mesh, param2:Camera3D, param3:DirectionalLight) : void
       {
          var _loc4_:Context3D = param2.view.§_-OJ§;
-         var _loc5_:String = "Smesh" + (§_-9F§.§_-K9§ ? "M" : "m");
+         var _loc5_:String = "Smesh" + (DirectionalLight.§_-K9§ ? "M" : "m");
          var _loc6_:Program3D = param2.context3dCachedPrograms[_loc5_];
          if(_loc6_ == null)
          {
@@ -79,11 +79,11 @@ package alternativa.engine3d.materials
       {
       }
       
-      private function §_-Bj§(param1:Context3D, param2:§_-9F§) : Program3D
+      private function §_-Bj§(param1:Context3D, param2:DirectionalLight) : Program3D
       {
          var _loc4_:String = null;
          var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,this.§_-GN§("vt0") + "mov v0, vt0 \n" + "mov op, vt0 \n",false);
-         if(§_-9F§.§_-K9§)
+         if(DirectionalLight.§_-K9§)
          {
             _loc4_ = "mov ft0, v0.z \n";
          }

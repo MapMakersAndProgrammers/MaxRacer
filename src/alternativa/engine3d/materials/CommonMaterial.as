@@ -1,6 +1,6 @@
 package alternativa.engine3d.materials
 {
-   import §_-5k§.§_-9F§;
+   import alternativa.engine3d.lights.DirectionalLight;
    import alternativa.engine3d.objects.Skin;
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.objects.Joint;
@@ -131,8 +131,8 @@ package alternativa.engine3d.materials
       
       override alternativa3d function drawSkin(param1:Skin, param2:Camera3D, param3:Vector.<Joint>, param4:int, param5:int, param6:VertexBuffer3D, param7:IndexBuffer3D, param8:int) : void
       {
-         var _loc11_:§_-9F§ = null;
-         var _loc12_:§_-9F§ = null;
+         var _loc11_:DirectionalLight = null;
+         var _loc12_:DirectionalLight = null;
          var _loc13_:Matrix3D = null;
          var _loc14_:Vector3D = null;
          var _loc15_:Vector3D = null;
@@ -250,7 +250,7 @@ package alternativa.engine3d.materials
          §_-CS§ = param1 == null;
       }
       
-      private function §_-JF§(param1:§_-Bm§, param2:Boolean, param3:§_-9F§) : String
+      private function §_-JF§(param1:§_-Bm§, param2:Boolean, param3:DirectionalLight) : String
       {
          var _loc4_:String = "";
          _loc4_ = _loc4_ + ("tex ft0, v0, fs0 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n");
@@ -365,8 +365,8 @@ package alternativa.engine3d.materials
       
       override alternativa3d function drawMesh(param1:Mesh, param2:Camera3D) : void
       {
-         var _loc5_:§_-9F§ = null;
-         var _loc6_:§_-9F§ = null;
+         var _loc5_:DirectionalLight = null;
+         var _loc6_:DirectionalLight = null;
          var _loc7_:Matrix3D = null;
          var _loc8_:Vector3D = null;
          var _loc9_:Vector3D = null;
@@ -496,7 +496,7 @@ package alternativa.engine3d.materials
       
       private function §_-4S§(param1:Camera3D, param2:Context3D, param3:Boolean) : Program3D
       {
-         var _loc4_:§_-9F§ = null;
+         var _loc4_:DirectionalLight = null;
          if(param3)
          {
             _loc4_ = param1.shadowCaster;

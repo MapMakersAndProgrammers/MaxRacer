@@ -1,7 +1,7 @@
 package alternativa.engine3d.loaders.collada
 {
-   import §_-5k§.§_-9f§;
-   import §_-5k§.§_-I2§;
+   import alternativa.engine3d.lights.§_-9f§;
+   import alternativa.engine3d.lights.OmniLight;
    
    use namespace collada;
    
@@ -24,7 +24,7 @@ package alternativa.engine3d.loaders.collada
          var linearAttenuation:Number = NaN;
          var attenuationStart:Number = NaN;
          var attenuationEnd:Number = NaN;
-         var oLight:§_-I2§ = null;
+         var oLight:OmniLight = null;
          info = data.technique_common.children()[0];
          extra = data.extra.technique.(@profile[0] == "OpenCOLLADA3dsMax").light[0];
          light = null;
@@ -63,7 +63,7 @@ package alternativa.engine3d.loaders.collada
                         attenuationEnd = attenuationStart + 1;
                      }
                   }
-                  oLight = new §_-I2§(color,attenuationEnd);
+                  oLight = new OmniLight(color,attenuationEnd);
                   if(extra != null)
                   {
                      oLight.§_-23§ = §_-L§(extra.multiplier[0]);
