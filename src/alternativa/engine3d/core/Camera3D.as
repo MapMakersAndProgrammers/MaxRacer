@@ -90,7 +90,7 @@ package alternativa.engine3d.core
       
       alternativa3d var projectionMatrixData:Vector.<Number> = new Vector.<Number>(16);
       
-      public var fog:§_-Bm§;
+      public var fog:Fog;
       
       alternativa3d var currentFarClipping:Number;
       

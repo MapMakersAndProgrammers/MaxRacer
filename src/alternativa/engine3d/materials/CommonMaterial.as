@@ -5,7 +5,7 @@ package alternativa.engine3d.materials
    import alternativa.engine3d.objects.Mesh;
    import alternativa.engine3d.objects.Joint;
    import alternativa.engine3d.core.Camera3D;
-   import alternativa.engine3d.core.§_-Bm§;
+   import alternativa.engine3d.core.Fog;
    import alternativa.engine3d.alternativa3d;
    import flash.display.BitmapData;
    import flash.display3D.Context3D;
@@ -250,7 +250,7 @@ package alternativa.engine3d.materials
          §_-CS§ = param1 == null;
       }
       
-      private function §_-JF§(param1:§_-Bm§, param2:Boolean, param3:DirectionalLight) : String
+      private function §_-JF§(param1:Fog, param2:Boolean, param3:DirectionalLight) : String
       {
          var _loc4_:String = "";
          _loc4_ = _loc4_ + ("tex ft0, v0, fs0 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n");
@@ -522,7 +522,7 @@ package alternativa.engine3d.materials
          {
             _loc5_ += "dp3 vt0.x, va3, vc8 \ndp3 vt0.y, va3, vc9 \ndp3 vt0.z, va3, vc10 \ndp3 vt0.w, va3, vc11 \nneg vt0.y, vt0.y\nmov v5, vt0 \n";
          }
-         var _loc6_:§_-Bm§ = camera.fog;
+         var _loc6_:Fog = camera.fog;
          if(_loc6_ != null)
          {
             _loc5_ += _loc6_.§_-Ih§("v6","vt0",16,17);

@@ -11,7 +11,7 @@ package alternativa.engine3d.core
    
    use namespace alternativa3d;
    
-   public class §_-Bm§
+   public class Fog
    {
       
       public var color:Vector.<Number> = Vector.<Number>([0,0,0,1]);
@@ -20,7 +20,7 @@ package alternativa.engine3d.core
       
       public var far:Number;
       
-      public function §_-Bm§(param1:Number, param2:Number, param3:Number = 0, param4:Number = 0, param5:Number = 0)
+      public function Fog(param1:Number, param2:Number, param3:Number = 0, param4:Number = 0, param5:Number = 0)
       {
          super();
          this.near = param1;
