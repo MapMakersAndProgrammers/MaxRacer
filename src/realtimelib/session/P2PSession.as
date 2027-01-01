@@ -1,6 +1,6 @@
 package realtimelib.session
 {
-   import realtimelib.events.StatusChangeEvent;
+   import realtimelib.events.ConnectionStatusEvent;
    import realtimelib.events.ChatMessageEvent;
    import realtimelib.events.StatusInfoEvent;
    import flash.events.Event;
@@ -42,7 +42,7 @@ package realtimelib.session
          this.connection = new NetConnection();
          this.connection.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
          this.connection.connect(this.SERVER_ADDRESS + this.DEVELOPER_KEY);
-         this.changeStatus(StatusChangeEvent.CONNECTING);
+         this.changeStatus(ConnectionStatusEvent.CONNECTING);
       }
       
       public function disconnect() : void
@@ -142,7 +142,7 @@ package realtimelib.session
       
       public function get isConnected() : Boolean
       {
-         if(this.status == StatusChangeEvent.CONNECTED_GROUP)
+         if(this.status == ConnectionStatusEvent.CONNECTED_GROUP)
          {
             return true;
          }
@@ -178,7 +178,7 @@ package realtimelib.session
       protected function changeStatus(param1:uint) : void
       {
          this.status = param1;
-         dispatchEvent(new StatusChangeEvent(StatusChangeEvent.STATUS_CHANGE,param1));
+         dispatchEvent(new ConnectionStatusEvent(ConnectionStatusEvent.STATUS_CHANGE,param1));
       }
       
       public function netStatus(param1:NetStatusEvent) : void
@@ -192,16 +192,16 @@ package realtimelib.session
          {
             case "NetConnection.Connect.Success":
                this.statusWrite("- Connected to Adobe Stratus -");
-               this.changeStatus(StatusChangeEvent.CONNECTED);
+               this.changeStatus(ConnectionStatusEvent.CONNECTED);
                this.onConnect();
                break;
             case "NetConnection.Connect.Closed":
-               this.changeStatus(StatusChangeEvent.DISCONNECTED);
+               this.changeStatus(ConnectionStatusEvent.DISCONNECTED);
                this.statusWrite("- Disconnected -");
                this.onDisconnect();
                break;
             case "NetConnection.Connect.Failed":
-               this.changeStatus(StatusChangeEvent.FAILED);
+               this.changeStatus(ConnectionStatusEvent.FAILED);
                break;
             case "NetConnection.Connect.Rejected":
             case "NetConnection.Connect.AppShutdown":
@@ -211,12 +211,12 @@ package realtimelib.session
             case "NetGroup.Connect.Success":
                this.onNetGroupConnect();
                this.statusWrite("- Joined Group -");
-               this.changeStatus(StatusChangeEvent.CONNECTED_GROUP);
+               this.changeStatus(ConnectionStatusEvent.CONNECTED_GROUP);
                break;
             case "NetGroup.Connect.Rejected":
                trace("Rejected group: " + param1.info.group);
             case "NetGroup.Connect.Failed":
-               this.changeStatus(StatusChangeEvent.CONNECTED);
+               this.changeStatus(ConnectionStatusEvent.CONNECTED);
                this.onDisconnect();
                break;
             case "NetGroup.SendTo.Notify":

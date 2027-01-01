@@ -2,7 +2,7 @@ package realtimelib.events
 {
    import flash.events.Event;
    
-   public class StatusChangeEvent extends Event
+   public class ConnectionStatusEvent extends Event
    {
       
       public static const STATUS_CHANGE:String = "statusChange";
@@ -21,7 +21,7 @@ package realtimelib.events
       
       public var status:uint = 13421772;
       
-      public function StatusChangeEvent(param1:String, param2:uint, param3:Boolean = false, param4:Boolean = false)
+      public function ConnectionStatusEvent(param1:String, param2:uint, param3:Boolean = false, param4:Boolean = false)
       {
          super(param1,param3,param4);
          this.status = param2;
