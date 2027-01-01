@@ -20,7 +20,7 @@ package session
       
       public var §_-8j§:NetConnection;
       
-      public var §_-1X§:§_-8Z§;
+      public var §_-1X§:UserObject;
       
       public var §_-F2§:uint;
       
@@ -53,14 +53,14 @@ package session
       
       public function join() : void
       {
-         this.§_-1X§ = new §_-8Z§();
+         this.§_-1X§ = new UserObject();
          this.§_-1X§.name = this.§_-D2§;
          this.§_-1X§.details = this.§_-4l§;
          this.§_-8m§ = new GroupChat(this,this.§_-7v§().groupspecWithAuthorizations(),this.§_-1X§.name,this.§_-1X§.details);
          this.§_-8m§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
       }
       
-      public function openPrivateChat(param1:Vector.<§_-8Z§>) : void
+      public function openPrivateChat(param1:Vector.<UserObject>) : void
       {
          var _loc6_:Object = null;
          var _loc2_:String = "GROUP" + Math.round(Math.random() * 100000);
@@ -135,7 +135,7 @@ package session
          dispatchEvent(new Event(Event.CONNECT));
       }
       
-      public function §_-6L§() : §_-8Z§
+      public function §_-6L§() : UserObject
       {
          return this.§_-1X§;
       }

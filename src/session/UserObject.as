@@ -1,6 +1,6 @@
 package session
 {
-   public class §_-8Z§
+   public class UserObject
    {
       
       public var id:String;
@@ -17,7 +17,7 @@ package session
       
       public var details:Object;
       
-      public function §_-8Z§()
+      public function UserObject()
       {
          super();
       }

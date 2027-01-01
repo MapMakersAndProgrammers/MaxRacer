@@ -85,14 +85,14 @@ package session
       
       public function §_-33§(param1:PeerStatusEvent) : void
       {
-         var _loc2_:§_-8Z§ = null;
+         var _loc2_:UserObject = null;
          var _loc3_:int = 0;
          var _loc4_:int = 0;
          loop3:
          switch(param1.type)
          {
             case "userAdded":
-               _loc2_ = new §_-8Z§();
+               _loc2_ = new UserObject();
                _loc2_.address = param1.info.address;
                _loc2_.id = param1.info.id;
                _loc2_.name = param1.info.name;

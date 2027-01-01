@@ -130,11 +130,11 @@ package session
       
       private function §_-0n§(param1:NetStatusEvent) : void
       {
-         var _loc2_:§_-8Z§ = null;
+         var _loc2_:UserObject = null;
          if(param1.info.code == "NetGroup.Connect.Success")
          {
             (param1.target as NetConnection).removeEventListener(NetStatusEvent.NET_STATUS,this.§_-0n§);
-            _loc2_ = new §_-8Z§();
+            _loc2_ = new UserObject();
             _loc2_.id = this.§_-0f§;
             _loc2_.name = this.§_-6i§;
             _loc2_.stamp = getTimer();
@@ -190,11 +190,11 @@ package session
       
       protected function §_-7i§(param1:Object) : void
       {
-         var _loc2_:§_-8Z§ = null;
+         var _loc2_:UserObject = null;
          param1.stamp = getTimer();
          if(this.§_-0s§[param1.id] == null)
          {
-            _loc2_ = new §_-8Z§();
+            _loc2_ = new UserObject();
             _loc2_.id = param1.id;
             _loc2_.name = param1.name;
             _loc2_.address = param1.address;
