@@ -73,7 +73,7 @@ package classes
       
       public var §_-CG§:Number = 0.05;
       
-      private var info:§_-Ky§;
+      private var info:InfoText;
       
       private var §_-OG§:LoaderContext;
       
@@ -85,7 +85,7 @@ package classes
       
       public var collisionPrimitives:Vector.<CollisionPrimitive>;
       
-      public function Map(param1:View, param2:§_-Ky§ = null)
+      public function Map(param1:View, param2:InfoText = null)
       {
          super();
          this.view = param1;

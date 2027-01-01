@@ -4,10 +4,10 @@ package classes
    import flash.text.TextFieldAutoSize;
    import flash.text.TextFormat;
    
-   public class §_-Ky§ extends TextField
+   public class InfoText extends TextField
    {
       
-      public function §_-Ky§()
+      public function InfoText()
       {
          super();
          autoSize = TextFieldAutoSize.LEFT;

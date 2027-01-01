@@ -13,7 +13,7 @@ package
    import classes.§_-DK§;
    import classes.Map;
    import classes.§_-I6§;
-   import classes.§_-Ky§;
+   import classes.InfoText;
    import classes.CarSound;
    import classes.§_-O-§;
    import flash.display.Sprite;
@@ -96,7 +96,7 @@ package
       
       private var §_-OM§:Boolean = false;
       
-      private var info:§_-Ky§;
+      private var info:InfoText;
       
       private var §_-Gk§:Camera3D;
       
@@ -207,7 +207,7 @@ package
          {
             addChild(new §_-I6§());
          }
-         this.info = new §_-Ky§();
+         this.info = new InfoText();
          this.info.x = 3;
          this.info.y = 3;
          this.info.§_-A2§("Racing Demo, " + Capabilities.version + " " + this.§_-J§.view.context3d.driverInfo);
