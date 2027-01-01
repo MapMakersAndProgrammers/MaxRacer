@@ -244,7 +244,7 @@ package alternativa.engine3d.materials
          }
       }
       
-      public function set §_-Fa§(param1:Texture) : void
+      public function set opacityTexture(param1:Texture) : void
       {
          this.opacity3D = param1;
          castShadow = param1 == null;
@@ -547,7 +547,7 @@ package alternativa.engine3d.materials
          return _loc5_;
       }
       
-      public function get §_-Fa§() : Texture
+      public function get opacityTexture() : Texture
       {
          return this.opacity3D;
       }
