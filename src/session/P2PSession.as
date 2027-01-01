@@ -12,25 +12,25 @@ package session
    public class P2PSession extends EventDispatcher
    {
       
-      public static var §_-Fd§:Boolean = false;
+      public static var debugMode:Boolean = false;
       
-      private const §_-5D§:String = "rtmfp://p2p.rtmfp.net/";
+      private const SERVER_ADDRESS:String = "rtmfp://p2p.rtmfp.net/";
       
-      private const §_-7f§:String = "2237f854c6a521b2abdbe8ef-14778a1f3679";
+      private const DEVELOPER_KEY:String = "2237f854c6a521b2abdbe8ef-14778a1f3679";
       
-      public var §_-8j§:NetConnection;
+      public var connection:NetConnection;
       
-      public var §_-1X§:UserObject;
+      public var myUser:UserObject;
       
       public var status:uint;
       
       public var userName:String;
       
-      public var §_-4l§:Object;
+      public var userDetails:Object;
       
-      public var §_-8m§:GroupChat;
+      public var mainChat:GroupChat;
       
-      private var §_-3c§:uint = 0;
+      private var chatSequence:uint = 0;
       
       public function P2PSession()
       {
@@ -39,25 +39,25 @@ package session
       
       public function connect() : void
       {
-         this.§_-8j§ = new NetConnection();
-         this.§_-8j§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
-         this.§_-8j§.connect(this.§_-5D§ + this.§_-7f§);
-         this.§_-Eh§(StatusChangeEvent.CONNECTING);
+         this.connection = new NetConnection();
+         this.connection.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
+         this.connection.connect(this.SERVER_ADDRESS + this.DEVELOPER_KEY);
+         this.changeStatus(StatusChangeEvent.CONNECTING);
       }
       
-      public function §_-0q§() : void
+      public function disconnect() : void
       {
-         this.§_-8j§.close();
-         this.§_-8j§ = null;
+         this.connection.close();
+         this.connection = null;
       }
       
       public function join() : void
       {
-         this.§_-1X§ = new UserObject();
-         this.§_-1X§.name = this.userName;
-         this.§_-1X§.details = this.§_-4l§;
-         this.§_-8m§ = new GroupChat(this,this.§_-7v§().groupspecWithAuthorizations(),this.§_-1X§.name,this.§_-1X§.details);
-         this.§_-8m§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
+         this.myUser = new UserObject();
+         this.myUser.name = this.userName;
+         this.myUser.details = this.userDetails;
+         this.mainChat = new GroupChat(this,this.getGroupSpec().groupspecWithAuthorizations(),this.myUser.name,this.myUser.details);
+         this.mainChat.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
       }
       
       public function openPrivateChat(param1:Vector.<UserObject>) : void
@@ -77,40 +77,40 @@ package session
          while(_loc5_ < param1.length)
          {
             _loc6_ = new Object();
-            _loc6_.username = this.§_-1X§.name;
+            _loc6_.username = this.myUser.name;
             _loc6_.type = "openPrivateChat";
-            _loc6_.sender = this.§_-1X§;
-            _loc6_.sequence = this.§_-3c§++;
+            _loc6_.sender = this.myUser;
+            _loc6_.sequence = this.chatSequence++;
             _loc6_.withUsers = param1;
             _loc6_.groupName = _loc2_;
-            this.§_-FJ§("chatSendPrivate " + param1[_loc5_].address + " - " + _loc6_.type);
-            this.§_-FJ§(this.§_-8m§.sendToNearest(_loc6_,this.§_-8m§.convertPeerIDToGroupAddress(param1[_loc5_].id)));
+            this.debugWrite("chatSendPrivate " + param1[_loc5_].address + " - " + _loc6_.type);
+            this.debugWrite(this.mainChat.sendToNearest(_loc6_,this.mainChat.convertPeerIDToGroupAddress(param1[_loc5_].id)));
             _loc5_++;
          }
       }
       
       public function openPrivateChatReceive(param1:Object) : void
       {
-         this.§_-Cx§("openPrivateChatReceive");
+         this.statusWrite("openPrivateChatReceive");
          dispatchEvent(new ChatMessageEvent(ChatMessageEvent.OPEN_PRIVATE_CHAT,param1));
       }
       
-      public function §_-Hf§() : Number
+      public function getUserCount() : Number
       {
-         if(this.§_-8m§ == null)
+         if(this.mainChat == null)
          {
             return 0;
          }
-         return this.§_-8m§.estimatedMemberCount;
+         return this.mainChat.estimatedMemberCount;
       }
       
-      public function §_-08§() : Number
+      public function getNeighborCount() : Number
       {
-         if(this.§_-8m§ == null)
+         if(this.mainChat == null)
          {
             return 0;
          }
-         return this.§_-8m§.neighborCount;
+         return this.mainChat.neighborCount;
       }
       
       protected function onConnect() : void
@@ -118,29 +118,29 @@ package session
          this.join();
       }
       
-      protected function §_-0a§() : void
+      protected function onDisconnect() : void
       {
          dispatchEvent(new Event(Event.CLOSE));
       }
       
-      public function §_-Ea§() : void
+      public function onNetGroupConnect() : void
       {
-         this.§_-1X§.id = this.§_-8j§.nearID;
-         this.§_-1X§.address = this.§_-8m§.convertPeerIDToGroupAddress(this.§_-8j§.nearID);
-         this.§_-FJ§("_");
-         this.§_-FJ§("groupAddress: " + this.§_-1X§.address);
-         this.§_-FJ§("_");
-         this.§_-FJ§("peerID: " + this.§_-1X§.id);
-         this.§_-FJ§("_");
+         this.myUser.id = this.connection.nearID;
+         this.myUser.address = this.mainChat.convertPeerIDToGroupAddress(this.connection.nearID);
+         this.debugWrite("_");
+         this.debugWrite("groupAddress: " + this.myUser.address);
+         this.debugWrite("_");
+         this.debugWrite("peerID: " + this.myUser.id);
+         this.debugWrite("_");
          dispatchEvent(new Event(Event.CONNECT));
       }
       
-      public function §_-6L§() : UserObject
+      public function returnUser() : UserObject
       {
-         return this.§_-1X§;
+         return this.myUser;
       }
       
-      public function get §_-B2§() : Boolean
+      public function get isConnected() : Boolean
       {
          if(this.status == StatusChangeEvent.CONNECTED_GROUP)
          {
@@ -149,11 +149,11 @@ package session
          return false;
       }
       
-      public function set §_-B2§(param1:Boolean) : void
+      public function set isConnected(param1:Boolean) : void
       {
       }
       
-      public function §_-7v§() : GroupSpecifier
+      public function getGroupSpec() : GroupSpecifier
       {
          var _loc1_:GroupSpecifier = new GroupSpecifier("test123");
          _loc1_.postingEnabled = true;
@@ -162,62 +162,62 @@ package session
          return _loc1_;
       }
       
-      protected function §_-Cx§(param1:String) : void
+      protected function statusWrite(param1:String) : void
       {
          dispatchEvent(new StatusInfoEvent(StatusInfoEvent.STATUS_INFO,param1));
       }
       
-      protected function §_-FJ§(param1:String) : void
+      protected function debugWrite(param1:String) : void
       {
-         if(§_-Fd§)
+         if(debugMode)
          {
-            this.§_-Cx§(param1);
+            this.statusWrite(param1);
          }
       }
       
-      protected function §_-Eh§(param1:uint) : void
+      protected function changeStatus(param1:uint) : void
       {
          this.status = param1;
          dispatchEvent(new StatusChangeEvent(StatusChangeEvent.STATUS_CHANGE,param1));
       }
       
-      public function §_-D1§(param1:NetStatusEvent) : void
+      public function netStatus(param1:NetStatusEvent) : void
       {
          trace(param1.info.code);
-         if(§_-Fd§)
+         if(debugMode)
          {
-            this.§_-Cx§(param1.info.code);
+            this.statusWrite(param1.info.code);
          }
          switch(param1.info.code)
          {
             case "NetConnection.Connect.Success":
-               this.§_-Cx§("- Connected to Adobe Stratus -");
-               this.§_-Eh§(StatusChangeEvent.CONNECTED);
+               this.statusWrite("- Connected to Adobe Stratus -");
+               this.changeStatus(StatusChangeEvent.CONNECTED);
                this.onConnect();
                break;
             case "NetConnection.Connect.Closed":
-               this.§_-Eh§(StatusChangeEvent.DISCONNECTED);
-               this.§_-Cx§("- Disconnected -");
-               this.§_-0a§();
+               this.changeStatus(StatusChangeEvent.DISCONNECTED);
+               this.statusWrite("- Disconnected -");
+               this.onDisconnect();
                break;
             case "NetConnection.Connect.Failed":
-               this.§_-Eh§(StatusChangeEvent.FAILED);
+               this.changeStatus(StatusChangeEvent.FAILED);
                break;
             case "NetConnection.Connect.Rejected":
             case "NetConnection.Connect.AppShutdown":
             case "NetConnection.Connect.InvalidApp":
-               this.§_-0a§();
+               this.onDisconnect();
                break;
             case "NetGroup.Connect.Success":
-               this.§_-Ea§();
-               this.§_-Cx§("- Joined Group -");
-               this.§_-Eh§(StatusChangeEvent.CONNECTED_GROUP);
+               this.onNetGroupConnect();
+               this.statusWrite("- Joined Group -");
+               this.changeStatus(StatusChangeEvent.CONNECTED_GROUP);
                break;
             case "NetGroup.Connect.Rejected":
                trace("Rejected group: " + param1.info.group);
             case "NetGroup.Connect.Failed":
-               this.§_-Eh§(StatusChangeEvent.CONNECTED);
-               this.§_-0a§();
+               this.changeStatus(StatusChangeEvent.CONNECTED);
+               this.onDisconnect();
                break;
             case "NetGroup.SendTo.Notify":
                switch(param1.info.message.type)

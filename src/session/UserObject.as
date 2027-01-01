@@ -13,7 +13,7 @@ package session
       
       public var idle:Date;
       
-      public var §_-IM§:String;
+      public var label:String;
       
       public var details:Object;
       

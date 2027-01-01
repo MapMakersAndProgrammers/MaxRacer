@@ -61,7 +61,7 @@ package classes
       
       private var listener3:Function;
       
-      private var §_-EW§:Sprite;
+      private var userList:Sprite;
       
       private var §_-6A§:Sprite;
       
@@ -138,7 +138,7 @@ package classes
          this.§_-J-§ = new §_-M1§();
          this.§_-KB§ = new Shape();
          this.§try§ = new §_-K6§();
-         this.§_-EW§ = new Sprite();
+         this.userList = new Sprite();
          this.§_-6A§ = new Sprite();
          super();
          Font.registerFont(§_-2k§);
@@ -258,13 +258,13 @@ package classes
          this.§_-F8§.addChild(this.§_-J-§);
          this.§_-F8§.addChild(this.§_-KB§);
          this.§_-F8§.addChild(this.§try§);
-         this.§_-EW§.x = 35;
-         this.§_-EW§.filters = [new GlowFilter(593943,0.3,10,10,2.5,BitmapFilterQuality.HIGH),new DropShadowFilter(0,0,593943,0.6,34,34,2,BitmapFilterQuality.HIGH)];
+         this.userList.x = 35;
+         this.userList.filters = [new GlowFilter(593943,0.3,10,10,2.5,BitmapFilterQuality.HIGH),new DropShadowFilter(0,0,593943,0.6,34,34,2,BitmapFilterQuality.HIGH)];
          mouseEnabled = false;
          this.§_-K3§.mouseEnabled = false;
          this.§_-2h§.mouseEnabled = false;
-         this.§_-EW§.mouseEnabled = false;
-         this.§_-EW§.mouseChildren = false;
+         this.userList.mouseEnabled = false;
+         this.userList.mouseChildren = false;
          this.§_-F8§.mouseEnabled = false;
          this.§_-6A§.alpha = 0;
          this.§_-6A§.visible = false;
@@ -422,9 +422,9 @@ package classes
          {
             removeChild(this.§_-F8§);
          }
-         if(this.§_-EW§.parent != null)
+         if(this.userList.parent != null)
          {
-            removeChild(this.§_-EW§);
+            removeChild(this.userList);
          }
          addChild(this.§_-6A§);
       }
@@ -452,7 +452,7 @@ package classes
             removeChild(this.§_-2h§);
          }
          addChild(this.§_-F8§);
-         addChild(this.§_-EW§);
+         addChild(this.userList);
          addChild(this.§_-6A§);
       }
       
@@ -507,9 +507,9 @@ package classes
          var _loc4_:String = null;
          var _loc5_:int = 0;
          var _loc6_:TextField = null;
-         while(this.§_-EW§.numChildren > 0)
+         while(this.userList.numChildren > 0)
          {
-            this.§_-EW§.removeChildAt(0);
+            this.userList.removeChildAt(0);
          }
          var _loc2_:int = 0;
          while(_loc2_ < param1.length)
@@ -528,7 +528,7 @@ package classes
             _loc6_.mouseEnabled = false;
             _loc6_.y = 3 - 16 * (_loc2_ + 1);
             _loc6_.text = _loc4_;
-            this.§_-EW§.addChild(_loc6_);
+            this.userList.addChild(_loc6_);
             _loc2_++;
          }
       }
@@ -543,7 +543,7 @@ package classes
          this.§_-2h§.y = stage.stageHeight - this.§_-2h§.height;
          this.§_-F8§.x = stage.stageWidth - this.§_-F8§.width;
          this.§_-F8§.y = stage.stageHeight - this.§_-F8§.height;
-         this.§_-EW§.y = stage.stageHeight - 35;
+         this.userList.y = stage.stageHeight - 35;
          this.§_-6A§.width = stage.stageWidth;
          this.§_-6A§.height = stage.stageHeight;
       }

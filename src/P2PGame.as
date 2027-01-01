@@ -8,7 +8,7 @@ package
    public class P2PGame extends EventDispatcher
    {
       
-      public var §_-3j§:P2PSession;
+      public var p2pSession:P2PSession;
       
       public var §_-Lr§:RealtimeChannelManager;
       
@@ -31,21 +31,21 @@ package
       
       public function connect(param1:String, param2:Object = null) : void
       {
-         this.§_-3j§ = new P2PSession();
-         this.§_-3j§.userName = param1;
-         this.§_-3j§.§_-4l§ = param2;
-         this.§_-3j§.addEventListener(Event.CONNECT,this.onConnect);
-         this.§_-3j§.connect();
+         this.p2pSession = new P2PSession();
+         this.p2pSession.userName = param1;
+         this.p2pSession.userDetails = param2;
+         this.p2pSession.addEventListener(Event.CONNECT,this.onConnect);
+         this.p2pSession.connect();
          trace("CONNECT: " + param1);
       }
       
       protected function onConnect(param1:Event) : void
       {
          Logger.log("onConnect");
-         this.§_-3j§.§_-8m§.addEventListener(Event.CHANGE,this.onUserListChange);
-         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.USER_ADDED,this.§_-4w§);
-         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.USER_REMOVED,this.§_-KA§);
-         this.§_-Lr§ = new RealtimeChannelManager(this.§_-3j§);
+         this.p2pSession.mainChat.addEventListener(Event.CHANGE,this.onUserListChange);
+         this.p2pSession.mainChat.addEventListener(PeerStatusEvent.USER_ADDED,this.§_-4w§);
+         this.p2pSession.mainChat.addEventListener(PeerStatusEvent.USER_REMOVED,this.§_-KA§);
+         this.§_-Lr§ = new RealtimeChannelManager(this.p2pSession);
          dispatchEvent(new Event(Event.CONNECT));
       }
       
@@ -57,7 +57,7 @@ package
       
       protected function §_-4w§(param1:PeerStatusEvent) : void
       {
-         if(param1.info.id != this.§_-3j§.§_-1X§.id)
+         if(param1.info.id != this.p2pSession.myUser.id)
          {
             this.§_-Lr§.§_-0G§(param1.info.id,this);
          }
@@ -65,7 +65,7 @@ package
       
       protected function §_-KA§(param1:PeerStatusEvent) : void
       {
-         if(param1.info.id != this.§_-3j§.§_-1X§.id)
+         if(param1.info.id != this.p2pSession.myUser.id)
          {
             this.§_-Lr§.§class§(param1.info.id);
          }
@@ -73,22 +73,22 @@ package
       
       public function §_-KP§() : void
       {
-         this.§_-Lr§.§_-KS§.send("receiveStartGame",this.§_-3j§.§_-1X§.id);
+         this.§_-Lr§.§_-KS§.send("receiveStartGame",this.p2pSession.myUser.id);
       }
       
       public function §_-DE§() : void
       {
-         this.§_-Lr§.§_-KS§.send("receiveGameOver",this.§_-3j§.§_-1X§.id);
+         this.§_-Lr§.§_-KS§.send("receiveGameOver",this.p2pSession.myUser.id);
       }
       
       public function §_-9B§() : void
       {
-         this.§_-Lr§.§_-KS§.send("receivePlayerReady",this.§_-3j§.§_-1X§.id);
+         this.§_-Lr§.§_-KS§.send("receivePlayerReady",this.p2pSession.myUser.id);
       }
       
       public function §_-6u§() : void
       {
-         this.§_-Lr§.§_-KS§.send("receivePlayerOut",this.§_-3j§.§_-1X§.id);
+         this.§_-Lr§.§_-KS§.send("receivePlayerOut",this.p2pSession.myUser.id);
       }
       
       public function §_-Da§() : void
@@ -98,27 +98,27 @@ package
       
       public function native(param1:uint, param2:uint) : void
       {
-         this.§_-Lr§.§_-KS§.send("receiveMousePositions",this.§_-3j§.§_-1X§.id,param1,param2);
+         this.§_-Lr§.§_-KS§.send("receiveMousePositions",this.p2pSession.myUser.id,param1,param2);
       }
       
       public function §_-Ex§(param1:uint, param2:Boolean) : void
       {
-         this.§_-Lr§.§_-KS§.send("receiveMovement",this.§_-3j§.§_-1X§.id,param1,param2);
+         this.§_-Lr§.§_-KS§.send("receiveMovement",this.p2pSession.myUser.id,param1,param2);
       }
       
       public function §_-3e§(param1:Object) : void
       {
-         this.§_-Lr§.§_-KS§.send("receivePosition",this.§_-3j§.§_-1X§.id,param1);
+         this.§_-Lr§.§_-KS§.send("receivePosition",this.p2pSession.myUser.id,param1);
       }
       
       public function §_-KG§(param1:Number) : void
       {
-         this.§_-Lr§.§_-KS§.send("receiveRotation",this.§_-3j§.§_-1X§.id,param1);
+         this.§_-Lr§.§_-KS§.send("receiveRotation",this.p2pSession.myUser.id,param1);
       }
       
       public function §_-MC§(param1:Number) : void
       {
-         this.§_-Lr§.§_-KS§.send("receiveSpeed",this.§_-3j§.§_-1X§.id,param1);
+         this.§_-Lr§.§_-KS§.send("receiveSpeed",this.p2pSession.myUser.id,param1);
       }
       
       public function receiveStartGame(param1:String) : void

@@ -9,14 +9,14 @@ package
       
       public var §_-BM§:Vector.<RealtimeChannel>;
       
-      private var §_-3j§:P2PSession;
+      private var p2pSession:P2PSession;
       
       public var §_-KS§:NetStream;
       
       public function RealtimeChannelManager(param1:P2PSession)
       {
          super();
-         this.§_-3j§ = param1;
+         this.p2pSession = param1;
          this.§_-BM§ = new Vector.<RealtimeChannel>();
          this.initSendStream();
       }
@@ -25,8 +25,8 @@ package
       {
          var sendStreamClient:Object;
          Logger.log("initSendStream");
-         this.§_-KS§ = new NetStream(this.§_-3j§.§_-8j§,NetStream.DIRECT_CONNECTIONS);
-         this.§_-KS§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
+         this.§_-KS§ = new NetStream(this.p2pSession.connection,NetStream.DIRECT_CONNECTIONS);
+         this.§_-KS§.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
          this.§_-KS§.publish("media");
          sendStreamClient = new Object();
          sendStreamClient.onPeerConnect = function(param1:NetStream):Boolean
@@ -40,7 +40,7 @@ package
       public function §_-0G§(param1:String, param2:Object) : void
       {
          Logger.log("addRealtimeChannel: " + param1);
-         var _loc3_:RealtimeChannel = new RealtimeChannel(this.§_-3j§.§_-8j§,param1,this.§_-3j§.§_-1X§.id,param2);
+         var _loc3_:RealtimeChannel = new RealtimeChannel(this.p2pSession.connection,param1,this.p2pSession.myUser.id,param2);
          this.§_-BM§.push(_loc3_);
       }
       
@@ -59,7 +59,7 @@ package
          }
       }
       
-      protected function §_-D1§(param1:NetStatusEvent) : void
+      protected function netStatus(param1:NetStatusEvent) : void
       {
          Logger.log("SendStream: " + param1.info.code);
          var _loc2_:* = param1.info.code;

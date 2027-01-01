@@ -26,7 +26,7 @@ package
          this.§_-0F§ = param3;
          this.client = param4;
          this.§_-J7§ = new NetStream(param1,param2);
-         this.§_-J7§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
+         this.§_-J7§.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
          this.§_-J7§.client = param4;
          this.§_-J7§.play("media");
       }
@@ -40,7 +40,7 @@ package
       {
       }
       
-      protected function §_-D1§(param1:NetStatusEvent) : void
+      protected function netStatus(param1:NetStatusEvent) : void
       {
          Logger.log("receiveStream: " + param1.info.code);
          var _loc2_:* = param1.info.code;

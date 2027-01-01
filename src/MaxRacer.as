@@ -178,12 +178,12 @@ package
          {
             this.static.removeEventListener(Event.CONNECT,this.§_-HD§);
             this.static.removeEventListener(Event.CHANGE,this.onUserListChange);
-            if(this.static.§_-3j§ != null)
+            if(this.static.p2pSession != null)
             {
-               if(this.static.§_-3j§.§_-8m§ != null)
+               if(this.static.p2pSession.mainChat != null)
                {
                }
-               this.static.§_-3j§.§_-8j§.close();
+               this.static.p2pSession.connection.close();
             }
             this.static = null;
          }
@@ -312,12 +312,12 @@ package
             this.§_-3z§ = new Object();
             for(_loc2_ in null)
             {
-               if(_loc2_ != this.static.§_-3j§.§_-1X§.id)
+               if(_loc2_ != this.static.p2pSession.myUser.id)
                {
                   this.§_-3z§[_loc2_] = null[_loc2_].name;
                }
             }
-            _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-G1§.color,this.static.§_-3j§.§_-1X§.id,false,this.positions[int(Math.random() * this.positions.length)]);
+            _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-G1§.color,this.static.p2pSession.myUser.id,false,this.positions[int(Math.random() * this.positions.length)]);
             _loc3_.name = this.§_-G1§.§_-1T§.text + "|" + this.§_-G1§.color;
             this.§_-Nu§.§_-LG§.§_-GH§(this.§_-8R§);
             this.§_-Km§();
@@ -340,7 +340,7 @@ package
       
       protected function §_-4w§(param1:PeerStatusEvent) : void
       {
-         if(param1.info.id != this.static.§_-3j§.§_-1X§.id)
+         if(param1.info.id != this.static.p2pSession.myUser.id)
          {
             this.§_-3z§[param1.info.id] = param1.info.name;
          }
@@ -355,7 +355,7 @@ package
          var _loc4_:Matrix3D = null;
          var _loc5_:Vector.<Vector3D> = null;
          var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
-         if(_loc3_ == null && param1 != this.static.§_-3j§.§_-1X§.id)
+         if(_loc3_ == null && param1 != this.static.p2pSession.myUser.id)
          {
             _loc4_ = new Matrix3D();
             _loc4_.recompose(Vector.<Vector3D>([new Vector3D(param2.x,param2.y,param2.z),new Vector3D(param2.ox,param2.oy,param2.oz,param2.ow),new Vector3D(1,1,1)]),Orientation3D.QUATERNION);
