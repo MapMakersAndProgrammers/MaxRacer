@@ -41,7 +41,7 @@ package alternativa.engine3d.core
          return _loc4_;
       }
       
-      alternativa3d function §_-Ih§(param1:String, param2:String, param3:uint, param4:uint, param5:String = "va0") : String
+      alternativa3d function evaluateVertexShader(param1:String, param2:String, param3:uint, param4:uint, param5:String = "va0") : String
       {
          return "dp4 " + param2 + ".x, " + param5 + ", vc" + param3.toString() + "\n" + "mul " + param1 + ".x, " + param2 + ".x, vc" + param4.toString() + ".y \n" + "mov " + param1 + ".yzw, vc" + param4.toString() + ".yzw \n";
       }

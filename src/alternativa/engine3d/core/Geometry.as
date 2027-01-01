@@ -1115,19 +1115,19 @@ package alternativa.engine3d.core
          return _loc5_;
       }
       
-      alternativa3d function §_-C3§(param1:Boolean, param2:Boolean) : GeometryData
+      alternativa3d function getGeometryData(param1:Boolean, param2:Boolean) : GeometryData
       {
          var _loc3_:Vector.<Vertex> = this.orderedVertices;
          var _loc4_:int = int(_loc3_.length);
          var _loc5_:GeometryData = new GeometryData();
-         _loc5_.§_-2j§ = _loc4_;
+         _loc5_.numVertices = _loc4_;
          if(param2)
          {
-            this.§_-O0§(_loc4_,_loc5_);
+            this.fillAdditionalUVChannels(_loc4_,_loc5_);
          }
          if(param1)
          {
-            this.§_-Or§(_loc3_,_loc5_);
+            this.fillVerticesAndFaces(_loc3_,_loc5_);
          }
          return _loc5_;
       }
@@ -1292,7 +1292,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      private function §_-Or§(param1:Vector.<Vertex>, param2:GeometryData) : void
+      private function fillVerticesAndFaces(param1:Vector.<Vertex>, param2:GeometryData) : void
       {
          var _loc8_:uint = 0;
          var _loc9_:int = 0;
@@ -1448,7 +1448,7 @@ package alternativa.engine3d.core
          }
          param2.vertices = _loc12_;
          param2.faces = _loc13_;
-         param2.§_-7m§ = _loc6_;
+         param2.dwordsPerVertex = _loc6_;
       }
       
       private function sort(ids:Vector.<int>, idsLength:int) : void
@@ -1622,16 +1622,16 @@ package alternativa.engine3d.core
          var _loc3_:Boolean = this.numAdditionalUVChannels > 0 && this.additionalUVChannels == null;
          if(_loc2_ || _loc3_)
          {
-            _loc4_ = this.§_-C3§(_loc2_,_loc3_);
-            if(_loc3_ && _loc4_.§_-HF§ != null)
+            _loc4_ = this.getGeometryData(_loc2_,_loc3_);
+            if(_loc3_ && _loc4_.additionalUVs != null)
             {
-               this.additionalUVChannels = context3d.createVertexBuffer(_loc4_.§_-2j§,2 * this.numAdditionalUVChannels);
-               this.additionalUVChannels.uploadFromVector(_loc4_.§_-HF§,0,_loc4_.§_-2j§);
+               this.additionalUVChannels = context3d.createVertexBuffer(_loc4_.numVertices,2 * this.numAdditionalUVChannels);
+               this.additionalUVChannels.uploadFromVector(_loc4_.additionalUVs,0,_loc4_.numVertices);
             }
             if(_loc2_ && _loc4_.vertices != null && _loc4_.faces != null)
             {
-               this.vertexBuffer = context3d.createVertexBuffer(_loc4_.§_-2j§,_loc4_.§_-7m§);
-               this.vertexBuffer.uploadFromVector(_loc4_.vertices,0,_loc4_.§_-2j§);
+               this.vertexBuffer = context3d.createVertexBuffer(_loc4_.numVertices,_loc4_.dwordsPerVertex);
+               this.vertexBuffer.uploadFromVector(_loc4_.vertices,0,_loc4_.numVertices);
                this.indexBuffer = context3d.createIndexBuffer(_loc4_.faces.length);
                this.indexBuffer.uploadFromVector(_loc4_.faces,0,_loc4_.faces.length);
             }
@@ -1799,7 +1799,7 @@ package alternativa.engine3d.core
          return _loc2_;
       }
       
-      private function §_-O0§(param1:int, param2:GeometryData) : void
+      private function fillAdditionalUVChannels(param1:int, param2:GeometryData) : void
       {
          var _loc5_:Vector.<Point> = null;
          var _loc6_:int = 0;
@@ -1828,11 +1828,11 @@ package alternativa.engine3d.core
             }
             _loc4_++;
          }
-         param2.§_-HF§ = _loc3_;
+         param2.additionalUVs = _loc3_;
          param2.numAdditionalUVChannels = this.numAdditionalUVChannels;
       }
       
-      alternativa3d function §_-5a§(param1:Context3D, param2:int, param3:int, param4:ByteArray, param5:int, param6:ByteArray, param7:int, param8:ByteArray) : void
+      alternativa3d function uploadFromByteArrays(param1:Context3D, param2:int, param3:int, param4:ByteArray, param5:int, param6:ByteArray, param7:int, param8:ByteArray) : void
       {
          var _loc13_:Vector.<Number> = null;
          var _loc14_:int = 0;

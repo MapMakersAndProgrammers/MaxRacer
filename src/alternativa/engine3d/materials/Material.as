@@ -63,7 +63,7 @@ package alternativa.engine3d.materials
          _loc4_.setProgram(_loc6_);
          this.meshProjectionShaderSetup(_loc4_,mesh);
          _loc4_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,light.options,1);
-         camera.view.§_-2d§(0);
+         camera.view.clearUnusedTextures(0);
          _loc4_.setCulling(Context3DTriangleFace.BACK);
          _loc4_.drawTriangles(mesh.geometry.indexBuffer,0,mesh.geometry.numTriangles);
          ++camera.numDraws;

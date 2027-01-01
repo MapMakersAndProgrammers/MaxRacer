@@ -11,13 +11,13 @@ package alternativa.engine3d.core
       
       alternativa3d var _context3d:Context3D;
       
-      private var §_-CA§:int = 0;
+      private var numUsedTextures:int = 0;
       
       alternativa3d var _height:int;
       
       alternativa3d var _width:int;
       
-      alternativa3d var §_-Ba§:int;
+      alternativa3d var _antiAlias:int;
       
       public var backgroundAlpha:Number = 1;
       
@@ -52,12 +52,12 @@ package alternativa.engine3d.core
             param2 = 50;
          }
          this._context3d.configureBackBuffer(param1,param2,param3,param4);
-         this.§_-Ba§ = param3;
+         this._antiAlias = param3;
       }
       
-      public function get §_-N§() : int
+      public function get antiAlias() : int
       {
-         return this.§_-Ba§;
+         return this._antiAlias;
       }
       
       public function get width() : int
@@ -70,15 +70,15 @@ package alternativa.engine3d.core
          return this._height;
       }
       
-      public function §_-2d§(param1:int) : void
+      public function clearUnusedTextures(param1:int) : void
       {
          var _loc2_:int = param1;
-         while(_loc2_ < this.§_-CA§)
+         while(_loc2_ < this.numUsedTextures)
          {
             this._context3d.setTextureAt(_loc2_,null);
             _loc2_++;
          }
-         this.§_-CA§ = param1;
+         this.numUsedTextures = param1;
       }
    }
 }

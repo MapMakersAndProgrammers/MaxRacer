@@ -476,7 +476,7 @@ package alternativa.engine3d.materials
          {
             _loc5_.attenuateProgramClean(_loc3_,5);
          }
-         camera.view.§_-2d§(7);
+         camera.view.clearUnusedTextures(7);
          _loc3_.setVertexBufferAt(1,null);
          if(this.useTangents)
          {
@@ -525,7 +525,7 @@ package alternativa.engine3d.materials
          var _loc6_:Fog = camera.fog;
          if(_loc6_ != null)
          {
-            _loc5_ += _loc6_.§_-Ih§("v6","vt0",16,17);
+            _loc5_ += _loc6_.evaluateVertexShader("v6","vt0",16,17);
          }
          var _loc7_:String = this.§_-JF§(_loc6_,makeShadows,_loc4_);
          var _loc8_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc5_,false);

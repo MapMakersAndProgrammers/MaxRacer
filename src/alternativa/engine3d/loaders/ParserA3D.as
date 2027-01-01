@@ -111,7 +111,7 @@ package alternativa.engine3d.loaders
             _loc9_ = new ByteArray();
             param1.readBytes(_loc9_,0,8 * _loc8_ * _loc3_);
          }
-         param2.§_-5a§(this.context3d,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
+         param2.uploadFromByteArrays(this.context3d,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
       }
       
       private function §_-B0§(param1:ByteArray) : Track
@@ -408,13 +408,13 @@ package alternativa.engine3d.loaders
          var _loc7_:Number = NaN;
          var _loc8_:uint = 0;
          var _loc9_:Number = NaN;
-         var _loc3_:GeometryData = param1.§_-C3§(true,true);
-         var _loc4_:int = _loc3_.§_-2j§;
+         var _loc3_:GeometryData = param1.getGeometryData(true,true);
+         var _loc4_:int = _loc3_.numVertices;
          param2.writeInt(_loc4_);
          if(_loc4_ > 0)
          {
             _loc5_ = _loc3_.vertices;
-            _loc6_ = _loc3_.§_-7m§;
+            _loc6_ = _loc3_.dwordsPerVertex;
             param2.writeByte(_loc6_);
             for each(_loc7_ in _loc5_)
             {
@@ -428,7 +428,7 @@ package alternativa.engine3d.loaders
             param2.writeByte(_loc3_.numAdditionalUVChannels);
             if(_loc3_.numAdditionalUVChannels > 0)
             {
-               for each(_loc9_ in _loc3_.§_-HF§)
+               for each(_loc9_ in _loc3_.additionalUVs)
                {
                   param2.writeFloat(_loc9_);
                }
