@@ -4,7 +4,7 @@ package
    import flash.events.NetStatusEvent;
    import flash.net.NetStream;
    
-   public class §_-Fb§
+   public class RealtimeChannelManager
    {
       
       public var §_-BM§:Vector.<§_-66§>;
@@ -13,7 +13,7 @@ package
       
       public var §_-KS§:NetStream;
       
-      public function §_-Fb§(param1:P2PSession)
+      public function RealtimeChannelManager(param1:P2PSession)
       {
          super();
          this.§_-3j§ = param1;

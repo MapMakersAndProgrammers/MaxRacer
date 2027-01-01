@@ -10,7 +10,7 @@ package
       
       public var §_-3j§:P2PSession;
       
-      public var §_-Lr§:§_-Fb§;
+      public var §_-Lr§:RealtimeChannelManager;
       
       public var §_-NH§:Function;
       
@@ -45,7 +45,7 @@ package
          this.§_-3j§.§_-8m§.addEventListener(Event.CHANGE,this.onUserListChange);
          this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-2§,this.§_-4w§);
          this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-Iy§,this.§_-KA§);
-         this.§_-Lr§ = new §_-Fb§(this.§_-3j§);
+         this.§_-Lr§ = new RealtimeChannelManager(this.§_-3j§);
          dispatchEvent(new Event(Event.CONNECT));
       }
       
