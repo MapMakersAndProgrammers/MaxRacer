@@ -1,6 +1,6 @@
 package alternativa.engine3d.core
 {
-   public class §_-Ln§
+   public class GeometryData
    {
       
       public var §_-7m§:int;
@@ -19,7 +19,7 @@ package alternativa.engine3d.core
       
       public var §_-2j§:int;
       
-      public function §_-Ln§()
+      public function GeometryData()
       {
          super();
       }

@@ -13,7 +13,7 @@ package alternativa.engine3d.loaders
    import alternativa.engine3d.core.Object3D;
    import alternativa.engine3d.core.Object3DContainer;
    import alternativa.engine3d.core.Geometry;
-   import alternativa.engine3d.core.§_-Ln§;
+   import alternativa.engine3d.core.GeometryData;
    import alternativa.engine3d.alternativa3d;
    import flash.display3D.Context3D;
    import flash.utils.ByteArray;
@@ -408,7 +408,7 @@ package alternativa.engine3d.loaders
          var _loc7_:Number = NaN;
          var _loc8_:uint = 0;
          var _loc9_:Number = NaN;
-         var _loc3_:§_-Ln§ = param1.§_-C3§(true,true);
+         var _loc3_:GeometryData = param1.§_-C3§(true,true);
          var _loc4_:int = _loc3_.§_-2j§;
          param2.writeInt(_loc4_);
          if(_loc4_ > 0)

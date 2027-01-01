@@ -1115,11 +1115,11 @@ package alternativa.engine3d.core
          return _loc5_;
       }
       
-      alternativa3d function §_-C3§(param1:Boolean, param2:Boolean) : §_-Ln§
+      alternativa3d function §_-C3§(param1:Boolean, param2:Boolean) : GeometryData
       {
          var _loc3_:Vector.<Vertex> = this.orderedVertices;
          var _loc4_:int = int(_loc3_.length);
-         var _loc5_:§_-Ln§ = new §_-Ln§();
+         var _loc5_:GeometryData = new GeometryData();
          _loc5_.§_-2j§ = _loc4_;
          if(param2)
          {
@@ -1292,7 +1292,7 @@ package alternativa.engine3d.core
          return _loc1_;
       }
       
-      private function §_-Or§(param1:Vector.<Vertex>, param2:§_-Ln§) : void
+      private function §_-Or§(param1:Vector.<Vertex>, param2:GeometryData) : void
       {
          var _loc8_:uint = 0;
          var _loc9_:int = 0;
@@ -1617,7 +1617,7 @@ package alternativa.engine3d.core
       
       alternativa3d function update(context3d:Context3D) : void
       {
-         var _loc4_:§_-Ln§ = null;
+         var _loc4_:GeometryData = null;
          var _loc2_:Boolean = this.indexBuffer == null;
          var _loc3_:Boolean = this.numAdditionalUVChannels > 0 && this.additionalUVChannels == null;
          if(_loc2_ || _loc3_)
@@ -1799,7 +1799,7 @@ package alternativa.engine3d.core
          return _loc2_;
       }
       
-      private function §_-O0§(param1:int, param2:§_-Ln§) : void
+      private function §_-O0§(param1:int, param2:GeometryData) : void
       {
          var _loc5_:Vector.<Point> = null;
          var _loc6_:int = 0;
