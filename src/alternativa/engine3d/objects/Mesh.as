@@ -267,11 +267,11 @@ package alternativa.engine3d.objects
                var _loc20_:Number;
                this.omnies[_loc20_ = this.omniesLength++] = _loc7_.strength;
                var _loc21_:Number;
-               this.omnies[_loc21_ = this.omniesLength++] = _loc7_.§_-LT§[0];
+               this.omnies[_loc21_ = this.omniesLength++] = _loc7_.globalCoords[0];
                var _loc22_:Number;
-               this.omnies[_loc22_ = this.omniesLength++] = _loc7_.§_-LT§[1];
+               this.omnies[_loc22_ = this.omniesLength++] = _loc7_.globalCoords[1];
                var _loc23_:Number;
-               this.omnies[_loc23_ = this.omniesLength++] = _loc7_.§_-LT§[2];
+               this.omnies[_loc23_ = this.omniesLength++] = _loc7_.globalCoords[2];
                var _loc24_:Number;
                this.omnies[_loc24_ = this.omniesLength++] = 255 / _loc7_.radius / _loc7_.radius;
                this.omniLights[_loc6_] = _loc7_;

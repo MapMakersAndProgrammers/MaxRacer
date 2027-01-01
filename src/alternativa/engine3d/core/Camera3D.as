@@ -491,10 +491,10 @@ package alternativa.engine3d.core
                         _loc3_.composeMatrix();
                         _loc9_.cameraMatrix.append(_loc3_.cameraMatrix);
                      }
-                     _loc9_.§_-LT§[0] = 0;
-                     _loc9_.§_-LT§[1] = 0;
-                     _loc9_.§_-LT§[2] = 0;
-                     _loc9_.cameraMatrix.transformVectors(_loc9_.§_-LT§,_loc9_.§_-LT§);
+                     _loc9_.globalCoords[0] = 0;
+                     _loc9_.globalCoords[1] = 0;
+                     _loc9_.globalCoords[2] = 0;
+                     _loc9_.cameraMatrix.transformVectors(_loc9_.globalCoords,_loc9_.globalCoords);
                      _loc9_.cameraMatrix.append(cameraMatrix);
                      _loc9_.cameraCoords[0] = 0;
                      _loc9_.cameraCoords[1] = 0;
