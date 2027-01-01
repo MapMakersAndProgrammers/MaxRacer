@@ -21,11 +21,11 @@ package alternativa.engine3d.objects
    public class Mesh extends Object3D
    {
       
-      private static const §_-7W§:Vector.<Number> = Vector.<Number>([0,0,1,0,0,0]);
+      private static const scaleAxis:Vector.<Number> = Vector.<Number>([0,0,1,0,0,0]);
       
-      private static const §_-KV§:Vector.<Number> = new Vector.<Number>(6);
+      private static const localScaleAxis:Vector.<Number> = new Vector.<Number>(6);
       
-      private static const §_-0S§:Vector.<Number> = new Vector.<Number>(3);
+      private static const localLightCoords:Vector.<Number> = new Vector.<Number>(3);
       
       alternativa3d var omniLights:Vector.<OmniLight> = new Vector.<OmniLight>();
       
@@ -235,19 +235,19 @@ package alternativa.engine3d.objects
          inverseCameraMatrix.identity();
          inverseCameraMatrix.append(cameraMatrix);
          inverseCameraMatrix.invert();
-         inverseCameraMatrix.transformVectors(§_-7W§,§_-KV§);
-         var _loc2_:Number = §_-KV§[0] - §_-KV§[3];
-         var _loc3_:Number = §_-KV§[1] - §_-KV§[4];
-         var _loc4_:Number = §_-KV§[2] - §_-KV§[5];
+         inverseCameraMatrix.transformVectors(scaleAxis,localScaleAxis);
+         var _loc2_:Number = localScaleAxis[0] - localScaleAxis[3];
+         var _loc3_:Number = localScaleAxis[1] - localScaleAxis[4];
+         var _loc4_:Number = localScaleAxis[2] - localScaleAxis[5];
          var _loc5_:Number = Math.sqrt(_loc2_ * _loc2_ + _loc3_ * _loc3_ + _loc4_ * _loc4_);
          this.omniesLength = 0;
          var _loc6_:int = 0;
          for each(_loc7_ in camera.omniLights)
          {
-            inverseCameraMatrix.transformVectors(_loc7_.cameraCoords,§_-0S§);
-            _loc8_ = §_-0S§[0];
-            _loc9_ = §_-0S§[1];
-            _loc10_ = §_-0S§[2];
+            inverseCameraMatrix.transformVectors(_loc7_.cameraCoords,localLightCoords);
+            _loc8_ = localLightCoords[0];
+            _loc9_ = localLightCoords[1];
+            _loc10_ = localLightCoords[2];
             if(_loc8_ + _loc7_.radius > boundMinX && _loc8_ - _loc7_.radius < boundMaxX && _loc9_ + _loc7_.radius > boundMinY && _loc9_ - _loc7_.radius < boundMaxY && _loc10_ + _loc7_.radius > boundMinZ && _loc10_ - _loc7_.radius < boundMaxZ)
             {
                var _loc13_:Number;
