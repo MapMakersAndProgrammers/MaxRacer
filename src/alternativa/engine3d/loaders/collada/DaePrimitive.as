@@ -127,7 +127,7 @@ package alternativa.engine3d.loaders.collada
                   param11.index = param7[int(_loc13_ + param11.offset)];
                }
             }
-            _loc16_ = this.§_-O§(param1,param4,_loc16_,param8,param9,param10,param11);
+            _loc16_ = this.applyVertexChannels(param1,param4,_loc16_,param8,param9,param10,param11);
             _loc19_ = 0;
             while(_loc19_ < _loc21_)
             {
@@ -144,7 +144,7 @@ package alternativa.engine3d.loaders.collada
                   param11.index = param7[int(_loc14_ + param11.offset)];
                }
             }
-            _loc17_ = this.§_-O§(param1,param4,_loc17_,param8,param9,param10,param11);
+            _loc17_ = this.applyVertexChannels(param1,param4,_loc17_,param8,param9,param10,param11);
             _loc19_ = 0;
             while(_loc19_ < _loc21_)
             {
@@ -161,13 +161,13 @@ package alternativa.engine3d.loaders.collada
                   param11.index = param7[int(_loc15_ + param11.offset)];
                }
             }
-            _loc18_ = this.§_-O§(param1,param4,_loc18_,param8,param9,param10,param11);
+            _loc18_ = this.applyVertexChannels(param1,param4,_loc18_,param8,param9,param10,param11);
             this.addTriFaceToGeometry(param1,_loc16_,_loc17_,_loc18_);
             _loc12_++;
          }
       }
       
-      private function §_-OD§(param1:DaeVertex, param2:Vector.<VertexChannelData>, param3:VertexChannelData, param4:VertexChannelData, param5:VertexChannelData) : Boolean
+      private function vertexChannelsEquals(param1:DaeVertex, param2:Vector.<VertexChannelData>, param3:VertexChannelData, param4:VertexChannelData, param5:VertexChannelData) : Boolean
       {
          var _loc6_:int = 0;
          var _loc7_:Vector.<int> = null;
@@ -190,17 +190,17 @@ package alternativa.engine3d.loaders.collada
          }
          if(param3 != null)
          {
-            if(param1.§_-9z§ != param3.index)
+            if(param1.normalIndex != param3.index)
             {
                return false;
             }
             if(param4 != null)
             {
-               if(param1.§_-HN§ != param4.index)
+               if(param1.tangentIndex != param4.index)
                {
                   return false;
                }
-               if(param1.§_-4p§ != param5.index)
+               if(param1.biNormalIndex != param5.index)
                {
                   return false;
                }
@@ -209,7 +209,7 @@ package alternativa.engine3d.loaders.collada
          return true;
       }
       
-      private function §_-07§(param1:Geometry, param2:Vector.<DaeVertex>, param3:Vertex, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
+      private function setVertexChannels(param1:Geometry, param2:Vector.<DaeVertex>, param3:Vertex, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : void
       {
          var _loc9_:int = 0;
          var _loc10_:Vector.<Number> = null;
@@ -248,14 +248,14 @@ package alternativa.engine3d.loaders.collada
          }
          if(param5 != null)
          {
-            _loc8_.§_-9z§ = param5.index;
+            _loc8_.normalIndex = param5.index;
             _loc9_ = param5.stride * param5.index;
             _loc10_ = param5.values;
             param3.normal = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
             if(param6 != null)
             {
-               _loc8_.§_-HN§ = param6.index;
-               _loc8_.§_-4p§ = param7.index;
+               _loc8_.tangentIndex = param6.index;
+               _loc8_.biNormalIndex = param7.index;
                _loc9_ = param6.stride * param6.index;
                _loc10_ = param6.values;
                param3.tangent = new Vector3D(_loc10_[_loc9_],_loc10_[int(_loc9_ + 1)],_loc10_[int(_loc9_ + 2)]);
@@ -388,9 +388,9 @@ package alternativa.engine3d.loaders.collada
                         _loc28_.uvChannels[_loc10_] = -1;
                         _loc10_++;
                      }
-                     _loc28_.§_-9z§ = -1;
-                     _loc28_.§_-HN§ = -1;
-                     _loc28_.§_-4p§ = -1;
+                     _loc28_.normalIndex = -1;
+                     _loc28_.tangentIndex = -1;
+                     _loc28_.biNormalIndex = -1;
                      _loc27_ = _loc27_.value;
                   }
                }
@@ -501,7 +501,7 @@ package alternativa.engine3d.loaders.collada
                         param12.index = param7[int(_loc18_ + param12.offset)];
                      }
                   }
-                  _loc16_[_loc17_] = this.§_-O§(param1,param4,_loc19_,param9,param10,param11,param12);
+                  _loc16_[_loc17_] = this.applyVertexChannels(param1,param4,_loc19_,param9,param10,param11,param12);
                   _loc17_++;
                }
                this.addFaceToGeometry(param1,_loc16_);
@@ -542,7 +542,7 @@ package alternativa.engine3d.loaders.collada
          return _loc5_.length > 0 ? _loc5_ : null;
       }
       
-      private function §_-O§(param1:Geometry, param2:Vector.<DaeVertex>, param3:Vertex, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : Vertex
+      private function applyVertexChannels(param1:Geometry, param2:Vector.<DaeVertex>, param3:Vertex, param4:Vector.<VertexChannelData>, param5:VertexChannelData, param6:VertexChannelData, param7:VertexChannelData) : Vertex
       {
          if(param4 == null && param5 == null)
          {
@@ -551,10 +551,10 @@ package alternativa.engine3d.loaders.collada
          var _loc8_:DaeVertex = param2[param3.index];
          if(_loc8_ == null)
          {
-            this.§_-07§(param1,param2,param3,param4,param5,param6,param7);
+            this.setVertexChannels(param1,param2,param3,param4,param5,param6,param7);
             return param3;
          }
-         if(this.§_-OD§(_loc8_,param4,param5,param6,param7))
+         if(this.vertexChannelsEquals(_loc8_,param4,param5,param6,param7))
          {
             return param3;
          }
@@ -562,7 +562,7 @@ package alternativa.engine3d.loaders.collada
          {
             param3 = param3.value;
             _loc8_ = param2[param3.index];
-            if(this.§_-OD§(_loc8_,param4,param5,param6,param7))
+            if(this.vertexChannelsEquals(_loc8_,param4,param5,param6,param7))
             {
                return param3;
             }
@@ -570,7 +570,7 @@ package alternativa.engine3d.loaders.collada
          var _loc9_:Vertex = param1.addVertex(param3._x,param3._y,param3._z);
          param3.value = _loc9_;
          _loc9_.index = param1.vertexIdCounter;
-         this.§_-07§(param1,param2,_loc9_,param4,param5,param6,param7);
+         this.setVertexChannels(param1,param2,_loc9_,param4,param5,param6,param7);
          return _loc9_;
       }
       
@@ -613,7 +613,7 @@ package alternativa.engine3d.loaders.collada
                   param11.index = param7[int(_loc14_ + param11.offset)];
                }
             }
-            _loc12_[_loc13_] = this.§_-O§(param1,param4,_loc15_,param8,param9,param10,param11);
+            _loc12_[_loc13_] = this.applyVertexChannels(param1,param4,_loc15_,param8,param9,param10,param11);
             _loc13_++;
          }
          this.addFaceToGeometry(param1,_loc12_);

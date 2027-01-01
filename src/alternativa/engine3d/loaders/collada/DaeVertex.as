@@ -5,11 +5,11 @@ package alternativa.engine3d.loaders.collada
       
       public var uvChannels:Vector.<int> = new Vector.<int>();
       
-      public var §_-4p§:int;
+      public var biNormalIndex:int;
       
-      public var §_-9z§:int;
+      public var normalIndex:int;
       
-      public var §_-HN§:int;
+      public var tangentIndex:int;
       
       public function DaeVertex()
       {
