@@ -36,7 +36,7 @@ package alternativa.engine3d.animation
       {
          if(object in this.objectsUsedCount)
          {
-            ++this.objectsUsedCount[object];
+            this.objectsUsedCount[object] += 1;
          }
          else
          {

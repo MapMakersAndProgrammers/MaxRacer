@@ -61,7 +61,7 @@ package alternativa.physics
       
       public const MAX_CONTACTS:int = 20;
       
-      public var contacts:Vector.<Contact> = new Vector.<Contact>(this.MAX_CONTACTS);
+      public var contacts:Vector.<Contact> = new Vector.<Contact>(MAX_CONTACTS);
       
       public var contactsNum:int;
       

@@ -90,7 +90,7 @@ package alternativa.engine3d.loaders.collada
             {
                if(_loc6_[_loc4_])
                {
-                  ++_loc6_[_loc4_];
+                  _loc6_[_loc4_] += 1;
                }
                else
                {

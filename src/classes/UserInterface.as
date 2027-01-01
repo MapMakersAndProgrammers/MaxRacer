@@ -93,7 +93,7 @@ package classes
       
       private var loadingBackground:Bitmap;
       
-      private const names:Array;
+      private const names:Array = "Emma Aiden Madison Jacob Ava Ethan Emily Ryan Isabella Matthew Kaitlyn Jack Sophia Noah Olivia NicholasAbigail Joshua Hailey Logan Hannah Andrew Sarah Michael Madeline Caden Lily Dylan Ella Tyler Alyssa Connor Riley Jackson Chloe Caleb Lauren Jayden Grace Alexander Kaylee Nathan Samantha Brayden Brianna Zachary Mia Benjamin Alexis William Addison James Mackenzie Daniel Natalie Gavin Taylor Evan Zoe Luke Sydney Joseph Anna Landon Elizabeth Christopher Isabelle Mason Avery Cameron Maya Anthony Savannah Owen Makayla Gabriel Kayla Austin Julia Lucas Megan Christianorgan John Jasmine Sean Katherine Elijah Ashley David Allison Samuel Kylie Carter Arianna Hunter Jordan Brandon Keira Alex Gabriella Jordan Rachel Liam Peyton Thomas Brooklyn Justin Brooke Dominic Victoria Ian Claire Jake Abby Colin Audrey Hayden Rebecca Jonathan Katie Isaiah Alexandra Cole Sophie Adam Camryn Tristan Kate Isaac Amelia Max Paige Kyle Caroline Aaron Leah Nathaniel Aubrey Wyatt Lillian Robert Gabrielle Chase Jessica Riley Ashlyn Carson Charlotte Brady Jayden Jason Kennedy Parker Jenna Charlie Gracie Devin Alexa Cooper Kendall Blake Molly Eric Lucy Xavier Ellie Sebastian Trinity Brian Faith Henry Mckenna Seth Amanda Steven Nevaeh Brody Nicole Bryce Gianna Will Maggie Brendan Destiny Patrick Jada Sam Angelina Julian Erin Drew Marissa Miles Juliana Kevin Bailey Peyton Layla Ben".split(" ");;
       
       private var colorPicker:Sprite;
       
@@ -115,8 +115,6 @@ package classes
       
       public function UserInterface()
       {
-         this.names = "Emma Aiden Madison Jacob Ava Ethan Emily Ryan Isabella Matthew Kaitlyn Jack Sophia Noah Olivia NicholasAbigail Joshua Hailey Logan Hannah Andrew Sarah Michael Madeline Caden Lily Dylan Ella Tyler Alyssa Connor Riley Jackson Chloe Caleb Lauren Jayden Grace Alexander Kaylee Nathan Samantha Brayden Brianna Zachary Mia Benjamin Alexis William Addison James Mackenzie Daniel Natalie Gavin Taylor Evan Zoe Luke Sydney Joseph Anna Landon Elizabeth Christopher Isabelle Mason Avery Cameron Maya Anthony Savannah Owen Makayla Gabriel Kayla Austin Julia Lucas Megan Christianorgan John Jasmine Sean Katherine Elijah Ashley David Allison Samuel Kylie Carter Arianna Hunter Jordan Brandon Keira Alex Gabriella Jordan Rachel Liam Peyton Thomas Brooklyn Justin Brooke Dominic Victoria Ian Claire Jake Abby Colin Audrey Hayden Rebecca Jonathan Katie Isaiah Alexandra Cole Sophie Adam Camryn Tristan Kate Isaac Amelia Max Paige Kyle Caroline Aaron Leah Nathaniel Aubrey Wyatt Lillian Robert Gabrielle Chase Jessica Riley Ashlyn Carson Charlotte Brady Jayden Jason Kennedy Parker Jenna Charlie Gracie Devin Alexa Cooper Kendall Blake Molly Eric Lucy Xavier Ellie Sebastian Trinity Brian Faith Henry Mckenna Seth Amanda Steven Nevaeh Brody Nicole Bryce Gianna Will Maggie Brendan Destiny Patrick Jada Sam Angelina Julian Erin Drew Marissa Miles Juliana Kevin Bailey Peyton Layla Ben"
-         .split(" ");
          this.loadingScreen = new Sprite();
          this.loadingBackground = new LOADING_BACKGROUND();
          this.progressBar = new PROGRESS_BAR();

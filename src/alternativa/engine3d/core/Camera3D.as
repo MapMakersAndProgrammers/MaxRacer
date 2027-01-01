@@ -66,7 +66,7 @@ package alternativa.engine3d.core
       
       private var previousPeriodTime:int;
       
-      private var _diagram:Sprite = this.createDiagram();
+      private var _diagram:Sprite = createDiagram();
       
       public var omniLights:Vector.<OmniLight>;
       

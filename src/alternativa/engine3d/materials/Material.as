@@ -203,6 +203,3 @@ package alternativa.engine3d.materials
       }
    }
 }
-
-Joint;
-

@@ -70,7 +70,7 @@ package
       
       private var cameraPresetsRotationX:Vector.<Number> = Vector.<Number>([-1.64,-2,-2.96,-1.58,-1.58]);
       
-      private var speed:Number = this.targetSpeed;
+      private var speed:Number = targetSpeed;
       
       public var mainCar:Car;
       
