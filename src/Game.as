@@ -15,7 +15,7 @@ package
    import classes.PoweredByAlternativa;
    import classes.InfoText;
    import classes.CarSound;
-   import classes.§_-O-§;
+   import classes.SkyBox;
    import flash.display.Sprite;
    import flash.display.Stage3D;
    import flash.display.StageAlign;
@@ -429,7 +429,7 @@ package
       
       private function §_-10§(param1:Event) : void
       {
-         var _loc2_:§_-O-§ = new §_-O-§(this.view,100000);
+         var _loc2_:SkyBox = new SkyBox(this.view,100000);
          _loc2_.rotationZ = -20 * Math.PI / 180;
          this.scene.addChild(_loc2_);
          this.§_-43§ = new MenuScene(this.view);

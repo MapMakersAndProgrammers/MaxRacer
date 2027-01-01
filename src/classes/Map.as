@@ -345,22 +345,22 @@ package classes
                   each.shadowMap3D4 = _loc2_;
                   break;
                case this.§_-F§ + "skybox_left.atf":
-                  §_-O-§.§_-GZ§ = _loc2_;
+                  SkyBox.§_-GZ§ = _loc2_;
                   break;
                case this.§_-F§ + "skybox_right.atf":
-                  §_-O-§.§_-B8§ = _loc2_;
+                  SkyBox.§_-B8§ = _loc2_;
                   break;
                case this.§_-F§ + "skybox_back.atf":
-                  §_-O-§.§_-6O§ = _loc2_;
+                  SkyBox.§_-6O§ = _loc2_;
                   break;
                case this.§_-F§ + "skybox_front.atf":
-                  §_-O-§.§_-NA§ = _loc2_;
+                  SkyBox.§_-NA§ = _loc2_;
                   break;
                case this.§_-F§ + "skybox_bottom.atf":
-                  §_-O-§.§_-9R§ = _loc2_;
+                  SkyBox.§_-9R§ = _loc2_;
                   break;
                case this.§_-F§ + "skybox_top.atf":
-                  §_-O-§.§_-4n§ = _loc2_;
+                  SkyBox.§_-4n§ = _loc2_;
             }
          }
          else if(param1 is ErrorEvent)

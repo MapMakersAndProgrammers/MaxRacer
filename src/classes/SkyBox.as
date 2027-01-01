@@ -6,7 +6,7 @@ package classes
    import alternativa.engine3d.core.View;
    import flash.display3D.textures.Texture;
    
-   public class §_-O-§ extends Object3DContainer
+   public class SkyBox extends Object3DContainer
    {
       
       public static var §_-9R§:Texture;
@@ -21,7 +21,7 @@ package classes
       
       public static var §_-4n§:Texture;
       
-      public function §_-O-§(param1:View, param2:Number)
+      public function SkyBox(param1:View, param2:Number)
       {
          var _loc3_:Mesh = null;
          var _loc4_:Geometry = null;
