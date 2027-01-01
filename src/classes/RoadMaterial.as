@@ -18,7 +18,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-BT§ extends Material
+   public class RoadMaterial extends Material
    {
       
       private static var §_-FM§:Program3D;
@@ -29,7 +29,7 @@ package classes
       
       private var §_-9A§:Texture;
       
-      public function §_-BT§(param1:View, param2:Texture, param3:Boolean)
+      public function RoadMaterial(param1:View, param2:Texture, param3:Boolean)
       {
          super();
          if(§_-FM§ == null)
