@@ -5,7 +5,7 @@ package session
    import flash.events.Event;
    import flash.events.NetStatusEvent;
    
-   public class §_-6H§ extends §_-6§
+   public class GroupChat extends §_-6§
    {
       
       private var §_-3c§:uint = 0;
@@ -18,7 +18,7 @@ package session
       
       private var §_-3j§:P2PSession;
       
-      public function §_-6H§(param1:P2PSession, param2:String, param3:String = null, param4:Object = null)
+      public function GroupChat(param1:P2PSession, param2:String, param3:String = null, param4:Object = null)
       {
          super(param1.§_-8j§,param2,param3,param4);
          this.§_-Cd§();

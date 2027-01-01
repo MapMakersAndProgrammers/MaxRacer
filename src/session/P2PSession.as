@@ -28,7 +28,7 @@ package session
       
       public var §_-4l§:Object;
       
-      public var §_-8m§:§_-6H§;
+      public var §_-8m§:GroupChat;
       
       private var §_-3c§:uint = 0;
       
@@ -56,7 +56,7 @@ package session
          this.§_-1X§ = new §_-8Z§();
          this.§_-1X§.name = this.§_-D2§;
          this.§_-1X§.details = this.§_-4l§;
-         this.§_-8m§ = new §_-6H§(this,this.§_-7v§().groupspecWithAuthorizations(),this.§_-1X§.name,this.§_-1X§.details);
+         this.§_-8m§ = new GroupChat(this,this.§_-7v§().groupspecWithAuthorizations(),this.§_-1X§.name,this.§_-1X§.details);
          this.§_-8m§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
       }
       
