@@ -429,7 +429,7 @@ package classes
          var _loc8_:Texture = null;
          var _loc9_:Texture = null;
          var _loc10_:Mesh = null;
-         var _loc11_:§_-5A§ = null;
+         var _loc11_:MapAlphaMaterial = null;
          var _loc12_:Mesh = null;
          var _loc1_:Dictionary = new Dictionary();
          for each(_loc4_ in this.§_-KN§.materials)
@@ -456,7 +456,7 @@ package classes
             _loc9_ = this.§_-3p§[_loc4_.opacityMapURL] as Texture;
             if(_loc9_ != null)
             {
-               _loc1_[_loc4_] = new §_-5A§(this.view,_loc6_,_loc9_,_loc7_,false,0.9);
+               _loc1_[_loc4_] = new MapAlphaMaterial(this.view,_loc6_,_loc9_,_loc7_,false,0.9);
             }
             else
             {
@@ -485,11 +485,11 @@ package classes
                {
                   _loc10_.material = _loc1_[_loc10_.material];
                   this.§_-06§.addChild(_loc10_);
-                  if(_loc10_.material is §_-5A§)
+                  if(_loc10_.material is MapAlphaMaterial)
                   {
-                     _loc11_ = _loc10_.material as §_-5A§;
+                     _loc11_ = _loc10_.material as MapAlphaMaterial;
                      _loc12_ = _loc10_.clone() as Mesh;
-                     _loc12_.material = new §_-5A§(this.view,_loc11_.§ in§,_loc11_.§_-D§,_loc11_.§_-6P§,!_loc11_.transparent,_loc11_.threshold);
+                     _loc12_.material = new MapAlphaMaterial(this.view,_loc11_.§ in§,_loc11_.§_-D§,_loc11_.§_-6P§,!_loc11_.transparent,_loc11_.threshold);
                      this.§_-06§.addChild(_loc12_);
                   }
                }
