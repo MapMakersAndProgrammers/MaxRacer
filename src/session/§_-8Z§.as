@@ -1,4 +1,4 @@
-package §break§
+package session
 {
    public class §_-8Z§
    {

@@ -1,7 +1,7 @@
 package
 {
    import events.PeerStatusEvent;
-   import §break§.§_-6V§;
+   import session.§_-6V§;
    import flash.events.Event;
    import flash.events.EventDispatcher;
    

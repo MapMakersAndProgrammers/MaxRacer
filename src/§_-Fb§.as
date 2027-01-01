@@ -1,6 +1,6 @@
 package
 {
-   import §break§.§_-6V§;
+   import session.§_-6V§;
    import flash.events.NetStatusEvent;
    import flash.net.NetStream;
    

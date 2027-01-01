@@ -1,4 +1,4 @@
-package §break§
+package session
 {
    import events.PeerStatusEvent;
    import events.StatusInfoEvent;
