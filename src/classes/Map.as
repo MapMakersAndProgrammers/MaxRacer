@@ -106,7 +106,7 @@ package classes
          this.§_-KN§ = new ParserA3D(this.view.context3d);
          var _loc2_:ByteArray = param1.target.data;
          _loc2_.uncompress();
-         this.§_-KN§.§_-0X§(_loc2_);
+         this.§_-KN§.parseByteArray(_loc2_);
          _loc2_.clear();
          this.§_-3p§ = new Dictionary();
          this.§_-3p§[this.§_-F§ + "car_body_diffuse.atf"] = true;

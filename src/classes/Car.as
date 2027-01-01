@@ -140,7 +140,7 @@ package classes
             _loc15_ = new §_-Dy§();
             _loc15_.uncompress();
             §_-KN§ = new ParserA3D(param1.context3d);
-            §_-KN§.§_-0X§(_loc15_);
+            §_-KN§.parseByteArray(_loc15_);
             for each(_loc16_ in §_-KN§.objects)
             {
                _loc17_ = _loc16_ as Mesh;

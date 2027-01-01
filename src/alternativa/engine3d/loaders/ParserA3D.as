@@ -25,7 +25,7 @@ package alternativa.engine3d.loaders
       
       public var context3d:Context3D;
       
-      public var §_-2u§:Vector.<Object3D>;
+      public var rootObjects:Vector.<Object3D>;
       
       public var objects:Vector.<Object3D>;
       
@@ -39,7 +39,7 @@ package alternativa.engine3d.loaders
          this.context3d = param1;
       }
       
-      private function §_-LM§(param1:Node, param2:ByteArray) : void
+      private function writeNode(param1:Node, param2:ByteArray) : void
       {
          param2.writeInt(param1.geometryIndex);
          param2.writeInt(param1.parentIndex);
@@ -59,13 +59,13 @@ package alternativa.engine3d.loaders
          param2.writeFloat(param1.object.boundMaxY);
          param2.writeFloat(param1.object.boundMinZ);
          param2.writeFloat(param1.object.boundMaxZ);
-         this.§_-m§(param1.object.name,param2);
+         this.writeString(param1.object.name,param2);
       }
       
-      private function §_-NJ§(param1:Track, param2:ByteArray) : void
+      private function writeTransformTrack(param1:Track, param2:ByteArray) : void
       {
          var _loc4_:TransformKey = null;
-         this.§_-m§(param1.object,param2);
+         this.writeString(param1.object,param2);
          var _loc3_:Vector.<Keyframe> = param1.keys;
          if(_loc3_ == null)
          {
@@ -91,7 +91,7 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-H§(param1:ByteArray, param2:Geometry) : void
+      private function readGeometry(param1:ByteArray, param2:Geometry) : void
       {
          var _loc9_:ByteArray = null;
          var _loc3_:int = param1.readInt();
@@ -114,7 +114,7 @@ package alternativa.engine3d.loaders
          param2.uploadFromByteArrays(this.context3d,_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
       }
       
-      private function §_-B0§(param1:ByteArray) : Track
+      private function readNumberTrack(param1:ByteArray) : Track
       {
          var _loc7_:NumberKey = null;
          var _loc9_:NumberKey = null;
@@ -149,7 +149,7 @@ package alternativa.engine3d.loaders
          return _loc4_;
       }
       
-      private function §_-1b§(param1:Object3D, param2:int, param3:Vector.<CommonMaterial>, param4:Vector.<Node>, param5:Vector.<Geometry>) : void
+      private function collectNodes(param1:Object3D, param2:int, param3:Vector.<CommonMaterial>, param4:Vector.<Node>, param5:Vector.<Geometry>) : void
       {
          var _loc8_:Object3D = null;
          var _loc9_:CommonMaterial = null;
@@ -161,7 +161,7 @@ package alternativa.engine3d.loaders
             _loc8_ = Object3DContainer(param1).childrenList;
             while(_loc8_ != null)
             {
-               this.§_-1b§(_loc8_,_loc7_,param3,param4,param5);
+               this.collectNodes(_loc8_,_loc7_,param3,param4,param5);
                _loc8_ = _loc8_.next;
             }
          }
@@ -186,16 +186,16 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-6W§(param1:String) : String
+      private function emptyToNull(param1:String) : String
       {
          return param1 == "" ? null : param1;
       }
       
-      private function §_-KY§(param1:AnimationClip, param2:Vector.<int>, param3:ByteArray) : void
+      private function writeAnimation(param1:AnimationClip, param2:Vector.<int>, param3:ByteArray) : void
       {
          var _loc5_:int = 0;
          var _loc6_:Track = null;
-         this.§_-m§(param1.name,param3);
+         this.writeString(param1.name,param3);
          param3.writeFloat(param1.length);
          param3.writeShort(param1.numTracks);
          var _loc4_:int = 0;
@@ -205,12 +205,12 @@ package alternativa.engine3d.loaders
             if(_loc6_ is NumberTrack)
             {
                param3.writeByte(1);
-               this.§_-Hq§(NumberTrack(_loc6_),param3);
+               this.writeNumberTrack(NumberTrack(_loc6_),param3);
             }
             if(_loc6_ is TransformTrack)
             {
                param3.writeByte(2);
-               this.§_-NJ§(TransformTrack(_loc6_),param3);
+               this.writeTransformTrack(TransformTrack(_loc6_),param3);
             }
             _loc4_++;
          }
@@ -221,7 +221,7 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-2z§(param1:Array, param2:Vector.<Node>) : Vector.<int>
+      private function getNodeIndices(param1:Array, param2:Vector.<Node>) : Vector.<int>
       {
          var _loc5_:Object3D = null;
          var _loc3_:Vector.<int> = new Vector.<int>();
@@ -231,7 +231,7 @@ package alternativa.engine3d.loaders
             _loc5_ = param1[_loc4_] as Object3D;
             if(_loc5_ != null)
             {
-               _loc3_[_loc4_] = this.§_-3L§(_loc5_,param2);
+               _loc3_[_loc4_] = this.getNodeIndex(_loc5_,param2);
             }
             _loc4_++;
          }
@@ -251,19 +251,19 @@ package alternativa.engine3d.loaders
          return null;
       }
       
-      private function §_-EE§(param1:ByteArray, param2:CommonMaterial) : void
+      private function readMaterial(param1:ByteArray, param2:CommonMaterial) : void
       {
          param2.flipY = true;
-         param2.diffuseMapURL = this.§_-6W§(param1.readUTF());
-         param2.opacityMapURL = this.§_-6W§(param1.readUTF());
-         param2.normalMapURL = this.§_-6W§(param1.readUTF());
-         param2.specularMapURL = this.§_-6W§(param1.readUTF());
-         param2.emissionMapURL = this.§_-6W§(param1.readUTF());
+         param2.diffuseMapURL = this.emptyToNull(param1.readUTF());
+         param2.opacityMapURL = this.emptyToNull(param1.readUTF());
+         param2.normalMapURL = this.emptyToNull(param1.readUTF());
+         param2.specularMapURL = this.emptyToNull(param1.readUTF());
+         param2.emissionMapURL = this.emptyToNull(param1.readUTF());
          param2.repeat = param1.readBoolean();
          param2.glossiness = param1.readFloat();
       }
       
-      public function §_-7G§(param1:Vector.<Object3D>, param2:Vector.<AnimationClip>) : ByteArray
+      public function createByteArray(param1:Vector.<Object3D>, param2:Vector.<AnimationClip>) : ByteArray
       {
          var _loc7_:int = 0;
          var _loc8_:AnimationClip = null;
@@ -274,7 +274,7 @@ package alternativa.engine3d.loaders
          _loc7_ = 0;
          while(_loc7_ < param1.length)
          {
-            this.§_-1b§(param1[_loc7_],-1,_loc3_,_loc5_,_loc4_);
+            this.collectNodes(param1[_loc7_],-1,_loc3_,_loc5_,_loc4_);
             _loc7_++;
          }
          var _loc6_:ByteArray = new ByteArray();
@@ -282,21 +282,21 @@ package alternativa.engine3d.loaders
          _loc7_ = 0;
          while(_loc7_ < _loc3_.length)
          {
-            this.§_-Bl§(_loc3_[_loc7_],_loc6_);
+            this.writeMaterial(_loc3_[_loc7_],_loc6_);
             _loc7_++;
          }
          _loc6_.writeShort(_loc4_.length);
          _loc7_ = 0;
          while(_loc7_ < _loc4_.length)
          {
-            this.§_-5K§(_loc4_[_loc7_],_loc6_);
+            this.writeGeometry(_loc4_[_loc7_],_loc6_);
             _loc7_++;
          }
          _loc6_.writeShort(_loc5_.length);
          _loc7_ = 0;
          while(_loc7_ < _loc5_.length)
          {
-            this.§_-LM§(_loc5_[_loc7_],_loc6_);
+            this.writeNode(_loc5_[_loc7_],_loc6_);
             _loc7_++;
          }
          if(param2 == null || param2.length == 0)
@@ -308,18 +308,18 @@ package alternativa.engine3d.loaders
             _loc6_.writeShort(param2.length);
             for each(_loc8_ in param2)
             {
-               _loc9_ = this.§_-2z§(_loc8_._objects,_loc5_);
-               this.§_-KY§(_loc8_,_loc9_,_loc6_);
+               _loc9_ = this.getNodeIndices(_loc8_._objects,_loc5_);
+               this.writeAnimation(_loc8_,_loc9_,_loc6_);
             }
          }
          return _loc6_;
       }
       
-      private function §_-Hq§(param1:NumberTrack, param2:ByteArray) : void
+      private function writeNumberTrack(param1:NumberTrack, param2:ByteArray) : void
       {
          var _loc4_:NumberKey = null;
-         this.§_-m§(param1.object,param2);
-         this.§_-m§(param1.property,param2);
+         this.writeString(param1.object,param2);
+         this.writeString(param1.property,param2);
          var _loc3_:Vector.<Keyframe> = param1.keys;
          if(_loc3_ == null)
          {
@@ -336,7 +336,7 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-BF§(param1:ByteArray, param2:Vector.<Object3D>) : void
+      private function readAnimations(param1:ByteArray, param2:Vector.<Object3D>) : void
       {
          var _loc5_:AnimationClip = null;
          var _loc6_:uint = 0;
@@ -364,11 +364,11 @@ package alternativa.engine3d.loaders
                _loc11_ = param1.readByte();
                if(_loc11_ == 1)
                {
-                  _loc5_.addTrack(this.§_-B0§(param1));
+                  _loc5_.addTrack(this.readNumberTrack(param1));
                }
                if(_loc11_ == 2)
                {
-                  _loc5_.addTrack(this.§_-Cl§(param1));
+                  _loc5_.addTrack(this.readTransformTrack(param1));
                }
                _loc7_++;
             }
@@ -390,18 +390,18 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-Bl§(param1:CommonMaterial, param2:ByteArray) : void
+      private function writeMaterial(param1:CommonMaterial, param2:ByteArray) : void
       {
-         this.§_-m§(param1.diffuseMapURL,param2);
-         this.§_-m§(param1.opacityMapURL,param2);
-         this.§_-m§(param1.normalMapURL,param2);
-         this.§_-m§(param1.specularMapURL,param2);
-         this.§_-m§(param1.emissionMapURL,param2);
+         this.writeString(param1.diffuseMapURL,param2);
+         this.writeString(param1.opacityMapURL,param2);
+         this.writeString(param1.normalMapURL,param2);
+         this.writeString(param1.specularMapURL,param2);
+         this.writeString(param1.emissionMapURL,param2);
          param2.writeBoolean(param1.repeat);
          param2.writeFloat(param1.glossiness);
       }
       
-      private function §_-5K§(param1:Geometry, param2:ByteArray) : void
+      private function writeGeometry(param1:Geometry, param2:ByteArray) : void
       {
          var _loc5_:Vector.<Number> = null;
          var _loc6_:int = 0;
@@ -436,7 +436,7 @@ package alternativa.engine3d.loaders
          }
       }
       
-      private function §_-Cl§(param1:ByteArray) : Track
+      private function readTransformTrack(param1:ByteArray) : Track
       {
          var _loc5_:TransformKey = null;
          var _loc7_:TransformKey = null;
@@ -478,7 +478,7 @@ package alternativa.engine3d.loaders
          return _loc2_;
       }
       
-      private function §_-3L§(param1:Object3D, param2:Vector.<Node>) : int
+      private function getNodeIndex(param1:Object3D, param2:Vector.<Node>) : int
       {
          var _loc3_:int = 0;
          while(_loc3_ < param2.length)
@@ -492,12 +492,12 @@ package alternativa.engine3d.loaders
          return -1;
       }
       
-      private function §_-m§(param1:String, param2:ByteArray) : void
+      private function writeString(param1:String, param2:ByteArray) : void
       {
          param2.writeUTF(param1 == null ? "" : param1);
       }
       
-      public function §_-0X§(param1:ByteArray) : void
+      public function parseByteArray(param1:ByteArray) : void
       {
          var _loc2_:int = 0;
          var _loc7_:CommonMaterial = null;
@@ -513,7 +513,7 @@ package alternativa.engine3d.loaders
          while(_loc2_ < _loc3_)
          {
             _loc7_ = new CommonMaterial();
-            this.§_-EE§(param1,_loc7_);
+            this.readMaterial(param1,_loc7_);
             this.materials[_loc2_] = _loc7_;
             _loc2_++;
          }
@@ -523,13 +523,13 @@ package alternativa.engine3d.loaders
          while(_loc2_ < _loc4_)
          {
             _loc8_ = new Geometry();
-            this.§_-H§(param1,_loc8_);
+            this.readGeometry(param1,_loc8_);
             _loc5_[_loc2_] = _loc8_;
             _loc2_++;
          }
          var _loc6_:uint = param1.readUnsignedShort();
          this.objects = new Vector.<Object3D>(_loc6_);
-         this.§_-2u§ = new Vector.<Object3D>();
+         this.rootObjects = new Vector.<Object3D>();
          _loc2_ = 0;
          while(_loc2_ < _loc6_)
          {
@@ -556,7 +556,7 @@ package alternativa.engine3d.loaders
             }
             if(_loc11_ == -1)
             {
-               this.§_-2u§.push(_loc9_);
+               this.rootObjects.push(_loc9_);
             }
             else
             {
@@ -577,11 +577,11 @@ package alternativa.engine3d.loaders
             _loc9_.boundMaxY = param1.readFloat();
             _loc9_.boundMinZ = param1.readFloat();
             _loc9_.boundMaxZ = param1.readFloat();
-            _loc9_.name = this.§_-6W§(param1.readUTF());
+            _loc9_.name = this.emptyToNull(param1.readUTF());
             this.objects[_loc2_] = _loc9_;
             _loc2_++;
          }
-         this.§_-BF§(param1,this.objects);
+         this.readAnimations(param1,this.objects);
       }
    }
 }
