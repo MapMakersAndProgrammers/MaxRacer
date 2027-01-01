@@ -5,7 +5,7 @@ package
    import flash.events.Event;
    import flash.events.EventDispatcher;
    
-   public class §_-L1§ extends EventDispatcher
+   public class P2PGame extends EventDispatcher
    {
       
       public var §_-3j§:P2PSession;
@@ -24,7 +24,7 @@ package
       
       public var §_-NM§:Boolean = false;
       
-      public function §_-L1§()
+      public function P2PGame()
       {
          super();
       }
