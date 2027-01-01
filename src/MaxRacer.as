@@ -3,7 +3,7 @@ package
    import alternativa.math.Quaternion;
    import events.PeerStatusEvent;
    import classes.§_-3d§;
-   import classes.§_-Bo§;
+   import classes.Car;
    import flash.display.Bitmap;
    import flash.display.Sprite;
    import flash.display.StageAlign;
@@ -25,7 +25,7 @@ package
    public class MaxRacer extends Sprite
    {
       
-      [Embed(source="/_assets/40_§_-Mj§.png")]
+      [Embed(source="/_assets/fp11_required.png")]
       private static const §_-AN§:Class;
       
       private var §_-G1§:§_-3d§;
@@ -78,7 +78,7 @@ package
       
       public function receiveMovement(param1:String, param2:uint, param3:Boolean) : void
       {
-         var _loc4_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         var _loc4_:Car = this.§_-Nu§.§_-Og§(param1);
          if(_loc4_ != null)
          {
             switch(param2)
@@ -300,7 +300,7 @@ package
       private function §_-7X§() : void
       {
          var _loc2_:* = undefined;
-         var _loc3_:§_-Bo§ = null;
+         var _loc3_:Car = null;
          this.§_-Nu§.§_-Mh§();
          if(!this.§_-1Q§)
          {
@@ -331,7 +331,7 @@ package
       
       public function receiveRotation(param1:String, param2:Number) : void
       {
-         var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
          if(_loc3_ != null)
          {
             _loc3_.§_-Jg§ = param2;
@@ -354,7 +354,7 @@ package
       {
          var _loc4_:Matrix3D = null;
          var _loc5_:Vector.<Vector3D> = null;
-         var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
          if(_loc3_ == null && param1 != this.static.§_-3j§.§_-1X§.id)
          {
             _loc4_ = new Matrix3D();
@@ -376,7 +376,7 @@ package
       
       private function §_-Km§() : void
       {
-         var _loc2_:§_-Bo§ = null;
+         var _loc2_:Car = null;
          var _loc1_:Array = [];
          for each(_loc2_ in this.§_-Nu§.§_-15§)
          {
@@ -451,7 +451,7 @@ package
       
       public function receiveSpeed(param1:String, param2:Number) : void
       {
-         var _loc3_:§_-Bo§ = this.§_-Nu§.§_-Og§(param1);
+         var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
          if(_loc3_ != null)
          {
             _loc3_.speed = param2;

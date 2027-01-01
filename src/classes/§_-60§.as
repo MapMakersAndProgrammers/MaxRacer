@@ -11,13 +11,13 @@ package classes
       [Embed(source="/_assets/35_classes.§_-9k§.png")]
       private static const §_-5S§:Class;
       
-      private var §_-JK§:§_-Bo§;
+      private var §_-JK§:Car;
       
       private var §_-58§:Mesh;
       
       private var §_-5w§:Number;
       
-      private var §_-6e§:§_-Bo§;
+      private var §_-6e§:Car;
       
       private var ang1:Number = 0;
       
@@ -26,7 +26,7 @@ package classes
       public function §_-60§(param1:View, param2:int = 11535872)
       {
          super();
-         this.§_-JK§ = new §_-Bo§(param1,param2,false);
+         this.§_-JK§ = new Car(param1,param2,false);
          this.§_-JK§.skin.rotationY = Math.PI;
          this.§_-JK§.skin.z = -8.6;
          addChild(this.§_-JK§.skin);
@@ -39,7 +39,7 @@ package classes
          this.§_-58§.material = new §_-BT§(param1,§_-86§.§_-M7§(param1,new §_-5S§().bitmapData,true),true);
          this.§_-58§.z = -4.3;
          addChild(this.§_-58§);
-         this.§_-6e§ = new §_-Bo§(param1,param2,false);
+         this.§_-6e§ = new Car(param1,param2,false);
          this.§_-6e§.§_-2E§.z = -4.25;
          addChild(this.§_-6e§.§_-2E§);
          addChild(this.§_-6e§.skin);

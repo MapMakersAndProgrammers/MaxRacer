@@ -9,7 +9,7 @@ package
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.core.View;
    import classes.§_-60§;
-   import classes.§_-Bo§;
+   import classes.Car;
    import classes.§_-DK§;
    import classes.Map;
    import classes.§_-I6§;
@@ -72,7 +72,7 @@ package
       
       private var speed:Number = this.§throw§;
       
-      public var §_-LG§:§_-Bo§;
+      public var §_-LG§:Car;
       
       public var color:int = 0;
       
@@ -339,7 +339,7 @@ package
       private function §_-IJ§() : Number
       {
          var _loc1_:int = 0;
-         var _loc2_:§_-Bo§ = null;
+         var _loc2_:Car = null;
          while(this.§_-Em§.time < (_loc1_ = getTimer()))
          {
             this.§_-Em§.update(this.§_-CX§);
@@ -358,7 +358,7 @@ package
       
       public function §_-O9§() : Boolean
       {
-         var _loc1_:§_-Bo§ = null;
+         var _loc1_:Car = null;
          for each(_loc1_ in this.§_-15§)
          {
             if(_loc1_ != this.§_-LG§)
@@ -392,13 +392,13 @@ package
          this.§_-6A§.height = stage.stageHeight;
       }
       
-      public function §_-2Z§(param1:int, param2:String, param3:Boolean, param4:Vector3D) : §_-Bo§
+      public function §_-2Z§(param1:int, param2:String, param3:Boolean, param4:Vector3D) : Car
       {
          if(this.§_-15§[param2])
          {
             throw new ArgumentError("Identifier " + param2 + " already exists.");
          }
-         var _loc5_:§_-Bo§ = new §_-Bo§(this.view,param1,param3,1000,20000);
+         var _loc5_:Car = new Car(this.view,param1,param3,1000,20000);
          _loc5_.§_-KK§ = param2;
          _loc5_.setPositionXYZ(param4.x,param4.y,param4.z);
          _loc5_.state.orientation.setFromEulerAnglesXYZ(0,0,param4.w);
@@ -496,7 +496,7 @@ package
          this.scene.addChild(this.§_-43§);
       }
       
-      public function §_-Og§(param1:String) : §_-Bo§
+      public function §_-Og§(param1:String) : Car
       {
          return this.§_-15§[param1];
       }
@@ -508,9 +508,9 @@ package
          this.§_-Lq§.requestContext3D(Context3DRenderMode.AUTO);
       }
       
-      public function §_-Is§(param1:String) : §_-Bo§
+      public function §_-Is§(param1:String) : Car
       {
-         var _loc2_:§_-Bo§ = this.§_-15§[param1];
+         var _loc2_:Car = this.§_-15§[param1];
          if(_loc2_ == null)
          {
             throw new ArgumentError("Car not found.");
@@ -534,7 +534,7 @@ package
          var _loc2_:int = 0;
          var _loc3_:int = 0;
          var _loc4_:Number = NaN;
-         var _loc5_:§_-Bo§ = null;
+         var _loc5_:Car = null;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
          if(this.§_-3z§.§_-06§.parent != null)

@@ -11,7 +11,7 @@ package classes
    public class §_-I6§ extends Sprite
    {
       
-      [Embed(source="/_assets/4_classes.§_-3v§.png")]
+      [Embed(source="/_assets/poweredByAlternativa.png")]
       private static const §_-9H§:Class;
       
       public function §_-I6§()

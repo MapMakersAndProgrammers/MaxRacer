@@ -30,7 +30,7 @@ package classes
       
       private var §_-N1§:Number = 0;
       
-      private var §_-6e§:§_-Bo§;
+      private var §_-6e§:Car;
       
       public var §_-IY§:Boolean = false;
       
@@ -56,7 +56,7 @@ package classes
       
       public var §_-MT§:RayHit = new RayHit();
       
-      public function §_-Lv§(param1:§_-Bo§, param2:Vector3, param3:Vector3, param4:Number)
+      public function §_-Lv§(param1:Car, param2:Vector3, param3:Vector3, param4:Number)
       {
          super();
          this.§_-6e§ = param1;

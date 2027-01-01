@@ -40,16 +40,16 @@ package classes
       
       private static var debugMaterial2:§_-3k§;
       
-      [Embed(source="/_assets/34_classes.Map_BMP0.jpg")]
+      [Embed(source="/_assets/BMP0.jpg")]
       private static const BMP0:Class;
       
-      [Embed(source="/_assets/24_classes.Map_BMP0_alpha.jpg")]
+      [Embed(source="/_assets/BMP0_alpha.jpg")]
       private static const BMP0_alpha:Class;
       
-      [Embed(source="/_assets/23_classes.Map_BMP3.jpg")]
+      [Embed(source="/_assets/BMP3.jpg")]
       private static const BMP3:Class;
       
-      [Embed(source="/_assets/12_classes.Map_BMP3_alpha.jpg")]
+      [Embed(source="/_assets/BMP3_alpha.jpg")]
       private static const BMP3_alpha:Class;
       
       [Embed(source="/_assets/15_classes.§_-9Q§.jpg")]
@@ -315,19 +315,19 @@ package classes
             switch(this.§_-59§[this.counter - 1])
             {
                case this.§_-F§ + "car_body_diffuse.atf":
-                  §_-Bo§.§_-AK§ = _loc2_;
+                  Car.§_-AK§ = _loc2_;
                   break;
                case this.§_-F§ + "car_body_alpha.atf":
-                  §_-Bo§.§_-5f§ = _loc2_;
+                  Car.§_-5f§ = _loc2_;
                   break;
                case this.§_-F§ + "car_body_specular.atf":
-                  §_-Bo§.§_-6d§ = _loc2_;
+                  Car.§_-6d§ = _loc2_;
                   break;
                case this.§_-F§ + "car_wheel_diffuse.atf":
-                  §_-Bo§.§_-CM§ = _loc2_;
+                  Car.§_-CM§ = _loc2_;
                   break;
                case this.§_-F§ + "car_wheel_specular.atf":
-                  §_-Bo§.§_-Dp§ = _loc2_;
+                  Car.§_-Dp§ = _loc2_;
                   break;
                case this.§_-F§ + "car_dropshadow.atf":
                   §_-3h§.§_-9A§ = _loc2_;

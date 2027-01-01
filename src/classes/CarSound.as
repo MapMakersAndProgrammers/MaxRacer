@@ -8,7 +8,7 @@ package classes
    public class CarSound
    {
       
-      [Embed(source="/_assets/1_classes.CarSound_SNDHorn_classes.CarSound_SNDHorn.mp3")]
+      [Embed(source="/_assets/SNDHorn.mp3")]
       private static const SNDHorn:Class;
       
       public static var §_-Bn§:Number = 1;

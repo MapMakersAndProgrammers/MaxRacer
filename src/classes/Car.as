@@ -22,7 +22,7 @@ package classes
    import flash.geom.Vector3D;
    import flash.utils.ByteArray;
    
-   public class §_-Bo§ extends Body implements IBodyCollisionPredicate
+   public class Car extends Body implements IBodyCollisionPredicate
    {
       
       public static var §_-5f§:Texture;
@@ -41,7 +41,7 @@ package classes
       
       public static var §_-CM§:Texture;
       
-      [Embed(source="/_assets/17_classes.set.bin", mimeType="application/octet-stream")]
+      [Embed(source="/_assets/car.a3d", mimeType="application/octet-stream")]
       private static const §_-Dy§:Class;
       
       private static var position:Vector3 = new Vector3();
@@ -128,7 +128,7 @@ package classes
       
       protected var §_-1J§:§_-Lv§;
       
-      public function §_-Bo§(param1:View, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
+      public function Car(param1:View, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
       {
          var _loc15_:ByteArray = null;
          var _loc16_:Object3D = null;
