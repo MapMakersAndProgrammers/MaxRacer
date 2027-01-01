@@ -32,7 +32,7 @@ package
       
       private var §_-FD§:uint = 0;
       
-      private var §_-Nu§:§_-Lp§;
+      private var §_-Nu§:Game;
       
       private var §_-1Q§:Boolean;
       
@@ -285,7 +285,7 @@ package
          this.§_-G1§.§_-Ji§.parent.removeChild(this.§_-G1§.§_-Ji§);
          this.§_-G1§.§_-In§.parent.removeChild(this.§_-G1§.§_-In§);
          this.§_-G1§.§_-El§.parent.removeChild(this.§_-G1§.§_-El§);
-         this.§_-Nu§ = new §_-Lp§("images/","images/" + (this.§_-G1§.§_-Ji§.alpha > 0 ? "high/" : (this.§_-G1§.§_-In§.alpha > 0 ? "medium/" : "low/")));
+         this.§_-Nu§ = new Game("images/","images/" + (this.§_-G1§.§_-Ji§.alpha > 0 ? "high/" : (this.§_-G1§.§_-In§.alpha > 0 ? "medium/" : "low/")));
          this.§_-Nu§.addEventListener(Event.COMPLETE,this.§_-KO§);
          addChild(this.§_-Nu§);
          addChild(this.§_-G1§);

@@ -31,7 +31,7 @@ package
    import flash.ui.Keyboard;
    import flash.utils.getTimer;
    
-   public class §_-Lp§ extends Sprite
+   public class Game extends Sprite
    {
       
       private var §_-JM§:Number;
@@ -124,7 +124,7 @@ package
       
       private var §_-B§:Boolean = true;
       
-      public function §_-Lp§(param1:String, param2:String)
+      public function Game(param1:String, param2:String)
       {
          super();
          this.§_-EG§ = stage != null;
