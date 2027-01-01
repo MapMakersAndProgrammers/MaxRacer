@@ -4,7 +4,7 @@ package
    import flash.net.NetConnection;
    import flash.net.NetStream;
    
-   public class §_-66§
+   public class RealtimeChannel
    {
       
       public var peerID:String;
@@ -17,7 +17,7 @@ package
       
       private var client:Object;
       
-      public function §_-66§(param1:NetConnection, param2:String, param3:String, param4:Object)
+      public function RealtimeChannel(param1:NetConnection, param2:String, param3:String, param4:Object)
       {
          super();
          §_-BY§.log("myPeerID: " + param3);

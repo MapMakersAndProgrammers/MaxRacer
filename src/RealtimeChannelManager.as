@@ -7,7 +7,7 @@ package
    public class RealtimeChannelManager
    {
       
-      public var §_-BM§:Vector.<§_-66§>;
+      public var §_-BM§:Vector.<RealtimeChannel>;
       
       private var §_-3j§:P2PSession;
       
@@ -17,7 +17,7 @@ package
       {
          super();
          this.§_-3j§ = param1;
-         this.§_-BM§ = new Vector.<§_-66§>();
+         this.§_-BM§ = new Vector.<RealtimeChannel>();
          this.initSendStream();
       }
       
@@ -40,7 +40,7 @@ package
       public function §_-0G§(param1:String, param2:Object) : void
       {
          §_-BY§.log("addRealtimeChannel: " + param1);
-         var _loc3_:§_-66§ = new §_-66§(this.§_-3j§.§_-8j§,param1,this.§_-3j§.§_-1X§.id,param2);
+         var _loc3_:RealtimeChannel = new RealtimeChannel(this.§_-3j§.§_-8j§,param1,this.§_-3j§.§_-1X§.id,param2);
          this.§_-BM§.push(_loc3_);
       }
       
