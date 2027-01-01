@@ -20,8 +20,8 @@ package
       public function RealtimeChannel(param1:NetConnection, param2:String, param3:String, param4:Object)
       {
          super();
-         §_-BY§.log("myPeerID: " + param3);
-         §_-BY§.log("new RealtimeChannel: " + param2);
+         Logger.log("myPeerID: " + param3);
+         Logger.log("new RealtimeChannel: " + param2);
          this.peerID = param2;
          this.§_-0F§ = param3;
          this.client = param4;
@@ -42,7 +42,7 @@ package
       
       protected function §_-D1§(param1:NetStatusEvent) : void
       {
-         §_-BY§.log("receiveStream: " + param1.info.code);
+         Logger.log("receiveStream: " + param1.info.code);
          var _loc2_:* = param1.info.code;
          switch(0)
          {

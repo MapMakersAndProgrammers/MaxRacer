@@ -3,12 +3,12 @@ package
    import flash.text.TextField;
    import flash.utils.getTimer;
    
-   public class §_-BY§
+   public class Logger
    {
       
       public static var §_-G§:TextField;
       
-      public function §_-BY§()
+      public function Logger()
       {
          super();
       }

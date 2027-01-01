@@ -24,14 +24,14 @@ package
       private function initSendStream() : void
       {
          var sendStreamClient:Object;
-         §_-BY§.log("initSendStream");
+         Logger.log("initSendStream");
          this.§_-KS§ = new NetStream(this.§_-3j§.§_-8j§,NetStream.DIRECT_CONNECTIONS);
          this.§_-KS§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
          this.§_-KS§.publish("media");
          sendStreamClient = new Object();
          sendStreamClient.onPeerConnect = function(param1:NetStream):Boolean
          {
-            §_-BY§.log("onPeerConnect " + param1.farID);
+            Logger.log("onPeerConnect " + param1.farID);
             return true;
          };
          this.§_-KS§.client = sendStreamClient;
@@ -39,7 +39,7 @@ package
       
       public function §_-0G§(param1:String, param2:Object) : void
       {
-         §_-BY§.log("addRealtimeChannel: " + param1);
+         Logger.log("addRealtimeChannel: " + param1);
          var _loc3_:RealtimeChannel = new RealtimeChannel(this.§_-3j§.§_-8j§,param1,this.§_-3j§.§_-1X§.id,param2);
          this.§_-BM§.push(_loc3_);
       }
@@ -61,7 +61,7 @@ package
       
       protected function §_-D1§(param1:NetStatusEvent) : void
       {
-         §_-BY§.log("SendStream: " + param1.info.code);
+         Logger.log("SendStream: " + param1.info.code);
          var _loc2_:* = param1.info.code;
          switch(0)
          {

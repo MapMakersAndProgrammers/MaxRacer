@@ -60,12 +60,12 @@ package
             addChild(_loc1_);
             return;
          }
-         if(§_-BY§.§_-G§ == null)
+         if(Logger.§_-G§ == null)
          {
-            §_-BY§.§_-G§ = new TextField();
-            §_-BY§.§_-G§.autoSize = TextFieldAutoSize.LEFT;
-            §_-BY§.§_-G§.defaultTextFormat = new TextFormat("Tahoma",9,10066329);
-            §_-BY§.log("Log:");
+            Logger.§_-G§ = new TextField();
+            Logger.§_-G§.autoSize = TextFieldAutoSize.LEFT;
+            Logger.§_-G§.defaultTextFormat = new TextFormat("Tahoma",9,10066329);
+            Logger.log("Log:");
          }
          this.§_-G1§ = new §_-3d§();
          this.§_-G1§.§_-HO§();

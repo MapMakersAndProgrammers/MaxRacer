@@ -41,7 +41,7 @@ package
       
       protected function onConnect(param1:Event) : void
       {
-         §_-BY§.log("onConnect");
+         Logger.log("onConnect");
          this.§_-3j§.§_-8m§.addEventListener(Event.CHANGE,this.onUserListChange);
          this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-2§,this.§_-4w§);
          this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-Iy§,this.§_-KA§);
@@ -51,7 +51,7 @@ package
       
       protected function onUserListChange(param1:Event) : void
       {
-         §_-BY§.log("onUserListChange");
+         Logger.log("onUserListChange");
          dispatchEvent(new Event(Event.CHANGE));
       }
       
