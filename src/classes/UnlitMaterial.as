@@ -21,40 +21,40 @@ package classes
    public class UnlitMaterial extends Material
    {
       
-      private static var §_-FM§:Program3D;
+      private static var program:Program3D;
       
-      private static var §_-73§:Program3D;
+      private static var transparentProgram:Program3D;
       
       public var transparent:Boolean;
       
       private var diffuse3D:Texture;
       
-      private var §_-H6§:Texture;
+      private var opacityTexture:Texture;
       
       public function UnlitMaterial(param1:View, param2:Texture, param3:Texture = null)
       {
          super();
          if(param3 != null)
          {
-            if(§_-73§ == null)
+            if(transparentProgram == null)
             {
-               §_-73§ = §_-CT§(param1.context3d,true);
+               transparentProgram = initProgram(param1.context3d,true);
             }
             this.transparent = true;
          }
          else
          {
-            if(§_-FM§ == null)
+            if(program == null)
             {
-               §_-FM§ = §_-CT§(param1.context3d,false);
+               program = initProgram(param1.context3d,false);
             }
             this.transparent = false;
          }
          this.diffuse3D = param2;
-         this.§_-H6§ = param3;
+         this.opacityTexture = param3;
       }
       
-      private static function §_-CT§(param1:Context3D, param2:Boolean) : Program3D
+      private static function initProgram(param1:Context3D, param2:Boolean) : Program3D
       {
          var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \nmov v0, va1",false);
          var _loc4_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,clamp,linear,miplinear> \n" + (param2 ? "tex ft1, v0, fs1 <2d,clamp,linear,miplinear> \nmov ft0.w, ft1.x \n" : "") + "mov oc, ft0",false);
@@ -75,14 +75,14 @@ package classes
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          }
-         _loc3_.setProgram(this.transparent ? §_-73§ : §_-FM§);
+         _loc3_.setProgram(this.transparent ? transparentProgram : program);
          _loc3_.setVertexBufferAt(0,param1.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
          _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
          _loc3_.setTextureAt(0,this.diffuse3D);
          if(this.transparent)
          {
-            _loc3_.setTextureAt(1,this.§_-H6§);
+            _loc3_.setTextureAt(1,this.opacityTexture);
          }
          _loc3_.setCulling(Context3DTriangleFace.FRONT);
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);

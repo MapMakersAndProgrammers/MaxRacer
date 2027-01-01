@@ -31,7 +31,7 @@ package classes
       
       private var tree:CollisionKdTree;
       
-      private var §_-H1§:BodyList;
+      private var bodies:BodyList;
       
       private var _dynamicIntersection:RayHit = new RayHit();
       
@@ -51,7 +51,7 @@ package classes
       {
          super();
          this.tree = new CollisionKdTree();
-         this.§_-H1§ = new BodyList();
+         this.bodies = new BodyList();
          this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.BOX,new BoxBoxCollider());
          this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.RECT,new BoxRectCollider());
          this.addCollider(CollisionPrimitive.BOX,CollisionPrimitive.TRIANGLE,new BoxTriangleCollider());
@@ -66,7 +66,7 @@ package classes
          var _loc6_:BodyListItem = null;
          var _loc7_:Body = null;
          var _loc8_:Body = null;
-         var _loc3_:BodyListItem = this.§_-H1§.head;
+         var _loc3_:BodyListItem = this.bodies.head;
          while(_loc3_ != null)
          {
             _loc4_ = _loc3_.body;
@@ -95,7 +95,7 @@ package classes
                      _loc8_ = _loc7_;
                      if(_loc8_ != null)
                      {
-                        param1 = this.§_-4R§(_loc5_,_loc8_,param1);
+                        param1 = this.getBodiesContacts(_loc5_,_loc8_,param1);
                      }
                      _loc6_ = _loc6_.next;
                   }
@@ -197,9 +197,9 @@ package classes
          return param3;
       }
       
-      public function §_-DX§(param1:CollisionPrimitive) : Boolean
+      public function testPrimitiveCollision(param1:CollisionPrimitive) : Boolean
       {
-         return this.§_-5§(param1,this.tree.rootNode);
+         return this.testPrimitiveNodeCollision(param1,this.tree.rootNode);
       }
       
       public function testCollision(param1:CollisionPrimitive, param2:CollisionPrimitive) : Boolean
@@ -229,14 +229,14 @@ package classes
          return false;
       }
       
-      public function §_-6J§(param1:Body) : void
+      public function removeBody(param1:Body) : void
       {
-         this.§_-H1§.remove(param1);
+         this.bodies.remove(param1);
       }
       
-      public function §_-H8§(param1:Body) : void
+      public function addBody(param1:Body) : void
       {
-         this.§_-H1§.append(param1);
+         this.bodies.append(param1);
       }
       
       private function intersectRayWithDynamic(param1:Vector3, param2:Vector3, param3:int, param4:Number, param5:IRayCollisionPredicate, param6:RayHit) : Boolean
@@ -280,7 +280,7 @@ package classes
             this._rayAABB.maxZ = _loc9_;
          }
          var _loc10_:Number = param4 + 1;
-         var _loc11_:BodyListItem = this.§_-H1§.head;
+         var _loc11_:BodyListItem = this.bodies.head;
          while(_loc11_ != null)
          {
             _loc12_ = _loc11_.body;
@@ -339,7 +339,7 @@ package classes
          return true;
       }
       
-      private function §_-5§(param1:CollisionPrimitive, param2:CollisionKdNode) : Boolean
+      private function testPrimitiveNodeCollision(param1:CollisionPrimitive, param2:CollisionKdNode) : Boolean
       {
          var _loc3_:Number = NaN;
          var _loc4_:Number = NaN;
@@ -380,21 +380,21 @@ package classes
          }
          if(param2.splitTree != null && _loc3_ < param2.coord && _loc4_ > param2.coord)
          {
-            if(this.§_-5§(param1,param2.splitTree.rootNode))
+            if(this.testPrimitiveNodeCollision(param1,param2.splitTree.rootNode))
             {
                return true;
             }
          }
          if(_loc3_ < param2.coord)
          {
-            if(this.§_-5§(param1,param2.negativeNode))
+            if(this.testPrimitiveNodeCollision(param1,param2.negativeNode))
             {
                return true;
             }
          }
          if(_loc4_ > param2.coord)
          {
-            if(this.§_-5§(param1,param2.positiveNode))
+            if(this.testPrimitiveNodeCollision(param1,param2.positiveNode))
             {
                return true;
             }
@@ -546,7 +546,7 @@ package classes
          return this.testRayAgainstNode(_loc11_ == param1.negativeNode ? param1.positiveNode : param1.negativeNode,param2,this._o,param4,param5,_loc10_,param7,param8,param9);
       }
       
-      private function §_-4R§(param1:Body, param2:Body, param3:Contact) : Contact
+      private function getBodiesContacts(param1:Body, param2:Body, param3:Contact) : Contact
       {
          var _loc5_:CollisionPrimitiveListItem = null;
          var _loc4_:CollisionPrimitiveListItem = param1.collisionPrimitives.head;
@@ -625,7 +625,7 @@ package classes
          return false;
       }
       
-      public function §extends§(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
+      public function createTree(param1:Vector.<CollisionPrimitive>, param2:BoundBox = null) : void
       {
          this.tree.createTree(param1,param2);
       }

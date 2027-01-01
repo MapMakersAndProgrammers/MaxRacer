@@ -11,18 +11,18 @@ package classes
       [Embed(source="/_assets/SNDHorn.mp3")]
       private static const SNDHorn:Class;
       
-      public static var §_-Bn§:Number = 1;
+      public static var volume:Number = 1;
       
-      private static var §case§:Sound = new SNDHorn();
+      private static var hornSound:Sound = new SNDHorn();
       
-      private var §_-7F§:SoundChannel;
+      private var soundChannel:SoundChannel;
       
       public function CarSound()
       {
          super();
       }
       
-      public function §_-Nr§() : void
+      public function playHorn() : void
       {
       }
       
@@ -44,26 +44,26 @@ package classes
             _loc8_.normalize();
             _loc7_ = _loc8_.dotProduct(param4) * (1 - _loc12_ * _loc12_ * _loc12_ * _loc12_);
          }
-         if(this.§_-7F§ != null)
+         if(this.soundChannel != null)
          {
-            if(this.§_-7F§.position > 2900)
+            if(this.soundChannel.position > 2900)
             {
-               this.§_-7F§.stop();
-               this.§_-7F§ = null;
+               this.soundChannel.stop();
+               this.soundChannel = null;
             }
             else
             {
-               this.§_-7F§.soundTransform = new SoundTransform(_loc6_ * §_-Bn§,_loc7_);
+               this.soundChannel.soundTransform = new SoundTransform(_loc6_ * volume,_loc7_);
             }
          }
       }
       
       public function dispose() : void
       {
-         if(this.§_-7F§ != null)
+         if(this.soundChannel != null)
          {
-            this.§_-7F§.stop();
-            this.§_-7F§ = null;
+            this.soundChannel.stop();
+            this.soundChannel = null;
          }
       }
    }

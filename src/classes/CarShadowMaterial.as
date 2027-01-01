@@ -22,19 +22,19 @@ package classes
    public class CarShadowMaterial extends Material
    {
       
-      private static var §_-FM§:Program3D;
+      private static var program:Program3D;
       
-      public static var §_-9A§:Texture;
+      public static var texture:Texture;
       
       private static var §_-BA§:Program3D;
       
       private static var globalMatrix:Matrix3D = new Matrix3D();
       
-      private static var §_-9n§:Vector.<Number> = new Vector.<Number>(4);
+      private static var positionConstant:Vector.<Number> = new Vector.<Number>(4);
       
-      private static var §_-3r§:Vector.<Number> = Vector.<Number>([0,0,0,1]);
+      private static var uvOffsetConstant:Vector.<Number> = Vector.<Number>([0,0,0,1]);
       
-      private static var §_-Nm§:Vector.<Number> = Vector.<Number>([1,0,0,1]);
+      private static var alphaConstant:Vector.<Number> = Vector.<Number>([1,0,0,1]);
       
       private static var §_-4q§:Vector.<Number> = Vector.<Number>([0,0,0,1]);
       
@@ -53,17 +53,17 @@ package classes
       public function CarShadowMaterial(param1:View)
       {
          super();
-         if(§_-FM§ == null)
+         if(program == null)
          {
-            §_-FM§ = §_-CT§(param1.context3d,false);
+            program = initProgram(param1.context3d,false);
          }
          if(§_-BA§ == null)
          {
-            §_-BA§ = §_-CT§(param1.context3d,true);
+            §_-BA§ = initProgram(param1.context3d,true);
          }
       }
       
-      private static function §_-CT§(param1:Context3D, param2:Boolean) : Program3D
+      private static function initProgram(param1:Context3D, param2:Boolean) : Program3D
       {
          var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"dp4 op.x, va0, vc0 \ndp4 op.y, va0, vc1 \ndp4 op.z, va0, vc2 \ndp4 op.w, va0, vc3 \n" + (!param2 ? "dp4 vt0.x, va0, vc5 \ndp4 vt0.y, va0, vc6 \ndp4 vt0.z, va0, vc7 \ndp4 vt0.w, va0, vc8 \nadd vt0.x, vt0.x, vc9.x \nadd vt0.y, vt0.y, vc9.y \nmov v2, vt0 \n" : "") + "mov vt1, va1 \n" + "add vt1.xy, vt1.xy, vc4.xy \n" + "mov v0, vt1",false);
          var _loc4_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"tex ft0, v0, fs0 <2d,clamp,linear,miplinear> \n" + (!param2 ? "mov ft5, v2 \nmul ft5.y, ft5.y, fc1.w \nsub ft5.x, ft5.x, fc1.x \nsub ft5.y, ft5.y, fc1.y \ndiv ft5.x, ft5.x, fc1.z \ndiv ft5.y, ft5.y, fc1.z \ntex ft6, ft5, fs1 <2d,repeat,linear,nomip> \nsub ft6.w, fc0.x, ft6.x \nsub ft0.w, fc0.x, ft0.x \nmul ft0.w, ft0.w, fc0.z \nsub ft0.w, ft0.w, ft6.w \nsat ft0.w, ft0.w \n" : "sub ft0.w, fc0.x, ft0.x \nmul ft0.w, ft0.w, fc0.z \n") + "mov ft0.xyz, fc0.y \n" + "mov oc, ft0",false);
@@ -98,12 +98,12 @@ package classes
          var _loc6_:int = 255 - int(_loc5_ * 256 / _loc4_);
          var _loc7_:Number = _loc6_ % 16 / 16;
          var _loc8_:Number = int(_loc6_ / 16) / 16;
-         §_-3r§[0] = _loc7_;
-         §_-3r§[1] = _loc8_;
-         _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,§_-3r§,1);
-         §_-Nm§[2] = this.alpha;
-         _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,§_-Nm§,1);
-         _loc3_.setTextureAt(0,§_-9A§);
+         uvOffsetConstant[0] = _loc7_;
+         uvOffsetConstant[1] = _loc8_;
+         _loc3_.setProgramConstantsFromVector(Context3DProgramType.VERTEX,4,uvOffsetConstant,1);
+         alphaConstant[2] = this.alpha;
+         _loc3_.setProgramConstantsFromVector(Context3DProgramType.FRAGMENT,0,alphaConstant,1);
+         _loc3_.setTextureAt(0,texture);
          _loc3_.setCulling(Context3DTriangleFace.FRONT);
          _loc3_.drawTriangles(param1.geometry.indexBuffer,0,param1.geometry.numTriangles);
          _loc3_.setVertexBufferAt(1,null);

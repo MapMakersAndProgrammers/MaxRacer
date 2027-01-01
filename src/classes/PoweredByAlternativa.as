@@ -12,12 +12,12 @@ package classes
    {
       
       [Embed(source="/_assets/poweredByAlternativa.png")]
-      private static const §_-9H§:Class;
+      private static const POWERED_BY_ALTERNATIVA:Class;
       
       public function PoweredByAlternativa()
       {
          super();
-         addChild(new §_-9H§());
+         addChild(new POWERED_BY_ALTERNATIVA());
          buttonMode = true;
          useHandCursor = true;
          tabEnabled = false;
@@ -33,23 +33,23 @@ package classes
          {
             filters = null;
          });
-         addEventListener(Event.ADDED_TO_STAGE,this.§_-MO§);
-         addEventListener(Event.REMOVED_FROM_STAGE,this.§_-Aq§);
+         addEventListener(Event.ADDED_TO_STAGE,this.onAddedToStage);
+         addEventListener(Event.REMOVED_FROM_STAGE,this.onRemovedFromStage);
       }
       
-      private function §_-Aq§(param1:Event) : void
+      private function onRemovedFromStage(param1:Event) : void
       {
-         stage.removeEventListener(Event.RESIZE,this.§_-5n§);
+         stage.removeEventListener(Event.RESIZE,this.onResize);
       }
       
-      private function §_-MO§(param1:Event) : void
+      private function onAddedToStage(param1:Event) : void
       {
          x = stage.stageWidth - width;
          y = stage.stageHeight - height;
-         stage.addEventListener(Event.RESIZE,this.§_-5n§);
+         stage.addEventListener(Event.RESIZE,this.onResize);
       }
       
-      private function §_-5n§(param1:Event) : void
+      private function onResize(param1:Event) : void
       {
          x = stage.stageWidth - width;
          y = stage.stageHeight - height;

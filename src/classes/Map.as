@@ -53,33 +53,33 @@ package classes
       private static const BMP3_alpha:Class;
       
       [Embed(source="/_assets/15_classes.§_-9Q§.jpg")]
-      private static const §_-3J§:Class;
+      private static const SIGN_MAXRACER:Class;
       
-      public var §_-06§:Object3DContainer = new Object3DContainer();
+      public var container:Object3DContainer = new Object3DContainer();
       
-      private var §_-F§:String;
+      private var texturesPath:String;
       
-      private var §_-99§:String;
+      private var physicsFileName:String;
       
-      private var §_-EK§:String;
+      private var basePath:String;
       
-      private var §_-KN§:ParserA3D;
+      private var parser:ParserA3D;
       
-      private var §_-4j§:String;
+      private var modelFileName:String;
       
       private var view:View;
       
-      private var §_-3p§:Dictionary;
+      private var textures:Dictionary;
       
-      public var §_-CG§:Number = 0.05;
+      public var progress:Number = 0.05;
       
       private var info:InfoText;
       
-      private var §_-OG§:LoaderContext;
+      private var loaderContext:LoaderContext;
       
-      private var §_-59§:Vector.<String>;
+      private var textureURLs:Vector.<String>;
       
-      public var §_-NK§:Object3DContainer;
+      public var debugContainer:Object3DContainer;
       
       private var counter:int;
       
@@ -92,40 +92,40 @@ package classes
          this.info = param2;
          if(debugMaterial == null)
          {
-            debugMaterial = new UnlitMaterial(param1,ResourceUtils.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
-            debugMaterial2 = new UnlitMaterial(param1,ResourceUtils.§_-M7§(param1,new BitmapData(2,2,false,65535),true));
+            debugMaterial = new UnlitMaterial(param1,ResourceUtils.createTexture(param1,new BitmapData(2,2,false,16776960),true));
+            debugMaterial2 = new UnlitMaterial(param1,ResourceUtils.createTexture(param1,new BitmapData(2,2,false,65535),true));
          }
       }
       
-      private function §_-FI§(param1:Event) : void
+      private function onModelLoaded(param1:Event) : void
       {
          var _loc3_:Material = null;
          var _loc4_:URLLoader = null;
          var _loc5_:String = null;
          var _loc6_:CommonMaterial = null;
-         this.§_-KN§ = new ParserA3D(this.view.context3d);
+         this.parser = new ParserA3D(this.view.context3d);
          var _loc2_:ByteArray = param1.target.data;
          _loc2_.uncompress();
-         this.§_-KN§.parseByteArray(_loc2_);
+         this.parser.parseByteArray(_loc2_);
          _loc2_.clear();
-         this.§_-3p§ = new Dictionary();
-         this.§_-3p§[this.§_-F§ + "car_body_diffuse.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_body_alpha.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_body_specular.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_wheel_diffuse.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_wheel_specular.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_dropshadow.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_shadowmap1.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_shadowmap2.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_shadowmap3.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "car_shadowmap4.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "skybox_left.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "skybox_right.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "skybox_back.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "skybox_front.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "skybox_bottom.atf"] = true;
-         this.§_-3p§[this.§_-F§ + "skybox_top.atf"] = true;
-         for each(_loc3_ in this.§_-KN§.materials)
+         this.textures = new Dictionary();
+         this.textures[this.texturesPath + "car_body_diffuse.atf"] = true;
+         this.textures[this.texturesPath + "car_body_alpha.atf"] = true;
+         this.textures[this.texturesPath + "car_body_specular.atf"] = true;
+         this.textures[this.texturesPath + "car_wheel_diffuse.atf"] = true;
+         this.textures[this.texturesPath + "car_wheel_specular.atf"] = true;
+         this.textures[this.texturesPath + "car_dropshadow.atf"] = true;
+         this.textures[this.texturesPath + "car_shadowmap1.atf"] = true;
+         this.textures[this.texturesPath + "car_shadowmap2.atf"] = true;
+         this.textures[this.texturesPath + "car_shadowmap3.atf"] = true;
+         this.textures[this.texturesPath + "car_shadowmap4.atf"] = true;
+         this.textures[this.texturesPath + "skybox_left.atf"] = true;
+         this.textures[this.texturesPath + "skybox_right.atf"] = true;
+         this.textures[this.texturesPath + "skybox_back.atf"] = true;
+         this.textures[this.texturesPath + "skybox_front.atf"] = true;
+         this.textures[this.texturesPath + "skybox_bottom.atf"] = true;
+         this.textures[this.texturesPath + "skybox_top.atf"] = true;
+         for each(_loc3_ in this.parser.materials)
          {
             if(_loc3_ is CommonMaterial)
             {
@@ -135,41 +135,41 @@ package classes
                   _loc5_ = _loc6_.diffuseMapURL.substr(_loc6_.diffuseMapURL.lastIndexOf("/") + 1);
                   if(_loc5_.indexOf(".png") >= 0)
                   {
-                     _loc6_.diffuseMapURL = this.§_-F§ + "add_" + _loc5_.split(".")[0] + ".atf";
-                     _loc6_.opacityMapURL = this.§_-F§ + "add_" + _loc5_.split(".")[0] + "_alpha.atf";
-                     this.§_-3p§[_loc6_.diffuseMapURL] = true;
-                     this.§_-3p§[_loc6_.opacityMapURL] = true;
+                     _loc6_.diffuseMapURL = this.texturesPath + "add_" + _loc5_.split(".")[0] + ".atf";
+                     _loc6_.opacityMapURL = this.texturesPath + "add_" + _loc5_.split(".")[0] + "_alpha.atf";
+                     this.textures[_loc6_.diffuseMapURL] = true;
+                     this.textures[_loc6_.opacityMapURL] = true;
                   }
                   else
                   {
-                     _loc6_.diffuseMapURL = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
-                     this.§_-3p§[_loc6_.diffuseMapURL] = true;
+                     _loc6_.diffuseMapURL = this.texturesPath + _loc5_.split(".")[0] + ".atf";
+                     this.textures[_loc6_.diffuseMapURL] = true;
                   }
                }
                if(_loc6_.emissionMapURL != null)
                {
                   _loc5_ = _loc6_.emissionMapURL.substr(_loc6_.emissionMapURL.lastIndexOf("/") + 1);
-                  _loc6_.emissionMapURL = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
-                  this.§_-3p§[_loc6_.emissionMapURL] = true;
+                  _loc6_.emissionMapURL = this.texturesPath + _loc5_.split(".")[0] + ".atf";
+                  this.textures[_loc6_.emissionMapURL] = true;
                }
                if(_loc6_.specularMapURL != null)
                {
                   _loc5_ = _loc6_.specularMapURL.substr(_loc6_.specularMapURL.lastIndexOf("/") + 1);
-                  _loc6_.specularMapURL = this.§_-F§ + _loc5_.split(".")[0] + ".atf";
-                  this.§_-3p§[_loc6_.specularMapURL] = true;
+                  _loc6_.specularMapURL = this.texturesPath + _loc5_.split(".")[0] + ".atf";
+                  this.textures[_loc6_.specularMapURL] = true;
                }
             }
          }
-         this.§_-CG§ = 0.1;
+         this.progress = 0.1;
          _loc4_ = new URLLoader();
          _loc4_.dataFormat = URLLoaderDataFormat.TEXT;
-         _loc4_.addEventListener(Event.COMPLETE,this.§_-OB§);
-         _loc4_.addEventListener(IOErrorEvent.IO_ERROR,this.§_-OB§);
-         _loc4_.addEventListener(SecurityErrorEvent.SECURITY_ERROR,this.§_-OB§);
-         _loc4_.load(new URLRequest(this.§_-EK§ + this.§_-99§));
+         _loc4_.addEventListener(Event.COMPLETE,this.onPhysicsLoaded);
+         _loc4_.addEventListener(IOErrorEvent.IO_ERROR,this.onPhysicsLoaded);
+         _loc4_.addEventListener(SecurityErrorEvent.SECURITY_ERROR,this.onPhysicsLoaded);
+         _loc4_.load(new URLRequest(this.basePath + this.physicsFileName));
       }
       
-      private function §_-2i§(param1:Mesh, param2:Vector.<CollisionPrimitive>) : void
+      private function createCollisionRects(param1:Mesh, param2:Vector.<CollisionPrimitive>) : void
       {
          var _loc3_:Face = null;
          var _loc4_:Vertex = null;
@@ -228,12 +228,12 @@ package classes
                _loc14_.x = _loc12_.d;
                _loc14_.y = _loc12_.h;
                _loc14_.z = _loc12_.l;
-               this.§_-NK§.addChild(_loc14_);
+               this.debugContainer.addChild(_loc14_);
             }
          }
       }
       
-      private function §_-Gg§(param1:Mesh) : CollisionBox
+      private function createCollisionBox(param1:Mesh) : CollisionBox
       {
          param1.calculateBounds();
          var _loc2_:Vector3 = new Vector3((param1.boundMaxX - param1.boundMinX) / 2,(param1.boundMaxY - param1.boundMinY) / 2,(param1.boundMaxZ - param1.boundMinZ) / 2);
@@ -261,25 +261,25 @@ package classes
          _loc3_.transform.copy(_loc6_);
          var _loc7_:Mesh = new Box(_loc2_.x * 2,_loc2_.y * 2,_loc2_.z * 2,1,1,1,false,false,debugMaterial);
          _loc7_.matrix = _loc4_;
-         this.§_-NK§.addChild(_loc7_);
+         this.debugContainer.addChild(_loc7_);
          return _loc3_;
       }
       
       public function load(param1:String, param2:String, param3:String, param4:String, param5:LoaderContext = null) : void
       {
-         this.§_-EK§ = param1;
-         this.§_-F§ = param2;
-         this.§_-4j§ = param3;
-         this.§_-99§ = param4;
-         this.§_-OG§ = param5;
-         this.§_-KN§ = null;
+         this.basePath = param1;
+         this.texturesPath = param2;
+         this.modelFileName = param3;
+         this.physicsFileName = param4;
+         this.loaderContext = param5;
+         this.parser = null;
          var _loc6_:URLLoader = new URLLoader();
          _loc6_.dataFormat = URLLoaderDataFormat.BINARY;
-         _loc6_.addEventListener(Event.COMPLETE,this.§_-FI§);
+         _loc6_.addEventListener(Event.COMPLETE,this.onModelLoaded);
          _loc6_.load(new URLRequest(param1 + param3));
       }
       
-      private function §_-OB§(param1:Event) : void
+      private function onPhysicsLoaded(param1:Event) : void
       {
          var _loc2_:* = undefined;
          var _loc3_:ParserCollada = null;
@@ -290,135 +290,135 @@ package classes
             _loc3_.parse(XML(param1.target.data));
             for each(_loc4_ in _loc3_.objects)
             {
-               this.§_-KN§.objects.push(_loc4_);
+               this.parser.objects.push(_loc4_);
             }
          }
-         this.§_-59§ = new Vector.<String>();
-         for(_loc2_ in this.§_-3p§)
+         this.textureURLs = new Vector.<String>();
+         for(_loc2_ in this.textures)
          {
-            this.§_-59§.push(_loc2_);
+            this.textureURLs.push(_loc2_);
          }
          this.counter = 0;
-         this.§_-Gr§();
+         this.loadNextTexture();
       }
       
-      private function §_-Gr§(param1:Event = null) : void
+      private function loadNextTexture(param1:Event = null) : void
       {
          var _loc2_:Texture = null;
          var _loc3_:BitmapData = null;
          var _loc4_:URLLoader = null;
-         this.§_-CG§ = 0.1 + 0.9 * this.counter / this.§_-59§.length;
+         this.progress = 0.1 + 0.9 * this.counter / this.textureURLs.length;
          if(param1 != null && !(param1 is ErrorEvent))
          {
-            _loc2_ = ResourceUtils.§_-9t§(this.view,param1.target.data,true);
-            this.§_-3p§[this.§_-59§[this.counter - 1]] = _loc2_;
-            switch(this.§_-59§[this.counter - 1])
+            _loc2_ = ResourceUtils.createCompressedTexture(this.view,param1.target.data,true);
+            this.textures[this.textureURLs[this.counter - 1]] = _loc2_;
+            switch(this.textureURLs[this.counter - 1])
             {
-               case this.§_-F§ + "car_body_diffuse.atf":
-                  Car.§_-AK§ = _loc2_;
+               case this.texturesPath + "car_body_diffuse.atf":
+                  Car.bodyDiffuse3D = _loc2_;
                   break;
-               case this.§_-F§ + "car_body_alpha.atf":
-                  Car.§_-5f§ = _loc2_;
+               case this.texturesPath + "car_body_alpha.atf":
+                  Car.bodyOpacity3D = _loc2_;
                   break;
-               case this.§_-F§ + "car_body_specular.atf":
-                  Car.§_-6d§ = _loc2_;
+               case this.texturesPath + "car_body_specular.atf":
+                  Car.bodySpecular3D = _loc2_;
                   break;
-               case this.§_-F§ + "car_wheel_diffuse.atf":
-                  Car.§_-CM§ = _loc2_;
+               case this.texturesPath + "car_wheel_diffuse.atf":
+                  Car.wheelDiffuse3D = _loc2_;
                   break;
-               case this.§_-F§ + "car_wheel_specular.atf":
-                  Car.§_-Dp§ = _loc2_;
+               case this.texturesPath + "car_wheel_specular.atf":
+                  Car.wheelSpecular3D = _loc2_;
                   break;
-               case this.§_-F§ + "car_dropshadow.atf":
-                  CarShadowMaterial.§_-9A§ = _loc2_;
+               case this.texturesPath + "car_dropshadow.atf":
+                  CarShadowMaterial.texture = _loc2_;
                   break;
-               case this.§_-F§ + "car_shadowmap1.atf":
+               case this.texturesPath + "car_shadowmap1.atf":
                   CarMaterial.shadowMap3D1 = _loc2_;
                   break;
-               case this.§_-F§ + "car_shadowmap2.atf":
+               case this.texturesPath + "car_shadowmap2.atf":
                   CarMaterial.shadowMap3D2 = _loc2_;
                   break;
-               case this.§_-F§ + "car_shadowmap3.atf":
+               case this.texturesPath + "car_shadowmap3.atf":
                   CarMaterial.shadowMap3D3 = _loc2_;
                   break;
-               case this.§_-F§ + "car_shadowmap4.atf":
+               case this.texturesPath + "car_shadowmap4.atf":
                   CarMaterial.shadowMap3D4 = _loc2_;
                   break;
-               case this.§_-F§ + "skybox_left.atf":
-                  SkyBox.§_-GZ§ = _loc2_;
+               case this.texturesPath + "skybox_left.atf":
+                  SkyBox.leftTexture = _loc2_;
                   break;
-               case this.§_-F§ + "skybox_right.atf":
-                  SkyBox.§_-B8§ = _loc2_;
+               case this.texturesPath + "skybox_right.atf":
+                  SkyBox.rightTexture = _loc2_;
                   break;
-               case this.§_-F§ + "skybox_back.atf":
-                  SkyBox.§_-6O§ = _loc2_;
+               case this.texturesPath + "skybox_back.atf":
+                  SkyBox.backTexture = _loc2_;
                   break;
-               case this.§_-F§ + "skybox_front.atf":
-                  SkyBox.§_-NA§ = _loc2_;
+               case this.texturesPath + "skybox_front.atf":
+                  SkyBox.frontTexture = _loc2_;
                   break;
-               case this.§_-F§ + "skybox_bottom.atf":
-                  SkyBox.§_-9R§ = _loc2_;
+               case this.texturesPath + "skybox_bottom.atf":
+                  SkyBox.bottomTexture = _loc2_;
                   break;
-               case this.§_-F§ + "skybox_top.atf":
-                  SkyBox.§_-4n§ = _loc2_;
+               case this.texturesPath + "skybox_top.atf":
+                  SkyBox.topTexture = _loc2_;
             }
          }
          else if(param1 is ErrorEvent)
          {
             _loc3_ = null;
-            switch(this.§_-59§[this.counter - 1])
+            switch(this.textureURLs[this.counter - 1])
             {
-               case this.§_-F§ + "add_sc_texture0.atf":
+               case this.texturesPath + "add_sc_texture0.atf":
                   _loc3_ = new BMP0().bitmapData;
                   break;
-               case this.§_-F§ + "add_sc_texture0_alpha.atf":
+               case this.texturesPath + "add_sc_texture0_alpha.atf":
                   _loc3_ = new BMP0_alpha().bitmapData;
                   break;
-               case this.§_-F§ + "add_sc_texture3.atf":
+               case this.texturesPath + "add_sc_texture3.atf":
                   _loc3_ = new BMP3().bitmapData;
                   break;
-               case this.§_-F§ + "add_sc_texture3_alpha.atf":
+               case this.texturesPath + "add_sc_texture3_alpha.atf":
                   _loc3_ = new BMP3_alpha().bitmapData;
                   break;
-               case this.§_-F§ + "sign_maxracer01.atf":
-                  _loc3_ = new §_-3J§().bitmapData;
+               case this.texturesPath + "sign_maxracer01.atf":
+                  _loc3_ = new SIGN_MAXRACER().bitmapData;
             }
             if(_loc3_ != null)
             {
-               if(this.§_-F§.indexOf("medium/") >= 0)
+               if(this.texturesPath.indexOf("medium/") >= 0)
                {
-                  _loc3_ = ResourceUtils.§_-KF§(_loc3_,true);
+                  _loc3_ = ResourceUtils.downsample(_loc3_,true);
                }
-               else if(this.§_-F§.indexOf("low/") >= 0)
+               else if(this.texturesPath.indexOf("low/") >= 0)
                {
-                  _loc3_ = ResourceUtils.§_-KF§(_loc3_,true);
+                  _loc3_ = ResourceUtils.downsample(_loc3_,true);
                }
-               this.§_-3p§[this.§_-59§[this.counter - 1]] = ResourceUtils.§_-M7§(this.view,_loc3_,true);
+               this.textures[this.textureURLs[this.counter - 1]] = ResourceUtils.createTexture(this.view,_loc3_,true);
             }
             if(this.info != null)
             {
-               this.info.write("Missing: " + this.§_-59§[this.counter - 1]);
+               this.info.write("Missing: " + this.textureURLs[this.counter - 1]);
             }
          }
-         if(this.counter < this.§_-59§.length)
+         if(this.counter < this.textureURLs.length)
          {
             _loc4_ = new URLLoader();
             _loc4_.dataFormat = URLLoaderDataFormat.BINARY;
-            _loc4_.addEventListener(Event.COMPLETE,this.§_-Gr§);
-            _loc4_.addEventListener(IOErrorEvent.DISK_ERROR,this.§_-Gr§);
-            _loc4_.addEventListener(IOErrorEvent.IO_ERROR,this.§_-Gr§);
-            _loc4_.addEventListener(IOErrorEvent.NETWORK_ERROR,this.§_-Gr§);
-            _loc4_.addEventListener(IOErrorEvent.VERIFY_ERROR,this.§_-Gr§);
-            _loc4_.addEventListener(SecurityErrorEvent.SECURITY_ERROR,this.§_-Gr§);
-            _loc4_.load(new URLRequest(this.§_-59§[this.counter++]));
+            _loc4_.addEventListener(Event.COMPLETE,this.loadNextTexture);
+            _loc4_.addEventListener(IOErrorEvent.DISK_ERROR,this.loadNextTexture);
+            _loc4_.addEventListener(IOErrorEvent.IO_ERROR,this.loadNextTexture);
+            _loc4_.addEventListener(IOErrorEvent.NETWORK_ERROR,this.loadNextTexture);
+            _loc4_.addEventListener(IOErrorEvent.VERIFY_ERROR,this.loadNextTexture);
+            _loc4_.addEventListener(SecurityErrorEvent.SECURITY_ERROR,this.loadNextTexture);
+            _loc4_.load(new URLRequest(this.textureURLs[this.counter++]));
          }
          else
          {
-            this.§_-MK§();
+            this.buildMap();
          }
       }
       
-      private function §_-MK§() : void
+      private function buildMap() : void
       {
          var _loc2_:Texture = null;
          var _loc3_:Texture = null;
@@ -432,28 +432,28 @@ package classes
          var _loc11_:MapAlphaMaterial = null;
          var _loc12_:Mesh = null;
          var _loc1_:Dictionary = new Dictionary();
-         for each(_loc4_ in this.§_-KN§.materials)
+         for each(_loc4_ in this.parser.materials)
          {
-            _loc6_ = this.§_-3p§[_loc4_.diffuseMapURL] as Texture;
+            _loc6_ = this.textures[_loc4_.diffuseMapURL] as Texture;
             if(_loc6_ == null)
             {
                if(_loc2_ == null)
                {
-                  _loc2_ = ResourceUtils.§_-M7§(this.view,new BitmapData(1,1,false,16711935),true);
+                  _loc2_ = ResourceUtils.createTexture(this.view,new BitmapData(1,1,false,16711935),true);
                }
                _loc6_ = _loc2_;
             }
-            _loc7_ = this.§_-3p§[_loc4_.emissionMapURL] as Texture;
+            _loc7_ = this.textures[_loc4_.emissionMapURL] as Texture;
             if(_loc7_ == null)
             {
                if(_loc3_ == null)
                {
-                  _loc3_ = ResourceUtils.§_-M7§(this.view,new BitmapData(1,1,false,8355711),true);
+                  _loc3_ = ResourceUtils.createTexture(this.view,new BitmapData(1,1,false,8355711),true);
                }
                _loc7_ = _loc3_;
             }
-            _loc8_ = this.§_-3p§[_loc4_.specularMapURL] as Texture;
-            _loc9_ = this.§_-3p§[_loc4_.opacityMapURL] as Texture;
+            _loc8_ = this.textures[_loc4_.specularMapURL] as Texture;
+            _loc9_ = this.textures[_loc4_.opacityMapURL] as Texture;
             if(_loc9_ != null)
             {
                _loc1_[_loc4_] = new MapAlphaMaterial(this.view,_loc6_,_loc9_,_loc7_,false,0.9);
@@ -463,39 +463,39 @@ package classes
                _loc1_[_loc4_] = new MapMaterial(this.view,_loc6_,_loc7_,_loc8_);
             }
          }
-         this.§_-3p§ = null;
-         this.§_-59§ = null;
-         this.§_-06§ = new Object3DContainer();
-         this.§_-NK§ = new Object3DContainer();
+         this.textures = null;
+         this.textureURLs = null;
+         this.container = new Object3DContainer();
+         this.debugContainer = new Object3DContainer();
          this.collisionPrimitives = new Vector.<CollisionPrimitive>();
-         for each(_loc5_ in this.§_-KN§.objects)
+         for each(_loc5_ in this.parser.objects)
          {
             _loc10_ = _loc5_ as Mesh;
             if(_loc10_ != null)
             {
                if(_loc10_.name.toLowerCase().indexOf("box") >= 0)
                {
-                  this.collisionPrimitives.push(this.§_-Gg§(_loc10_));
+                  this.collisionPrimitives.push(this.createCollisionBox(_loc10_));
                }
                else if(_loc10_.name.toLowerCase().indexOf("plane") >= 0)
                {
-                  this.§_-2i§(_loc10_,this.collisionPrimitives);
+                  this.createCollisionRects(_loc10_,this.collisionPrimitives);
                }
                else
                {
                   _loc10_.material = _loc1_[_loc10_.material];
-                  this.§_-06§.addChild(_loc10_);
+                  this.container.addChild(_loc10_);
                   if(_loc10_.material is MapAlphaMaterial)
                   {
                      _loc11_ = _loc10_.material as MapAlphaMaterial;
                      _loc12_ = _loc10_.clone() as Mesh;
-                     _loc12_.material = new MapAlphaMaterial(this.view,_loc11_.§ in§,_loc11_.§_-D§,_loc11_.§_-6P§,!_loc11_.transparent,_loc11_.threshold);
-                     this.§_-06§.addChild(_loc12_);
+                     _loc12_.material = new MapAlphaMaterial(this.view,_loc11_.diffuseTexture,_loc11_.opacityTexture,_loc11_.lightMapTexture,!_loc11_.transparent,_loc11_.threshold);
+                     this.container.addChild(_loc12_);
                   }
                }
             }
          }
-         this.§_-KN§ = null;
+         this.parser = null;
          dispatchEvent(new Event(Event.COMPLETE));
       }
    }

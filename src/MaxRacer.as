@@ -68,11 +68,11 @@ package
             Logger.log("Log:");
          }
          this.§_-G1§ = new UserInterface();
-         this.§_-G1§.§_-HO§();
+         this.§_-G1§.showLoadingScreen();
          addChild(this.§_-G1§);
-         this.§_-G1§.§_-Ji§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
-         this.§_-G1§.§_-In§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
-         this.§_-G1§.§_-El§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.highQualityButton.addEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.mediumQualityButton.addEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.lowQualityButton.addEventListener(MouseEvent.CLICK,this.§_-B9§);
          stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-Gs§);
       }
       
@@ -84,28 +84,28 @@ package
             switch(param2)
             {
                case 8:
-                  _loc4_.§_-M§ = param3;
-                  _loc4_.speed = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
+                  _loc4_.upPressed = param3;
+                  _loc4_.speed = int(_loc4_.upPressed) - int(_loc4_.downPressed);
                   break;
                case 5:
-                  _loc4_.§_-7o§ = param3;
-                  _loc4_.speed = int(_loc4_.§_-M§) - int(_loc4_.§_-7o§);
+                  _loc4_.downPressed = param3;
+                  _loc4_.speed = int(_loc4_.upPressed) - int(_loc4_.downPressed);
                   break;
                case 4:
-                  _loc4_.§_-Ju§ = param3;
-                  _loc4_.§_-Jg§ = int(_loc4_.§_-NF§) - int(_loc4_.§_-Ju§);
+                  _loc4_.leftPressed = param3;
+                  _loc4_.steering = int(_loc4_.rightPressed) - int(_loc4_.leftPressed);
                   break;
                case 6:
-                  _loc4_.§_-NF§ = param3;
-                  _loc4_.§_-Jg§ = int(_loc4_.§_-NF§) - int(_loc4_.§_-Ju§);
+                  _loc4_.rightPressed = param3;
+                  _loc4_.steering = int(_loc4_.rightPressed) - int(_loc4_.leftPressed);
                   break;
                case 100:
-                  _loc4_.§_-N2§ = param3;
+                  _loc4_.handBrake = param3;
                   break;
                case 101:
                   if(param3)
                   {
-                     _loc4_.§_-5M§.§_-Nr§();
+                     _loc4_.carSound.playHorn();
                   }
             }
          }
@@ -139,25 +139,25 @@ package
             case Keyboard.LEFT:
                if(this.§_-OQ§)
                {
-                  this.§_-G1§.§_-O4§();
+                  this.§_-G1§.moveColorMarkerLeft();
                }
                break;
             case Keyboard.RIGHT:
                if(this.§_-OQ§)
                {
-                  this.§_-G1§.§_-1H§();
+                  this.§_-G1§.moveColorMarkerRight();
                }
                break;
             case Keyboard.UP:
                if(this.§_-OQ§)
                {
-                  this.§_-G1§.§_-J3§();
+                  this.§_-G1§.moveColorMarkerUp();
                }
                break;
             case Keyboard.DOWN:
                if(this.§_-OQ§)
                {
-                  this.§_-G1§.§_-B4§();
+                  this.§_-G1§.moveColorMarkerDown();
                }
          }
       }
@@ -172,7 +172,7 @@ package
          }
       }
       
-      private function §_-L-§() : void
+      private function showMenu() : void
       {
          if(this.static != null)
          {
@@ -189,7 +189,7 @@ package
          }
          if(this.§_-Nu§.§_-LG§ != null)
          {
-            this.§_-Nu§.§_-LG§.§_-GH§(null);
+            this.§_-Nu§.§_-LG§.setPositionCallback(null);
          }
          this.§_-Nu§.§_-AY§();
          this.§_-Nu§.§_-4i§();
@@ -206,10 +206,10 @@ package
          switch(param1.keyCode)
          {
             case Keyboard.UP:
-               if(this.§_-Nu§.§_-LG§.§_-M§ != _loc2_)
+               if(this.§_-Nu§.§_-LG§.upPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.§_-M§ = _loc2_;
-                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
+                  this.§_-Nu§.§_-LG§.upPressed = _loc2_;
+                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.upPressed) - int(this.§_-Nu§.§_-LG§.downPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(8,_loc2_);
@@ -217,10 +217,10 @@ package
                }
                break;
             case Keyboard.DOWN:
-               if(this.§_-Nu§.§_-LG§.§_-7o§ != _loc2_)
+               if(this.§_-Nu§.§_-LG§.downPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.§_-7o§ = _loc2_;
-                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
+                  this.§_-Nu§.§_-LG§.downPressed = _loc2_;
+                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.upPressed) - int(this.§_-Nu§.§_-LG§.downPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(5,_loc2_);
@@ -228,10 +228,10 @@ package
                }
                break;
             case Keyboard.LEFT:
-               if(this.§_-Nu§.§_-LG§.§_-Ju§ != _loc2_)
+               if(this.§_-Nu§.§_-LG§.leftPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.§_-Ju§ = _loc2_;
-                  this.§_-Nu§.§_-LG§.§_-Jg§ = int(this.§_-Nu§.§_-LG§.§_-NF§) - int(this.§_-Nu§.§_-LG§.§_-Ju§);
+                  this.§_-Nu§.§_-LG§.leftPressed = _loc2_;
+                  this.§_-Nu§.§_-LG§.steering = int(this.§_-Nu§.§_-LG§.rightPressed) - int(this.§_-Nu§.§_-LG§.leftPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(4,_loc2_);
@@ -239,10 +239,10 @@ package
                }
                break;
             case Keyboard.RIGHT:
-               if(this.§_-Nu§.§_-LG§.§_-NF§ != _loc2_)
+               if(this.§_-Nu§.§_-LG§.rightPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.§_-NF§ = _loc2_;
-                  this.§_-Nu§.§_-LG§.§_-Jg§ = int(this.§_-Nu§.§_-LG§.§_-NF§) - int(this.§_-Nu§.§_-LG§.§_-Ju§);
+                  this.§_-Nu§.§_-LG§.rightPressed = _loc2_;
+                  this.§_-Nu§.§_-LG§.steering = int(this.§_-Nu§.§_-LG§.rightPressed) - int(this.§_-Nu§.§_-LG§.leftPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(6,_loc2_);
@@ -250,9 +250,9 @@ package
                }
                break;
             case Keyboard.SPACE:
-               if(this.§_-Nu§.§_-LG§.§_-N2§ != _loc2_)
+               if(this.§_-Nu§.§_-LG§.handBrake != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.§_-N2§ = _loc2_;
+                  this.§_-Nu§.§_-LG§.handBrake = _loc2_;
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(100,_loc2_);
@@ -260,12 +260,12 @@ package
                }
                break;
             case 88:
-               if(this.§_-Nu§.§_-LG§.§_-Ac§ != _loc2_)
+               if(this.§_-Nu§.§_-LG§.horn != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.§_-Ac§ = _loc2_;
+                  this.§_-Nu§.§_-LG§.horn = _loc2_;
                   if(_loc2_)
                   {
-                     this.§_-Nu§.§_-LG§.§_-5M§.§_-Nr§();
+                     this.§_-Nu§.§_-LG§.carSound.playHorn();
                   }
                   if(this.§_-1Q§ && _loc2_)
                   {
@@ -277,15 +277,15 @@ package
       
       private function §_-B9§(param1:Event = null) : void
       {
-         this.§_-G1§.§_-Ji§.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
-         this.§_-G1§.§_-In§.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
-         this.§_-G1§.§_-El§.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.highQualityButton.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.mediumQualityButton.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
+         this.§_-G1§.lowQualityButton.removeEventListener(MouseEvent.CLICK,this.§_-B9§);
          stage.removeEventListener(KeyboardEvent.KEY_DOWN,this.§_-Gs§);
-         this.§_-G1§.§_-B§.parent.removeChild(this.§_-G1§.§_-B§);
-         this.§_-G1§.§_-Ji§.parent.removeChild(this.§_-G1§.§_-Ji§);
-         this.§_-G1§.§_-In§.parent.removeChild(this.§_-G1§.§_-In§);
-         this.§_-G1§.§_-El§.parent.removeChild(this.§_-G1§.§_-El§);
-         this.§_-Nu§ = new Game("images/","images/" + (this.§_-G1§.§_-Ji§.alpha > 0 ? "high/" : (this.§_-G1§.§_-In§.alpha > 0 ? "medium/" : "low/")));
+         this.§_-G1§.quality.parent.removeChild(this.§_-G1§.quality);
+         this.§_-G1§.highQualityButton.parent.removeChild(this.§_-G1§.highQualityButton);
+         this.§_-G1§.mediumQualityButton.parent.removeChild(this.§_-G1§.mediumQualityButton);
+         this.§_-G1§.lowQualityButton.parent.removeChild(this.§_-G1§.lowQualityButton);
+         this.§_-Nu§ = new Game("images/","images/" + (this.§_-G1§.highQualityButton.alpha > 0 ? "high/" : (this.§_-G1§.mediumQualityButton.alpha > 0 ? "medium/" : "low/")));
          this.§_-Nu§.addEventListener(Event.COMPLETE,this.§_-KO§);
          addChild(this.§_-Nu§);
          addChild(this.§_-G1§);
@@ -305,7 +305,7 @@ package
          if(!this.§_-1Q§)
          {
             this.§_-Nu§.§_-LG§ = this.§_-Nu§.§_-2Z§(this.§_-Nu§.color,"MainCar",false,new Vector3D(0,0,2.25,0));
-            this.§_-G1§.§_-Km§([]);
+            this.§_-G1§.updateUserList([]);
          }
          else
          {
@@ -318,9 +318,9 @@ package
                }
             }
             _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-G1§.color,this.static.p2pSession.myUser.id,false,this.positions[int(Math.random() * this.positions.length)]);
-            _loc3_.name = this.§_-G1§.§_-1T§.text + "|" + this.§_-G1§.color;
-            this.§_-Nu§.§_-LG§.§_-GH§(this.§_-8R§);
-            this.§_-Km§();
+            _loc3_.name = this.§_-G1§.nameField.text + "|" + this.§_-G1§.color;
+            this.§_-Nu§.§_-LG§.setPositionCallback(this.§_-8R§);
+            this.updateUserList();
          }
          removeEventListener(Event.ENTER_FRAME,this.§_-M9§);
          addEventListener(Event.ENTER_FRAME,this.§_-EP§);
@@ -334,7 +334,7 @@ package
          var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
          if(_loc3_ != null)
          {
-            _loc3_.§_-Jg§ = param2;
+            _loc3_.steering = param2;
          }
       }
       
@@ -363,7 +363,7 @@ package
             _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-3z§[param1].split("|")[1],param1,true,new Vector3D(_loc5_[0].x,_loc5_[0].y,_loc5_[0].z,_loc5_[1].z));
             _loc3_.name = this.§_-3z§[param1];
             delete this.§_-3z§[param1];
-            this.§_-Km§();
+            this.updateUserList();
          }
          if(_loc3_ != null)
          {
@@ -374,7 +374,7 @@ package
          }
       }
       
-      private function §_-Km§() : void
+      private function updateUserList() : void
       {
          var _loc2_:Car = null;
          var _loc1_:Array = [];
@@ -382,7 +382,7 @@ package
          {
             _loc1_.push(_loc2_.name);
          }
-         this.§_-G1§.§_-Km§(_loc1_);
+         this.§_-G1§.updateUserList(_loc1_);
       }
       
       private function §_-Gs§(param1:KeyboardEvent) : void
@@ -390,17 +390,17 @@ package
          switch(param1.keyCode)
          {
             case Keyboard.TAB:
-               if(this.§_-G1§.§_-Ji§.alpha > 0)
+               if(this.§_-G1§.highQualityButton.alpha > 0)
                {
-                  this.§_-G1§.§_-In§.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
+                  this.§_-G1§.mediumQualityButton.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
                   break;
                }
-               if(this.§_-G1§.§_-In§.alpha > 0)
+               if(this.§_-G1§.mediumQualityButton.alpha > 0)
                {
-                  this.§_-G1§.§_-El§.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
+                  this.§_-G1§.lowQualityButton.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
                   break;
                }
-               this.§_-G1§.§_-Ji§.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
+               this.§_-G1§.highQualityButton.dispatchEvent(new MouseEvent(MouseEvent.MOUSE_OVER));
                break;
             case Keyboard.ENTER:
                this.§_-B9§();
@@ -409,14 +409,14 @@ package
       
       private function start(param1:Event = null) : void
       {
-         if(!this.§_-G1§.§_-5C§)
+         if(!this.§_-G1§.fading)
          {
             if(this.§_-OQ§)
             {
-               if(this.§_-G1§.§ try§.alpha > 0)
+               if(this.§_-G1§.singlePlayerButton.alpha > 0)
                {
                   this.§_-1Q§ = false;
-                  this.§_-G1§.§_-FQ§(this.§_-7X§,this.§_-G1§.§_-8T§);
+                  this.§_-G1§.fade(this.§_-7X§,this.§_-G1§.showGame);
                   stage.focus = null;
                }
                else
@@ -429,23 +429,23 @@ package
                   this.static.setReceivePositionCallback(this.receivePosition);
                   this.static.setReceiveRotationCallback(this.receiveRotation);
                   this.static.setReceiveSpeedCallback(this.receiveSpeed);
-                  this.static.connect(this.§_-G1§.§_-1T§.text + "|" + this.§_-G1§.color);
+                  this.static.connect(this.§_-G1§.nameField.text + "|" + this.§_-G1§.color);
                   stage.focus = null;
                }
             }
             else
             {
-               this.§_-G1§.§_-FQ§(this.§_-L-§,this.§_-G1§.§_-L-§);
+               this.§_-G1§.fade(this.showMenu,this.§_-G1§.showMenu);
             }
          }
       }
       
       private function §_-KO§(param1:Event) : void
       {
-         this.§_-G1§.§_-CG§ = 1;
+         this.§_-G1§.progress = 1;
          removeEventListener(Event.ENTER_FRAME,this.§ null§);
-         this.§_-G1§.§_-FQ§(this.§_-L-§,this.§_-G1§.§_-L-§,this.§_-Nu§.start);
-         this.§_-G1§.§ try§.addEventListener(MouseEvent.CLICK,this.start);
+         this.§_-G1§.fade(this.showMenu,this.§_-G1§.showMenu,this.§_-Nu§.start);
+         this.§_-G1§.singlePlayerButton.addEventListener(MouseEvent.CLICK,this.start);
          stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-Nz§);
       }
       
@@ -460,17 +460,17 @@ package
       
       private function § null§(param1:Event) : void
       {
-         this.§_-G1§.§_-CG§ = this.§_-Nu§.§_-CG§;
+         this.§_-G1§.progress = this.§_-Nu§.progress;
       }
       
       private function §_-EP§(param1:Event) : void
       {
-         this.§_-G1§.speed = this.§_-Nu§.§_-LG§ != null ? this.§_-Nu§.§_-LG§.§_-G6§ : 0;
+         this.§_-G1§.speed = this.§_-Nu§.§_-LG§ != null ? this.§_-Nu§.§_-LG§.relativeSpeed : 0;
       }
       
       protected function §_-HD§(param1:Event) : void
       {
-         this.§_-G1§.§_-FQ§(this.§_-7X§,this.§_-G1§.§_-8T§);
+         this.§_-G1§.fade(this.§_-7X§,this.§_-G1§.showGame);
       }
       
       private function §_-Lj§(param1:Event = null) : void
@@ -490,7 +490,7 @@ package
          if(this.§_-Nu§.§_-Og§(param1.info.id))
          {
             this.§_-Nu§.§_-Is§(param1.info.id);
-            this.§_-Km§();
+            this.updateUserList();
          }
          delete this.§_-3z§[param1.info.id];
       }

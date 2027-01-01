@@ -23,9 +23,9 @@ package classes
    public class ResourceUtils
    {
       
-      public static var §_-Nd§:BitmapData;
+      public static var tempBitmapData:BitmapData;
       
-      private static const §_-Oh§:ConvolutionFilter = new ConvolutionFilter(2,2,[1,1,1,1],4,0,false,true);
+      private static const filter:ConvolutionFilter = new ConvolutionFilter(2,2,[1,1,1,1],4,0,false,true);
       
       private static const matrix:Matrix = new Matrix(0.5,0,0,0.5);
       
@@ -38,11 +38,11 @@ package classes
          super();
       }
       
-      public static function §_-38§(param1:View, param2:BitmapData, param3:BitmapData, param4:BitmapData, param5:BitmapData, param6:BitmapData, param7:BitmapData, param8:Boolean = false) : CubeTexture
+      public static function createCubeTexture(param1:View, param2:BitmapData, param3:BitmapData, param4:BitmapData, param5:BitmapData, param6:BitmapData, param7:BitmapData, param8:Boolean = false) : CubeTexture
       {
          var _loc9_:CubeTexture = param1._context3d.createCubeTexture(param2.width,Context3DTextureFormat.BGRA,false);
-         §_-Oh§.preserveAlpha = !param2.transparent;
-         var _loc10_:BitmapData = §_-Nd§ != null ? §_-Nd§ : new BitmapData(param2.width,param2.height,param2.transparent);
+         filter.preserveAlpha = !param2.transparent;
+         var _loc10_:BitmapData = tempBitmapData != null ? tempBitmapData : new BitmapData(param2.width,param2.height,param2.transparent);
          var _loc11_:* = 0;
          _loc9_.uploadFromBitmapData(param2,1,_loc11_++);
          var _loc12_:BitmapData = param2;
@@ -50,7 +50,7 @@ package classes
          rect.height = param2.height;
          while(rect.width % 2 == 0 || rect.height % 2 == 0)
          {
-            _loc10_.applyFilter(_loc12_,rect,point,§_-Oh§);
+            _loc10_.applyFilter(_loc12_,rect,point,filter);
             rect.width >>= 1;
             rect.height >>= 1;
             if(rect.width == 0)
@@ -76,7 +76,7 @@ package classes
          rect.height = param3.height;
          while(rect.width % 2 == 0 || rect.height % 2 == 0)
          {
-            _loc10_.applyFilter(_loc12_,rect,point,§_-Oh§);
+            _loc10_.applyFilter(_loc12_,rect,point,filter);
             rect.width >>= 1;
             rect.height >>= 1;
             if(rect.width == 0)
@@ -102,7 +102,7 @@ package classes
          rect.height = param4.height;
          while(rect.width % 2 == 0 || rect.height % 2 == 0)
          {
-            _loc10_.applyFilter(_loc12_,rect,point,§_-Oh§);
+            _loc10_.applyFilter(_loc12_,rect,point,filter);
             rect.width >>= 1;
             rect.height >>= 1;
             if(rect.width == 0)
@@ -128,7 +128,7 @@ package classes
          rect.height = param5.height;
          while(rect.width % 2 == 0 || rect.height % 2 == 0)
          {
-            _loc10_.applyFilter(_loc12_,rect,point,§_-Oh§);
+            _loc10_.applyFilter(_loc12_,rect,point,filter);
             rect.width >>= 1;
             rect.height >>= 1;
             if(rect.width == 0)
@@ -154,7 +154,7 @@ package classes
          rect.height = param6.height;
          while(rect.width % 2 == 0 || rect.height % 2 == 0)
          {
-            _loc10_.applyFilter(_loc12_,rect,point,§_-Oh§);
+            _loc10_.applyFilter(_loc12_,rect,point,filter);
             rect.width >>= 1;
             rect.height >>= 1;
             if(rect.width == 0)
@@ -180,7 +180,7 @@ package classes
          rect.height = param7.height;
          while(rect.width % 2 == 0 || rect.height % 2 == 0)
          {
-            _loc10_.applyFilter(_loc12_,rect,point,§_-Oh§);
+            _loc10_.applyFilter(_loc12_,rect,point,filter);
             rect.width >>= 1;
             rect.height >>= 1;
             if(rect.width == 0)
@@ -199,7 +199,7 @@ package classes
             _loc12_.draw(_loc10_,matrix,null,null,null,false);
             _loc9_.uploadFromBitmapData(_loc12_,4,_loc11_++);
          }
-         if(§_-Nd§ == null)
+         if(tempBitmapData == null)
          {
             _loc10_.dispose();
          }
@@ -215,7 +215,7 @@ package classes
          return _loc9_;
       }
       
-      public static function §_-Aj§(param1:Mesh) : void
+      public static function centerMesh(param1:Mesh) : void
       {
          var _loc5_:Vertex = null;
          var _loc2_:Number = (param1.boundMaxX + param1.boundMinX) / 2;
@@ -238,7 +238,7 @@ package classes
          }
       }
       
-      public static function §_-LN§(param1:Geometry, param2:Boolean = false) : void
+      public static function calculateNormals(param1:Geometry, param2:Boolean = false) : void
       {
          var _loc3_:Vertex = null;
          var _loc4_:Face = null;
@@ -341,7 +341,7 @@ package classes
          }
       }
       
-      public static function §_-AQ§(param1:View, param2:Geometry, param3:Boolean = false) : void
+      public static function uploadGeometry(param1:View, param2:Geometry, param3:Boolean = false) : void
       {
          param2.update(param1.context3d);
          if(param3)
@@ -352,17 +352,17 @@ package classes
          }
       }
       
-      public static function §_-KF§(param1:BitmapData, param2:Boolean = false) : BitmapData
+      public static function downsample(param1:BitmapData, param2:Boolean = false) : BitmapData
       {
          if(param1.width <= 1 && param1.height <= 1)
          {
             return param1;
          }
-         §_-Oh§.preserveAlpha = !param1.transparent;
-         var _loc3_:BitmapData = §_-Nd§ != null ? §_-Nd§ : new BitmapData(param1.width,param1.height,param1.transparent);
+         filter.preserveAlpha = !param1.transparent;
+         var _loc3_:BitmapData = tempBitmapData != null ? tempBitmapData : new BitmapData(param1.width,param1.height,param1.transparent);
          rect.width = param1.width;
          rect.height = param1.height;
-         _loc3_.applyFilter(param1,rect,point,§_-Oh§);
+         _loc3_.applyFilter(param1,rect,point,filter);
          rect.width >>= 1;
          rect.height >>= 1;
          if(rect.width == 0)
@@ -375,7 +375,7 @@ package classes
          }
          var _loc4_:BitmapData = new BitmapData(rect.width,rect.height,param1.transparent,0);
          _loc4_.draw(_loc3_,matrix,null,null,null,false);
-         if(§_-Nd§ == null)
+         if(tempBitmapData == null)
          {
             _loc3_.dispose();
          }
@@ -386,7 +386,7 @@ package classes
          return _loc4_;
       }
       
-      public static function §_-9t§(param1:View, param2:ByteArray, param3:Boolean = false) : Texture
+      public static function createCompressedTexture(param1:View, param2:ByteArray, param3:Boolean = false) : Texture
       {
          var _loc4_:Texture = null;
          param2.endian = Endian.LITTLE_ENDIAN;
@@ -403,23 +403,23 @@ package classes
          return _loc4_;
       }
       
-      public static function §_-M7§(param1:View, param2:BitmapData, param3:Boolean = false, param4:Boolean = true) : Texture
+      public static function createTexture(param1:View, param2:BitmapData, param3:Boolean = false, param4:Boolean = true) : Texture
       {
          var _loc7_:BitmapData = null;
          var _loc8_:BitmapData = null;
          var _loc5_:Texture = param1._context3d.createTexture(param2.width,param2.height,Context3DTextureFormat.BGRA,false);
-         §_-Oh§.preserveAlpha = !param2.transparent;
+         filter.preserveAlpha = !param2.transparent;
          var _loc6_:* = 0;
          _loc5_.uploadFromBitmapData(param2,_loc6_++);
          if(param4)
          {
-            _loc7_ = §_-Nd§ != null ? §_-Nd§ : new BitmapData(param2.width,param2.height,param2.transparent);
+            _loc7_ = tempBitmapData != null ? tempBitmapData : new BitmapData(param2.width,param2.height,param2.transparent);
             _loc8_ = param2;
             rect.width = param2.width;
             rect.height = param2.height;
             while(rect.width % 2 == 0 || rect.height % 2 == 0)
             {
-               _loc7_.applyFilter(_loc8_,rect,point,§_-Oh§);
+               _loc7_.applyFilter(_loc8_,rect,point,filter);
                rect.width >>= 1;
                rect.height >>= 1;
                if(rect.width == 0)
@@ -438,7 +438,7 @@ package classes
                _loc8_.draw(_loc7_,matrix,null,null,null,false);
                _loc5_.uploadFromBitmapData(_loc8_,_loc6_++);
             }
-            if(§_-Nd§ == null)
+            if(tempBitmapData == null)
             {
                _loc7_.dispose();
             }

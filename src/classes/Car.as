@@ -25,108 +25,108 @@ package classes
    public class Car extends Body implements IBodyCollisionPredicate
    {
       
-      public static var §_-5f§:Texture;
+      public static var bodyOpacity3D:Texture;
       
-      public static var §_-AK§:Texture;
+      public static var bodyDiffuse3D:Texture;
       
-      private static var §_-Eg§:Vector3;
+      private static var halfSize:Vector3;
       
-      private static var §_-KN§:ParserA3D;
+      private static var parser:ParserA3D;
       
-      public static var §_-Dp§:Texture;
+      public static var wheelSpecular3D:Texture;
       
-      public static var §_-Ew§:Texture;
+      public static var wheelOpacity3D:Texture;
       
-      public static var §_-6d§:Texture;
+      public static var bodySpecular3D:Texture;
       
-      public static var §_-CM§:Texture;
+      public static var wheelDiffuse3D:Texture;
       
       [Embed(source="/_assets/car.a3d", mimeType="application/octet-stream")]
-      private static const §_-Dy§:Class;
+      private static const CAR_MODEL:Class;
       
       private static var position:Vector3 = new Vector3();
       
-      private static var §_-1U§:Vector3 = new Vector3();
+      private static var eulerAngles:Vector3 = new Vector3();
       
       private static var orientation:Quaternion = new Quaternion();
       
-      private static var §_-J8§:Vector3D = new Vector3D();
+      private static var translation:Vector3D = new Vector3D();
       
       private static var rotation:Vector3D = new Vector3D();
       
       private static var scale:Vector3D = new Vector3D(1,1,1);
       
-      private static var §_-8i§:Vector.<Vector3D> = Vector.<Vector3D>([§_-J8§,rotation,scale]);
+      private static var matrixComponents:Vector.<Vector3D> = Vector.<Vector3D>([translation,rotation,scale]);
       
       private static var matrix:Matrix3D = new Matrix3D();
       
-      protected var §_-0K§:Wheel;
+      protected var frontLeftWheel:Wheel;
       
-      public var §_-Ac§:Boolean = false;
+      public var horn:Boolean = false;
       
       public var skin:Object3DContainer = new Object3DContainer();
       
-      public var §_-Ju§:Boolean;
+      public var leftPressed:Boolean;
       
-      public var §_-5M§:CarSound;
+      public var carSound:CarSound;
       
       private var matrix3:Matrix3 = new Matrix3();
       
-      private var §_-HB§:Number = 0;
+      private var wheelZ:Number = 0;
       
-      public var §_-NF§:Boolean;
+      public var rightPressed:Boolean;
       
-      public var §_-2E§:Mesh;
+      public var shadow:Mesh;
       
-      private var §get §:Function;
+      private var positionCallback:Function;
       
-      public var §_-CI§:SuspensionParams = SuspensionParams.§_-FF§;
+      public var suspensionParams:SuspensionParams = SuspensionParams.defaultParams;
       
-      private var §_-M8§:Number = 0;
+      private var targetSteeringAngle:Number = 0;
       
-      public var §_-9a§:Mesh;
+      public var tailLights:Mesh;
       
-      public var §_-9o§:Number = 250;
+      public var maxSpeed:Number = 250;
       
-      public var §_-M§:Boolean;
+      public var upPressed:Boolean;
       
-      public var §_-5B§:Boolean;
+      public var remote:Boolean;
       
       public var speed:Number = 0;
       
-      private var §_-8K§:Number = 0;
+      private var steeringAngle:Number = 0;
       
-      public var §_-Mc§:Mesh;
+      public var rearLeftWheelMesh:Mesh;
       
-      private var §_-8O§:Number = 0.5235987755982988;
+      private var maxSteeringAngle:Number = 0.5235987755982988;
       
-      public var §_-IH§:Mesh;
+      public var rearRightWheelMesh:Mesh;
       
       private var §_-4G§:Object;
       
-      private var §_-CL§:Number = 0;
+      private var lastTiltAngle:Number = 0;
       
-      public var §_-G-§:Mesh;
+      public var frontLeftWheelMesh:Mesh;
       
-      public var §_-7o§:Boolean;
+      public var downPressed:Boolean;
       
-      public var §_-S§:CarMaterial;
+      public var bodyMaterial:CarMaterial;
       
-      protected var §_-AL§:Wheel;
+      protected var rearLeftWheel:Wheel;
       
-      public var §_-3U§:Mesh;
+      public var frontRightWheelMesh:Mesh;
       
-      public var §_-KK§:String;
+      public var carID:String;
       
-      protected var § each§:Wheel;
+      protected var rearRightWheel:Wheel;
       
-      public var §_-Jg§:Number = 0;
+      public var steering:Number = 0;
       
-      public var §_-N2§:Boolean = false;
+      public var handBrake:Boolean = false;
       
-      public var §_-6-§:int;
+      public var numBodyCollisions:int;
       
-      protected var §_-1J§:Wheel;
+      protected var frontRightWheel:Wheel;
       
       public function Car(param1:View, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
       {
@@ -134,88 +134,88 @@ package classes
          var _loc16_:Object3D = null;
          var _loc17_:Mesh = null;
          super(1 / param4,Matrix3.IDENTITY);
-         this.§_-5B§ = param3;
-         if(§_-KN§ == null)
+         this.remote = param3;
+         if(parser == null)
          {
-            _loc15_ = new §_-Dy§();
+            _loc15_ = new CAR_MODEL();
             _loc15_.uncompress();
-            §_-KN§ = new ParserA3D(param1.context3d);
-            §_-KN§.parseByteArray(_loc15_);
-            for each(_loc16_ in §_-KN§.objects)
+            parser = new ParserA3D(param1.context3d);
+            parser.parseByteArray(_loc15_);
+            for each(_loc16_ in parser.objects)
             {
                _loc17_ = _loc16_ as Mesh;
                if(_loc17_ != null)
                {
                   if(_loc17_.name == "Body")
                   {
-                     §_-Eg§ = new Vector3((_loc17_.boundMaxX - _loc17_.boundMinX) / 2,(_loc17_.boundMaxY - _loc17_.boundMinY) / 2,(_loc17_.boundMaxZ - _loc17_.boundMinZ) / 2 / 2);
+                     halfSize = new Vector3((_loc17_.boundMaxX - _loc17_.boundMinX) / 2,(_loc17_.boundMaxY - _loc17_.boundMinY) / 2,(_loc17_.boundMaxZ - _loc17_.boundMinZ) / 2 / 2);
                   }
-                  ResourceUtils.§_-AQ§(param1,_loc17_.geometry,true);
+                  ResourceUtils.uploadGeometry(param1,_loc17_.geometry,true);
                }
             }
          }
-         if(§_-Ew§ == null)
+         if(wheelOpacity3D == null)
          {
-            §_-Ew§ = ResourceUtils.§_-M7§(param1,new BitmapData(1,1,false,16777215),true);
+            wheelOpacity3D = ResourceUtils.createTexture(param1,new BitmapData(1,1,false,16777215),true);
          }
-         var _loc6_:Mesh = §_-KN§.getObjectByName("Body").clone() as Mesh;
-         this.§_-S§ = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true,param2);
-         _loc6_.material = this.§_-S§;
+         var _loc6_:Mesh = parser.getObjectByName("Body").clone() as Mesh;
+         this.bodyMaterial = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true,param2);
+         _loc6_.material = this.bodyMaterial;
          this.skin.addChild(_loc6_);
-         var _loc7_:Mesh = §_-KN§.getObjectByName("left_window").clone() as Mesh;
-         var _loc8_:Mesh = §_-KN§.getObjectByName("right_window").clone() as Mesh;
-         var _loc9_:Mesh = §_-KN§.getObjectByName("back_window").clone() as Mesh;
-         var _loc10_:Mesh = §_-KN§.getObjectByName("front_window").clone() as Mesh;
-         _loc7_.material = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true);
-         _loc8_.material = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true);
-         _loc9_.material = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true);
-         _loc10_.material = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         var _loc7_:Mesh = parser.getObjectByName("left_window").clone() as Mesh;
+         var _loc8_:Mesh = parser.getObjectByName("right_window").clone() as Mesh;
+         var _loc9_:Mesh = parser.getObjectByName("back_window").clone() as Mesh;
+         var _loc10_:Mesh = parser.getObjectByName("front_window").clone() as Mesh;
+         _loc7_.material = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true);
+         _loc8_.material = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true);
+         _loc9_.material = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true);
+         _loc10_.material = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true);
          this.skin.addChild(_loc7_);
          this.skin.addChild(_loc8_);
          this.skin.addChild(_loc9_);
          this.skin.addChild(_loc10_);
-         var _loc11_:Mesh = §_-KN§.getObjectByName("left_fara").clone() as Mesh;
-         var _loc12_:Mesh = §_-KN§.getObjectByName("right_fara").clone() as Mesh;
-         _loc11_.material = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true);
-         _loc12_.material = new CarMaterial(param1,§_-AK§,§_-5f§,§_-6d§,true);
+         var _loc11_:Mesh = parser.getObjectByName("left_fara").clone() as Mesh;
+         var _loc12_:Mesh = parser.getObjectByName("right_fara").clone() as Mesh;
+         _loc11_.material = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true);
+         _loc12_.material = new CarMaterial(param1,bodyDiffuse3D,bodyOpacity3D,bodySpecular3D,true);
          this.skin.addChild(_loc11_);
          this.skin.addChild(_loc12_);
-         this.§_-9a§ = §_-KN§.getObjectByName("Taillgts_On").clone() as Mesh;
-         this.§_-9a§.material = new UnlitMaterial(param1,§_-AK§,§_-5f§);
-         this.§_-9a§.visible = false;
-         this.skin.addChild(this.§_-9a§);
-         this.§_-G-§ = §_-KN§.getObjectByName("Wheel3").clone() as Mesh;
-         this.§_-3U§ = §_-KN§.getObjectByName("Wheel4").clone() as Mesh;
-         this.§_-IH§ = §_-KN§.getObjectByName("Wheel2").clone() as Mesh;
-         this.§_-Mc§ = §_-KN§.getObjectByName("Wheel1").clone() as Mesh;
-         this.§_-G-§.material = new CarMaterial(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
-         this.§_-3U§.material = new CarMaterial(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
-         this.§_-IH§.material = new CarMaterial(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
-         this.§_-Mc§.material = new CarMaterial(param1,§_-CM§,§_-Ew§,§_-Dp§,false);
-         this.skin.addChild(this.§_-G-§);
-         this.skin.addChild(this.§_-3U§);
-         this.skin.addChild(this.§_-IH§);
-         this.skin.addChild(this.§_-Mc§);
-         this.§_-HB§ = this.§_-G-§.z;
-         this.§_-2E§ = new Mesh();
-         this.§_-2E§.material = new CarShadowMaterial(param1);
-         this.§_-2E§.geometry = new Geometry();
-         this.§_-2E§.geometry.addVerticesAndFaces(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
-         this.§_-2E§.z = -4;
-         PhysicsUtils.getBoxInvInertia(param4,§_-Eg§,invInertia);
-         addCollisionPrimitive(new CollisionBox(§_-Eg§,1));
-         addCollisionPrimitive(new CollisionBox(new Vector3(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
-         this.§_-0K§ = new Wheel(this,new Vector3(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
-         this.§_-1J§ = new Wheel(this,new Vector3(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
+         this.tailLights = parser.getObjectByName("Taillgts_On").clone() as Mesh;
+         this.tailLights.material = new UnlitMaterial(param1,bodyDiffuse3D,bodyOpacity3D);
+         this.tailLights.visible = false;
+         this.skin.addChild(this.tailLights);
+         this.frontLeftWheelMesh = parser.getObjectByName("Wheel3").clone() as Mesh;
+         this.frontRightWheelMesh = parser.getObjectByName("Wheel4").clone() as Mesh;
+         this.rearRightWheelMesh = parser.getObjectByName("Wheel2").clone() as Mesh;
+         this.rearLeftWheelMesh = parser.getObjectByName("Wheel1").clone() as Mesh;
+         this.frontLeftWheelMesh.material = new CarMaterial(param1,wheelDiffuse3D,wheelOpacity3D,wheelSpecular3D,false);
+         this.frontRightWheelMesh.material = new CarMaterial(param1,wheelDiffuse3D,wheelOpacity3D,wheelSpecular3D,false);
+         this.rearRightWheelMesh.material = new CarMaterial(param1,wheelDiffuse3D,wheelOpacity3D,wheelSpecular3D,false);
+         this.rearLeftWheelMesh.material = new CarMaterial(param1,wheelDiffuse3D,wheelOpacity3D,wheelSpecular3D,false);
+         this.skin.addChild(this.frontLeftWheelMesh);
+         this.skin.addChild(this.frontRightWheelMesh);
+         this.skin.addChild(this.rearRightWheelMesh);
+         this.skin.addChild(this.rearLeftWheelMesh);
+         this.wheelZ = this.frontLeftWheelMesh.z;
+         this.shadow = new Mesh();
+         this.shadow.material = new CarShadowMaterial(param1);
+         this.shadow.geometry = new Geometry();
+         this.shadow.geometry.addVerticesAndFaces(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
+         this.shadow.z = -4;
+         PhysicsUtils.getBoxInvInertia(param4,halfSize,invInertia);
+         addCollisionPrimitive(new CollisionBox(halfSize,1));
+         addCollisionPrimitive(new CollisionBox(new Vector3(halfSize.x,halfSize.y * 0.9,halfSize.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,halfSize.z * 2));
+         this.frontLeftWheel = new Wheel(this,new Vector3(-halfSize.x * 0.95,halfSize.y * 0.55,-halfSize.z * 0.95),Vector3.DOWN,param5);
+         this.frontRightWheel = new Wheel(this,new Vector3(halfSize.x * 0.95,halfSize.y * 0.55,-halfSize.z * 0.95),Vector3.DOWN,param5);
          var _loc14_:Number = param5;
-         this.§ each§ = new Wheel(this,new Vector3(§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
-         this.§ each§.§_-Er§ = true;
-         this.§_-AL§ = new Wheel(this,new Vector3(-§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
-         this.§_-AL§.§_-Er§ = true;
+         this.rearRightWheel = new Wheel(this,new Vector3(halfSize.x * 0.95,-halfSize.y * 0.7,-halfSize.z * 0.95),Vector3.DOWN,_loc14_);
+         this.rearRightWheel.hasHandBrake = true;
+         this.rearLeftWheel = new Wheel(this,new Vector3(-halfSize.x * 0.95,-halfSize.y * 0.7,-halfSize.z * 0.95),Vector3.DOWN,_loc14_);
+         this.rearLeftWheel.hasHandBrake = true;
          material.friction = 0.05;
       }
       
-      private function §_-HZ§(param1:Number) : void
+      private function limitTilt(param1:Number) : void
       {
          var _loc3_:Number = NaN;
          var _loc4_:Vector3 = null;
@@ -224,7 +224,7 @@ package classes
          var _loc2_:Number = Math.acos(baseMatrix.k);
          if(_loc2_ > Math.PI / 3)
          {
-            _loc3_ = (_loc2_ - this.§_-CL§) / param1;
+            _loc3_ = (_loc2_ - this.lastTiltAngle) / param1;
             if(_loc3_ > 0)
             {
                _loc4_ = new Vector3(-baseMatrix.g,baseMatrix.c,0).normalize();
@@ -235,25 +235,25 @@ package classes
                state.rotation.copy(_loc6_).add(_loc4_);
             }
          }
-         this.§_-CL§ = _loc2_;
+         this.lastTiltAngle = _loc2_;
       }
       
-      public function §_-MN§() : void
+      public function disableBodyCollisions() : void
       {
          postCollisionPredicate = this;
       }
       
-      public function get §_-G6§() : Number
+      public function get relativeSpeed() : Number
       {
          var _loc1_:Number = 0;
-         _loc1_ += this.§_-0K§.§_-63§;
-         _loc1_ += this.§_-1J§.§_-63§;
-         _loc1_ += this.§_-AL§.§_-63§;
-         _loc1_ += this.§ each§.§_-63§;
-         return _loc1_ / 4 / this.§_-9o§;
+         _loc1_ += this.frontLeftWheel.wheelSpeed;
+         _loc1_ += this.frontRightWheel.wheelSpeed;
+         _loc1_ += this.rearLeftWheel.wheelSpeed;
+         _loc1_ += this.rearRightWheel.wheelSpeed;
+         return _loc1_ / 4 / this.maxSpeed;
       }
       
-      public function §_-IN§() : Object
+      public function getState() : Object
       {
          var _loc1_:Object = new Object();
          _loc1_.x = state.pos.x;
@@ -272,14 +272,14 @@ package classes
          return _loc1_;
       }
       
-      public function §_-GH§(param1:Function) : void
+      public function setPositionCallback(param1:Function) : void
       {
-         this.§get § = param1;
+         this.positionCallback = param1;
       }
       
       override public function beforePhysicsStep(param1:Number) : void
       {
-         var _loc2_:Number = this.§_-Jg§;
+         var _loc2_:Number = this.steering;
          if(_loc2_ > 1)
          {
             _loc2_ = 1;
@@ -288,96 +288,96 @@ package classes
          {
             _loc2_ = -1;
          }
-         this.§_-M8§ = -_loc2_ * this.§_-8O§;
-         if(this.§_-M8§ > 0)
+         this.targetSteeringAngle = -_loc2_ * this.maxSteeringAngle;
+         if(this.targetSteeringAngle > 0)
          {
-            this.§_-8K§ += 0.03;
-            if(this.§_-8K§ > this.§_-M8§)
+            this.steeringAngle += 0.03;
+            if(this.steeringAngle > this.targetSteeringAngle)
             {
-               this.§_-8K§ = this.§_-M8§;
+               this.steeringAngle = this.targetSteeringAngle;
             }
          }
-         else if(this.§_-M8§ < 0)
+         else if(this.targetSteeringAngle < 0)
          {
-            this.§_-8K§ -= 0.03;
-            if(this.§_-8K§ < this.§_-M8§)
+            this.steeringAngle -= 0.03;
+            if(this.steeringAngle < this.targetSteeringAngle)
             {
-               this.§_-8K§ = this.§_-M8§;
+               this.steeringAngle = this.targetSteeringAngle;
             }
          }
          else
          {
-            this.§_-8K§ *= 0.8;
+            this.steeringAngle *= 0.8;
          }
-         this.§_-0K§.§_-K8§(this.§_-8K§);
-         this.§_-1J§.§_-K8§(this.§_-8K§);
-         this.§_-G-§.rotationZ = this.§_-8K§;
-         this.§_-3U§.rotationZ = this.§_-8K§;
+         this.frontLeftWheel.setSteeringAngle(this.steeringAngle);
+         this.frontRightWheel.setSteeringAngle(this.steeringAngle);
+         this.frontLeftWheelMesh.rotationZ = this.steeringAngle;
+         this.frontRightWheelMesh.rotationZ = this.steeringAngle;
          var _loc4_:Number = 1 / invMass;
          var _loc5_:Number = _loc4_ * world._gravityMagnitude;
-         var _loc6_:Number = _loc5_ / (4 * (this.§_-CI§.§_-AW§ - this.§_-CI§.§_-Kl§));
-         this.§_-0K§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§_-0K§.addForce(param1,_loc6_);
-         this.§_-1J§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§_-1J§.addForce(param1,_loc6_);
-         this.§ each§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§ each§.addForce(param1,_loc6_);
-         this.§_-AL§.§_-Hj§(this.§_-CI§.§_-AW§);
-         this.§_-AL§.addForce(param1,_loc6_);
-         this.§_-G-§.rotationX -= param1 * this.§_-0K§.§_-63§ / 3.5;
-         this.§_-3U§.rotationX -= param1 * this.§_-1J§.§_-63§ / 3.5;
-         if(!this.§_-N2§)
+         var _loc6_:Number = _loc5_ / (4 * (this.suspensionParams.rayLength - this.suspensionParams.restLength));
+         this.frontLeftWheel.castRay(this.suspensionParams.rayLength);
+         this.frontLeftWheel.addForce(param1,_loc6_);
+         this.frontRightWheel.castRay(this.suspensionParams.rayLength);
+         this.frontRightWheel.addForce(param1,_loc6_);
+         this.rearRightWheel.castRay(this.suspensionParams.rayLength);
+         this.rearRightWheel.addForce(param1,_loc6_);
+         this.rearLeftWheel.castRay(this.suspensionParams.rayLength);
+         this.rearLeftWheel.addForce(param1,_loc6_);
+         this.frontLeftWheelMesh.rotationX -= param1 * this.frontLeftWheel.wheelSpeed / 3.5;
+         this.frontRightWheelMesh.rotationX -= param1 * this.frontRightWheel.wheelSpeed / 3.5;
+         if(!this.handBrake)
          {
-            this.§_-IH§.rotationX -= param1 * this.§ each§.§_-63§ / 3.5;
-            this.§_-Mc§.rotationX -= param1 * this.§_-AL§.§_-63§ / 3.5;
+            this.rearRightWheelMesh.rotationX -= param1 * this.rearRightWheel.wheelSpeed / 3.5;
+            this.rearLeftWheelMesh.rotationX -= param1 * this.rearLeftWheel.wheelSpeed / 3.5;
          }
-         this.§_-n§(this.§_-G-§,this.§_-0K§);
-         this.§_-n§(this.§_-3U§,this.§_-1J§);
-         this.§_-n§(this.§_-IH§,this.§ each§);
-         this.§_-n§(this.§_-Mc§,this.§_-AL§);
-         var _loc8_:Object = this.§_-IN§();
+         this.updateWheelMesh(this.frontLeftWheelMesh,this.frontLeftWheel);
+         this.updateWheelMesh(this.frontRightWheelMesh,this.frontRightWheel);
+         this.updateWheelMesh(this.rearRightWheelMesh,this.rearRightWheel);
+         this.updateWheelMesh(this.rearLeftWheelMesh,this.rearLeftWheel);
+         var _loc8_:Object = this.getState();
          if(_loc8_ != null)
          {
-            if(this.§get § != null)
+            if(this.positionCallback != null)
             {
-               this.§get §.call(this,_loc8_);
+               this.positionCallback.call(this,_loc8_);
             }
          }
-         this.§_-HZ§(param1);
+         this.limitTilt(param1);
       }
       
-      public function §_-Fl§() : void
+      public function updateSkin() : void
       {
-         §_-J8§.x = state.pos.x;
-         §_-J8§.y = state.pos.y;
-         §_-J8§.z = state.pos.z;
+         translation.x = state.pos.x;
+         translation.y = state.pos.y;
+         translation.z = state.pos.z;
          rotation.x = state.orientation.x;
          rotation.y = state.orientation.y;
          rotation.z = state.orientation.z;
          rotation.w = state.orientation.w;
-         matrix.recompose(§_-8i§,Orientation3D.QUATERNION);
+         matrix.recompose(matrixComponents,Orientation3D.QUATERNION);
          this.skin.matrix = matrix;
-         this.§_-2E§.x = this.skin.x;
-         this.§_-2E§.y = this.skin.y;
-         this.§_-2E§.z = 0.1;
-         this.§_-2E§.rotationZ = this.skin.rotationZ;
+         this.shadow.x = this.skin.x;
+         this.shadow.y = this.skin.y;
+         this.shadow.z = 0.1;
+         this.shadow.rotationZ = this.skin.rotationZ;
       }
       
       public function §_-5o§(param1:Camera3D) : void
       {
       }
       
-      public function §_-4o§() : void
+      public function updateBodyCollisions() : void
       {
          if(postCollisionPredicate != null)
          {
-            if(this.§_-6-§ == 0)
+            if(this.numBodyCollisions == 0)
             {
                postCollisionPredicate = null;
             }
             else
             {
-               this.§_-6-§ = 0;
+               this.numBodyCollisions = 0;
             }
          }
       }
@@ -388,7 +388,7 @@ package classes
          var _loc2_:Vector3 = null;
          var _loc3_:Number = NaN;
          var _loc4_:Quaternion = null;
-         this.§_-CL§ = 0;
+         this.lastTiltAngle = 0;
          state.orientation.reset();
          if(baseMatrix.b != 0 && baseMatrix.f != 0)
          {
@@ -403,7 +403,7 @@ package classes
          }
       }
       
-      private function §_-Hi§(param1:Number) : Number
+      private function normalizeAngle(param1:Number) : Number
       {
          while(param1 > Math.PI)
          {
@@ -416,70 +416,70 @@ package classes
          return param1;
       }
       
-      private function §_-n§(param1:Mesh, param2:Wheel) : void
+      private function updateWheelMesh(param1:Mesh, param2:Wheel) : void
       {
-         if(param2.§_-IY§)
+         if(param2.collided)
          {
-            param1.z = this.§_-HB§ - param2.§_-MT§.t + this.§_-CI§.§_-Kl§;
+            param1.z = this.wheelZ - param2.rayHit.t + this.suspensionParams.restLength;
          }
          else
          {
-            param1.z += (this.§_-HB§ - param1.z) * 0.1;
+            param1.z += (this.wheelZ - param1.z) * 0.1;
          }
       }
       
       public function considerBodies(param1:Body, param2:Body) : Boolean
       {
-         ++this.§_-6-§;
+         ++this.numBodyCollisions;
          return false;
       }
       
-      public function §_-J1§(param1:Number, param2:Number) : void
+      public function interpolateSkin(param1:Number, param2:Number) : void
       {
          var _loc3_:Number = NaN;
          var _loc4_:Vector3 = null;
          var _loc5_:Vector3 = null;
          interpolateSLERP(param1,position,orientation);
          orientation.toMatrix3(this.matrix3);
-         position.x += this.matrix3.c * §_-Eg§.z;
-         position.y += this.matrix3.g * §_-Eg§.z;
-         position.z += this.matrix3.k * §_-Eg§.z;
-         if(this.§_-5B§)
+         position.x += this.matrix3.c * halfSize.z;
+         position.y += this.matrix3.g * halfSize.z;
+         position.z += this.matrix3.k * halfSize.z;
+         if(this.remote)
          {
-            orientation.getEulerAngles(§_-1U§);
+            orientation.getEulerAngles(eulerAngles);
             _loc3_ = 0.2;
             _loc4_ = prevState.velocity;
             this.skin.x += _loc4_.x * param2 + (position.x - this.skin.x) * _loc3_;
             this.skin.y += _loc4_.y * param2 + (position.y - this.skin.y) * _loc3_;
             this.skin.z += _loc4_.z * param2 + (position.z - this.skin.z) * _loc3_;
             _loc5_ = prevState.rotation;
-            this.skin.rotationX += _loc5_.x * param2 + this.§_-IT§(§_-1U§.x,this.skin.rotationX) * _loc3_;
-            this.skin.rotationX = this.§_-Hi§(this.skin.rotationX);
-            this.skin.rotationY += _loc5_.y * param2 + this.§_-IT§(§_-1U§.y,this.skin.rotationY) * _loc3_;
-            this.skin.rotationY = this.§_-Hi§(this.skin.rotationY);
-            this.skin.rotationZ += _loc5_.z * param2 + this.§_-IT§(§_-1U§.z,this.skin.rotationZ) * _loc3_;
-            this.skin.rotationZ = this.§_-Hi§(this.skin.rotationZ);
+            this.skin.rotationX += _loc5_.x * param2 + this.getAngleDifference(eulerAngles.x,this.skin.rotationX) * _loc3_;
+            this.skin.rotationX = this.normalizeAngle(this.skin.rotationX);
+            this.skin.rotationY += _loc5_.y * param2 + this.getAngleDifference(eulerAngles.y,this.skin.rotationY) * _loc3_;
+            this.skin.rotationY = this.normalizeAngle(this.skin.rotationY);
+            this.skin.rotationZ += _loc5_.z * param2 + this.getAngleDifference(eulerAngles.z,this.skin.rotationZ) * _loc3_;
+            this.skin.rotationZ = this.normalizeAngle(this.skin.rotationZ);
          }
          else
          {
-            §_-J8§.x = position.x;
-            §_-J8§.y = position.y;
-            §_-J8§.z = position.z;
+            translation.x = position.x;
+            translation.y = position.y;
+            translation.z = position.z;
             rotation.x = orientation.x;
             rotation.y = orientation.y;
             rotation.z = orientation.z;
             rotation.w = orientation.w;
-            matrix.recompose(§_-8i§,Orientation3D.QUATERNION);
+            matrix.recompose(matrixComponents,Orientation3D.QUATERNION);
             this.skin.matrix = matrix;
          }
-         this.§_-2E§.x = this.skin.x;
-         this.§_-2E§.y = this.skin.y;
-         this.§_-2E§.z = 0.1;
-         this.§_-2E§.rotationZ = this.skin.rotationZ;
-         (this.§_-2E§.material as CarShadowMaterial).rotation = this.skin.rotationZ;
+         this.shadow.x = this.skin.x;
+         this.shadow.y = this.skin.y;
+         this.shadow.z = 0.1;
+         this.shadow.rotationZ = this.skin.rotationZ;
+         (this.shadow.material as CarShadowMaterial).rotation = this.skin.rotationZ;
       }
       
-      private function §_-IT§(param1:Number, param2:Number) : Number
+      private function getAngleDifference(param1:Number, param2:Number) : Number
       {
          var _loc3_:Number = param1 - param2;
          if(_loc3_ > Math.PI)
