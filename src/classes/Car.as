@@ -80,7 +80,7 @@ package classes
       
       private var §get §:Function;
       
-      public var §_-CI§:§_-AH§ = §_-AH§.§_-FF§;
+      public var §_-CI§:SuspensionParams = SuspensionParams.§_-FF§;
       
       private var §_-M8§:Number = 0;
       

@@ -1,9 +1,9 @@
 package classes
 {
-   public class §_-AH§
+   public class SuspensionParams
    {
       
-      public static var §_-FF§:§_-AH§ = new §_-AH§();
+      public static var §_-FF§:SuspensionParams = new SuspensionParams();
       
       public var §_-1g§:Number = 0;
       
@@ -19,7 +19,7 @@ package classes
       
       public var §_-Kl§:Number = 1;
       
-      public function §_-AH§()
+      public function SuspensionParams()
       {
          super();
       }

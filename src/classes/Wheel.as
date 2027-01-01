@@ -102,7 +102,7 @@ package classes
          {
             return;
          }
-         var _loc3_:§_-AH§ = this.§_-6e§.§_-CI§;
+         var _loc3_:SuspensionParams = this.§_-6e§.§_-CI§;
          var _loc4_:Vector3 = this.§_-6e§.state.rotation;
          var _loc5_:Number = this.§_-6e§.speed;
          if(_loc5_ > 1)
