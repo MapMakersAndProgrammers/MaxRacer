@@ -20,7 +20,7 @@ package alternativa.engine3d.lights
       
       private static var dummy:Texture;
       
-      public static var §_-K9§:Boolean = false;
+      public static var name_K9:Boolean = false;
       
       public var shadowLambda:Number = 1;
       
@@ -101,7 +101,7 @@ package alternativa.engine3d.lights
       
       alternativa3d function getKey() : String
       {
-         return this.debugShadowMaterial != null ? "D" : "d" + (§_-K9§ ? "S" : "s");
+         return this.debugShadowMaterial != null ? "D" : "d" + (name_K9 ? "S" : "s");
       }
       
       alternativa3d function attenuateFragmentShader(result4:String, v4:String, texture:uint, const0:uint) : String
@@ -110,7 +110,7 @@ package alternativa.engine3d.lights
          {
             return this.debugShadowMaterial.evaluateFragmentShaderSimple(result4,v4,const0,texture);
          }
-         if(§_-K9§)
+         if(name_K9)
          {
             return "tex " + result4 + ", " + v4 + ", fs" + texture.toString() + " <2d," + (this.useSingle ? "single," : "") + "clamp, nearest> \n";
          }
@@ -286,7 +286,7 @@ package alternativa.engine3d.lights
                }
             }
             context3d.setRenderToTexture(this.shadowMap,true);
-            if(§_-K9§)
+            if(name_K9)
             {
                context3d.clear(1,1,1);
             }

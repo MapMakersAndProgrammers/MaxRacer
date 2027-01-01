@@ -27,7 +27,7 @@ package classes
       
       private var _rayAABB:BoundBox = new BoundBox();
       
-      private var §_-83§:BodyList = new BodyList();
+      private var name_83:BodyList = new BodyList();
       
       private var tree:CollisionKdTree;
       
@@ -43,7 +43,7 @@ package classes
       
       private var _o:Vector3 = new Vector3();
       
-      public var §_-AB§:Body;
+      public var name_AB:Body;
       
       private var colliders:Object = new Dictionary();
       
@@ -106,7 +106,7 @@ package classes
          return param1;
       }
       
-      private function §_-O7§(param1:Vector.<CollisionPrimitive>, param2:Vector.<CollisionPrimitive>, param3:Contact) : Contact
+      private function name_O7(param1:Vector.<CollisionPrimitive>, param2:Vector.<CollisionPrimitive>, param3:Contact) : Contact
       {
          var _loc7_:CollisionPrimitive = null;
          var _loc8_:int = 0;

@@ -53,7 +53,7 @@ package alternativa.engine3d.materials
       alternativa3d function drawMeshInShadowMap(mesh:Mesh, camera:Camera3D, light:DirectionalLight) : void
       {
          var _loc4_:Context3D = camera.view._context3d;
-         var _loc5_:String = "Smesh" + (DirectionalLight.§_-K9§ ? "M" : "m");
+         var _loc5_:String = "Smesh" + (DirectionalLight.name_K9 ? "M" : "m");
          var _loc6_:Program3D = camera.context3dCachedPrograms[_loc5_];
          if(_loc6_ == null)
          {
@@ -83,7 +83,7 @@ package alternativa.engine3d.materials
       {
          var _loc4_:String = null;
          var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,this.meshProjectionShader("vt0") + "mov v0, vt0 \n" + "mov op, vt0 \n",false);
-         if(DirectionalLight.§_-K9§)
+         if(DirectionalLight.name_K9)
          {
             _loc4_ = "mov ft0, v0.z \n";
          }

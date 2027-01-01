@@ -34,7 +34,7 @@ package alternativa.engine3d.core
       
       alternativa3d var indexBuffer:IndexBuffer3D;
       
-      alternativa3d var §_-1E§:Dictionary = new Dictionary();
+      alternativa3d var name_1E:Dictionary = new Dictionary();
       
       alternativa3d var _vertices:Dictionary = new Dictionary();
       
@@ -49,7 +49,7 @@ package alternativa.engine3d.core
          super();
       }
       
-      public static function §_-Ol§(param1:Geometry, param2:Context3D) : Geometry
+      public static function name_Ol(param1:Geometry, param2:Context3D) : Geometry
       {
          var _loc3_:Face = null;
          var _loc4_:Face = null;

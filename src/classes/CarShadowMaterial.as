@@ -36,13 +36,13 @@ package classes
       
       private static var alphaConstant:Vector.<Number> = Vector.<Number>([1,0,0,1]);
       
-      private static var §_-4q§:Vector.<Number> = Vector.<Number>([0,0,0,1]);
+      private static var name_4q:Vector.<Number> = Vector.<Number>([0,0,0,1]);
       
-      private static var §_-CD§:Vector.<Number> = Vector.<Number>([0,0,0,-1]);
+      private static var name_CD:Vector.<Number> = Vector.<Number>([0,0,0,-1]);
       
-      public static var §_-00§:Number = 0;
+      public static var name_00:Number = 0;
       
-      public static var §_-FZ§:Number = 0;
+      public static var name_FZ:Number = 0;
       
       public var transparent:Boolean = true;
       

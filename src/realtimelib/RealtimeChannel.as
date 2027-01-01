@@ -36,7 +36,7 @@ package realtimelib
          this.receiveStream.close();
       }
       
-      public function §_-JJ§() : void
+      public function name_JJ() : void
       {
       }
       

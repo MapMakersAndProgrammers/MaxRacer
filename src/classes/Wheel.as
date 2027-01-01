@@ -14,7 +14,7 @@ package classes
       
       private static var relativeVelocity:Vector3 = new Vector3();
       
-      private static var §_-9r§:Vector3 = new Vector3();
+      private static var name_9r:Vector3 = new Vector3();
       
       public static var handBrakeSpeedThreshold:Number = 50;
       
@@ -28,7 +28,7 @@ package classes
       
       public var localMatrix:Matrix3 = new Matrix3();
       
-      private var §_-N1§:Number = 0;
+      private var name_N1:Number = 0;
       
       private var car:Car;
       

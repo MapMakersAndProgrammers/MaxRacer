@@ -302,7 +302,7 @@ package
          this.onResize();
       }
       
-      public function §_-Oo§() : void
+      public function name_Oo() : void
       {
       }
       
@@ -356,7 +356,7 @@ package
          return this.map != null ? this.map.progress : 0;
       }
       
-      public function §_-O9§() : Boolean
+      public function name_O9() : Boolean
       {
          var _loc1_:Car = null;
          for each(_loc1_ in this.cars)
@@ -599,7 +599,7 @@ package
             }
             for each(_loc5_ in this.cars)
             {
-               _loc5_.§_-5o§(this.camera.view != null ? this.camera : this.freeCamera);
+               _loc5_.name_5o(this.camera.view != null ? this.camera : this.freeCamera);
             }
          }
          if(this.menuScene.parent != null)
@@ -642,7 +642,7 @@ package
             case 65:
                if(this.standalone)
                {
-                  this.§_-Oo§();
+                  this.name_Oo();
                }
                break;
             case 82:

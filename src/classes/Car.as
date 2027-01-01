@@ -102,7 +102,7 @@ package classes
       
       public var rearRightWheelMesh:Mesh;
       
-      private var §_-4G§:Object;
+      private var name_4G:Object;
       
       private var lastTiltAngle:Number = 0;
       
@@ -363,7 +363,7 @@ package classes
          this.shadow.rotationZ = this.skin.rotationZ;
       }
       
-      public function §_-5o§(param1:Camera3D) : void
+      public function name_5o(param1:Camera3D) : void
       {
       }
       

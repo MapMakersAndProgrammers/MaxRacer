@@ -39,7 +39,7 @@ package alternativa.engine3d.materials
       
       private static const SPECULAR:int = 4;
       
-      private static const §_-L0§:int = 5;
+      private static const name_L0:int = 5;
       
       private static const AMBIENT_CUBE:int = 6;
       

@@ -129,7 +129,7 @@ package alternativa.engine3d.animation
          {
             if(object is Object3D)
             {
-               _loc3_ = this._object3ds.indexOf(object);
+               _loc3_ = this._object3ds.indexOf(object as Object3D);
                _loc5_ = this._object3ds.length - 1;
                _loc4_ = _loc3_ + 1;
                while(_loc3_ < _loc5_)
