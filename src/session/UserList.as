@@ -9,7 +9,7 @@ package session
    import flash.utils.getTimer;
    import flash.utils.setTimeout;
    
-   public class §_-6§ extends NetGroup
+   public class UserList extends NetGroup
    {
       
       private var §_-0f§:String;
@@ -48,7 +48,7 @@ package session
       
       private const §_-5i§:Number = 3000;
       
-      public function §_-6§(param1:NetConnection, param2:String, param3:String = null, param4:Object = null)
+      public function UserList(param1:NetConnection, param2:String, param3:String = null, param4:Object = null)
       {
          super(param1,param2);
          param1.addEventListener(NetStatusEvent.NET_STATUS,this.§_-0n§);

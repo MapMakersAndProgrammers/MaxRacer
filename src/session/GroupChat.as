@@ -5,7 +5,7 @@ package session
    import flash.events.Event;
    import flash.events.NetStatusEvent;
    
-   public class GroupChat extends §_-6§
+   public class GroupChat extends UserList
    {
       
       private var §_-3c§:uint = 0;
