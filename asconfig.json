@@ -4,10 +4,19 @@
 		"source-path": [
 			"src"
 		],
-		"output": "bin/MaxRacer.swf",
+		"output": "bin/maxracer.swf",
 		"default-background-color": "#000000",
 		"default-frame-rate": 60,
 		"swf-version": 13
 	},
-	"mainClass": "MaxRacer"
+	"airOptions": {
+		"files": [
+			{
+				"file": "resources/images",
+				"path": "images"
+			}
+		]
+	},
+	"mainClass": "MaxRacer",
+	"application": "MaxRacer-app.xml"
 }
