@@ -29,23 +29,23 @@ package alternativa.engine3d.materials
    public class CommonMaterial extends Material
    {
       
-      private static const §_-BP§:int = 0;
+      private static const DIFFUSE:int = 0;
       
-      private static const §_-1C§:int = 1;
+      private static const LIGHTING:int = 1;
       
-      private static const §_-Fh§:int = 2;
+      private static const SHADOW:int = 2;
       
-      private static const §_-f§:int = 3;
+      private static const DIFFUSE_LIGHTING:int = 3;
       
-      private static const §_-7-§:int = 4;
+      private static const SPECULAR:int = 4;
       
       private static const §_-L0§:int = 5;
       
-      private static const §_-Jr§:int = 6;
+      private static const AMBIENT_CUBE:int = 6;
       
       private static const ALL:int = 7;
       
-      private static var §_-Cb§:int = 7;
+      private static var debugMode:int = 7;
       
       private static var vector:Vector.<Number> = Vector.<Number>([0,1,0,1]);
       
@@ -92,7 +92,7 @@ package alternativa.engine3d.materials
       public function CommonMaterial()
       {
          super();
-         alternativa3d::§_-CS§ = true;
+         alternativa3d::castShadow = true;
       }
       
       public static function uploadTextureWithMipmaps(dest:Texture, src:BitmapData) : void
@@ -116,12 +116,12 @@ package alternativa.engine3d.materials
       
       public static function reset() : void
       {
-         §_-Cb§ = ALL;
+         debugMode = ALL;
       }
       
-      public static function §_-ID§() : void
+      public static function nextDebugMode() : void
       {
-         §_-Cb§ = §_-Cb§ == 7 ? 0 : int(§_-Cb§ + 1);
+         debugMode = debugMode == 7 ? 0 : int(debugMode + 1);
       }
       
       override alternativa3d function get isTransparent() : Boolean
@@ -247,10 +247,10 @@ package alternativa.engine3d.materials
       public function set §_-Fa§(param1:Texture) : void
       {
          this.opacity3D = param1;
-         §_-CS§ = param1 == null;
+         castShadow = param1 == null;
       }
       
-      private function §_-JF§(param1:Fog, param2:Boolean, param3:DirectionalLight) : String
+      private function getFragmentShader(param1:Fog, param2:Boolean, param3:DirectionalLight) : String
       {
          var _loc4_:String = "";
          _loc4_ = _loc4_ + ("tex ft0, v0, fs0 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n");
@@ -258,7 +258,7 @@ package alternativa.engine3d.materials
          {
             _loc4_ += "tex ft1, v0, fs2 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "mov ft0.w, ft1.x \n";
          }
-         if(§_-Cb§ == §_-BP§)
+         if(debugMode == DIFFUSE)
          {
             return _loc4_ + "mov oc, ft0";
          }
@@ -280,7 +280,7 @@ package alternativa.engine3d.materials
             _loc4_ += "dp3 ft2, ft1, fc1 \n";
          }
          _loc4_ += "sat ft2.x, ft2.x \n";
-         if(§_-Cb§ == §_-1C§)
+         if(debugMode == LIGHTING)
          {
             _loc4_ += "mov ft2.w, fc0.w\n";
             _loc4_ = _loc4_ + "mov ft2.xyz, ft2.xxx\n";
@@ -289,13 +289,13 @@ package alternativa.engine3d.materials
          if(param2)
          {
             _loc4_ += param3.attenuateFragmentShader("ft5","v3",5,2);
-            if(§_-Cb§ == §_-Fh§)
+            if(debugMode == SHADOW)
             {
                return _loc4_ + "mov oc, ft5";
             }
             _loc4_ += "mul ft2.x, ft2.x, ft5.x \n";
          }
-         else if(§_-Cb§ == §_-Fh§)
+         else if(debugMode == SHADOW)
          {
             _loc4_ += "mov ft5, fc0.wwww\n";
             return _loc4_ + "mov oc, ft5";
@@ -312,17 +312,17 @@ package alternativa.engine3d.materials
          if(this.ambientCube != null)
          {
             _loc4_ += "tex ft3, v5, fs6 <cube, linear, mipnone>\n";
-            if(§_-Cb§ == §_-Jr§)
+            if(debugMode == AMBIENT_CUBE)
             {
                return _loc4_ + "mov oc, ft3 \n";
             }
-            if(§_-Cb§ == ALL)
+            if(debugMode == ALL)
             {
                _loc4_ += "add ft2, ft2, ft3\n";
             }
          }
          _loc4_ += "mul ft0.xyz, ft0.xyz, ft2.xyz \n";
-         if(§_-Cb§ == §_-f§)
+         if(debugMode == DIFFUSE_LIGHTING)
          {
             return _loc4_ + "mov oc, ft0";
          }
@@ -340,7 +340,7 @@ package alternativa.engine3d.materials
             _loc4_ += "nrm ft2.xyz, ft2.xyz \ndp3 ft2, ft2, ft1 \nsat ft2.x, ft2.x \npow ft2.x, ft2.x, fc0.y \n";
             _loc4_ = _loc4_ + "mul ft2, ft2.x, fc3 \n";
             _loc4_ = _loc4_ + ("tex ft1, v0, fs4 <2d, " + (this.repeat ? "repeat" : "clamp") + ", linear, miplinear> \n" + "mul ft2, ft2, ft1.x \n");
-            if(§_-Cb§ == §_-7-§)
+            if(debugMode == SPECULAR)
             {
                return _loc4_ + "mov oc, ft2";
             }
@@ -350,7 +350,7 @@ package alternativa.engine3d.materials
             }
             _loc4_ += "add ft0.xyz, ft0.xyz, ft2.xxx \n";
          }
-         else if(§_-Cb§ == §_-7-§)
+         else if(debugMode == SPECULAR)
          {
             _loc4_ += "mov ft2.x, fc1.w \n";
             _loc4_ = _loc4_ + "neg ft0.xyz, ft2.x \n";
@@ -437,7 +437,7 @@ package alternativa.engine3d.materials
             camera.fog.evaluateProgramSetup(_loc3_,mesh,16,17,4);
          }
          _loc3_.setTextureAt(0,this.diffuse3D);
-         if(§_-Cb§ != §_-BP§)
+         if(debugMode != DIFFUSE)
          {
             _loc3_.setTextureAt(1,this.normals3D);
             if(this.useSpecularMap)
@@ -527,7 +527,7 @@ package alternativa.engine3d.materials
          {
             _loc5_ += _loc6_.evaluateVertexShader("v6","vt0",16,17);
          }
-         var _loc7_:String = this.§_-JF§(_loc6_,makeShadows,_loc4_);
+         var _loc7_:String = this.getFragmentShader(_loc6_,makeShadows,_loc4_);
          var _loc8_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,_loc5_,false);
          var _loc9_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,_loc7_,false);
          var _loc10_:Program3D = context3d.createProgram();
@@ -537,7 +537,7 @@ package alternativa.engine3d.materials
       
       private function getMeshProgram(camera:Camera3D, context3d:Context3D, makeShadows:Boolean) : Program3D
       {
-         var _loc4_:String = "Cmesh" + §_-Cb§.toString() + (this.repeat ? "R" : "r") + (this.useTangents ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.emission3D != null ? "E" : "e") + (this.useSpecularMap && this.specular3D != null ? "S" : "s") + (this.flipX ? "X" : "x") + (this.flipY ? "Y" : "y") + (this.emissionChannel > 0 ? "E" : "e") + (this.ambientCube != null ? "A" : "a") + (makeShadows ? "1" : "0") + (camera.fog != null ? "F" : "f");
+         var _loc4_:String = "Cmesh" + debugMode.toString() + (this.repeat ? "R" : "r") + (this.useTangents ? "T" : "t") + (this.opacity3D != null ? "O" : "o") + (this.emission3D != null ? "E" : "e") + (this.useSpecularMap && this.specular3D != null ? "S" : "s") + (this.flipX ? "X" : "x") + (this.flipY ? "Y" : "y") + (this.emissionChannel > 0 ? "E" : "e") + (this.ambientCube != null ? "A" : "a") + (makeShadows ? "1" : "0") + (camera.fog != null ? "F" : "f");
          var _loc5_:Program3D = camera.context3dCachedPrograms[_loc4_];
          if(_loc5_ == null)
          {

@@ -208,7 +208,7 @@ package alternativa.engine3d.objects
       
       override alternativa3d function drawInShadowMap(camera:Camera3D, light:DirectionalLight) : void
       {
-         if(this.geometry == null || this.material == null || !this.material.§_-CS§)
+         if(this.geometry == null || this.material == null || !this.material.castShadow)
          {
             return;
          }
@@ -298,7 +298,7 @@ package alternativa.engine3d.objects
             return;
          }
          this.material.update(param1.view._context3d);
-         this.material.§_-B5§(this,param1);
+         this.material.drawMeshInOmniShadowMap(this,param1);
       }
       
       override public function clone() : Object3D

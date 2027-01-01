@@ -21,9 +21,9 @@ package alternativa.engine3d.materials
    public class Material
    {
       
-      private static var §_-2Y§:Program3D;
+      private static var omniShadowMapProgram:Program3D;
       
-      alternativa3d var §_-CS§:Boolean = false;
+      alternativa3d var castShadow:Boolean = false;
       
       public var name:String;
       
@@ -32,7 +32,7 @@ package alternativa.engine3d.materials
          super();
       }
       
-      private static function §_-Hn§(param1:Context3D) : Program3D
+      private static function initMeshInOmniShadowMapProgram(param1:Context3D) : Program3D
       {
          var _loc2_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.VERTEX,"m44 op, va0, vc0 \nm44 vt0, va0, vc4 \nmul vt0, vt0, vc8.x \nmov v0, vt0 \n",false);
          var _loc3_:ByteArray = new AGALMiniAssembler().assemble(Context3DProgramType.FRAGMENT,"mov ft0.zw, fc0.z \ndp3 ft1.w, v0.xyz, v0.xyz \nfrc ft0.y, ft1.w \nsub ft0.x, ft1.w, ft0.y \nmul ft0.x, ft0.x, fc0.x \nmov oc, ft0 \n",false);
@@ -159,14 +159,14 @@ package alternativa.engine3d.materials
          return _loc5_ + ("mov " + result4 + ", " + vt4_2 + " \n");
       }
       
-      alternativa3d function §_-B5§(param1:Mesh, param2:Camera3D) : void
+      alternativa3d function drawMeshInOmniShadowMap(param1:Mesh, param2:Camera3D) : void
       {
          var _loc3_:Context3D = param2.view._context3d;
-         if(§_-2Y§ == null)
+         if(omniShadowMapProgram == null)
          {
-            §_-2Y§ = §_-Hn§(_loc3_);
+            omniShadowMapProgram = initMeshInOmniShadowMapProgram(_loc3_);
          }
-         _loc3_.setProgram(§_-2Y§);
+         _loc3_.setProgram(omniShadowMapProgram);
          _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          _loc3_.setCulling(Context3DTriangleFace.BACK);
          _loc3_.setVertexBufferAt(0,param1.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
