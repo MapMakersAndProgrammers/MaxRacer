@@ -8,13 +8,13 @@ package classes
    import flash.net.URLRequest;
    import flash.net.navigateToURL;
    
-   public class §_-I6§ extends Sprite
+   public class PoweredByAlternativa extends Sprite
    {
       
       [Embed(source="/_assets/poweredByAlternativa.png")]
       private static const §_-9H§:Class;
       
-      public function §_-I6§()
+      public function PoweredByAlternativa()
       {
          super();
          addChild(new §_-9H§());

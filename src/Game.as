@@ -12,7 +12,7 @@ package
    import classes.Car;
    import classes.§_-DK§;
    import classes.Map;
-   import classes.§_-I6§;
+   import classes.PoweredByAlternativa;
    import classes.InfoText;
    import classes.CarSound;
    import classes.§_-O-§;
@@ -205,7 +205,7 @@ package
          }
          if(this.§_-EG§)
          {
-            addChild(new §_-I6§());
+            addChild(new PoweredByAlternativa());
          }
          this.info = new InfoText();
          this.info.x = 3;
