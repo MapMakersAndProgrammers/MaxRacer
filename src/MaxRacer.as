@@ -36,7 +36,7 @@ package
       
       private var §_-1Q§:Boolean;
       
-      private var §_-3z§:Object;
+      private var map:Object;
       
       private var §_-OQ§:Boolean = true;
       
@@ -78,7 +78,7 @@ package
       
       public function receiveMovement(param1:String, param2:uint, param3:Boolean) : void
       {
-         var _loc4_:Car = this.§_-Nu§.§_-Og§(param1);
+         var _loc4_:Car = this.§_-Nu§.getCar(param1);
          if(_loc4_ != null)
          {
             switch(param2)
@@ -111,12 +111,12 @@ package
          }
       }
       
-      private function §_-Nz§(param1:KeyboardEvent) : void
+      private function onKeyDown(param1:KeyboardEvent) : void
       {
          switch(param1.keyCode)
          {
             case 81:
-               this.§_-Nu§.§_-Mz§();
+               this.§_-Nu§.changeQuality();
                break;
             case 70:
                this.§_-Lj§();
@@ -124,13 +124,13 @@ package
             case 82:
                if(!this.§_-OQ§)
                {
-                  this.§_-Nu§.§_-M6§();
+                  this.§_-Nu§.resetCar();
                }
                break;
             case 67:
                if(!this.§_-OQ§)
                {
-                  this.§_-Nu§.§_-Z§();
+                  this.§_-Nu§.nextCamera();
                }
                break;
             case Keyboard.ENTER:
@@ -187,29 +187,29 @@ package
             }
             this.static = null;
          }
-         if(this.§_-Nu§.§_-LG§ != null)
+         if(this.§_-Nu§.mainCar != null)
          {
-            this.§_-Nu§.§_-LG§.setPositionCallback(null);
+            this.§_-Nu§.mainCar.setPositionCallback(null);
          }
-         this.§_-Nu§.§_-AY§();
-         this.§_-Nu§.§_-4i§();
+         this.§_-Nu§.removeAllCars();
+         this.§_-Nu§.showMenuScene();
          addEventListener(Event.ENTER_FRAME,this.§_-M9§);
          removeEventListener(Event.ENTER_FRAME,this.§_-EP§);
-         stage.removeEventListener(KeyboardEvent.KEY_DOWN,this.§_-9P§);
-         stage.removeEventListener(KeyboardEvent.KEY_UP,this.§_-9P§);
+         stage.removeEventListener(KeyboardEvent.KEY_DOWN,this.onControlKey);
+         stage.removeEventListener(KeyboardEvent.KEY_UP,this.onControlKey);
          this.§_-OQ§ = true;
       }
       
-      private function §_-9P§(param1:KeyboardEvent) : void
+      private function onControlKey(param1:KeyboardEvent) : void
       {
          var _loc2_:Boolean = param1.type == KeyboardEvent.KEY_DOWN;
          switch(param1.keyCode)
          {
             case Keyboard.UP:
-               if(this.§_-Nu§.§_-LG§.upPressed != _loc2_)
+               if(this.§_-Nu§.mainCar.upPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.upPressed = _loc2_;
-                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.upPressed) - int(this.§_-Nu§.§_-LG§.downPressed);
+                  this.§_-Nu§.mainCar.upPressed = _loc2_;
+                  this.§_-Nu§.mainCar.speed = int(this.§_-Nu§.mainCar.upPressed) - int(this.§_-Nu§.mainCar.downPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(8,_loc2_);
@@ -217,10 +217,10 @@ package
                }
                break;
             case Keyboard.DOWN:
-               if(this.§_-Nu§.§_-LG§.downPressed != _loc2_)
+               if(this.§_-Nu§.mainCar.downPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.downPressed = _loc2_;
-                  this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.upPressed) - int(this.§_-Nu§.§_-LG§.downPressed);
+                  this.§_-Nu§.mainCar.downPressed = _loc2_;
+                  this.§_-Nu§.mainCar.speed = int(this.§_-Nu§.mainCar.upPressed) - int(this.§_-Nu§.mainCar.downPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(5,_loc2_);
@@ -228,10 +228,10 @@ package
                }
                break;
             case Keyboard.LEFT:
-               if(this.§_-Nu§.§_-LG§.leftPressed != _loc2_)
+               if(this.§_-Nu§.mainCar.leftPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.leftPressed = _loc2_;
-                  this.§_-Nu§.§_-LG§.steering = int(this.§_-Nu§.§_-LG§.rightPressed) - int(this.§_-Nu§.§_-LG§.leftPressed);
+                  this.§_-Nu§.mainCar.leftPressed = _loc2_;
+                  this.§_-Nu§.mainCar.steering = int(this.§_-Nu§.mainCar.rightPressed) - int(this.§_-Nu§.mainCar.leftPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(4,_loc2_);
@@ -239,10 +239,10 @@ package
                }
                break;
             case Keyboard.RIGHT:
-               if(this.§_-Nu§.§_-LG§.rightPressed != _loc2_)
+               if(this.§_-Nu§.mainCar.rightPressed != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.rightPressed = _loc2_;
-                  this.§_-Nu§.§_-LG§.steering = int(this.§_-Nu§.§_-LG§.rightPressed) - int(this.§_-Nu§.§_-LG§.leftPressed);
+                  this.§_-Nu§.mainCar.rightPressed = _loc2_;
+                  this.§_-Nu§.mainCar.steering = int(this.§_-Nu§.mainCar.rightPressed) - int(this.§_-Nu§.mainCar.leftPressed);
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(6,_loc2_);
@@ -250,9 +250,9 @@ package
                }
                break;
             case Keyboard.SPACE:
-               if(this.§_-Nu§.§_-LG§.handBrake != _loc2_)
+               if(this.§_-Nu§.mainCar.handBrake != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.handBrake = _loc2_;
+                  this.§_-Nu§.mainCar.handBrake = _loc2_;
                   if(this.§_-1Q§)
                   {
                      this.static.sendMovement(100,_loc2_);
@@ -260,12 +260,12 @@ package
                }
                break;
             case 88:
-               if(this.§_-Nu§.§_-LG§.horn != _loc2_)
+               if(this.§_-Nu§.mainCar.horn != _loc2_)
                {
-                  this.§_-Nu§.§_-LG§.horn = _loc2_;
+                  this.§_-Nu§.mainCar.horn = _loc2_;
                   if(_loc2_)
                   {
-                     this.§_-Nu§.§_-LG§.carSound.playHorn();
+                     this.§_-Nu§.mainCar.carSound.playHorn();
                   }
                   if(this.§_-1Q§ && _loc2_)
                   {
@@ -301,37 +301,37 @@ package
       {
          var _loc2_:* = undefined;
          var _loc3_:Car = null;
-         this.§_-Nu§.§_-Mh§();
+         this.§_-Nu§.showMap();
          if(!this.§_-1Q§)
          {
-            this.§_-Nu§.§_-LG§ = this.§_-Nu§.§_-2Z§(this.§_-Nu§.color,"MainCar",false,new Vector3D(0,0,2.25,0));
+            this.§_-Nu§.mainCar = this.§_-Nu§.addCar(this.§_-Nu§.color,"MainCar",false,new Vector3D(0,0,2.25,0));
             this.§_-G1§.updateUserList([]);
          }
          else
          {
-            this.§_-3z§ = new Object();
+            this.map = new Object();
             for(_loc2_ in null)
             {
                if(_loc2_ != this.static.p2pSession.myUser.id)
                {
-                  this.§_-3z§[_loc2_] = null[_loc2_].name;
+                  this.map[_loc2_] = null[_loc2_].name;
                }
             }
-            _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-G1§.color,this.static.p2pSession.myUser.id,false,this.positions[int(Math.random() * this.positions.length)]);
+            _loc3_ = this.§_-Nu§.addCar(this.§_-G1§.color,this.static.p2pSession.myUser.id,false,this.positions[int(Math.random() * this.positions.length)]);
             _loc3_.name = this.§_-G1§.nameField.text + "|" + this.§_-G1§.color;
-            this.§_-Nu§.§_-LG§.setPositionCallback(this.§_-8R§);
+            this.§_-Nu§.mainCar.setPositionCallback(this.§_-8R§);
             this.updateUserList();
          }
          removeEventListener(Event.ENTER_FRAME,this.§_-M9§);
          addEventListener(Event.ENTER_FRAME,this.§_-EP§);
-         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-9P§);
-         stage.addEventListener(KeyboardEvent.KEY_UP,this.§_-9P§);
+         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.onControlKey);
+         stage.addEventListener(KeyboardEvent.KEY_UP,this.onControlKey);
          this.§_-OQ§ = false;
       }
       
       public function receiveRotation(param1:String, param2:Number) : void
       {
-         var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
+         var _loc3_:Car = this.§_-Nu§.getCar(param1);
          if(_loc3_ != null)
          {
             _loc3_.steering = param2;
@@ -342,7 +342,7 @@ package
       {
          if(param1.info.id != this.static.p2pSession.myUser.id)
          {
-            this.§_-3z§[param1.info.id] = param1.info.name;
+            this.map[param1.info.id] = param1.info.name;
          }
       }
       
@@ -354,15 +354,15 @@ package
       {
          var _loc4_:Matrix3D = null;
          var _loc5_:Vector.<Vector3D> = null;
-         var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
+         var _loc3_:Car = this.§_-Nu§.getCar(param1);
          if(_loc3_ == null && param1 != this.static.p2pSession.myUser.id)
          {
             _loc4_ = new Matrix3D();
             _loc4_.recompose(Vector.<Vector3D>([new Vector3D(param2.x,param2.y,param2.z),new Vector3D(param2.ox,param2.oy,param2.oz,param2.ow),new Vector3D(1,1,1)]),Orientation3D.QUATERNION);
             _loc5_ = _loc4_.decompose(Orientation3D.EULER_ANGLES);
-            _loc3_ = this.§_-Nu§.§_-2Z§(this.§_-3z§[param1].split("|")[1],param1,true,new Vector3D(_loc5_[0].x,_loc5_[0].y,_loc5_[0].z,_loc5_[1].z));
-            _loc3_.name = this.§_-3z§[param1];
-            delete this.§_-3z§[param1];
+            _loc3_ = this.§_-Nu§.addCar(this.map[param1].split("|")[1],param1,true,new Vector3D(_loc5_[0].x,_loc5_[0].y,_loc5_[0].z,_loc5_[1].z));
+            _loc3_.name = this.map[param1];
+            delete this.map[param1];
             this.updateUserList();
          }
          if(_loc3_ != null)
@@ -378,7 +378,7 @@ package
       {
          var _loc2_:Car = null;
          var _loc1_:Array = [];
-         for each(_loc2_ in this.§_-Nu§.§_-15§)
+         for each(_loc2_ in this.§_-Nu§.cars)
          {
             _loc1_.push(_loc2_.name);
          }
@@ -446,12 +446,12 @@ package
          removeEventListener(Event.ENTER_FRAME,this.§ null§);
          this.§_-G1§.fade(this.showMenu,this.§_-G1§.showMenu,this.§_-Nu§.start);
          this.§_-G1§.singlePlayerButton.addEventListener(MouseEvent.CLICK,this.start);
-         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-Nz§);
+         stage.addEventListener(KeyboardEvent.KEY_DOWN,this.onKeyDown);
       }
       
       public function receiveSpeed(param1:String, param2:Number) : void
       {
-         var _loc3_:Car = this.§_-Nu§.§_-Og§(param1);
+         var _loc3_:Car = this.§_-Nu§.getCar(param1);
          if(_loc3_ != null)
          {
             _loc3_.speed = param2;
@@ -465,7 +465,7 @@ package
       
       private function §_-EP§(param1:Event) : void
       {
-         this.§_-G1§.speed = this.§_-Nu§.§_-LG§ != null ? this.§_-Nu§.§_-LG§.relativeSpeed : 0;
+         this.§_-G1§.speed = this.§_-Nu§.mainCar != null ? this.§_-Nu§.mainCar.relativeSpeed : 0;
       }
       
       protected function §_-HD§(param1:Event) : void
@@ -487,12 +487,12 @@ package
       
       protected function onUserRemoved(param1:PeerStatusEvent) : void
       {
-         if(this.§_-Nu§.§_-Og§(param1.info.id))
+         if(this.§_-Nu§.getCar(param1.info.id))
          {
-            this.§_-Nu§.§_-Is§(param1.info.id);
+            this.§_-Nu§.removeCar(param1.info.id);
             this.updateUserList();
          }
-         delete this.§_-3z§[param1.info.id];
+         delete this.map[param1.info.id];
       }
    }
 }

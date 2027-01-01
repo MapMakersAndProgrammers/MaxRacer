@@ -34,100 +34,100 @@ package
    public class Game extends Sprite
    {
       
-      private var §_-JM§:Number;
+      private var cameraX:Number;
       
-      private var §_-Nb§:Number;
+      private var cameraY:Number;
       
       private var texturesPath:String;
       
-      private var §_-9Z§:Number;
+      private var cameraZ:Number;
       
-      private var §_-Lq§:Stage3D;
+      private var stage3D:Stage3D;
       
       private var basePath:String;
       
       private var displacement:Vector3D = new Vector3D();
       
-      public var §_-15§:Object = new Object();
+      public var cars:Object = new Object();
       
-      private var §_-E4§:Vector.<Number> = Vector.<Number>([-30,-60,12,10,3]);
+      private var cameraPresetsY:Vector.<Number> = Vector.<Number>([-30,-60,12,10,3]);
       
-      private var §_-05§:Number;
+      private var cameraRotationSpeed:Number;
       
-      private var §_-J§:Camera3D;
+      private var camera:Camera3D;
       
       private var collisionDetector:BodyKdTreeCollisionDetector;
       
-      private var §_-9j§:SimpleObjectController;
+      private var controller:SimpleObjectController;
       
-      private var §_-43§:MenuScene;
+      private var menuScene:MenuScene;
       
-      private var §_-Ft§:Vector.<Number> = Vector.<Number>([8,50,100,2,-1.5]);
+      private var cameraPresetsZ:Vector.<Number> = Vector.<Number>([8,50,100,2,-1.5]);
       
-      private var §throw§:Number = 0.005;
+      private var targetSpeed:Number = 0.005;
       
-      private var §_-4D§:Number;
+      private var startTime:Number;
       
-      private var §_-3a§:Vector.<Number> = Vector.<Number>([-1.64,-2,-2.96,-1.58,-1.58]);
+      private var cameraPresetsRotationX:Vector.<Number> = Vector.<Number>([-1.64,-2,-2.96,-1.58,-1.58]);
       
-      private var speed:Number = this.§throw§;
+      private var speed:Number = this.targetSpeed;
       
-      public var §_-LG§:Car;
+      public var mainCar:Car;
       
       public var color:int = 0;
       
-      private var §_-CW§:Vector.<Number> = Vector.<Number>([0.007,0.007,0.014,1,1]);
+      private var cameraPresetsRotationSpeed:Vector.<Number> = Vector.<Number>([0.007,0.007,0.014,1,1]);
       
-      private var §_-3z§:Map;
+      private var map:Map;
       
-      private var §_-Em§:PhysicsScene;
+      private var physicsScene:PhysicsScene;
       
-      private var §_-T§:Number;
+      private var lastMouseX:Number;
       
-      private var §_-0N§:Number;
+      private var lastMouseY:Number;
       
       private var scene:Object3DContainer = new Object3DContainer();
       
       private var overlay:Sprite;
       
-      private var §_-GU§:Vector.<Number> = Vector.<Number>([20,20,10,0,0]);
+      private var cameraPresetsDisplacement:Vector.<Number> = Vector.<Number>([20,20,10,0,0]);
       
       private var view:View;
       
-      private var §_-OM§:Boolean = false;
+      private var dragging:Boolean = false;
       
       private var info:InfoText;
       
-      private var §_-Gk§:Camera3D;
+      private var freeCamera:Camera3D;
       
-      private const §_-CX§:int = 20;
+      private const PHYSICS_STEP:int = 20;
       
       private var time:int = -1;
       
-      private var §_-EG§:Boolean;
+      private var standalone:Boolean;
       
       private var index:int = -1;
       
-      private var §_-1I§:Object3DContainer;
+      private var cameraContainer:Object3DContainer;
       
-      private var §use§:Number;
+      private var mouseDownRotationZ:Number;
       
-      private var §_-6X§:Number;
+      private var cameraDisplacement:Number;
       
-      private var §_-N5§:Number;
+      private var mouseDownY:Number;
       
-      private var §_-97§:Vector.<Number> = Vector.<Number>([0,0,0,0,-8]);
+      private var cameraPresetsX:Vector.<Number> = Vector.<Number>([0,0,0,0,-8]);
       
-      private var §_-DS§:Number;
+      private var cameraRotationX:Number;
       
-      private var §_-FV§:Number;
+      private var mouseDownX:Number;
       
       private var quality:Boolean = true;
       
       public function Game(param1:String, param2:String)
       {
          super();
-         this.§_-EG§ = stage != null;
+         this.standalone = stage != null;
          this.basePath = param1;
          this.texturesPath = param2;
          if(stage != null)
@@ -140,77 +140,77 @@ package
          }
       }
       
-      private function §_-9P§(param1:KeyboardEvent) : void
+      private function onControlKey(param1:KeyboardEvent) : void
       {
          var _loc2_:Boolean = param1.type == KeyboardEvent.KEY_DOWN;
          switch(param1.keyCode)
          {
             case Keyboard.UP:
-               this.§_-LG§.upPressed = _loc2_;
-               this.§_-LG§.speed = int(this.§_-LG§.upPressed) - int(this.§_-LG§.downPressed);
+               this.mainCar.upPressed = _loc2_;
+               this.mainCar.speed = int(this.mainCar.upPressed) - int(this.mainCar.downPressed);
                break;
             case Keyboard.DOWN:
-               this.§_-LG§.downPressed = _loc2_;
-               this.§_-LG§.speed = int(this.§_-LG§.upPressed) - int(this.§_-LG§.downPressed);
+               this.mainCar.downPressed = _loc2_;
+               this.mainCar.speed = int(this.mainCar.upPressed) - int(this.mainCar.downPressed);
                break;
             case Keyboard.LEFT:
-               this.§_-LG§.leftPressed = _loc2_;
-               this.§_-LG§.steering = int(this.§_-LG§.rightPressed) - int(this.§_-LG§.leftPressed);
+               this.mainCar.leftPressed = _loc2_;
+               this.mainCar.steering = int(this.mainCar.rightPressed) - int(this.mainCar.leftPressed);
                break;
             case Keyboard.RIGHT:
-               this.§_-LG§.rightPressed = _loc2_;
-               this.§_-LG§.steering = int(this.§_-LG§.rightPressed) - int(this.§_-LG§.leftPressed);
+               this.mainCar.rightPressed = _loc2_;
+               this.mainCar.steering = int(this.mainCar.rightPressed) - int(this.mainCar.leftPressed);
                break;
             case Keyboard.SPACE:
-               this.§_-LG§.handBrake = _loc2_;
+               this.mainCar.handBrake = _loc2_;
          }
       }
       
-      public function §_-M6§() : void
+      public function resetCar() : void
       {
-         if(this.§_-LG§ != null)
+         if(this.mainCar != null)
          {
-            this.§_-LG§.reset();
+            this.mainCar.reset();
          }
       }
       
       private function init(param1:Event) : void
       {
          stage.removeEventListener(Event.ENTER_FRAME,this.init);
-         if(this.§_-EG§)
+         if(this.standalone)
          {
             stage.scaleMode = StageScaleMode.NO_SCALE;
             stage.align = StageAlign.TOP_LEFT;
          }
-         this.view = new View(this.§_-Lq§.context3D,stage.stageWidth,stage.stageHeight,this.quality ? 4 : 0,true);
+         this.view = new View(this.stage3D.context3D,stage.stageWidth,stage.stageHeight,this.quality ? 4 : 0,true);
          this.view.context3d.enableErrorChecking = false;
-         this.§_-J§ = new Camera3D(1,1000000);
-         this.§_-J§.view = this.view;
-         this.§_-J§.sortTransparentObjects = false;
-         this.§_-1I§ = new Object3DContainer();
-         this.§_-1I§.addChild(this.§_-J§);
-         this.§_-Z§();
-         this.scene.addChild(this.§_-1I§);
-         this.§_-Gk§ = new Camera3D(1,1000000);
-         this.§_-Gk§.matrix = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
-         this.§_-9j§ = new SimpleObjectController(stage,this.§_-Gk§,60,3);
-         this.§_-9j§.unbindKey(37);
-         this.§_-9j§.unbindKey(38);
-         this.§_-9j§.unbindKey(39);
-         this.§_-9j§.unbindKey(40);
-         this.scene.addChild(this.§_-Gk§);
-         if(this.§_-EG§)
+         this.camera = new Camera3D(1,1000000);
+         this.camera.view = this.view;
+         this.camera.sortTransparentObjects = false;
+         this.cameraContainer = new Object3DContainer();
+         this.cameraContainer.addChild(this.camera);
+         this.nextCamera();
+         this.scene.addChild(this.cameraContainer);
+         this.freeCamera = new Camera3D(1,1000000);
+         this.freeCamera.matrix = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
+         this.controller = new SimpleObjectController(stage,this.freeCamera,60,3);
+         this.controller.unbindKey(37);
+         this.controller.unbindKey(38);
+         this.controller.unbindKey(39);
+         this.controller.unbindKey(40);
+         this.scene.addChild(this.freeCamera);
+         if(this.standalone)
          {
-            addChild(this.§_-J§.diagram);
+            addChild(this.camera.diagram);
          }
-         if(this.§_-EG§)
+         if(this.standalone)
          {
             addChild(new PoweredByAlternativa());
          }
          this.info = new InfoText();
          this.info.x = 3;
          this.info.y = 3;
-         this.info.write("Racing Demo, " + Capabilities.version + " " + this.§_-J§.view.context3d.driverInfo);
+         this.info.write("Racing Demo, " + Capabilities.version + " " + this.camera.view.context3d.driverInfo);
          this.info.write("Arrows — car control");
          this.info.write("Space — hand brake");
          this.info.write("R — reset car");
@@ -219,7 +219,7 @@ package
          this.info.write("Tab — debug");
          this.info.write("Enter — off/on free look");
          this.info.write("");
-         if(this.§_-EG§)
+         if(this.standalone)
          {
             addChild(this.info);
          }
@@ -228,9 +228,9 @@ package
          this.overlay.tabEnabled = false;
          this.overlay.graphics.beginFill(0,0);
          this.overlay.graphics.drawRect(0,0,100,100);
-         this.§_-3z§ = new Map(this.view,this.info);
-         this.§_-3z§.addEventListener(Event.COMPLETE,this.§_-10§);
-         this.§_-3z§.load(this.basePath,this.texturesPath,"city.a3d","physics.DAE");
+         this.map = new Map(this.view,this.info);
+         this.map.addEventListener(Event.COMPLETE,this.onMapComplete);
+         this.map.load(this.basePath,this.texturesPath,"city.a3d","physics.DAE");
       }
       
       private function getAngleDifference(param1:Number, param2:Number) : Number
@@ -265,7 +265,7 @@ package
          return _loc5_;
       }
       
-      public function §_-Mh§() : void
+      public function showMap() : void
       {
          if(this.overlay.parent != null)
          {
@@ -273,21 +273,21 @@ package
          }
          this.overlay.removeEventListener(MouseEvent.MOUSE_DOWN,this.onMouseDown);
          stage.removeEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
-         this.§_-J§.sortTransparentObjects = true;
-         if(this.§_-43§.parent != null)
+         this.camera.sortTransparentObjects = true;
+         if(this.menuScene.parent != null)
          {
-            this.scene.removeChild(this.§_-43§);
+            this.scene.removeChild(this.menuScene);
          }
-         this.scene.addChild(this.§_-3z§.container);
-         this.§_-J§.x = this.§_-JM§;
-         this.§_-J§.y = this.§_-Nb§;
-         this.§_-J§.z = this.§_-9Z§;
-         this.§_-J§.rotationX = this.§_-DS§;
-         this.§_-4D§ = getTimer();
-         this.§_-Em§.time = getTimer();
+         this.scene.addChild(this.map.container);
+         this.camera.x = this.cameraX;
+         this.camera.y = this.cameraY;
+         this.camera.z = this.cameraZ;
+         this.camera.rotationX = this.cameraRotationX;
+         this.startTime = getTimer();
+         this.physicsScene.time = getTimer();
       }
       
-      public function §_-Mz§() : void
+      public function changeQuality() : void
       {
          if(stage != null)
          {
@@ -296,9 +296,9 @@ package
          }
       }
       
-      private function §_-P2§(param1:Event) : void
+      private function onFirstFrame(param1:Event) : void
       {
-         stage.removeEventListener(Event.ENTER_FRAME,this.§_-P2§);
+         stage.removeEventListener(Event.ENTER_FRAME,this.onFirstFrame);
          this.onResize();
       }
       
@@ -306,65 +306,65 @@ package
       {
       }
       
-      public function §_-AY§() : void
+      public function removeAllCars() : void
       {
          var _loc1_:* = undefined;
-         for(_loc1_ in this.§_-15§)
+         for(_loc1_ in this.cars)
          {
-            this.§_-Is§(_loc1_);
+            this.removeCar(_loc1_);
          }
       }
       
       private function onMouseUp(param1:MouseEvent) : void
       {
-         if(this.§_-OM§)
+         if(this.dragging)
          {
-            this.speed = -(mouseX - this.§_-T§) / 250;
+            this.speed = -(mouseX - this.lastMouseX) / 250;
             if(this.speed < 0)
             {
-               this.§throw§ = -0.005;
+               this.targetSpeed = -0.005;
             }
             else if(this.speed > 0)
             {
-               this.§throw§ = 0.005;
+               this.targetSpeed = 0.005;
             }
             else
             {
-               this.§throw§ = 0;
+               this.targetSpeed = 0;
             }
-            this.§_-OM§ = false;
+            this.dragging = false;
          }
       }
       
-      private function §_-IJ§() : Number
+      private function updatePhysics() : Number
       {
          var _loc1_:int = 0;
          var _loc2_:Car = null;
-         while(this.§_-Em§.time < (_loc1_ = getTimer()))
+         while(this.physicsScene.time < (_loc1_ = getTimer()))
          {
-            this.§_-Em§.update(this.§_-CX§);
-            for each(_loc2_ in this.§_-15§)
+            this.physicsScene.update(this.PHYSICS_STEP);
+            for each(_loc2_ in this.cars)
             {
                _loc2_.updateBodyCollisions();
             }
          }
-         return 1 + (_loc1_ - this.§_-Em§.time) / this.§_-CX§;
+         return 1 + (_loc1_ - this.physicsScene.time) / this.PHYSICS_STEP;
       }
       
       public function get progress() : Number
       {
-         return this.§_-3z§ != null ? this.§_-3z§.progress : 0;
+         return this.map != null ? this.map.progress : 0;
       }
       
       public function §_-O9§() : Boolean
       {
          var _loc1_:Car = null;
-         for each(_loc1_ in this.§_-15§)
+         for each(_loc1_ in this.cars)
          {
-            if(_loc1_ != this.§_-LG§)
+            if(_loc1_ != this.mainCar)
             {
                _loc1_.calcDerivedData();
-               if(this.collisionDetector.testCollision(_loc1_.collisionPrimitives.head.primitive,this.§_-LG§.collisionPrimitives.head.primitive))
+               if(this.collisionDetector.testCollision(_loc1_.collisionPrimitives.head.primitive,this.mainCar.collisionPrimitives.head.primitive))
                {
                   return false;
                }
@@ -376,25 +376,25 @@ package
       public function start() : void
       {
          stage.addEventListener(Event.ENTER_FRAME,this.onEnterFrame);
-         stage.stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-Nz§);
+         stage.stage.addEventListener(KeyboardEvent.KEY_DOWN,this.onKeyDown);
          stage.addEventListener(Event.RESIZE,this.onResize);
-         stage.addEventListener(Event.ENTER_FRAME,this.§_-P2§);
+         stage.addEventListener(Event.ENTER_FRAME,this.onFirstFrame);
       }
       
       private function onResize(param1:Event = null) : void
       {
-         if("viewPort" in this.§_-Lq§)
+         if("viewPort" in this.stage3D)
          {
-            this.§_-Lq§["viewPort"] = new Rectangle(0,0,stage.stageWidth,stage.stageHeight);
+            this.stage3D["viewPort"] = new Rectangle(0,0,stage.stageWidth,stage.stageHeight);
          }
          this.view.configureBackBuffer(stage.stageWidth,stage.stageHeight,this.quality ? 4 : 0,true);
          this.overlay.width = stage.stageWidth;
          this.overlay.height = stage.stageHeight;
       }
       
-      public function §_-2Z§(param1:int, param2:String, param3:Boolean, param4:Vector3D) : Car
+      public function addCar(param1:int, param2:String, param3:Boolean, param4:Vector3D) : Car
       {
-         if(this.§_-15§[param2])
+         if(this.cars[param2])
          {
             throw new ArgumentError("Identifier " + param2 + " already exists.");
          }
@@ -405,56 +405,56 @@ package
          _loc5_.saveState();
          this.scene.addChild(_loc5_.skin);
          this.scene.addChild(_loc5_.shadow);
-         this.§_-Em§.addBody(_loc5_);
+         this.physicsScene.addBody(_loc5_);
          this.collisionDetector.addBody(_loc5_);
-         this.§_-15§[param2] = _loc5_;
+         this.cars[param2] = _loc5_;
          _loc5_.updateSkin();
          if(!param3)
          {
-            this.§_-LG§ = _loc5_;
-            this.§_-1I§.x = param4.x;
-            this.§_-1I§.y = param4.y;
-            this.§_-1I§.z = param4.z;
-            this.§_-1I§.rotationZ = param4.w;
-            this.§_-1I§.rotationZ %= Math.PI * 2;
-            this.§_-J§.x = this.§_-JM§;
-            this.§_-J§.y = this.§_-Nb§;
-            this.§_-J§.z = this.§_-9Z§;
-            this.§_-J§.rotationX = this.§_-DS§;
+            this.mainCar = _loc5_;
+            this.cameraContainer.x = param4.x;
+            this.cameraContainer.y = param4.y;
+            this.cameraContainer.z = param4.z;
+            this.cameraContainer.rotationZ = param4.w;
+            this.cameraContainer.rotationZ %= Math.PI * 2;
+            this.camera.x = this.cameraX;
+            this.camera.y = this.cameraY;
+            this.camera.z = this.cameraZ;
+            this.camera.rotationX = this.cameraRotationX;
          }
          _loc5_.carSound = new CarSound();
          _loc5_.disableBodyCollisions();
          return _loc5_;
       }
       
-      private function §_-10§(param1:Event) : void
+      private function onMapComplete(param1:Event) : void
       {
          var _loc2_:SkyBox = new SkyBox(this.view,100000);
          _loc2_.rotationZ = -20 * Math.PI / 180;
          this.scene.addChild(_loc2_);
-         this.§_-43§ = new MenuScene(this.view);
+         this.menuScene = new MenuScene(this.view);
          this.collisionDetector = new BodyKdTreeCollisionDetector();
-         this.§_-Em§ = new PhysicsScene();
-         this.§_-Em§.gravity = new Vector3(0,0,-100);
-         this.§_-Em§.usePrediction = true;
-         this.§_-Em§.collisionDetector = this.collisionDetector;
-         this.§_-Em§.maxPenResolutionSpeed = 2;
+         this.physicsScene = new PhysicsScene();
+         this.physicsScene.gravity = new Vector3(0,0,-100);
+         this.physicsScene.usePrediction = true;
+         this.physicsScene.collisionDetector = this.collisionDetector;
+         this.physicsScene.maxPenResolutionSpeed = 2;
          var _loc3_:BoundBox = new BoundBox();
          _loc3_.setSize(-10000,-10000,-10000,10000,10000,10000);
-         this.§_-3z§.collisionPrimitives.push(new CollisionRect(new Vector3(3000,3000,0),1));
-         this.collisionDetector.createTree(this.§_-3z§.collisionPrimitives,_loc3_);
-         if(this.§_-EG§)
+         this.map.collisionPrimitives.push(new CollisionRect(new Vector3(3000,3000,0),1));
+         this.collisionDetector.createTree(this.map.collisionPrimitives,_loc3_);
+         if(this.standalone)
          {
-            this.§_-LG§ = this.§_-2Z§(11535872,"main",false,new Vector3D(0,0,5,0));
-            this.§_-1I§.x = 0;
-            this.§_-1I§.y = 0;
-            this.§_-1I§.z = 0;
-            this.§_-1I§.rotationZ = 0;
-            stage.addEventListener(KeyboardEvent.KEY_DOWN,this.§_-9P§);
-            stage.addEventListener(KeyboardEvent.KEY_UP,this.§_-9P§);
-            this.§_-Mh§();
+            this.mainCar = this.addCar(11535872,"main",false,new Vector3D(0,0,5,0));
+            this.cameraContainer.x = 0;
+            this.cameraContainer.y = 0;
+            this.cameraContainer.z = 0;
+            this.cameraContainer.rotationZ = 0;
+            stage.addEventListener(KeyboardEvent.KEY_DOWN,this.onControlKey);
+            stage.addEventListener(KeyboardEvent.KEY_UP,this.onControlKey);
+            this.showMap();
          }
-         if(this.§_-EG§)
+         if(this.standalone)
          {
             this.start();
          }
@@ -464,68 +464,68 @@ package
          }
       }
       
-      public function §_-4i§() : void
+      public function showMenuScene() : void
       {
-         this.§_-1I§.x = 0;
-         this.§_-1I§.y = 0;
-         this.§_-1I§.z = 0;
-         this.§_-1I§.rotationZ = -Math.PI * 3.4 / 4;
-         this.§_-J§.rotationX = -108 * Math.PI / 180;
-         this.§_-J§.y = -27;
-         this.§_-J§.z = 4;
-         this.§throw§ = 0.005;
-         this.speed = this.§throw§;
+         this.cameraContainer.x = 0;
+         this.cameraContainer.y = 0;
+         this.cameraContainer.z = 0;
+         this.cameraContainer.rotationZ = -Math.PI * 3.4 / 4;
+         this.camera.rotationX = -108 * Math.PI / 180;
+         this.camera.y = -27;
+         this.camera.z = 4;
+         this.targetSpeed = 0.005;
+         this.speed = this.targetSpeed;
          addChildAt(this.overlay,0);
          this.overlay.addEventListener(MouseEvent.MOUSE_DOWN,this.onMouseDown);
          stage.addEventListener(MouseEvent.MOUSE_UP,this.onMouseUp);
-         this.§_-J§.sortTransparentObjects = false;
-         if(this.§_-Gk§.view != null)
+         this.camera.sortTransparentObjects = false;
+         if(this.freeCamera.view != null)
          {
-            this.§_-J§.view = this.§_-Gk§.view;
-            this.§_-Gk§.view = null;
-            if(this.§_-Gk§.diagram.parent != null)
+            this.camera.view = this.freeCamera.view;
+            this.freeCamera.view = null;
+            if(this.freeCamera.diagram.parent != null)
             {
-               removeChild(this.§_-Gk§.diagram);
-               addChild(this.§_-J§.diagram);
+               removeChild(this.freeCamera.diagram);
+               addChild(this.camera.diagram);
             }
          }
-         if(this.§_-3z§.container.parent != null)
+         if(this.map.container.parent != null)
          {
-            this.scene.removeChild(this.§_-3z§.container);
+            this.scene.removeChild(this.map.container);
          }
-         this.scene.addChild(this.§_-43§);
+         this.scene.addChild(this.menuScene);
       }
       
-      public function §_-Og§(param1:String) : Car
+      public function getCar(param1:String) : Car
       {
-         return this.§_-15§[param1];
+         return this.cars[param1];
       }
       
       private function onAddedToStage(param1:Event = null) : void
       {
-         this.§_-Lq§ = stage.stage3Ds[0];
-         this.§_-Lq§.addEventListener(Event.CONTEXT3D_CREATE,this.init);
-         this.§_-Lq§.requestContext3D(Context3DRenderMode.AUTO);
+         this.stage3D = stage.stage3Ds[0];
+         this.stage3D.addEventListener(Event.CONTEXT3D_CREATE,this.init);
+         this.stage3D.requestContext3D(Context3DRenderMode.AUTO);
       }
       
-      public function §_-Is§(param1:String) : Car
+      public function removeCar(param1:String) : Car
       {
-         var _loc2_:Car = this.§_-15§[param1];
+         var _loc2_:Car = this.cars[param1];
          if(_loc2_ == null)
          {
             throw new ArgumentError("Car not found.");
          }
          this.scene.removeChild(_loc2_.skin);
          this.scene.removeChild(_loc2_.shadow);
-         this.§_-Em§.removeBody(_loc2_);
+         this.physicsScene.removeBody(_loc2_);
          this.collisionDetector.removeBody(_loc2_);
-         if(_loc2_ == this.§_-LG§)
+         if(_loc2_ == this.mainCar)
          {
-            this.§_-LG§ = null;
+            this.mainCar = null;
          }
          _loc2_.carSound.dispose();
          _loc2_.carSound = null;
-         delete this.§_-15§[param1];
+         delete this.cars[param1];
          return _loc2_;
       }
       
@@ -537,7 +537,7 @@ package
          var _loc5_:Car = null;
          var _loc6_:Number = NaN;
          var _loc7_:Number = NaN;
-         if(this.§_-3z§.container.parent != null)
+         if(this.map.container.parent != null)
          {
             if(this.time < 0)
             {
@@ -546,8 +546,8 @@ package
             _loc2_ = getTimer();
             _loc3_ = _loc2_ - this.time;
             this.time = _loc2_;
-            _loc4_ = this.§_-IJ§();
-            for each(_loc5_ in this.§_-15§)
+            _loc4_ = this.updatePhysics();
+            for each(_loc5_ in this.cars)
             {
                _loc5_.interpolateSkin(_loc4_,0.001 * _loc3_);
             }
@@ -561,183 +561,183 @@ package
             {
                _loc6_ = 1;
             }
-            this.§_-J§.x += (this.§_-JM§ - this.§_-J§.x) * _loc6_;
-            this.§_-J§.y += (this.§_-Nb§ - this.§_-J§.y) * _loc6_;
-            this.§_-J§.z += (this.§_-9Z§ - this.§_-J§.z) * _loc6_;
-            this.§_-J§.rotationX += (this.§_-DS§ - this.§_-J§.rotationX) * _loc6_;
-            if(this.§_-LG§ != null)
+            this.camera.x += (this.cameraX - this.camera.x) * _loc6_;
+            this.camera.y += (this.cameraY - this.camera.y) * _loc6_;
+            this.camera.z += (this.cameraZ - this.camera.z) * _loc6_;
+            this.camera.rotationX += (this.cameraRotationX - this.camera.rotationX) * _loc6_;
+            if(this.mainCar != null)
             {
                if(this.index == 3 || this.index == 4)
                {
-                  this.§_-1I§.rotationX = this.§_-LG§.skin.rotationX;
+                  this.cameraContainer.rotationX = this.mainCar.skin.rotationX;
                }
                else
                {
-                  this.§_-1I§.rotationX = 0;
+                  this.cameraContainer.rotationX = 0;
                }
-               _loc7_ = Math.abs(this.§_-LG§.relativeSpeed);
-               _loc6_ = this.§_-6X§ * _loc7_ * _loc7_;
-               this.displacement.x = this.§_-LG§.skin.x - this.§_-1I§.x;
-               this.displacement.y = this.§_-LG§.skin.y - this.§_-1I§.y;
-               this.displacement.z = this.§_-LG§.skin.z - this.§_-1I§.z;
+               _loc7_ = Math.abs(this.mainCar.relativeSpeed);
+               _loc6_ = this.cameraDisplacement * _loc7_ * _loc7_;
+               this.displacement.x = this.mainCar.skin.x - this.cameraContainer.x;
+               this.displacement.y = this.mainCar.skin.y - this.cameraContainer.y;
+               this.displacement.z = this.mainCar.skin.z - this.cameraContainer.z;
                this.displacement.normalize();
                this.displacement.scaleBy(_loc6_);
-               this.§_-1I§.x = this.§_-LG§.skin.x - this.displacement.x;
-               this.§_-1I§.y = this.§_-LG§.skin.y - this.displacement.y;
-               this.§_-1I§.z = this.§_-LG§.skin.z - this.displacement.z;
-               _loc6_ = this.§_-05§ * _loc3_;
+               this.cameraContainer.x = this.mainCar.skin.x - this.displacement.x;
+               this.cameraContainer.y = this.mainCar.skin.y - this.displacement.y;
+               this.cameraContainer.z = this.mainCar.skin.z - this.displacement.z;
+               _loc6_ = this.cameraRotationSpeed * _loc3_;
                if(_loc6_ > 1)
                {
                   _loc6_ = 1;
                }
-               this.§_-1I§.rotationZ += this.getAngleDifference(this.§_-1I§.rotationZ,this.§_-LG§.skin.rotationZ) * _loc6_;
-               this.§_-1I§.rotationZ %= Math.PI * 2;
+               this.cameraContainer.rotationZ += this.getAngleDifference(this.cameraContainer.rotationZ,this.mainCar.skin.rotationZ) * _loc6_;
+               this.cameraContainer.rotationZ %= Math.PI * 2;
             }
-            if(this.§_-Gk§.view != null && this.§_-9j§ != null)
+            if(this.freeCamera.view != null && this.controller != null)
             {
-               this.§_-9j§.update();
+               this.controller.update();
             }
-            for each(_loc5_ in this.§_-15§)
+            for each(_loc5_ in this.cars)
             {
-               _loc5_.§_-5o§(this.§_-J§.view != null ? this.§_-J§ : this.§_-Gk§);
+               _loc5_.§_-5o§(this.camera.view != null ? this.camera : this.freeCamera);
             }
          }
-         if(this.§_-43§.parent != null)
+         if(this.menuScene.parent != null)
          {
-            if(this.§_-OM§)
+            if(this.dragging)
             {
-               this.§_-1I§.rotationZ = this.§use§ - (mouseX - this.§_-FV§) / 250;
-               this.§_-T§ = mouseX;
-               this.§_-0N§ = mouseY;
+               this.cameraContainer.rotationZ = this.mouseDownRotationZ - (mouseX - this.mouseDownX) / 250;
+               this.lastMouseX = mouseX;
+               this.lastMouseY = mouseY;
             }
             else
             {
-               this.speed += (this.§throw§ - this.speed) * 0.01;
-               this.§_-1I§.rotationZ += this.speed;
+               this.speed += (this.targetSpeed - this.speed) * 0.01;
+               this.cameraContainer.rotationZ += this.speed;
             }
-            this.§_-43§.color = this.color;
-            this.§_-43§.update();
+            this.menuScene.color = this.color;
+            this.menuScene.update();
          }
-         if(this.§_-J§.view != null)
+         if(this.camera.view != null)
          {
-            this.§_-J§.render();
+            this.camera.render();
          }
-         if(this.§_-Gk§.view != null)
+         if(this.freeCamera.view != null)
          {
-            this.§_-Gk§.render();
+            this.freeCamera.render();
          }
       }
       
-      private function §_-Nz§(param1:KeyboardEvent) : void
+      private function onKeyDown(param1:KeyboardEvent) : void
       {
          var _loc2_:Matrix3D = null;
          switch(param1.keyCode)
          {
             case 81:
-               if(this.§_-EG§)
+               if(this.standalone)
                {
-                  this.§_-Mz§();
+                  this.changeQuality();
                }
                break;
             case 65:
-               if(this.§_-EG§)
+               if(this.standalone)
                {
                   this.§_-Oo§();
                }
                break;
             case 82:
-               if(this.§_-EG§)
+               if(this.standalone)
                {
-                  this.§_-M6§();
+                  this.resetCar();
                }
                break;
             case 67:
-               if(this.§_-EG§)
+               if(this.standalone)
                {
-                  this.§_-Z§();
+                  this.nextCamera();
                }
                break;
             case Keyboard.G:
-               if(this.§_-J§.view != null)
+               if(this.camera.view != null)
                {
-                  if(this.§_-J§.diagram.parent != null)
+                  if(this.camera.diagram.parent != null)
                   {
-                     removeChild(this.§_-J§.diagram);
+                     removeChild(this.camera.diagram);
                      break;
                   }
-                  addChild(this.§_-J§.diagram);
+                  addChild(this.camera.diagram);
                   break;
                }
-               if(this.§_-Gk§.diagram.parent != null)
+               if(this.freeCamera.diagram.parent != null)
                {
-                  removeChild(this.§_-Gk§.diagram);
+                  removeChild(this.freeCamera.diagram);
                   break;
                }
-               addChild(this.§_-Gk§.diagram);
+               addChild(this.freeCamera.diagram);
                break;
             case Keyboard.M:
-               if(this.§_-3z§.container.parent != null)
+               if(this.map.container.parent != null)
                {
-                  if(this.§_-Gk§.view != null)
+                  if(this.freeCamera.view != null)
                   {
-                     this.§_-J§.view = this.§_-Gk§.view;
-                     this.§_-Gk§.view = null;
-                     if(this.§_-Gk§.diagram.parent != null)
+                     this.camera.view = this.freeCamera.view;
+                     this.freeCamera.view = null;
+                     if(this.freeCamera.diagram.parent != null)
                      {
-                        removeChild(this.§_-Gk§.diagram);
-                        addChild(this.§_-J§.diagram);
+                        removeChild(this.freeCamera.diagram);
+                        addChild(this.camera.diagram);
                      }
                      break;
                   }
-                  this.§_-Gk§.view = this.§_-J§.view;
-                  this.§_-J§.view = null;
-                  if(this.§_-J§.diagram.parent != null)
+                  this.freeCamera.view = this.camera.view;
+                  this.camera.view = null;
+                  if(this.camera.diagram.parent != null)
                   {
-                     removeChild(this.§_-J§.diagram);
-                     addChild(this.§_-Gk§.diagram);
+                     removeChild(this.camera.diagram);
+                     addChild(this.freeCamera.diagram);
                   }
                   _loc2_ = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
-                  if(this.§_-LG§ != null)
+                  if(this.mainCar != null)
                   {
-                     _loc2_.append(this.§_-LG§.skin.matrix);
+                     _loc2_.append(this.mainCar.skin.matrix);
                   }
-                  this.§_-Gk§.matrix = _loc2_;
-                  this.§_-9j§.object = this.§_-Gk§;
+                  this.freeCamera.matrix = _loc2_;
+                  this.controller.object = this.freeCamera;
                }
          }
       }
       
       private function onMouseDown(param1:MouseEvent) : void
       {
-         this.§_-FV§ = mouseX;
-         this.§_-N5§ = mouseY;
-         this.§use§ = this.§_-1I§.rotationZ;
-         this.§_-OM§ = true;
+         this.mouseDownX = mouseX;
+         this.mouseDownY = mouseY;
+         this.mouseDownRotationZ = this.cameraContainer.rotationZ;
+         this.dragging = true;
       }
       
-      public function §_-Z§() : void
+      public function nextCamera() : void
       {
          ++this.index;
-         if(this.index == this.§_-97§.length)
+         if(this.index == this.cameraPresetsX.length)
          {
             this.index = 0;
          }
-         this.§_-JM§ = this.§_-97§[this.index];
-         this.§_-Nb§ = this.§_-E4§[this.index];
-         this.§_-9Z§ = this.§_-Ft§[this.index];
-         this.§_-DS§ = this.§_-3a§[this.index];
-         this.§_-6X§ = this.§_-GU§[this.index];
-         this.§_-05§ = this.§_-CW§[this.index];
+         this.cameraX = this.cameraPresetsX[this.index];
+         this.cameraY = this.cameraPresetsY[this.index];
+         this.cameraZ = this.cameraPresetsZ[this.index];
+         this.cameraRotationX = this.cameraPresetsRotationX[this.index];
+         this.cameraDisplacement = this.cameraPresetsDisplacement[this.index];
+         this.cameraRotationSpeed = this.cameraPresetsRotationSpeed[this.index];
          if(this.index == 4)
          {
-            this.§_-J§.x = this.§_-JM§;
-            this.§_-J§.y = this.§_-Nb§;
-            this.§_-J§.z = this.§_-9Z§;
-            this.§_-J§.rotationX = this.§_-DS§;
+            this.camera.x = this.cameraX;
+            this.camera.y = this.cameraY;
+            this.camera.z = this.cameraZ;
+            this.camera.rotationX = this.cameraRotationX;
          }
          else if(this.index == 0)
          {
-            this.§_-J§.y += (this.§_-Nb§ - this.§_-J§.y) * 0.5;
+            this.camera.y += (this.cameraY - this.camera.y) * 0.5;
          }
       }
    }
