@@ -1,8 +1,8 @@
-package §_-Nk§
+package events
 {
    import flash.events.Event;
    
-   public class §_-8G§ extends Event
+   public class StatusChangeEvent extends Event
    {
       
       public static const §_-FL§:String = "statusChange";
@@ -21,7 +21,7 @@ package §_-Nk§
       
       public var §_-F2§:uint = 13421772;
       
-      public function §_-8G§(param1:String, param2:uint, param3:Boolean = false, param4:Boolean = false)
+      public function StatusChangeEvent(param1:String, param2:uint, param3:Boolean = false, param4:Boolean = false)
       {
          super(param1,param3,param4);
          this.§_-F2§ = param2;

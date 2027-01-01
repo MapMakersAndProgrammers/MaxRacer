@@ -1,8 +1,8 @@
-package §_-Nk§
+package events
 {
    import flash.events.Event;
    
-   public class §_-HT§ extends Event
+   public class ChatMessageEvent extends Event
    {
       
       public static const §_-04§:String = "chatMessage";
@@ -17,7 +17,7 @@ package §_-Nk§
       
       public var §_-Hr§:Object;
       
-      public function §_-HT§(param1:String, param2:Object, param3:Boolean = false, param4:Boolean = false)
+      public function ChatMessageEvent(param1:String, param2:Object, param3:Boolean = false, param4:Boolean = false)
       {
          super(param1,param3,param4);
          this.message = param2;

@@ -1,7 +1,7 @@
 package
 {
    import alternativa.math.Quaternion;
-   import §_-Nk§.PeerStatusEvent;
+   import events.PeerStatusEvent;
    import classes.§_-3d§;
    import classes.§_-Bo§;
    import flash.display.Bitmap;

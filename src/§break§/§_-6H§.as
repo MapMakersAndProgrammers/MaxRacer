@@ -1,7 +1,7 @@
 package §break§
 {
-   import §_-Nk§.PeerStatusEvent;
-   import §_-Nk§.§_-MB§;
+   import events.PeerStatusEvent;
+   import events.StatusInfoEvent;
    import flash.events.Event;
    import flash.events.NetStatusEvent;
    
@@ -37,7 +37,7 @@ package §break§
       
       public function § case§(param1:Object) : void
       {
-         dispatchEvent(new §_-MB§(§_-MB§.§_-FT§,param1.username + ": " + param1.message));
+         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.§_-FT§,param1.username + ": " + param1.message));
       }
       
       protected function §_-KZ§() : void
@@ -136,7 +136,7 @@ package §break§
       
       protected function §_-Cx§(param1:String) : void
       {
-         dispatchEvent(new §_-MB§(§_-MB§.§_-FT§,param1));
+         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.§_-FT§,param1));
       }
    }
 }

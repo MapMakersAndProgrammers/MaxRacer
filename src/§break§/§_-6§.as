@@ -1,6 +1,6 @@
 package §break§
 {
-   import §_-Nk§.PeerStatusEvent;
+   import events.PeerStatusEvent;
    import flash.events.NetStatusEvent;
    import flash.events.TimerEvent;
    import flash.net.NetConnection;

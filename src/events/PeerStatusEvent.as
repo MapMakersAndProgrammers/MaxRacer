@@ -1,4 +1,4 @@
-package §_-Nk§
+package events
 {
    import flash.events.Event;
    
