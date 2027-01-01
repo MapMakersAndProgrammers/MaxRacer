@@ -57,7 +57,7 @@ package alternativa.engine3d.core
          return _loc7_;
       }
       
-      alternativa3d function §_-1p§(param1:Context3D, param2:Mesh) : void
+      alternativa3d function meshProgramSetup(param1:Context3D, param2:Mesh) : void
       {
          param1.setVertexBufferAt(0,param2.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          this.evaluateProgramSetup(param1,param2,4,5,0);
