@@ -5,7 +5,7 @@ package classes
    import alternativa.math.Vector3;
    import alternativa.physics.collision.types.RayHit;
    
-   public class §_-Lv§
+   public class Wheel
    {
       
       private static var §_-LS§:Vector3;
@@ -46,7 +46,7 @@ package classes
       
       private var §_-8B§:Number = 0;
       
-      public var next:§_-Lv§;
+      public var next:Wheel;
       
       private var §_-9§:Vector3 = new Vector3();
       
@@ -56,7 +56,7 @@ package classes
       
       public var §_-MT§:RayHit = new RayHit();
       
-      public function §_-Lv§(param1:Car, param2:Vector3, param3:Vector3, param4:Number)
+      public function Wheel(param1:Car, param2:Vector3, param3:Vector3, param4:Number)
       {
          super();
          this.§_-6e§ = param1;

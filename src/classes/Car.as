@@ -60,7 +60,7 @@ package classes
       
       private static var matrix:Matrix3D = new Matrix3D();
       
-      protected var §_-0K§:§_-Lv§;
+      protected var §_-0K§:Wheel;
       
       public var §_-Ac§:Boolean = false;
       
@@ -112,13 +112,13 @@ package classes
       
       public var §_-S§:each;
       
-      protected var §_-AL§:§_-Lv§;
+      protected var §_-AL§:Wheel;
       
       public var §_-3U§:Mesh;
       
       public var §_-KK§:String;
       
-      protected var § each§:§_-Lv§;
+      protected var § each§:Wheel;
       
       public var §_-Jg§:Number = 0;
       
@@ -126,7 +126,7 @@ package classes
       
       public var §_-6-§:int;
       
-      protected var §_-1J§:§_-Lv§;
+      protected var §_-1J§:Wheel;
       
       public function Car(param1:View, param2:int, param3:Boolean, param4:Number = 1000, param5:Number = 20000)
       {
@@ -205,12 +205,12 @@ package classes
          PhysicsUtils.getBoxInvInertia(param4,§_-Eg§,invInertia);
          addCollisionPrimitive(new CollisionBox(§_-Eg§,1));
          addCollisionPrimitive(new CollisionBox(new Vector3(§_-Eg§.x,§_-Eg§.y * 0.9,§_-Eg§.z),1),new Matrix4(1,0,0,0,0,1,0,0,0,0,1,§_-Eg§.z * 2));
-         this.§_-0K§ = new §_-Lv§(this,new Vector3(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
-         this.§_-1J§ = new §_-Lv§(this,new Vector3(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
+         this.§_-0K§ = new Wheel(this,new Vector3(-§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
+         this.§_-1J§ = new Wheel(this,new Vector3(§_-Eg§.x * 0.95,§_-Eg§.y * 0.55,-§_-Eg§.z * 0.95),Vector3.DOWN,param5);
          var _loc14_:Number = param5;
-         this.§ each§ = new §_-Lv§(this,new Vector3(§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
+         this.§ each§ = new Wheel(this,new Vector3(§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
          this.§ each§.§_-Er§ = true;
-         this.§_-AL§ = new §_-Lv§(this,new Vector3(-§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
+         this.§_-AL§ = new Wheel(this,new Vector3(-§_-Eg§.x * 0.95,-§_-Eg§.y * 0.7,-§_-Eg§.z * 0.95),Vector3.DOWN,_loc14_);
          this.§_-AL§.§_-Er§ = true;
          material.friction = 0.05;
       }
@@ -416,7 +416,7 @@ package classes
          return param1;
       }
       
-      private function §_-n§(param1:Mesh, param2:§_-Lv§) : void
+      private function §_-n§(param1:Mesh, param2:Wheel) : void
       {
          if(param2.§_-IY§)
          {
