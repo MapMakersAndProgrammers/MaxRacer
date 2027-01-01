@@ -1,14 +1,14 @@
 package
 {
    import events.PeerStatusEvent;
-   import session.§_-6V§;
+   import session.P2PSession;
    import flash.events.Event;
    import flash.events.EventDispatcher;
    
    public class §_-L1§ extends EventDispatcher
    {
       
-      public var §_-3j§:§_-6V§;
+      public var §_-3j§:P2PSession;
       
       public var §_-Lr§:§_-Fb§;
       
@@ -31,7 +31,7 @@ package
       
       public function connect(param1:String, param2:Object = null) : void
       {
-         this.§_-3j§ = new §_-6V§();
+         this.§_-3j§ = new P2PSession();
          this.§_-3j§.§_-D2§ = param1;
          this.§_-3j§.§_-4l§ = param2;
          this.§_-3j§.addEventListener(Event.CONNECT,this.onConnect);

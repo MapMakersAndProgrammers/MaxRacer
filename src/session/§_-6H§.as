@@ -16,9 +16,9 @@ package session
       
       public var §_-Oa§:String;
       
-      private var §_-3j§:§_-6V§;
+      private var §_-3j§:P2PSession;
       
-      public function §_-6H§(param1:§_-6V§, param2:String, param3:String = null, param4:Object = null)
+      public function §_-6H§(param1:P2PSession, param2:String, param3:String = null, param4:Object = null)
       {
          super(param1.§_-8j§,param2,param3,param4);
          this.§_-Cd§();

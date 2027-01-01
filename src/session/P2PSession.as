@@ -9,7 +9,7 @@ package session
    import flash.net.GroupSpecifier;
    import flash.net.NetConnection;
    
-   public class §_-6V§ extends EventDispatcher
+   public class P2PSession extends EventDispatcher
    {
       
       public static var §_-Fd§:Boolean = false;
@@ -32,7 +32,7 @@ package session
       
       private var §_-3c§:uint = 0;
       
-      public function §_-6V§()
+      public function P2PSession()
       {
          super();
       }

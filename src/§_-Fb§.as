@@ -1,6 +1,6 @@
 package
 {
-   import session.§_-6V§;
+   import session.P2PSession;
    import flash.events.NetStatusEvent;
    import flash.net.NetStream;
    
@@ -9,11 +9,11 @@ package
       
       public var §_-BM§:Vector.<§_-66§>;
       
-      private var §_-3j§:§_-6V§;
+      private var §_-3j§:P2PSession;
       
       public var §_-KS§:NetStream;
       
-      public function §_-Fb§(param1:§_-6V§)
+      public function §_-Fb§(param1:P2PSession)
       {
          super();
          this.§_-3j§ = param1;
