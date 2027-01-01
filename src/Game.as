@@ -210,15 +210,15 @@ package
          this.info = new InfoText();
          this.info.x = 3;
          this.info.y = 3;
-         this.info.§_-A2§("Racing Demo, " + Capabilities.version + " " + this.§_-J§.view.context3d.driverInfo);
-         this.info.§_-A2§("Arrows — car control");
-         this.info.§_-A2§("Space — hand brake");
-         this.info.§_-A2§("R — reset car");
-         this.info.§_-A2§("Home/End — camera position");
-         this.info.§_-A2§("Q — change quality");
-         this.info.§_-A2§("Tab — debug");
-         this.info.§_-A2§("Enter — off/on free look");
-         this.info.§_-A2§("");
+         this.info.write("Racing Demo, " + Capabilities.version + " " + this.§_-J§.view.context3d.driverInfo);
+         this.info.write("Arrows — car control");
+         this.info.write("Space — hand brake");
+         this.info.write("R — reset car");
+         this.info.write("Home/End — camera position");
+         this.info.write("Q — change quality");
+         this.info.write("Tab — debug");
+         this.info.write("Enter — off/on free look");
+         this.info.write("");
          if(this.§_-EG§)
          {
             addChild(this.info);

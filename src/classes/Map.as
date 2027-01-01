@@ -397,7 +397,7 @@ package classes
             }
             if(this.info != null)
             {
-               this.info.§_-A2§("Missing: " + this.§_-59§[this.counter - 1]);
+               this.info.write("Missing: " + this.§_-59§[this.counter - 1]);
             }
          }
          if(this.counter < this.§_-59§.length)

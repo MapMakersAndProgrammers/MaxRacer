@@ -15,7 +15,7 @@ package classes
          defaultTextFormat = new TextFormat("Tahoma",10,11184810);
       }
       
-      public function §_-A2§(param1:String) : void
+      public function write(param1:String) : void
       {
          appendText(param1 + "\n");
       }

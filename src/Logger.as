@@ -6,7 +6,7 @@ package
    public class Logger
    {
       
-      public static var §_-G§:TextField;
+      public static var txtArea:TextField;
       
       public function Logger()
       {
@@ -15,14 +15,14 @@ package
       
       public static function log(param1:String) : void
       {
-         §_-G§.appendText(getTimer() + ": " + param1 + "\n");
-         §_-G§.scrollV = §_-G§.maxScrollV;
+         txtArea.appendText(getTimer() + ": " + param1 + "\n");
+         txtArea.scrollV = txtArea.maxScrollV;
       }
       
-      public static function §_-A2§(param1:String) : void
+      public static function write(param1:String) : void
       {
-         §_-G§.appendText(param1);
-         §_-G§.scrollV = §_-G§.maxScrollV;
+         txtArea.appendText(param1);
+         txtArea.scrollV = txtArea.maxScrollV;
       }
    }
 }

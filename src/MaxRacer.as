@@ -60,11 +60,11 @@ package
             addChild(_loc1_);
             return;
          }
-         if(Logger.§_-G§ == null)
+         if(Logger.txtArea == null)
          {
-            Logger.§_-G§ = new TextField();
-            Logger.§_-G§.autoSize = TextFieldAutoSize.LEFT;
-            Logger.§_-G§.defaultTextFormat = new TextFormat("Tahoma",9,10066329);
+            Logger.txtArea = new TextField();
+            Logger.txtArea.autoSize = TextFieldAutoSize.LEFT;
+            Logger.txtArea.defaultTextFormat = new TextFormat("Tahoma",9,10066329);
             Logger.log("Log:");
          }
          this.§_-G1§ = new UserInterface();
@@ -168,7 +168,7 @@ package
          if(this.§_-FD§ > 20)
          {
             this.§_-FD§ = 0;
-            this.static.§_-3e§(param1);
+            this.static.sendPosition(param1);
          }
       }
       
@@ -212,7 +212,7 @@ package
                   this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
                   if(this.§_-1Q§)
                   {
-                     this.static.§_-Ex§(8,_loc2_);
+                     this.static.sendMovement(8,_loc2_);
                   }
                }
                break;
@@ -223,7 +223,7 @@ package
                   this.§_-Nu§.§_-LG§.speed = int(this.§_-Nu§.§_-LG§.§_-M§) - int(this.§_-Nu§.§_-LG§.§_-7o§);
                   if(this.§_-1Q§)
                   {
-                     this.static.§_-Ex§(5,_loc2_);
+                     this.static.sendMovement(5,_loc2_);
                   }
                }
                break;
@@ -234,7 +234,7 @@ package
                   this.§_-Nu§.§_-LG§.§_-Jg§ = int(this.§_-Nu§.§_-LG§.§_-NF§) - int(this.§_-Nu§.§_-LG§.§_-Ju§);
                   if(this.§_-1Q§)
                   {
-                     this.static.§_-Ex§(4,_loc2_);
+                     this.static.sendMovement(4,_loc2_);
                   }
                }
                break;
@@ -245,7 +245,7 @@ package
                   this.§_-Nu§.§_-LG§.§_-Jg§ = int(this.§_-Nu§.§_-LG§.§_-NF§) - int(this.§_-Nu§.§_-LG§.§_-Ju§);
                   if(this.§_-1Q§)
                   {
-                     this.static.§_-Ex§(6,_loc2_);
+                     this.static.sendMovement(6,_loc2_);
                   }
                }
                break;
@@ -255,7 +255,7 @@ package
                   this.§_-Nu§.§_-LG§.§_-N2§ = _loc2_;
                   if(this.§_-1Q§)
                   {
-                     this.static.§_-Ex§(100,_loc2_);
+                     this.static.sendMovement(100,_loc2_);
                   }
                }
                break;
@@ -269,7 +269,7 @@ package
                   }
                   if(this.§_-1Q§ && _loc2_)
                   {
-                     this.static.§_-Ex§(101,_loc2_);
+                     this.static.sendMovement(101,_loc2_);
                   }
                }
          }
@@ -338,7 +338,7 @@ package
          }
       }
       
-      protected function §_-4w§(param1:PeerStatusEvent) : void
+      protected function onUserAdded(param1:PeerStatusEvent) : void
       {
          if(param1.info.id != this.static.p2pSession.myUser.id)
          {
@@ -425,10 +425,10 @@ package
                   this.static = new P2PGame();
                   this.static.addEventListener(Event.CONNECT,this.§_-HD§);
                   this.static.addEventListener(Event.CHANGE,this.onUserListChange);
-                  this.static.§_-MM§(this.receiveMovement);
-                  this.static.§_-Iq§(this.receivePosition);
-                  this.static.§_-9K§(this.receiveRotation);
-                  this.static.§_-0W§(this.receiveSpeed);
+                  this.static.setReceiveMovementCallback(this.receiveMovement);
+                  this.static.setReceivePositionCallback(this.receivePosition);
+                  this.static.setReceiveRotationCallback(this.receiveRotation);
+                  this.static.setReceiveSpeedCallback(this.receiveSpeed);
                   this.static.connect(this.§_-G1§.§_-1T§.text + "|" + this.§_-G1§.color);
                   stage.focus = null;
                }
@@ -485,7 +485,7 @@ package
          }
       }
       
-      protected function §_-KA§(param1:PeerStatusEvent) : void
+      protected function onUserRemoved(param1:PeerStatusEvent) : void
       {
          if(this.§_-Nu§.§_-Og§(param1.info.id))
          {

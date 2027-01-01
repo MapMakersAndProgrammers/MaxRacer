@@ -7,17 +7,17 @@ package
    public class RealtimeChannelManager
    {
       
-      public var §_-BM§:Vector.<RealtimeChannel>;
+      public var realtimeChannels:Vector.<RealtimeChannel>;
       
       private var p2pSession:P2PSession;
       
-      public var §_-KS§:NetStream;
+      public var sendStream:NetStream;
       
       public function RealtimeChannelManager(param1:P2PSession)
       {
          super();
          this.p2pSession = param1;
-         this.§_-BM§ = new Vector.<RealtimeChannel>();
+         this.realtimeChannels = new Vector.<RealtimeChannel>();
          this.initSendStream();
       }
       
@@ -25,34 +25,34 @@ package
       {
          var sendStreamClient:Object;
          Logger.log("initSendStream");
-         this.§_-KS§ = new NetStream(this.p2pSession.connection,NetStream.DIRECT_CONNECTIONS);
-         this.§_-KS§.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
-         this.§_-KS§.publish("media");
+         this.sendStream = new NetStream(this.p2pSession.connection,NetStream.DIRECT_CONNECTIONS);
+         this.sendStream.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
+         this.sendStream.publish("media");
          sendStreamClient = new Object();
          sendStreamClient.onPeerConnect = function(param1:NetStream):Boolean
          {
             Logger.log("onPeerConnect " + param1.farID);
             return true;
          };
-         this.§_-KS§.client = sendStreamClient;
+         this.sendStream.client = sendStreamClient;
       }
       
-      public function §_-0G§(param1:String, param2:Object) : void
+      public function addRealtimeChannel(param1:String, param2:Object) : void
       {
          Logger.log("addRealtimeChannel: " + param1);
          var _loc3_:RealtimeChannel = new RealtimeChannel(this.p2pSession.connection,param1,this.p2pSession.myUser.id,param2);
-         this.§_-BM§.push(_loc3_);
+         this.realtimeChannels.push(_loc3_);
       }
       
-      public function §class§(param1:String) : void
+      public function removeRealtimeChannel(param1:String) : void
       {
          var _loc2_:uint = 0;
-         while(_loc2_ < this.§_-BM§.length)
+         while(_loc2_ < this.realtimeChannels.length)
          {
-            if(this.§_-BM§[_loc2_].peerID == param1)
+            if(this.realtimeChannels[_loc2_].peerID == param1)
             {
-               this.§_-BM§[_loc2_].close();
-               this.§_-BM§.splice(_loc2_,1);
+               this.realtimeChannels[_loc2_].close();
+               this.realtimeChannels.splice(_loc2_,1);
                break;
             }
             _loc2_++;

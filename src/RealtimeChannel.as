@@ -9,11 +9,11 @@ package
       
       public var peerID:String;
       
-      private var §_-J7§:NetStream;
+      private var receiveStream:NetStream;
       
-      private var §_-0F§:String;
+      private var myPeerID:String;
       
-      private var §_-NH§:Function;
+      private var receiveMovementCallback:Function;
       
       private var client:Object;
       
@@ -23,17 +23,17 @@ package
          Logger.log("myPeerID: " + param3);
          Logger.log("new RealtimeChannel: " + param2);
          this.peerID = param2;
-         this.§_-0F§ = param3;
+         this.myPeerID = param3;
          this.client = param4;
-         this.§_-J7§ = new NetStream(param1,param2);
-         this.§_-J7§.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
-         this.§_-J7§.client = param4;
-         this.§_-J7§.play("media");
+         this.receiveStream = new NetStream(param1,param2);
+         this.receiveStream.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
+         this.receiveStream.client = param4;
+         this.receiveStream.play("media");
       }
       
       public function close() : void
       {
-         this.§_-J7§.close();
+         this.receiveStream.close();
       }
       
       public function §_-JJ§() : void
