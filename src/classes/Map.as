@@ -333,16 +333,16 @@ package classes
                   CarShadowMaterial.§_-9A§ = _loc2_;
                   break;
                case this.§_-F§ + "car_shadowmap1.atf":
-                  each.shadowMap3D1 = _loc2_;
+                  CarMaterial.shadowMap3D1 = _loc2_;
                   break;
                case this.§_-F§ + "car_shadowmap2.atf":
-                  each.shadowMap3D2 = _loc2_;
+                  CarMaterial.shadowMap3D2 = _loc2_;
                   break;
                case this.§_-F§ + "car_shadowmap3.atf":
-                  each.shadowMap3D3 = _loc2_;
+                  CarMaterial.shadowMap3D3 = _loc2_;
                   break;
                case this.§_-F§ + "car_shadowmap4.atf":
-                  each.shadowMap3D4 = _loc2_;
+                  CarMaterial.shadowMap3D4 = _loc2_;
                   break;
                case this.§_-F§ + "skybox_left.atf":
                   SkyBox.§_-GZ§ = _loc2_;

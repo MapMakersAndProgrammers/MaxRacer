@@ -20,7 +20,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class each extends Material
+   public class CarMaterial extends Material
    {
       
       private static var §_-Kw§:CubeTexture;
@@ -115,7 +115,7 @@ package classes
       
       private var transparent:Boolean;
       
-      public function each(param1:View, param2:Texture, param3:Texture, param4:Texture, param5:Boolean, param6:int = -1)
+      public function CarMaterial(param1:View, param2:Texture, param3:Texture, param4:Texture, param5:Boolean, param6:int = -1)
       {
          super();
          this.§ in§ = param2;
