@@ -9,14 +9,14 @@ package realtimelib
       
       public var realtimeChannels:Vector.<RealtimeChannel>;
       
-      private var p2pSession:P2PSession;
+      private var session:P2PSession;
       
       public var sendStream:NetStream;
       
       public function RealtimeChannelManager(param1:P2PSession)
       {
          super();
-         this.p2pSession = param1;
+         this.session = param1;
          this.realtimeChannels = new Vector.<RealtimeChannel>();
          this.initSendStream();
       }
@@ -25,7 +25,7 @@ package realtimelib
       {
          var sendStreamClient:Object;
          Logger.log("initSendStream");
-         this.sendStream = new NetStream(this.p2pSession.connection,NetStream.DIRECT_CONNECTIONS);
+         this.sendStream = new NetStream(this.session.connection,NetStream.DIRECT_CONNECTIONS);
          this.sendStream.addEventListener(NetStatusEvent.NET_STATUS,this.netStatus,false,0,true);
          this.sendStream.publish("media");
          sendStreamClient = new Object();
@@ -40,7 +40,7 @@ package realtimelib
       public function addRealtimeChannel(param1:String, param2:Object) : void
       {
          Logger.log("addRealtimeChannel: " + param1);
-         var _loc3_:RealtimeChannel = new RealtimeChannel(this.p2pSession.connection,param1,this.p2pSession.myUser.id,param2);
+         var _loc3_:RealtimeChannel = new RealtimeChannel(this.session.connection,param1,this.session.myUser.id,param2);
          this.realtimeChannels.push(_loc3_);
       }
       

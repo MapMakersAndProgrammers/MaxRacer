@@ -180,12 +180,12 @@ package
          {
             this.p2pGame.removeEventListener(Event.CONNECT,this.onP2PConnect);
             this.p2pGame.removeEventListener(Event.CHANGE,this.onUserListChange);
-            if(this.p2pGame.p2pSession != null)
+            if(this.p2pGame.session != null)
             {
-               if(this.p2pGame.p2pSession.mainChat != null)
+               if(this.p2pGame.session.mainChat != null)
                {
                }
-               this.p2pGame.p2pSession.connection.close();
+               this.p2pGame.session.connection.close();
             }
             this.p2pGame = null;
          }
@@ -314,12 +314,12 @@ package
             this.map = new Object();
             for(_loc2_ in null)
             {
-               if(_loc2_ != this.p2pGame.p2pSession.myUser.id)
+               if(_loc2_ != this.p2pGame.session.myUser.id)
                {
                   this.map[_loc2_] = null[_loc2_].name;
                }
             }
-            _loc3_ = this.game.addCar(this.ui.color,this.p2pGame.p2pSession.myUser.id,false,this.positions[int(Math.random() * this.positions.length)]);
+            _loc3_ = this.game.addCar(this.ui.color,this.p2pGame.session.myUser.id,false,this.positions[int(Math.random() * this.positions.length)]);
             _loc3_.name = this.ui.nameField.text + "|" + this.ui.color;
             this.game.mainCar.setPositionCallback(this.onCarPosition);
             this.updateUserList();
@@ -342,7 +342,7 @@ package
       
       protected function onUserAdded(param1:PeerStatusEvent) : void
       {
-         if(param1.info.id != this.p2pGame.p2pSession.myUser.id)
+         if(param1.info.id != this.p2pGame.session.myUser.id)
          {
             this.map[param1.info.id] = param1.info.name;
          }
@@ -357,7 +357,7 @@ package
          var _loc4_:Matrix3D = null;
          var _loc5_:Vector.<Vector3D> = null;
          var _loc3_:Car = this.game.getCar(param1);
-         if(_loc3_ == null && param1 != this.p2pGame.p2pSession.myUser.id)
+         if(_loc3_ == null && param1 != this.p2pGame.session.myUser.id)
          {
             _loc4_ = new Matrix3D();
             _loc4_.recompose(Vector.<Vector3D>([new Vector3D(param2.x,param2.y,param2.z),new Vector3D(param2.ox,param2.oy,param2.oz,param2.ow),new Vector3D(1,1,1)]),Orientation3D.QUATERNION);

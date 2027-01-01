@@ -9,7 +9,7 @@ package realtimelib
    public class P2PGame extends EventDispatcher
    {
       
-      public var p2pSession:P2PSession;
+      public var session:P2PSession;
       
       public var realtimeChannelManager:RealtimeChannelManager;
       
@@ -32,21 +32,21 @@ package realtimelib
       
       public function connect(param1:String, param2:Object = null) : void
       {
-         this.p2pSession = new P2PSession();
-         this.p2pSession.userName = param1;
-         this.p2pSession.userDetails = param2;
-         this.p2pSession.addEventListener(Event.CONNECT,this.onConnect);
-         this.p2pSession.connect();
+         this.session = new P2PSession();
+         this.session.userName = param1;
+         this.session.userDetails = param2;
+         this.session.addEventListener(Event.CONNECT,this.onConnect);
+         this.session.connect();
          trace("CONNECT: " + param1);
       }
       
       protected function onConnect(param1:Event) : void
       {
          Logger.log("onConnect");
-         this.p2pSession.mainChat.addEventListener(Event.CHANGE,this.onUserListChange);
-         this.p2pSession.mainChat.addEventListener(PeerStatusEvent.USER_ADDED,this.onUserAdded);
-         this.p2pSession.mainChat.addEventListener(PeerStatusEvent.USER_REMOVED,this.onUserRemoved);
-         this.realtimeChannelManager = new RealtimeChannelManager(this.p2pSession);
+         this.session.mainChat.addEventListener(Event.CHANGE,this.onUserListChange);
+         this.session.mainChat.addEventListener(PeerStatusEvent.USER_ADDED,this.onUserAdded);
+         this.session.mainChat.addEventListener(PeerStatusEvent.USER_REMOVED,this.onUserRemoved);
+         this.realtimeChannelManager = new RealtimeChannelManager(this.session);
          dispatchEvent(new Event(Event.CONNECT));
       }
       
@@ -58,7 +58,7 @@ package realtimelib
       
       protected function onUserAdded(param1:PeerStatusEvent) : void
       {
-         if(param1.info.id != this.p2pSession.myUser.id)
+         if(param1.info.id != this.session.myUser.id)
          {
             this.realtimeChannelManager.addRealtimeChannel(param1.info.id,this);
          }
@@ -66,7 +66,7 @@ package realtimelib
       
       protected function onUserRemoved(param1:PeerStatusEvent) : void
       {
-         if(param1.info.id != this.p2pSession.myUser.id)
+         if(param1.info.id != this.session.myUser.id)
          {
             this.realtimeChannelManager.removeRealtimeChannel(param1.info.id);
          }
@@ -74,22 +74,22 @@ package realtimelib
       
       public function sendStartGame() : void
       {
-         this.realtimeChannelManager.sendStream.send("receiveStartGame",this.p2pSession.myUser.id);
+         this.realtimeChannelManager.sendStream.send("receiveStartGame",this.session.myUser.id);
       }
       
       public function sendGameOver() : void
       {
-         this.realtimeChannelManager.sendStream.send("receiveGameOver",this.p2pSession.myUser.id);
+         this.realtimeChannelManager.sendStream.send("receiveGameOver",this.session.myUser.id);
       }
       
       public function sendPlayerReady() : void
       {
-         this.realtimeChannelManager.sendStream.send("receivePlayerReady",this.p2pSession.myUser.id);
+         this.realtimeChannelManager.sendStream.send("receivePlayerReady",this.session.myUser.id);
       }
       
       public function sendPlayerOut() : void
       {
-         this.realtimeChannelManager.sendStream.send("receivePlayerOut",this.p2pSession.myUser.id);
+         this.realtimeChannelManager.sendStream.send("receivePlayerOut",this.session.myUser.id);
       }
       
       public function sendMessage() : void
@@ -99,27 +99,27 @@ package realtimelib
       
       public function sendMousePositions(param1:uint, param2:uint) : void
       {
-         this.realtimeChannelManager.sendStream.send("receiveMousePositions",this.p2pSession.myUser.id,param1,param2);
+         this.realtimeChannelManager.sendStream.send("receiveMousePositions",this.session.myUser.id,param1,param2);
       }
       
       public function sendMovement(param1:uint, param2:Boolean) : void
       {
-         this.realtimeChannelManager.sendStream.send("receiveMovement",this.p2pSession.myUser.id,param1,param2);
+         this.realtimeChannelManager.sendStream.send("receiveMovement",this.session.myUser.id,param1,param2);
       }
       
       public function sendPosition(param1:Object) : void
       {
-         this.realtimeChannelManager.sendStream.send("receivePosition",this.p2pSession.myUser.id,param1);
+         this.realtimeChannelManager.sendStream.send("receivePosition",this.session.myUser.id,param1);
       }
       
       public function sendRotation(param1:Number) : void
       {
-         this.realtimeChannelManager.sendStream.send("receiveRotation",this.p2pSession.myUser.id,param1);
+         this.realtimeChannelManager.sendStream.send("receiveRotation",this.session.myUser.id,param1);
       }
       
       public function sendSpeed(param1:Number) : void
       {
-         this.realtimeChannelManager.sendStream.send("receiveSpeed",this.p2pSession.myUser.id,param1);
+         this.realtimeChannelManager.sendStream.send("receiveSpeed",this.session.myUser.id,param1);
       }
       
       public function receiveStartGame(param1:String) : void

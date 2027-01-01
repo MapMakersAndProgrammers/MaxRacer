@@ -16,7 +16,7 @@ package realtimelib.session
       
       public var userNamesString:String;
       
-      private var p2pSession:P2PSession;
+      private var session:P2PSession;
       
       public function GroupChat(param1:P2PSession, param2:String, param3:String = null, param4:Object = null)
       {
@@ -28,7 +28,7 @@ package realtimelib.session
       {
          var _loc2_:Object = new Object();
          _loc2_.message = param1;
-         _loc2_.username = this.p2pSession.myUser.name;
+         _loc2_.username = this.session.myUser.name;
          _loc2_.type = "chat";
          _loc2_.sequence = this.chatSequence++;
          this.post(_loc2_);
