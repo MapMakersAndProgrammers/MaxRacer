@@ -31,7 +31,7 @@ package alternativa.engine3d.objects
       
       alternativa3d var vertexBuffers:Vector.<VertexBuffer3D>;
       
-      public var §_-LZ§:int = 27;
+      public var jointsLimit:int = 27;
       
       public var renderedJoints:Vector.<Joint>;
       
@@ -60,7 +60,7 @@ package alternativa.engine3d.objects
          var _loc2_:uint = this.renderedJoints.length;
          if(this.indexBuffers == null)
          {
-            this.divide(camera.view._context3d,this.§_-LZ§);
+            this.divide(camera.view._context3d,this.jointsLimit);
          }
          if(this.indexBuffers != null)
          {
@@ -352,7 +352,7 @@ package alternativa.engine3d.objects
          super.cloneBaseProperties(source);
          var _loc2_:Skin = Skin(source);
          this.rootJoint = Joint(_loc2_.rootJoint.clone());
-         this.§_-LZ§ = _loc2_.§_-LZ§;
+         this.jointsLimit = _loc2_.jointsLimit;
          if(_loc2_.renderedJoints != null)
          {
             this.renderedJoints = new Vector.<Joint>().concat(_loc2_.renderedJoints);
