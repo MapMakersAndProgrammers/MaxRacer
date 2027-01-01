@@ -123,24 +123,24 @@ package
       
       public function receiveStartGame(param1:String) : void
       {
-         dispatchEvent(new §_-GQ§(§_-GQ§.§_-3-§,param1));
+         dispatchEvent(new GameEvent(GameEvent.§_-3-§,param1));
          this.§_-NM§ = true;
       }
       
       public function receiveGameOver(param1:String) : void
       {
-         dispatchEvent(new §_-GQ§(§_-GQ§.§_-7B§,param1));
+         dispatchEvent(new GameEvent(GameEvent.§_-7B§,param1));
          this.§_-NM§ = false;
       }
       
       public function receivePlayerReady(param1:String) : void
       {
-         dispatchEvent(new §_-GQ§(§_-GQ§.§do §,param1));
+         dispatchEvent(new GameEvent(GameEvent.§do §,param1));
       }
       
       public function receivePlayerOut(param1:String) : void
       {
-         dispatchEvent(new §_-GQ§(§_-GQ§.§_-4O§,param1));
+         dispatchEvent(new GameEvent(GameEvent.§_-4O§,param1));
       }
       
       public function receiveMovement(param1:String, param2:uint, param3:Boolean) : void
