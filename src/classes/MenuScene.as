@@ -43,7 +43,7 @@ package classes
          this.§_-6e§.§_-2E§.z = -4.25;
          addChild(this.§_-6e§.§_-2E§);
          addChild(this.§_-6e§.skin);
-         (this.§_-6e§.§_-2E§.material as §_-3h§).alpha = 0.8;
+         (this.§_-6e§.§_-2E§.material as CarShadowMaterial).alpha = 0.8;
       }
       
       public function get color() : int

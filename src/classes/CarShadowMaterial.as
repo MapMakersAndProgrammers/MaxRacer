@@ -19,7 +19,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-3h§ extends Material
+   public class CarShadowMaterial extends Material
    {
       
       private static var §_-FM§:Program3D;
@@ -50,7 +50,7 @@ package classes
       
       public var rotation:Number = 0;
       
-      public function §_-3h§(param1:View)
+      public function CarShadowMaterial(param1:View)
       {
          super();
          if(§_-FM§ == null)

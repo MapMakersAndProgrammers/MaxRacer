@@ -330,7 +330,7 @@ package classes
                   Car.§_-Dp§ = _loc2_;
                   break;
                case this.§_-F§ + "car_dropshadow.atf":
-                  §_-3h§.§_-9A§ = _loc2_;
+                  CarShadowMaterial.§_-9A§ = _loc2_;
                   break;
                case this.§_-F§ + "car_shadowmap1.atf":
                   each.shadowMap3D1 = _loc2_;

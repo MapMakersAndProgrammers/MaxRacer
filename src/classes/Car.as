@@ -198,7 +198,7 @@ package classes
          this.skin.addChild(this.§_-Mc§);
          this.§_-HB§ = this.§_-G-§.z;
          this.§_-2E§ = new Mesh();
-         this.§_-2E§.material = new §_-3h§(param1);
+         this.§_-2E§.material = new CarShadowMaterial(param1);
          this.§_-2E§.geometry = new Geometry();
          this.§_-2E§.geometry.addVerticesAndFaces(Vector.<Number>([-30,30,0,-30,-30,0,30,-30,0,30,30,0]),Vector.<Number>([0,0,0,0.0625,0.0625,0.0625,0.0625,0]),Vector.<uint>([0,1,2,0,2,3]));
          this.§_-2E§.z = -4;
@@ -476,7 +476,7 @@ package classes
          this.§_-2E§.y = this.skin.y;
          this.§_-2E§.z = 0.1;
          this.§_-2E§.rotationZ = this.skin.rotationZ;
-         (this.§_-2E§.material as §_-3h§).rotation = this.skin.rotationZ;
+         (this.§_-2E§.material as CarShadowMaterial).rotation = this.skin.rotationZ;
       }
       
       private function §_-IT§(param1:Number, param2:Number) : Number
