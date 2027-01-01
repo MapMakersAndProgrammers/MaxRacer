@@ -36,7 +36,7 @@ package classes
          var _loc6_:Number = 40;
          this.§_-5w§ = _loc5_ * 2 / _loc6_;
          this.§_-58§.geometry.addVerticesAndFaces(Vector.<Number>([-100,_loc5_,0,-100,-_loc5_,0,100,-_loc5_,0,100,_loc5_,0]),Vector.<Number>([0,0,0,_loc6_,1,_loc6_,1,0]),Vector.<uint>([0,1,2,0,2,3]));
-         this.§_-58§.material = new RoadMaterial(param1,§_-86§.§_-M7§(param1,new §_-5S§().bitmapData,true),true);
+         this.§_-58§.material = new RoadMaterial(param1,ResourceUtils.§_-M7§(param1,new §_-5S§().bitmapData,true),true);
          this.§_-58§.z = -4.3;
          addChild(this.§_-58§);
          this.§_-6e§ = new Car(param1,param2,false);

@@ -92,8 +92,8 @@ package classes
          this.info = param2;
          if(debugMaterial == null)
          {
-            debugMaterial = new UnlitMaterial(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
-            debugMaterial2 = new UnlitMaterial(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,65535),true));
+            debugMaterial = new UnlitMaterial(param1,ResourceUtils.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
+            debugMaterial2 = new UnlitMaterial(param1,ResourceUtils.§_-M7§(param1,new BitmapData(2,2,false,65535),true));
          }
       }
       
@@ -310,7 +310,7 @@ package classes
          this.§_-CG§ = 0.1 + 0.9 * this.counter / this.§_-59§.length;
          if(param1 != null && !(param1 is ErrorEvent))
          {
-            _loc2_ = §_-86§.§_-9t§(this.view,param1.target.data,true);
+            _loc2_ = ResourceUtils.§_-9t§(this.view,param1.target.data,true);
             this.§_-3p§[this.§_-59§[this.counter - 1]] = _loc2_;
             switch(this.§_-59§[this.counter - 1])
             {
@@ -387,13 +387,13 @@ package classes
             {
                if(this.§_-F§.indexOf("medium/") >= 0)
                {
-                  _loc3_ = §_-86§.§_-KF§(_loc3_,true);
+                  _loc3_ = ResourceUtils.§_-KF§(_loc3_,true);
                }
                else if(this.§_-F§.indexOf("low/") >= 0)
                {
-                  _loc3_ = §_-86§.§_-KF§(_loc3_,true);
+                  _loc3_ = ResourceUtils.§_-KF§(_loc3_,true);
                }
-               this.§_-3p§[this.§_-59§[this.counter - 1]] = §_-86§.§_-M7§(this.view,_loc3_,true);
+               this.§_-3p§[this.§_-59§[this.counter - 1]] = ResourceUtils.§_-M7§(this.view,_loc3_,true);
             }
             if(this.info != null)
             {
@@ -439,7 +439,7 @@ package classes
             {
                if(_loc2_ == null)
                {
-                  _loc2_ = §_-86§.§_-M7§(this.view,new BitmapData(1,1,false,16711935),true);
+                  _loc2_ = ResourceUtils.§_-M7§(this.view,new BitmapData(1,1,false,16711935),true);
                }
                _loc6_ = _loc2_;
             }
@@ -448,7 +448,7 @@ package classes
             {
                if(_loc3_ == null)
                {
-                  _loc3_ = §_-86§.§_-M7§(this.view,new BitmapData(1,1,false,8355711),true);
+                  _loc3_ = ResourceUtils.§_-M7§(this.view,new BitmapData(1,1,false,8355711),true);
                }
                _loc7_ = _loc3_;
             }

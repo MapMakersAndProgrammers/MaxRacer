@@ -127,15 +127,15 @@ package classes
          this.§_-FM§ = this.§_-CT§(param1.context3d);
          if(§_-EY§ == null)
          {
-            §_-EY§ = §_-86§.§_-38§(param1,new §_-Eu§().bitmapData,new §_-DY§().bitmapData,new §_-Mg§().bitmapData,new §_-8F§().bitmapData,new §_-44§().bitmapData,new §_-ML§().bitmapData,true);
+            §_-EY§ = ResourceUtils.§_-38§(param1,new §_-Eu§().bitmapData,new §_-DY§().bitmapData,new §_-Mg§().bitmapData,new §_-8F§().bitmapData,new §_-44§().bitmapData,new §_-ML§().bitmapData,true);
          }
          if(§_-Kw§ == null)
          {
-            §_-Kw§ = §_-86§.§_-38§(param1,new §_-Q§().bitmapData,new §_-2X§().bitmapData,new §_-50§().bitmapData,new §_-4A§().bitmapData,new §_-3V§().bitmapData,new §_-1N§().bitmapData,true);
+            §_-Kw§ = ResourceUtils.§_-38§(param1,new §_-Q§().bitmapData,new §_-2X§().bitmapData,new §_-50§().bitmapData,new §_-4A§().bitmapData,new §_-3V§().bitmapData,new §_-1N§().bitmapData,true);
          }
          if(§_-C0§ == null)
          {
-            §_-C0§ = §_-86§.§_-38§(param1,new §_-Ek§().bitmapData,new §_-GY§().bitmapData,new §_-9L§().bitmapData,new §_-Ly§().bitmapData,new §_-Dh§().bitmapData,new §_-5v§().bitmapData,true);
+            §_-C0§ = ResourceUtils.§_-38§(param1,new §_-Ek§().bitmapData,new §_-GY§().bitmapData,new §_-9L§().bitmapData,new §_-Ly§().bitmapData,new §_-Dh§().bitmapData,new §_-5v§().bitmapData,true);
          }
       }
       

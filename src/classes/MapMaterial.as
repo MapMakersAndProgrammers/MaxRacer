@@ -74,7 +74,7 @@ package classes
          this.§_-5x§ = param4;
          if(param4 != null && §_-EY§ == null)
          {
-            §_-EY§ = §_-86§.§_-38§(param1,new §_-Eu§().bitmapData,new §_-DY§().bitmapData,new §_-Mg§().bitmapData,new §_-8F§().bitmapData,new §_-44§().bitmapData,new §_-ML§().bitmapData,true);
+            §_-EY§ = ResourceUtils.§_-38§(param1,new §_-Eu§().bitmapData,new §_-DY§().bitmapData,new §_-Mg§().bitmapData,new §_-8F§().bitmapData,new §_-44§().bitmapData,new §_-ML§().bitmapData,true);
          }
       }
       

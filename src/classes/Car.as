@@ -150,13 +150,13 @@ package classes
                   {
                      §_-Eg§ = new Vector3((_loc17_.boundMaxX - _loc17_.boundMinX) / 2,(_loc17_.boundMaxY - _loc17_.boundMinY) / 2,(_loc17_.boundMaxZ - _loc17_.boundMinZ) / 2 / 2);
                   }
-                  §_-86§.§_-AQ§(param1,_loc17_.geometry,true);
+                  ResourceUtils.§_-AQ§(param1,_loc17_.geometry,true);
                }
             }
          }
          if(§_-Ew§ == null)
          {
-            §_-Ew§ = §_-86§.§_-M7§(param1,new BitmapData(1,1,false,16777215),true);
+            §_-Ew§ = ResourceUtils.§_-M7§(param1,new BitmapData(1,1,false,16777215),true);
          }
          var _loc6_:Mesh = §_-KN§.getObjectByName("Body").clone() as Mesh;
          this.§_-S§ = new each(param1,§_-AK§,§_-5f§,§_-6d§,true,param2);

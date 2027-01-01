@@ -20,7 +20,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-86§
+   public class ResourceUtils
    {
       
       public static var §_-Nd§:BitmapData;
@@ -33,7 +33,7 @@ package classes
       
       private static const point:Point = new Point();
       
-      public function §_-86§()
+      public function ResourceUtils()
       {
          super();
       }
