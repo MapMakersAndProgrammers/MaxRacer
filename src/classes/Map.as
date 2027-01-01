@@ -460,7 +460,7 @@ package classes
             }
             else
             {
-               _loc1_[_loc4_] = new §_-A-§(this.view,_loc6_,_loc7_,_loc8_);
+               _loc1_[_loc4_] = new MapMaterial(this.view,_loc6_,_loc7_,_loc8_);
             }
          }
          this.§_-3p§ = null;

@@ -19,7 +19,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-A-§ extends Material
+   public class MapMaterial extends Material
    {
       
       private static var §_-7K§:Program3D;
@@ -58,7 +58,7 @@ package classes
       
       public var § in§:Texture;
       
-      public function §_-A-§(param1:View, param2:Texture, param3:Texture, param4:Texture = null)
+      public function MapMaterial(param1:View, param2:Texture, param3:Texture, param4:Texture = null)
       {
          super();
          if(§_-Fe§ == null)
