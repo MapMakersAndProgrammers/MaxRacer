@@ -18,7 +18,7 @@ package classes
    
    use namespace alternativa3d;
    
-   public class §_-3k§ extends Material
+   public class UnlitMaterial extends Material
    {
       
       private static var §_-FM§:Program3D;
@@ -31,7 +31,7 @@ package classes
       
       private var §_-H6§:Texture;
       
-      public function §_-3k§(param1:View, param2:Texture, param3:Texture = null)
+      public function UnlitMaterial(param1:View, param2:Texture, param3:Texture = null)
       {
          super();
          if(param3 != null)

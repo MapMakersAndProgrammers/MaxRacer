@@ -181,7 +181,7 @@ package classes
          this.skin.addChild(_loc11_);
          this.skin.addChild(_loc12_);
          this.§_-9a§ = §_-KN§.getObjectByName("Taillgts_On").clone() as Mesh;
-         this.§_-9a§.material = new §_-3k§(param1,§_-AK§,§_-5f§);
+         this.§_-9a§.material = new UnlitMaterial(param1,§_-AK§,§_-5f§);
          this.§_-9a§.visible = false;
          this.skin.addChild(this.§_-9a§);
          this.§_-G-§ = §_-KN§.getObjectByName("Wheel3").clone() as Mesh;

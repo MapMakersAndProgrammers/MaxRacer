@@ -36,9 +36,9 @@ package classes
    public class Map extends EventDispatcher
    {
       
-      private static var debugMaterial:§_-3k§;
+      private static var debugMaterial:UnlitMaterial;
       
-      private static var debugMaterial2:§_-3k§;
+      private static var debugMaterial2:UnlitMaterial;
       
       [Embed(source="/_assets/BMP0.jpg")]
       private static const BMP0:Class;
@@ -92,8 +92,8 @@ package classes
          this.info = param2;
          if(debugMaterial == null)
          {
-            debugMaterial = new §_-3k§(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
-            debugMaterial2 = new §_-3k§(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,65535),true));
+            debugMaterial = new UnlitMaterial(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,16776960),true));
+            debugMaterial2 = new UnlitMaterial(param1,§_-86§.§_-M7§(param1,new BitmapData(2,2,false,65535),true));
          }
       }
       
