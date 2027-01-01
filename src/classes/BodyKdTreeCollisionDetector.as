@@ -22,7 +22,7 @@ package classes
    import alternativa.physics.collision.types.RayHit;
    import flash.utils.Dictionary;
    
-   public class §_-DK§ implements ICollisionDetector
+   public class BodyKdTreeCollisionDetector implements ICollisionDetector
    {
       
       private var _rayAABB:BoundBox = new BoundBox();
@@ -47,7 +47,7 @@ package classes
       
       private var colliders:Object = new Dictionary();
       
-      public function §_-DK§()
+      public function BodyKdTreeCollisionDetector()
       {
          super();
          this.tree = new CollisionKdTree();

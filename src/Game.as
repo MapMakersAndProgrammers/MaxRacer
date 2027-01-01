@@ -10,7 +10,7 @@ package
    import alternativa.engine3d.core.View;
    import classes.MenuScene;
    import classes.Car;
-   import classes.§_-DK§;
+   import classes.BodyKdTreeCollisionDetector;
    import classes.Map;
    import classes.PoweredByAlternativa;
    import classes.InfoText;
@@ -56,7 +56,7 @@ package
       
       private var §_-J§:Camera3D;
       
-      private var collisionDetector:§_-DK§;
+      private var collisionDetector:BodyKdTreeCollisionDetector;
       
       private var §_-9j§:SimpleObjectController;
       
@@ -433,7 +433,7 @@ package
          _loc2_.rotationZ = -20 * Math.PI / 180;
          this.scene.addChild(_loc2_);
          this.§_-43§ = new MenuScene(this.view);
-         this.collisionDetector = new §_-DK§();
+         this.collisionDetector = new BodyKdTreeCollisionDetector();
          this.§_-Em§ = new PhysicsScene();
          this.§_-Em§.gravity = new Vector3(0,0,-100);
          this.§_-Em§.usePrediction = true;
