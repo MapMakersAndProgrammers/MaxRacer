@@ -21,7 +21,7 @@ package alternativa.engine3d.animation
       
       private var _objects:Vector.<Object>;
       
-      public var §_-2w§:Number = 0;
+      public var minFPS:Number = 0;
       
       private var objectsUsedCount:Dictionary = new Dictionary();
       
@@ -75,9 +75,9 @@ package alternativa.engine3d.animation
             _loc6_ = getTimer();
             _loc1_ = 0.001 * (_loc6_ - this.lastTime);
             this.lastTime = _loc6_;
-            if(_loc1_ > 0 && 1 / _loc1_ < this.§_-2w§)
+            if(_loc1_ > 0 && 1 / _loc1_ < this.minFPS)
             {
-               _loc1_ = 1 / this.§_-2w§;
+               _loc1_ = 1 / this.minFPS;
             }
          }
          if(this._root == null)
