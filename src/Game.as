@@ -8,7 +8,7 @@ package
    import alternativa.engine3d.core.Object3DContainer;
    import alternativa.engine3d.core.Camera3D;
    import alternativa.engine3d.core.View;
-   import classes.§_-60§;
+   import classes.MenuScene;
    import classes.Car;
    import classes.§_-DK§;
    import classes.Map;
@@ -60,7 +60,7 @@ package
       
       private var §_-9j§:SimpleObjectController;
       
-      private var §_-43§:§_-60§;
+      private var §_-43§:MenuScene;
       
       private var §_-Ft§:Vector.<Number> = Vector.<Number>([8,50,100,2,-1.5]);
       
@@ -432,7 +432,7 @@ package
          var _loc2_:§_-O-§ = new §_-O-§(this.view,100000);
          _loc2_.rotationZ = -20 * Math.PI / 180;
          this.scene.addChild(_loc2_);
-         this.§_-43§ = new §_-60§(this.view);
+         this.§_-43§ = new MenuScene(this.view);
          this.collisionDetector = new §_-DK§();
          this.§_-Em§ = new PhysicsScene();
          this.§_-Em§.gravity = new Vector3(0,0,-100);

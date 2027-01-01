@@ -5,7 +5,7 @@ package classes
    import alternativa.engine3d.core.Geometry;
    import alternativa.engine3d.core.View;
    
-   public class §_-60§ extends Object3DContainer
+   public class MenuScene extends Object3DContainer
    {
       
       [Embed(source="/_assets/35_classes.§_-9k§.png")]
@@ -23,7 +23,7 @@ package classes
       
       private var ang2:Number = 0;
       
-      public function §_-60§(param1:View, param2:int = 11535872)
+      public function MenuScene(param1:View, param2:int = 11535872)
       {
          super();
          this.§_-JK§ = new Car(param1,param2,false);
