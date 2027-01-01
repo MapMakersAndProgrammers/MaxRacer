@@ -25,7 +25,7 @@ package classes
       
       private static var highlightMap:CubeTexture;
       
-      private static var §_-C0§:CubeTexture;
+      private static var shadingMap:CubeTexture;
       
       private static var environmentMap:CubeTexture;
       
@@ -74,22 +74,22 @@ package classes
       private static const HIGHLIGHT_TOP:Class;
       
       [Embed(source="/_assets/32_classes.§_-Ij§.jpg")]
-      private static const §_-Ek§:Class;
+      private static const SHADING_LEFT:Class;
       
       [Embed(source="/_assets/30_classes.§_-AG§.jpg")]
-      private static const §_-GY§:Class;
+      private static const SHADING_RIGHT:Class;
       
       [Embed(source="/_assets/11_classes.§_-OX§.jpg")]
-      private static const §_-9L§:Class;
+      private static const SHADING_BACK:Class;
       
       [Embed(source="/_assets/37_classes.§_-O3§.jpg")]
-      private static const §_-Ly§:Class;
+      private static const SHADING_FRONT:Class;
       
       [Embed(source="/_assets/13_classes.§_-2-§.jpg")]
-      private static const §_-Dh§:Class;
+      private static const SHADING_BOTTOM:Class;
       
       [Embed(source="/_assets/21_classes.§_-5e§.jpg")]
-      private static const §_-5v§:Class;
+      private static const SHADING_TOP:Class;
       
       private static var globalMatrix:Matrix3D = new Matrix3D();
       
@@ -133,9 +133,9 @@ package classes
          {
             highlightMap = ResourceUtils.createCubeTexture(param1,new HIGHLIGHT_LEFT().bitmapData,new HIGHLIGHT_RIGHT().bitmapData,new HIGHLIGHT_BACK().bitmapData,new HIGHLIGHT_FRONT().bitmapData,new HIGHLIGHT_BOTTOM().bitmapData,new HIGHLIGHT_TOP().bitmapData,true);
          }
-         if(§_-C0§ == null)
+         if(shadingMap == null)
          {
-            §_-C0§ = ResourceUtils.createCubeTexture(param1,new §_-Ek§().bitmapData,new §_-GY§().bitmapData,new §_-9L§().bitmapData,new §_-Ly§().bitmapData,new §_-Dh§().bitmapData,new §_-5v§().bitmapData,true);
+            shadingMap = ResourceUtils.createCubeTexture(param1,new SHADING_LEFT().bitmapData,new SHADING_RIGHT().bitmapData,new SHADING_BACK().bitmapData,new SHADING_FRONT().bitmapData,new SHADING_BOTTOM().bitmapData,new SHADING_TOP().bitmapData,true);
          }
       }
       
@@ -176,7 +176,7 @@ package classes
          _loc3_.setTextureAt(2,this.specularTexture);
          _loc3_.setTextureAt(3,environmentMap);
          _loc3_.setTextureAt(4,highlightMap);
-         _loc3_.setTextureAt(5,§_-C0§);
+         _loc3_.setTextureAt(5,shadingMap);
          positionConstant[0] = 0;
          positionConstant[1] = 0;
          positionConstant[2] = 0;

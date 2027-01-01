@@ -26,7 +26,7 @@ package classes
       
       public static var texture:Texture;
       
-      private static var §_-BA§:Program3D;
+      private static var simpleProgram:Program3D;
       
       private static var globalMatrix:Matrix3D = new Matrix3D();
       
@@ -57,9 +57,9 @@ package classes
          {
             program = initProgram(param1.context3d,false);
          }
-         if(§_-BA§ == null)
+         if(simpleProgram == null)
          {
-            §_-BA§ = initProgram(param1.context3d,true);
+            simpleProgram = initProgram(param1.context3d,true);
          }
       }
       
@@ -84,7 +84,7 @@ package classes
          {
             _loc3_.setBlendFactors(Context3DBlendFactor.ONE,Context3DBlendFactor.ZERO);
          }
-         _loc3_.setProgram(§_-BA§);
+         _loc3_.setProgram(simpleProgram);
          _loc3_.setVertexBufferAt(0,param1.geometry.vertexBuffer,0,Context3DVertexBufferFormat.FLOAT_3);
          _loc3_.setVertexBufferAt(1,param1.geometry.vertexBuffer,3,Context3DVertexBufferFormat.FLOAT_2);
          _loc3_.setProgramConstantsFromMatrix(Context3DProgramType.VERTEX,0,param1.projectionMatrix,true);
