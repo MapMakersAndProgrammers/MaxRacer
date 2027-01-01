@@ -117,19 +117,19 @@ package
       {
          switch(param1.keyCode)
          {
-            case 81:
+            case Keyboard.Q:
                this.game.changeQuality();
                break;
-            case 70:
+            case Keyboard.F:
                this.toggleFullScreen();
                break;
-            case 82:
+            case Keyboard.R:
                if(!this.inMenu)
                {
                   this.game.resetCar();
                }
                break;
-            case 67:
+            case Keyboard.C:
                if(!this.inMenu)
                {
                   this.game.nextCamera();
@@ -261,7 +261,7 @@ package
                   }
                }
                break;
-            case 88:
+            case Keyboard.X:
                if(this.game.mainCar.horn != _loc2_)
                {
                   this.game.mainCar.horn = _loc2_;

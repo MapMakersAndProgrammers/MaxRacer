@@ -633,25 +633,25 @@ package
          var _loc2_:Matrix3D = null;
          switch(param1.keyCode)
          {
-            case 81:
+            case Keyboard.Q:
                if(this.standalone)
                {
                   this.changeQuality();
                }
                break;
-            case 65:
+            case Keyboard.A:
                if(this.standalone)
                {
                   this.name_Oo();
                }
                break;
-            case 82:
+            case Keyboard.R:
                if(this.standalone)
                {
                   this.resetCar();
                }
                break;
-            case 67:
+            case Keyboard.C:
                if(this.standalone)
                {
                   this.nextCamera();

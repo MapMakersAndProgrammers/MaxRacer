@@ -203,12 +203,12 @@ package alternativa.engine3d.controllers
       
       public function setDefaultBindings() : void
       {
-         this.bindKey(87,ACTION_FORWARD);
-         this.bindKey(83,ACTION_BACK);
-         this.bindKey(65,ACTION_LEFT);
-         this.bindKey(68,ACTION_RIGHT);
-         this.bindKey(69,ACTION_UP);
-         this.bindKey(67,ACTION_DOWN);
+         this.bindKey(Keyboard.W,ACTION_FORWARD);
+         this.bindKey(Keyboard.S,ACTION_BACK);
+         this.bindKey(Keyboard.A,ACTION_LEFT);
+         this.bindKey(Keyboard.D,ACTION_RIGHT);
+         this.bindKey(Keyboard.E,ACTION_UP);
+         this.bindKey(Keyboard.C,ACTION_DOWN);
          this.bindKey(Keyboard.SHIFT,ACTION_ACCELERATE);
          this.bindKey(Keyboard.UP,ACTION_FORWARD);
          this.bindKey(Keyboard.DOWN,ACTION_BACK);
