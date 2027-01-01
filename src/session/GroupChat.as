@@ -37,7 +37,7 @@ package session
       
       public function § case§(param1:Object) : void
       {
-         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.§_-FT§,param1.username + ": " + param1.message));
+         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.STATUS_INFO,param1.username + ": " + param1.message));
       }
       
       protected function §_-KZ§() : void
@@ -76,10 +76,10 @@ package session
       protected function §_-Cd§() : void
       {
          this.§_-Nq§ = new Array();
-         addEventListener(PeerStatusEvent.§_-0w§,this.§_-33§,false,0,true);
-         addEventListener(PeerStatusEvent.§_-2§,this.§_-33§,false,0,true);
-         addEventListener(PeerStatusEvent.§_-Iy§,this.§_-33§,false,0,true);
-         addEventListener(PeerStatusEvent.§_-KQ§,this.§_-33§,false,0,true);
+         addEventListener(PeerStatusEvent.CONNECTED,this.§_-33§,false,0,true);
+         addEventListener(PeerStatusEvent.USER_ADDED,this.§_-33§,false,0,true);
+         addEventListener(PeerStatusEvent.USER_REMOVED,this.§_-33§,false,0,true);
+         addEventListener(PeerStatusEvent.USER_IDLE,this.§_-33§,false,0,true);
          addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
       }
       
@@ -136,7 +136,7 @@ package session
       
       protected function §_-Cx§(param1:String) : void
       {
-         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.§_-FT§,param1));
+         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.STATUS_INFO,param1));
       }
    }
 }

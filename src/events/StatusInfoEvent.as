@@ -5,7 +5,7 @@ package events
    public class StatusInfoEvent extends Event
    {
       
-      public static const §_-FT§:String = "statusInfo";
+      public static const STATUS_INFO:String = "statusInfo";
       
       public var message:String;
       

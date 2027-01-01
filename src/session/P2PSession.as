@@ -22,9 +22,9 @@ package session
       
       public var §_-1X§:UserObject;
       
-      public var §_-F2§:uint;
+      public var status:uint;
       
-      public var §_-D2§:String;
+      public var userName:String;
       
       public var §_-4l§:Object;
       
@@ -42,7 +42,7 @@ package session
          this.§_-8j§ = new NetConnection();
          this.§_-8j§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
          this.§_-8j§.connect(this.§_-5D§ + this.§_-7f§);
-         this.§_-Eh§(StatusChangeEvent.§_-FO§);
+         this.§_-Eh§(StatusChangeEvent.CONNECTING);
       }
       
       public function §_-0q§() : void
@@ -54,7 +54,7 @@ package session
       public function join() : void
       {
          this.§_-1X§ = new UserObject();
-         this.§_-1X§.name = this.§_-D2§;
+         this.§_-1X§.name = this.userName;
          this.§_-1X§.details = this.§_-4l§;
          this.§_-8m§ = new GroupChat(this,this.§_-7v§().groupspecWithAuthorizations(),this.§_-1X§.name,this.§_-1X§.details);
          this.§_-8m§.addEventListener(NetStatusEvent.NET_STATUS,this.§_-D1§,false,0,true);
@@ -92,7 +92,7 @@ package session
       public function openPrivateChatReceive(param1:Object) : void
       {
          this.§_-Cx§("openPrivateChatReceive");
-         dispatchEvent(new ChatMessageEvent(ChatMessageEvent.§_-4X§,param1));
+         dispatchEvent(new ChatMessageEvent(ChatMessageEvent.OPEN_PRIVATE_CHAT,param1));
       }
       
       public function §_-Hf§() : Number
@@ -142,7 +142,7 @@ package session
       
       public function get §_-B2§() : Boolean
       {
-         if(this.§_-F2§ == StatusChangeEvent.§_-P3§)
+         if(this.status == StatusChangeEvent.CONNECTED_GROUP)
          {
             return true;
          }
@@ -164,7 +164,7 @@ package session
       
       protected function §_-Cx§(param1:String) : void
       {
-         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.§_-FT§,param1));
+         dispatchEvent(new StatusInfoEvent(StatusInfoEvent.STATUS_INFO,param1));
       }
       
       protected function §_-FJ§(param1:String) : void
@@ -177,8 +177,8 @@ package session
       
       protected function §_-Eh§(param1:uint) : void
       {
-         this.§_-F2§ = param1;
-         dispatchEvent(new StatusChangeEvent(StatusChangeEvent.§_-FL§,param1));
+         this.status = param1;
+         dispatchEvent(new StatusChangeEvent(StatusChangeEvent.STATUS_CHANGE,param1));
       }
       
       public function §_-D1§(param1:NetStatusEvent) : void
@@ -192,16 +192,16 @@ package session
          {
             case "NetConnection.Connect.Success":
                this.§_-Cx§("- Connected to Adobe Stratus -");
-               this.§_-Eh§(StatusChangeEvent.§_-0w§);
+               this.§_-Eh§(StatusChangeEvent.CONNECTED);
                this.onConnect();
                break;
             case "NetConnection.Connect.Closed":
-               this.§_-Eh§(StatusChangeEvent.§_-6l§);
+               this.§_-Eh§(StatusChangeEvent.DISCONNECTED);
                this.§_-Cx§("- Disconnected -");
                this.§_-0a§();
                break;
             case "NetConnection.Connect.Failed":
-               this.§_-Eh§(StatusChangeEvent.§_-Ml§);
+               this.§_-Eh§(StatusChangeEvent.FAILED);
                break;
             case "NetConnection.Connect.Rejected":
             case "NetConnection.Connect.AppShutdown":
@@ -211,12 +211,12 @@ package session
             case "NetGroup.Connect.Success":
                this.§_-Ea§();
                this.§_-Cx§("- Joined Group -");
-               this.§_-Eh§(StatusChangeEvent.§_-P3§);
+               this.§_-Eh§(StatusChangeEvent.CONNECTED_GROUP);
                break;
             case "NetGroup.Connect.Rejected":
                trace("Rejected group: " + param1.info.group);
             case "NetGroup.Connect.Failed":
-               this.§_-Eh§(StatusChangeEvent.§_-0w§);
+               this.§_-Eh§(StatusChangeEvent.CONNECTED);
                this.§_-0a§();
                break;
             case "NetGroup.SendTo.Notify":

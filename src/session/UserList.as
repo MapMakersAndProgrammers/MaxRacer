@@ -113,12 +113,12 @@ package session
          this.§_-5g§.delay = param1;
       }
       
-      public function get §_-D2§() : String
+      public function get userName() : String
       {
          return this.§_-6i§;
       }
       
-      public function set §_-D2§(param1:String) : void
+      public function set userName(param1:String) : void
       {
          this.§_-6i§ = param1;
       }
@@ -141,7 +141,7 @@ package session
             _loc2_.address = this.§_-7O§;
             _loc2_.details = this.§_-q§;
             this.§_-0s§[this.§_-0f§] = _loc2_;
-            dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-2§,true,false,_loc2_));
+            dispatchEvent(new PeerStatusEvent(PeerStatusEvent.USER_ADDED,true,false,_loc2_));
          }
       }
       
@@ -162,7 +162,7 @@ package session
                   this.§_-4s§();
                   _loc3_ = setTimeout(this.§_-4s§,30000);
                   this.§default§(param1.info.neighbor);
-                  dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-0w§,true,false));
+                  dispatchEvent(new PeerStatusEvent(PeerStatusEvent.CONNECTED,true,false));
                }
                break;
             case "NetGroup.Neighbor.Disconnect":
@@ -171,7 +171,7 @@ package session
                {
                   if(_loc4_ == param1.info.peerID)
                   {
-                     dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-Iy§,true,false,this.§_-0s§[_loc4_]));
+                     dispatchEvent(new PeerStatusEvent(PeerStatusEvent.USER_REMOVED,true,false,this.§_-0s§[_loc4_]));
                      delete this.§_-0s§[_loc4_];
                   }
                }
@@ -200,7 +200,7 @@ package session
             _loc2_.address = param1.address;
             _loc2_.details = param1.details;
             this.§_-0s§[param1.id] = _loc2_;
-            dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-2§,true,false,_loc2_));
+            dispatchEvent(new PeerStatusEvent(PeerStatusEvent.USER_ADDED,true,false,_loc2_));
          }
          this.§_-0s§[param1.id].stamp = getTimer();
       }
@@ -230,12 +230,12 @@ package session
                _loc3_ = _loc2_ - this.§_-0s§[_loc4_].stamp;
                if(_loc3_ > this.§_-JS§)
                {
-                  dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-Iy§,true,false,this.§_-0s§[_loc4_]));
+                  dispatchEvent(new PeerStatusEvent(PeerStatusEvent.USER_REMOVED,true,false,this.§_-0s§[_loc4_]));
                   delete this.§_-0s§[_loc4_];
                }
                else if(_loc3_ > this.§_-NW§)
                {
-                  dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-KQ§,true,false,this.§_-0s§[_loc4_]));
+                  dispatchEvent(new PeerStatusEvent(PeerStatusEvent.USER_IDLE,true,false,this.§_-0s§[_loc4_]));
                }
             }
          }
@@ -271,7 +271,7 @@ package session
                   _loc5_ = _loc4_ - _loc3_[_loc7_].stamp + 1000;
                   if(this.§_-0s§[_loc7_] == null)
                   {
-                     dispatchEvent(new PeerStatusEvent(PeerStatusEvent.§_-2§,true,false,_loc3_[_loc7_]));
+                     dispatchEvent(new PeerStatusEvent(PeerStatusEvent.USER_ADDED,true,false,_loc3_[_loc7_]));
                      this.§_-0s§[_loc7_] = _loc3_[_loc7_];
                      this.§_-0s§[_loc7_].stamp = getTimer() - _loc5_;
                   }

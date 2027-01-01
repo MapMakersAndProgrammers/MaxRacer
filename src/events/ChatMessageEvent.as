@@ -5,17 +5,17 @@ package events
    public class ChatMessageEvent extends Event
    {
       
-      public static const §_-04§:String = "chatMessage";
+      public static const CHAT_MESSAGE:String = "chatMessage";
       
-      public static const §_-4X§:String = "openPrivateChat";
+      public static const OPEN_PRIVATE_CHAT:String = "openPrivateChat";
       
       public var message:Object;
       
-      public var §_-D2§:String;
+      public var userName:String;
       
       public var details:Object;
       
-      public var §_-Hr§:Object;
+      public var receiver:Object;
       
       public function ChatMessageEvent(param1:String, param2:Object, param3:Boolean = false, param4:Boolean = false)
       {

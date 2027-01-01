@@ -32,7 +32,7 @@ package
       public function connect(param1:String, param2:Object = null) : void
       {
          this.§_-3j§ = new P2PSession();
-         this.§_-3j§.§_-D2§ = param1;
+         this.§_-3j§.userName = param1;
          this.§_-3j§.§_-4l§ = param2;
          this.§_-3j§.addEventListener(Event.CONNECT,this.onConnect);
          this.§_-3j§.connect();
@@ -43,8 +43,8 @@ package
       {
          Logger.log("onConnect");
          this.§_-3j§.§_-8m§.addEventListener(Event.CHANGE,this.onUserListChange);
-         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-2§,this.§_-4w§);
-         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.§_-Iy§,this.§_-KA§);
+         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.USER_ADDED,this.§_-4w§);
+         this.§_-3j§.§_-8m§.addEventListener(PeerStatusEvent.USER_REMOVED,this.§_-KA§);
          this.§_-Lr§ = new RealtimeChannelManager(this.§_-3j§);
          dispatchEvent(new Event(Event.CONNECT));
       }
