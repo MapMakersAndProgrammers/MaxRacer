@@ -194,10 +194,10 @@ package
          this.freeCamera = new Camera3D(1,1000000);
          this.freeCamera.matrix = new Matrix3D(Vector.<Number>([-0.6484944224357605,-0.7612193822860718,0,0,-0.12790706753730774,0.10896598547697067,-0.9857820272445679,0,0.7503963708877563,-0.6392741203308105,-0.16802917420864105,0,-32.56391143798828,42.708526611328125,14.500702857971191,1]));
          this.controller = new SimpleObjectController(stage,this.freeCamera,60,3);
-         this.controller.unbindKey(37);
-         this.controller.unbindKey(38);
-         this.controller.unbindKey(39);
-         this.controller.unbindKey(40);
+         this.controller.unbindKey(Keyboard.LEFT);
+         this.controller.unbindKey(Keyboard.UP);
+         this.controller.unbindKey(Keyboard.RIGHT);
+         this.controller.unbindKey(Keyboard.DOWN);
          this.scene.addChild(this.freeCamera);
          if(this.standalone)
          {
