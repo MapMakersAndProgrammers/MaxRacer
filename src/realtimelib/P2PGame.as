@@ -1,7 +1,8 @@
-package
+package realtimelib
 {
-   import events.PeerStatusEvent;
-   import session.P2PSession;
+   import realtimelib.events.GameEvent;
+   import realtimelib.events.PeerStatusEvent;
+   import realtimelib.session.P2PSession;
    import flash.events.Event;
    import flash.events.EventDispatcher;
    

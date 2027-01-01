@@ -1,7 +1,9 @@
 package
 {
    import alternativa.math.Quaternion;
-   import events.PeerStatusEvent;
+   import realtimelib.Logger;
+   import realtimelib.P2PGame;
+   import realtimelib.events.PeerStatusEvent;
    import classes.UserInterface;
    import classes.Car;
    import flash.display.Bitmap;

@@ -1,6 +1,6 @@
-package
+package realtimelib
 {
-   import session.P2PSession;
+   import realtimelib.session.P2PSession;
    import flash.events.NetStatusEvent;
    import flash.net.NetStream;
    

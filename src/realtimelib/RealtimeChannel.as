@@ -1,4 +1,4 @@
-package
+package realtimelib
 {
    import flash.events.NetStatusEvent;
    import flash.net.NetConnection;

@@ -1,6 +1,6 @@
-package session
+package realtimelib.session
 {
-   import events.PeerStatusEvent;
+   import realtimelib.events.PeerStatusEvent;
    import flash.events.NetStatusEvent;
    import flash.events.TimerEvent;
    import flash.net.NetConnection;

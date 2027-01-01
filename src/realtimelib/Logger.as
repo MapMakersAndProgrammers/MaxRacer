@@ -1,4 +1,4 @@
-package
+package realtimelib
 {
    import flash.text.TextField;
    import flash.utils.getTimer;

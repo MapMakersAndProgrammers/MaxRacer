@@ -1,8 +1,8 @@
-package session
+package realtimelib.session
 {
-   import events.StatusChangeEvent;
-   import events.ChatMessageEvent;
-   import events.StatusInfoEvent;
+   import realtimelib.events.StatusChangeEvent;
+   import realtimelib.events.ChatMessageEvent;
+   import realtimelib.events.StatusInfoEvent;
    import flash.events.Event;
    import flash.events.EventDispatcher;
    import flash.events.NetStatusEvent;

@@ -1,4 +1,4 @@
-package
+package realtimelib.events
 {
    import flash.events.Event;
    
