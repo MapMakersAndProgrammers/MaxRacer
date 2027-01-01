@@ -2,7 +2,7 @@ package
 {
    import alternativa.math.Quaternion;
    import events.PeerStatusEvent;
-   import classes.§_-3d§;
+   import classes.UserInterface;
    import classes.Car;
    import flash.display.Bitmap;
    import flash.display.Sprite;
@@ -28,7 +28,7 @@ package
       [Embed(source="/_assets/fp11_required.png")]
       private static const §_-AN§:Class;
       
-      private var §_-G1§:§_-3d§;
+      private var §_-G1§:UserInterface;
       
       private var §_-FD§:uint = 0;
       
@@ -67,7 +67,7 @@ package
             Logger.§_-G§.defaultTextFormat = new TextFormat("Tahoma",9,10066329);
             Logger.log("Log:");
          }
-         this.§_-G1§ = new §_-3d§();
+         this.§_-G1§ = new UserInterface();
          this.§_-G1§.§_-HO§();
          addChild(this.§_-G1§);
          this.§_-G1§.§_-Ji§.addEventListener(MouseEvent.CLICK,this.§_-B9§);
