@@ -136,7 +136,7 @@ package alternativa.engine3d.loaders
          this.layers = null;
       }
       
-      private function §_-Ic§(param1:DaeNode, param2:Boolean) : Boolean
+      private function hasSignifiantChildren(param1:DaeNode, param2:Boolean) : Boolean
       {
          var _loc6_:DaeNode = null;
          var _loc3_:Vector.<DaeNode> = param1.nodes;
@@ -157,7 +157,7 @@ package alternativa.engine3d.loaders
                   return true;
                }
             }
-            if(this.§_-Ic§(_loc6_,true))
+            if(this.hasSignifiantChildren(_loc6_,true))
             {
                return true;
             }
@@ -545,7 +545,7 @@ package alternativa.engine3d.loaders
             }
             if(_loc7_ == null)
             {
-               if(this.§_-Ic§(_loc6_,param3 || _loc6_.skinOrTopmostJoint))
+               if(this.hasSignifiantChildren(_loc6_,param3 || _loc6_.skinOrTopmostJoint))
                {
                   _loc7_ = new Object3DContainer();
                   _loc7_.name = _loc6_.name;
